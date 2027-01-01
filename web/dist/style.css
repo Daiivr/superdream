@@ -338,3 +338,15 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 .native-save-mark[data-mode=writing]{animation:native-save-turn 1.1s linear infinite}.native-save-mark[data-waiting=true]:not([data-mode=writing]):not([data-mode=saved]){animation:native-save-wait .48s ease-in-out infinite alternate}
 @keyframes native-save-turn{to{transform:rotate(360deg)}}@keyframes native-save-wait{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.native-save-mark{animation:none!important}}
+/* TrainerCardHUD.swift: exact card coordinates and cartridge-driven CardMotion. */
+.field-menu-hud.native-trainer-card{background:radial-gradient(ellipse at 52% 42%,#14625d,#0b2a3a 65%,#070e19);pointer-events:auto}
+.native-card-mount,.native-card-key,.native-card-edge,.native-card-edge-light{position:absolute;margin:0;box-shadow:none!important;border:0!important;padding:0}
+.native-card-mount,.native-card-key{background:transparent!important;transform-origin:center;border-radius:0!important}
+.native-card-mount{overflow:visible;will-change:transform;filter:drop-shadow(0 11px 17px rgb(0 0 0 / 52%))}
+.native-card-mount svg{display:block;width:100%;height:100%;overflow:hidden}
+.native-card-edge{background:linear-gradient(to bottom,#fff6d6,#b47635,#ffd477,#fff6d6);border-radius:2.5px;overflow:hidden;pointer-events:none}
+.native-card-edge-light{background:linear-gradient(to right,transparent,#fff,transparent)}
+.native-card-key{display:flex;align-items:center;justify-content:center;gap:7px;color:#fff6d6;font:900 italic 20px/1 "Avenir Next Condensed",system-ui;transform:none!important}
+.native-card-key-disc{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#9bf5c6;color:#091f32;font:800 16px/1 system-ui}
+.native-card-key[data-key=B] .native-card-key-disc{background:#ffd477}
+.card-spark{filter:drop-shadow(0 0 5px #ffd477)}

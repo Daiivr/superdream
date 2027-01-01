@@ -3,9 +3,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
  const {observeFieldMenu,MenuChoice,menuKey}=await import('../dist/emerald-field-menus.mjs');
  const {GbaObservation,GBA_STATE_MAGIC,GBA_STATE_SIZE}=await import('../dist/gba-observation.mjs');
  const {EMERALD_SHA1}=await import('../dist/emerald-observer.mjs');
- const {saveFrames,saveTypeset}=await import('../dist/emerald-record-hud.mjs');
+ const {saveFrames,saveTypeset,cardFrames,cardMotion}=await import('../dist/emerald-record-hud.mjs');
  const desktop=saveFrames(900,480),compact=saveFrames(630,270);assert.equal(desktop.record.w,538);assert.equal(desktop.record.h,144);assert.equal(desktop.speech.h,130);assert.equal(desktop.choices[0].x,385);assert.ok(compact.record.y+compact.record.h<compact.speech.y);assert.ok(compact.choices[1].x+compact.choices[1].w<=630);
  const measure=(t,n)=>t.length*n*.5,layout=saveTypeset('Would you like to save the game?',538,130,measure);assert.deepEqual(layout.lines,['Would you like to save the game?']);assert.equal(layout.size,22);const hard=saveTypeset('First line\nSecond line',300,100,measure);assert.deepEqual(hard.lines,['First line ','Second line']);console.log('PASS original SaveLayout and printer typesetting');
+ const f=cardFrames(900,480);assert.equal(f.scale,1);assert.deepEqual(f.plate,{x:130,y:8,w:640,h:416});assert.equal(f.flip.x,311);assert.equal(f.close.x,463);const phone=cardFrames(630,270);assert.ok(phone.plate.y>=0);assert.ok(phone.close.y+phone.close.h<=270);const folding=cardMotion({frame:9,fold:77,light:31,back:true,turning:true});assert.equal(folding.pitch,-Math.PI/2);assert.equal(folding.edge,1);assert.equal(folding.zoom,.88);assert.equal(folding.lift,-13);assert.equal(folding.glint,-280);assert.equal(cardMotion({frame:9,fold:77,light:31,back:true,turning:true},true).edge,0);console.log('PASS native CardLayout and frame-driven CardMotion equations');
 
  const state=Buffer.alloc(GBA_STATE_SIZE),rom=Buffer.alloc(0x600000);
  rom.write('BPEE',0xac);state.write('BPEE',0x1c);state.writeUInt32LE(GBA_STATE_MAGIC);state.writeUInt32LE(0x1f1c08fb,8);
