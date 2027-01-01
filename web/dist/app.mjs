@@ -3,6 +3,8 @@ import {getLocal,putLocal,downloadBytes} from './storage.mjs';
 import {GbaObservation} from './gba-observation.mjs';
 import {observeEmerald,EMERALD_SHA1} from './emerald-observer.mjs';
 import {fieldName} from './emerald-regions.mjs';
+import {observeRescue,RescueChoice} from './emerald-rescue.mjs';
+import {drawRescueHud,resetRescueHud} from './emerald-rescue-hud.mjs';
 import {LocalAssets,RemoteAssets} from './emerald-assets.mjs';
 import {CartridgeAudio} from './audio.mjs';
 const $=s=>document.querySelector(s),screen=$('#screen'),canvas=$('#garden'),ctx=screen.getContext('2d',{alpha:false});
@@ -10,13 +12,34 @@ const audio=new CartridgeAudio(),keyMap={ArrowUp:KEYS.UP,ArrowDown:KEYS.DOWN,Arr
 let emulator=null,creation=null,session=null,state=null,garden=null,mode='classic',pending=false,paused=false,last=0,acc=0,raf=0,tickCount=0,displayFrame=null,steer=null,keys=new Set(),touches=new Map(),noticeTimer=0,lastFlush=0,savedRoundtrip=null,modeEpoch=0,lastStat=0,lastStatFrame=0,lastRender=0;
 const player=$('#player'),library=$('#library');
 let emeraldState=null,emeraldRenderer=null,emeraldSource=null,emeraldCatalog=null,emeraldPreparing=false,lastObserve=0,emeraldReady=false,emeraldBlocked='';
-const readEmerald=()=>session?.isEmerald?observeEmerald(GbaObservation.capture(emulator,session.rom),session.sha1):null;
-function updateField(){emeraldState=readEmerald();const s=emeraldState;$('#field-status').textContent=s?.phase==='field'?((emeraldCatalog?.areas?.[s.id]?.name||('Map '+s.group+'.'+s.number))+' · '+s.player.x+', '+s.player.z+' · '+s.actors.length+' actors'+(s.locked?' · scripted':'')+(emeraldReady?' · artwork ready':'')):'Classic scene · waiting for supported field';return s;}
+const rescueChoice=new RescueChoice(),rescueHud=$('#rescue-hud');let rescueStage=null,rescuePreparing=false,rescueBlocked=false,rescueShown=false;
+const readEmerald=()=>{if(!session?.isEmerald)return null;const memory=GbaObservation.capture(emulator,session.rom);return observeRescue(memory,session.sha1)||observeEmerald(memory,session.sha1)};
+function updateField(){emeraldState=readEmerald();const s=emeraldState;$('#field-status').textContent=s?.phase==='field'?((emeraldCatalog?.areas?.[s.id]?.name||('Map '+s.group+'.'+s.number))+' · '+s.player.x+', '+s.player.z+' · '+s.actors.length+' actors'+(s.locked?' · scripted':'')+(emeraldReady?' · artwork ready':'')):s?.phase==='rescue'?'Original rescue · '+(s.mode<3?'starter selection':'battle'):'Classic scene · waiting for supported field';return s;}
 async function getCatalog(){return emeraldCatalog??(emeraldCatalog=await (await fetch('emerald-graphics-catalog.json')).json())}
-function resetEmerald(){emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;emeraldBlocked='';$('#emerald-canvas').hidden=true;}
-async function configureEmerald(source,catalog){const current=session;const {EmeraldRenderer}=await import('./emerald-renderer.mjs');if(!current?.isEmerald||session!==current)return;emeraldRenderer?.dispose();emeraldSource=source;emeraldReady=false;emeraldPreparing=false;emeraldBlocked='';const renderer=new EmeraldRenderer($('#emerald-canvas'),source,catalog);emeraldRenderer=renderer;try{await renderer.init()}catch(e){renderer.dispose();if(renderer===emeraldRenderer)emeraldRenderer=null;throw e}if(session!==current||renderer!==emeraldRenderer){renderer.dispose();return}emeraldReady=true;notify('Original field artwork recognized. Choose Enhanced 3D.');updateField()}
-function emeraldFallback(){screen.hidden=false;$('#emerald-canvas').hidden=true;renderClassic(emulator.frame());$('#adapter-name').textContent='Emerald · Classic fallback';}
+function resetRescue(){rescueStage?.dispose();rescueStage=null;rescuePreparing=false;rescueBlocked=false;rescueShown=false;rescueChoice.clear();resetRescueHud(rescueHud)}
+function resetEmerald(){resetRescue();emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;emeraldBlocked='';$('#emerald-canvas').hidden=true;}
+async function configureEmerald(source,catalog){const current=session;const {EmeraldRenderer}=await import('./emerald-renderer.mjs');if(!current?.isEmerald||session!==current)return;resetRescue();emeraldRenderer?.dispose();emeraldSource=source;emeraldReady=false;emeraldPreparing=false;emeraldBlocked='';const renderer=new EmeraldRenderer($('#emerald-canvas'),source,catalog);emeraldRenderer=renderer;try{await renderer.init()}catch(e){renderer.dispose();if(renderer===emeraldRenderer)emeraldRenderer=null;throw e}if(session!==current||renderer!==emeraldRenderer){renderer.dispose();return}emeraldReady=true;notify('Original field artwork recognized. Choose Enhanced 3D.');updateField()}
+function emeraldFallback(){resetRescueHud(rescueHud);screen.hidden=false;$('#emerald-canvas').hidden=true;renderClassic(emulator.frame());$('#adapter-name').textContent='Emerald · Classic fallback';}
+function showRescue(s){
+ if(!emeraldReady||!emeraldRenderer){emeraldFallback();return}
+ if(!rescueStage?.ready){
+  emeraldFallback();
+  if(!rescuePreparing&&!rescueBlocked){
+   const renderer=emeraldRenderer,epoch=modeEpoch;rescuePreparing=true;notify('Loading original rescue artwork…');
+   import('./emerald-rescue-stage.mjs').then(async({RescueStage})=>{if(renderer!==emeraldRenderer||epoch!==modeEpoch)return;const stage=new RescueStage(renderer,$('#emerald-canvas'),emeraldSource,emeraldCatalog);rescueStage=stage;await stage.init();if(stage!==rescueStage){stage.dispose();return}notify('Native rescue scene ready')})
+   .catch(e=>{if(renderer===emeraldRenderer){rescueBlocked=true;rescueStage?.dispose();rescueStage=null;notify('Rescue artwork unavailable · Classic remains playable')}})
+   .finally(()=>{if(renderer===emeraldRenderer)rescuePreparing=false});
+  }
+  return
+ }
+ screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent=s.mode<3?'Route 101 · native starter scene':'Route 101 · native rescue battle';
+ $('#game-hint').textContent='Original game controls all choices, HP and PP';
+ if(!rescueStage.draw(s)){emeraldFallback();return}
+ rescueShown=true;drawRescueHud(rescueHud,s,target=>{if(paused||mode!=='emerald'||emeraldState?.phase!=='rescue')return;rescueChoice.request(emeraldState,target,tickCount)})
+}
 function showEmerald(s){
+ if(s?.phase==='rescue'){showRescue(s);return}
+ if(rescueShown){rescueShown=false;rescueChoice.clear();rescueStage?.exit();resetRescueHud(rescueHud)}
  if(!emeraldReady||!emeraldRenderer?.supports(s)||s.locked){emeraldFallback();return}
  const signature=s.id+':'+s.player.graphic+':'+s.actors.map(a=>(a.mapId??s.id)+':'+a.id+':'+a.graphic).join(',');
  if(!emeraldRenderer.active||emeraldRenderer.currentId!==s.id){
@@ -29,14 +52,14 @@ function showEmerald(s){
   }
   return;
  }
- screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent=fieldName(s,emeraldCatalog)+' · native 3D';$('#game-hint').textContent='Original field art · Classic for unsupported actors, menus and battles';
+ screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent=fieldName(s,emeraldCatalog)+' · native 3D';$('#game-hint').textContent='Original field art · Classic for unsupported actors and scenes';
  if(!emeraldRenderer.draw(s))emeraldFallback();
 }
 const cover=new Image();cover.onload=()=>$('#sample-cover').getContext('2d').drawImage(cover,0,0);cover.src='samples/cover.png';
 function notify(msg){let el=$('#notice');el.textContent=msg;el.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.hidden=true,4000)}
 function setBusy(v){pending=v;$('#pick').disabled=v;$('#sample').disabled=v;$('#recent-open').disabled=v;}
-function inputMask(){let mask=0;for(const k of keys)mask|=keyMap[k]||0;for(const v of touches.values())mask|=v;for(const pad of navigator.getGamepads?.()||[]){if(!pad)continue;for(const [i,key] of Object.entries(padButtons))if(pad.buttons[i]?.pressed)mask|=key;if(pad.axes[0]<-.45)mask|=KEYS.LEFT;if(pad.axes[0]>.45)mask|=KEYS.RIGHT;if(pad.axes[1]<-.45)mask|=KEYS.UP;if(pad.axes[1]>.45)mask|=KEYS.DOWN;}if(mask&(KEYS.LEFT|KEYS.RIGHT))steer=null;if(mask&(KEYS.UP|KEYS.DOWN))steer=null;if(mode==='enhanced')mask|=groveKeys(state,steer);return mask;}
-function releaseInputs(){keys.clear();touches.clear();steer=null;document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
+function inputMask(){let mask=0;for(const k of keys)mask|=keyMap[k]||0;for(const v of touches.values())mask|=v;for(const pad of navigator.getGamepads?.()||[]){if(!pad)continue;for(const [i,key] of Object.entries(padButtons))if(pad.buttons[i]?.pressed)mask|=key;if(pad.axes[0]<-.45)mask|=KEYS.LEFT;if(pad.axes[0]>.45)mask|=KEYS.RIGHT;if(pad.axes[1]<-.45)mask|=KEYS.UP;if(pad.axes[1]>.45)mask|=KEYS.DOWN;}if(mask&(KEYS.LEFT|KEYS.RIGHT))steer=null;if(mask&(KEYS.UP|KEYS.DOWN))steer=null;if(mode==='enhanced')mask|=groveKeys(state,steer);if(mode==='emerald'&&session?.isEmerald)return rescueChoice.step(emeraldState,tickCount,mask);return mask;}
+function releaseInputs(){rescueChoice.clear();keys.clear();touches.clear();steer=null;document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
 function setPaused(v){if(!session)return;paused=v;last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;releaseInputs();audio.clear();$('#pause').textContent=v?'Resume':'Pause';$('#paused-overlay').hidden=!v;document.body.dataset.paused=String(v);if(v)flushBattery();else if(!audio.muted)audio.unlock().catch(()=>{})}
 async function getCore(){if(!creation){creation=Emulator.create(window.createMgbaModule,{locateFile:f=>new URL('vendor/mgba/'+f,location.href).href,print:()=>{},printErr:()=>{}}).then(c=>emulator=c).catch(e=>{creation=null;throw e});}return creation}
 function titleFromName(name){return name.replace(/\.(gba|gbc|gb)$/i,'')}
@@ -84,7 +107,7 @@ async function switchMode(next){
     $('#adapter-name').textContent='Grove WebGL scene · real cartridge state';$('#game-hint').textContent='Tap or drag to guide the bee; or use the D-pad.';
    }catch(e){console.error(e);notify('WebGL 2 could not start. Classic mode remains available.');return}
    finally{if(session?.isGrove)$('#enhanced').disabled=false;}
- }else{mode='classic';screen.hidden=false;$('#emerald-canvas').hidden=true;$('#garden').hidden=true;$('#normals').hidden=true;steer=null;renderClassic(emulator.frame());$('#adapter-name').textContent='Original cartridge pixels';$('#game-hint').textContent=session.isGrove?'Guide the bee to the flower.':'Classic cartridge running.'}
+ }else{mode='classic';rescueChoice.clear();resetRescueHud(rescueHud);screen.hidden=false;$('#emerald-canvas').hidden=true;$('#garden').hidden=true;$('#normals').hidden=true;steer=null;renderClassic(emulator.frame());$('#adapter-name').textContent='Original cartridge pixels';$('#game-hint').textContent=session.isGrove?'Guide the bee to the flower.':'Classic cartridge running.'}
  $('#classic').setAttribute('aria-pressed',String(mode==='classic'));$('#enhanced').setAttribute('aria-pressed',String(mode==='enhanced'));document.body.dataset.mode=mode;
 }
 async function closeGame(){
@@ -94,7 +117,7 @@ async function closeGame(){
 }
 function captureState(){let bytes=emulator?.saveState();if(!bytes)throw new Error('Open a cartridge first.');return {digest:session.digest,core:CORE_VERSION,bytes}}
 function loadState(record){if(!record||record.digest!==session?.digest||record.core!==CORE_VERSION)throw new Error('This state belongs to a different ROM or emulator build.');
- if(!emulator.loadState(record.bytes instanceof Uint8Array?record.bytes:new Uint8Array(record.bytes)))throw new Error('mGBA rejected the state.');audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;if(session.isGrove)state=observeGrove(emulator.frame())||state;if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){updateField();showEmerald(emeraldState)}else garden?.draw(state,performance.now()/1000);notify('State restored.');}
+ rescueChoice.clear();rescueStage?.exit();if(!emulator.loadState(record.bytes instanceof Uint8Array?record.bytes:new Uint8Array(record.bytes)))throw new Error('mGBA rejected the state.');audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;if(session.isGrove)state=observeGrove(emulator.frame())||state;if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){updateField();showEmerald(emeraldState)}else garden?.draw(state,performance.now()/1000);notify('State restored.');}
 function safeName(){return (session?.name||'cartridge').replace(/[^a-zA-Z0-9_-]/g,'_')}
 async function refreshRecent(){const recent=await getLocal('recent').catch(()=>null);$('#recent').hidden=!recent;if(recent)$('#recent-open').textContent=titleFromName(recent.name)}
 $('#pick').onclick=()=>{$('#rom-file').value='';$('#rom-file').click()};$('#rom-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!/\.(gba|gb|gbc)$/i.test(f.name)||f.size>32*1024*1024||f.size<192)return notify('Choose an unzipped .gba, .gb or .gbc ROM up to 32 MB.');try{await startRom(new Uint8Array(await f.arrayBuffer()),f.name,{remember:$('#remember-rom').checked})}catch(e){notify(e.message)}};

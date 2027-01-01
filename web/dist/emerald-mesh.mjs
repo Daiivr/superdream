@@ -12,14 +12,18 @@ export function validateChunk(c,bytes){
    throw Error('Invalid native mesh span');
  return c;
 }
-export function decodeNativeChunk(c,vertices,indexBytes,{step=1,animate=false}={}){
+export function decodeNativeChunk(c,vertices,indexBytes,{step=1,animate=false,crop=null}={}){
  validateChunk(c,Math.max(c.start+c.count*4,c.vertex+c.stride*c.poses));
  if(vertices.byteLength!==c.stride*(animate?c.poses:1)||indexBytes.byteLength!==c.count*4)throw Error('Wrong mesh bytes');
  const n=c.stride/20,d=new DataView(vertices.buffer,vertices.byteOffset,vertices.byteLength),iv=new DataView(indexBytes.buffer,indexBytes.byteOffset,indexBytes.byteLength);
  let seen=new Int32Array(n);seen.fill(-1);
  const source=[],indices=[];
  for(let i=0;i<c.count;i+=3*Math.max(1,step)){
-  for(let j=0;j<3;j++){let u=iv.getUint32((i+j)*4,true);if(u>=n)throw Error('Index outside native vertex span');let k=seen[u];if(k<0){k=source.length;source.push(u);seen[u]=k}indices.push(k)}
+  const ids=[iv.getUint32(i*4,true),iv.getUint32((i+1)*4,true),iv.getUint32((i+2)*4,true)];
+  if(ids.some(u=>u>=n))throw Error('Index outside native vertex span');
+  if(crop){const x0=d.getInt16(ids[0]*20,true)/768,x1=d.getInt16(ids[1]*20,true)/768,x2=d.getInt16(ids[2]*20,true)/768,z0=d.getInt16(ids[0]*20+4,true)/768,z1=d.getInt16(ids[1]*20+4,true)/768,z2=d.getInt16(ids[2]*20+4,true)/768;
+   if(Math.max(x0,x1,x2)<crop.left||Math.min(x0,x1,x2)>crop.right||Math.max(z0,z1,z2)<crop.near||Math.min(z0,z1,z2)>crop.far)continue}
+  for(let u of ids){let k=seen[u];if(k<0){k=source.length;source.push(u);seen[u]=k}indices.push(k)}
  }
  const p=new Float32Array(source.length*3),no=new Float32Array(p.length),color=new Float32Array(p.length),uv=new Float32Array(source.length*2);
  const readPosition=(arr,k,base)=>{arr[k*3]=d.getInt16(base,true)/768;arr[k*3+1]=d.getInt16(base+2,true)/768;arr[k*3+2]=d.getInt16(base+4,true)/768};
@@ -30,5 +34,5 @@ export function decodeNativeChunk(c,vertices,indexBytes,{step=1,animate=false}={
   for(let j=0;j<3;j++)color[k*3+j]=(d.getUint8(at+14+j)/160)**2;
  }
  const poses=[];if(animate)for(let pose=1;pose<c.poses;pose++){const arr=new Float32Array(p.length);for(let k=0;k<source.length;k++)readPosition(arr,k,pose*c.stride+source[k]*20);poses.push(arr);}
- return {positions:p,normals:no,colors:color,uv,indices:new Uint32Array(indices),poses};
+ return {positions:p,normals:no,colors:color,uv,indices:new Uint32Array(indices),poses,sourceIndices:new Uint32Array(source)};
 }
