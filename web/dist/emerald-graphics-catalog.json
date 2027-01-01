@@ -5689,6 +5689,13 @@
       "sha256": "605964c9768a3037da0c2a0e0e64b21fe778758c7118a49ab9b3ba2f59e70842",
       "offset": 596026206,
       "stored": 366344
+    },
+    "rescue/meadow.bin": {
+      "bytes": 409600,
+      "path": "rescue/meadow.bin",
+      "sha256": "700d527b043e91cccc2058a5d0e26949627afddad497fce2bbad965871fc38de",
+      "offset": 686136267,
+      "stored": 409600
     }
   },
   "parts": [

@@ -19,7 +19,7 @@ Use the persistent disk mount you already have (for example `/var/data`):
   grove/
 ```
 
-The optional combined selection indexes 684,686,963 bytes (~685 MB, 2,058 artwork and metadata files); the new model index includes 1,243 entries for on-demand size silhouettes. The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
+The optional combined selection indexes 685,096,563 bytes (~685 MB, 2,059 artwork and metadata files); the new model index includes 1,243 entries for on-demand size silhouettes. The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
 
 Render persistent disks exist only at **runtime**, not during build or pre-deploy. Install from a runtime shell after deployment. The disk is only accessible to the service to which it is attached; it prevents scaling that service to multiple instances or zero-downtime deploys. [Official Render documentation](https://render.com/docs/disks).
 
@@ -64,3 +64,5 @@ Preview 0.11.5 includes the original Grove packets for Littleroot, Route 101 and
 
 
 Horizon graphics selection: 53 authentic light map pairs and 67 surrounding base pairs from the original archive are now indexed, with 53 full-region metadata files for the native topology (two metadata files were already included). The browser requests the current base and only the light maps in the connected Horizon view; each loaded entire light/base packet and its metadata are verified against the original SHA-256. Full-detail regions continue to stream independently. Older selections without far/base files retain the earlier backdrop until reinstalled. Route 102/103 retain their native low-detail art as scenery, not newly playable regions, until full field/water support is complete.
+
+The native rescue light-volume packet (rescue/meadow.bin, 80×80×16 RGBA8) is now indexed and SHA-256 checked. Older installations fall back to the same neutral-127 probe volume used by TownAssets when the file is absent. The public pack’s Pokémon and trainers are the upstream author’s placeholders, not official Nintendo assets; personal model imports remain separate and are not bundled.
