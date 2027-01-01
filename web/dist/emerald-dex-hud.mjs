@@ -5,7 +5,7 @@ const el=(t,c='',v)=>{let n=document.createElement(t);if(c)n.className=c;if(v!=n
 const btn=(label,cls,fn,disabled=false)=>{let b=el('button',cls,label);b.type='button';b.disabled=disabled;b.onclick=fn;return b};
 let artwork=new WeakMap();
 export function clearDexArt(source){const c=source&&artwork.get(source);if(c){for(const e of c.values())if(e.url)URL.revokeObjectURL(e.url);artwork.delete(source)}}
-function requestFace(source,catalog,id){
+export function requestFace(source,catalog,id){
  if(!source||!catalog||!id)return Promise.resolve(null);let c=artwork.get(source);if(!c){c=new Map();artwork.set(source,c)}
  if(c.has(id)){let e=c.get(id);c.delete(id);c.set(id,e);return e.task}
  let paths=['dex/'+id+'/face.png','rescue/face'+id+'.png'].filter(p=>catalog.entries[p]);if(!paths.length)return Promise.resolve(null);

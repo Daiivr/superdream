@@ -53,7 +53,7 @@ function showEmerald(s){
   const field=s?.phase==='field'?{...s,locked:false}:menuField;
   if(emeraldRenderer.supports(field)&&emeraldRenderer.currentId===field.id){
    screen.hidden=true;$('#emerald-canvas').hidden=false;emeraldRenderer.draw(field);
-   resetRescueHud(rescueHud);drawFieldMenuHud(menuHud,menuState,target=>{if(paused||mode!=='emerald')return;menuChoice.request(menuState,target,tickCount)},emeraldSource,emeraldCatalog);
+   resetRescueHud(rescueHud);if(menuState.kind==='dex-search')menuState.searchPending=menuChoice.search.pending;drawFieldMenuHud(menuHud,menuState,target=>{if(paused||mode!=='emerald')return;menuChoice.request(menuState,target,tickCount)},emeraldSource,emeraldCatalog);
    $('#adapter-name').textContent='Emerald · original '+menuState.kind+' menu';return;
   }
  }
@@ -112,7 +112,7 @@ async function startRom(bytes,name,{sample=false,remember=false}={}){
 function loop(now){
  if(!session)return;raf=requestAnimationFrame(loop);if(paused||document.hidden)return;
  const dt=last?Math.min(100,now-last):1000/emulator.rate;last=now;acc+=dt*emulator.rate/1000;let n=Math.min(5,Math.floor(acc));if(n===5)acc=0;else acc-=n;
- for(let i=0;i<n;i++){emulator.step(inputMask());if(mode==='emerald'&&session.isEmerald&&(menuState?.kind==='dex-viewer'||menuState?.kind==='dex'&&menuState.detail))emeraldState=readEmerald();if(session.isGrove)state=observeGrove(emulator.frame())||state;audio.enqueue(emulator.audio());tickCount++}
+ for(let i=0;i<n;i++){emulator.step(inputMask());if(mode==='emerald'&&session.isEmerald&&(menuState?.kind==='dex-viewer'||menuState?.kind==='dex-search'||menuState?.kind==='dex'&&menuState.detail))emeraldState=readEmerald();if(session.isGrove)state=observeGrove(emulator.frame())||state;audio.enqueue(emulator.audio());tickCount++}
  if(n){if(session.isEmerald&&now-lastObserve>=50){lastObserve=now;updateField()}if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){if(now-lastRender>=33){lastRender=now;showEmerald(emeraldState)}else if(!screen.hidden)renderClassic(emulator.frame());}else if(garden&&state&&now-lastRender>33){lastRender=now;garden.draw(state,now/1000);}}
  if(now-lastFlush>15000){lastFlush=now;flushBattery()}
  if(now-lastStat>=500){let measured=Math.max(0,(emulator.count-lastStatFrame)*1000/(now-lastStat));$('#frame-count').textContent='FRAME '+emulator.count;$('#fps').textContent=measured.toFixed(0)+' FPS';$('#fps').title='Native target '+emulator.rate.toFixed(2)+' Hz';lastStat=now;lastStatFrame=emulator.count;}

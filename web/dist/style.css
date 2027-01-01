@@ -191,3 +191,46 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 
 .dex-spotlight .dex-lens{width:min(270px,100%,max(1px,calc(100cqh - 157px)))}
 @container(max-height:305px){.dex-spotlight .dex-lens{width:min(270px,100%,max(1px,calc(100cqh - 150px)))}}
+/* DexSearchHUD.swift: exact source colors, SearchGrid rectangles, scroll panes. */
+.field-menu-hud.dex-search-menu{background:linear-gradient(145deg,rgb(5% 29% 32%),rgb(2.7% 5.2% 10%) 73%,rgb(6% 10% 16%));pointer-events:auto;padding:0;display:block}
+.dex-search-menu .search-scroll,.search-result-list{position:absolute;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+.search-body-content{position:relative;width:100%}
+.search-stroke,.search-title,.search-subhead,.search-advice,.search-name,.search-line,.search-stats,.search-note,.search-footprint,.search-key,.search-open,.search-lens,.search-view-tabs{position:absolute;margin:0}
+.search-stroke{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;padding:0;overflow:visible;color:rgb(100% 97.7% 90%);transform:none!important;transition:opacity .1s}
+.search-stroke:disabled{opacity:.42}.search-stroke:active:not(:disabled){opacity:.63}
+.search-stroke-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.search-glyph,.search-stroke-caption,.search-stroke-value,.search-pigment{position:absolute;margin:0;pointer-events:none;overflow:hidden}
+.search-stroke-caption{font:900 11px/13px system-ui;color:rgb(50% 96% 83%);text-align:left;white-space:nowrap}
+.search-stroke-value{font:900 italic 22px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui,sans-serif;display:flex;align-items:center;white-space:nowrap;text-overflow:ellipsis}
+.search-stroke-value[style*="text-align: center"]{justify-content:center}
+.search-glyph{color:rgb(50% 96% 83%)}
+.search-stroke[data-selected=true] .search-glyph,.search-stroke[data-selected=true] .search-stroke-caption{color:rgb(100% 81% 29%)}
+.search-pigment{border:1.5px solid rgb(100% 97.7% 90%);border-radius:7px}
+.search-title,.search-name{font:900 italic 25px/1.05 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;white-space:nowrap;text-align:center;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:flex-start;color:rgb(100% 97.7% 90%)}
+.search-name{display:block;line-height:31px}.search-subhead{font:900 11px/14px system-ui;color:rgb(100% 81% 29%);white-space:pre}
+.search-key,.search-open{border:none!important;padding:0;background:transparent!important;box-shadow:none!important;transform:none!important}
+.search-key .search-glyph{width:19px;height:19px;left:50%;top:50%;transform:translate(-50%,-50%);color:rgb(100% 97.7% 90%)}
+.search-advice{display:flex;align-items:center;justify-content:center;white-space:normal;line-height:1.2}
+.search-result-list::after{content:"";display:block;height:var(--list-height);width:1px;pointer-events:none}
+.search-line{font:900 13px/20px system-ui;text-align:center;white-space:pre}
+.search-stats{font:800 16px/24px ui-monospace,monospace;color:rgb(100% 81% 29%);white-space:pre}
+.search-note{font:500 17px/1.35 system-ui;color:rgb(100% 97.7% 90%);white-space:normal}
+.search-footprint{image-rendering:pixelated}
+.search-lens{isolation:isolate}
+.search-lens-art,.search-sweep,.search-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.search-lens .search-glyph{inset:32%;width:36%;height:36%;color:rgb(100% 81% 29%)}
+.search-lens-total{position:absolute;inset:0;display:grid;place-items:center;font:900 italic 53px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;color:rgb(100% 97.7% 90%)}
+.search-face img,.search-face .menu-item-icon{width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 5px 4px rgb(0 0 0 / 50%));animation:search-portrait-land .26s ease-out}
+.search-face canvas{image-rendering:pixelated}
+.search-sweep{animation:search-sweep-rotate .78s linear infinite}
+@keyframes search-sweep-rotate{to{transform:rotate(360deg)}}@keyframes search-portrait-land{0%{transform:scale(.82)}72%{transform:scale(1.045)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.search-sweep,.search-face img,.search-face .menu-item-icon{animation:none}}
+.search-open{display:flex;justify-content:center;align-items:flex-end;padding-bottom:0;color:rgb(50% 96% 83%);font:700 14px/1.2 system-ui}
+
+.screen-frame:has(.dex-search-menu:not([hidden])),.screen-frame:has(.dex-menu:not([hidden])){touch-action:auto}
+.search-stroke[data-selected=true] .search-stroke-art{animation:search-mark .16s ease-out}
+@keyframes search-mark{from{transform:translateX(-7px)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.search-stroke[data-selected=true] .search-stroke-art{animation:none}}
+/* UIScrollView contentSize has the viewport width; never expose horizontal bars. */
+.dex-search-menu .search-scroll,.dex-search-menu .search-result-list{overflow-x:hidden}
+.search-body-content{overflow-x:clip}
