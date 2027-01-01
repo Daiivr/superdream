@@ -1,6 +1,6 @@
 # Render persistent disk: Emerald graphics only
 
-This is the optional **noncommercial**, first eight connected regions and initial rescue integration for Prism Pocket Preview 0.9. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
+This is the optional **noncommercial**, first eight connected regions and initial rescue integration for Prism Pocket Preview 0.10. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
 
 ## Disk layout
 
@@ -17,7 +17,7 @@ Use the persistent disk mount you already have (for example `/var/data`):
   props/
 ```
 
-The verified region and rescue selection totals 438,612,992 bytes (~439 MB, 514 artwork files). The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
+The optional combined selection indexes 555,226,102 bytes (~555 MB, 1,757 artwork and metadata files); the new model index includes 1,243 entries for on-demand size silhouettes. The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
 
 Render persistent disks exist only at **runtime**, not during build or pre-deploy. Install from a runtime shell after deployment. The disk is only accessible to the service to which it is attached; it prevents scaling that service to multiple instances or zero-downtime deploys. [Official Render documentation](https://render.com/docs/disks).
 
@@ -29,7 +29,7 @@ From the web port runtime with Node 22+ and a writable disk, run:
 node scripts/install-emerald-graphics.mjs /var/data/prism/emerald-field-03
 ```
 
-This is opt-in. It fetches only the eight official graphics release parts containing the selected maps, meshes, textures and actor models. A browser player streams individual ranges and never downloads the whole pack up front. It checks pinned SHA-256 digests before decompressing, validates every selected member, writes to a new generation directory atomically, and refuses an existing destination. The installed files are **artwork only**, not ROMs. For local/offline work, pass a directory with verified `part-05.brd`, `part-06.brd`, `part-07.brd`, `part-08.brd`, `part-12.brd`, `part-14.brd`, `part-15.brd`, `part-16.brd` files as the second argument; the same checks apply.
+This is opt-in. It fetches only the official graphics release parts overlapping the selected maps, textures, actors, portraits and size models. A browser player streams individual ranges and never downloads the whole pack up front. It checks pinned SHA-256 digests before decompressing, validates every selected member, writes to a new generation directory atomically, and refuses an existing destination. The installed files are **artwork only**, not ROMs. For local/offline work, pass a directory containing all required verified BRD parts as the second argument; the same checks apply.
 
 ## Existing Node/Express service
 
@@ -53,3 +53,5 @@ The prototype browser uses the original scene's chunk format, texture slots and 
 Trainer Card prints (two trainer portraits, crest, eight badges) are checked against the pinned pack directory and loaded only when required. For an existing graphics installation from Preview 0.7 or earlier, install the current selection into a **new directory**, then select that directory or switch the authorized server route; no private ROMs/saves are required. The card’s data and flip timing come from the running cartridge.
 
 Pokédex portrait selection: 386 main dex faces and four rescue fallback entries are indexed in the pinned graphics directory. Only visible discovered rows and the selected entry request their portrait; each response is hash-checked and the cartridge front picture remains the original fallback if the artwork is not installed. The installer may need additional upstream parts; the browser does not fetch the entire portrait catalogue, only requested images.
+
+Size silhouettes fetch the root model manifest, selected species identity/scene metadata and geometry only, without textures. The additional index is dist/emerald-size-models.json; existing graphics installations retain the native measured-height fallback until upgraded to a new installation.

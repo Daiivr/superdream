@@ -1,3 +1,4 @@
+import {observeDexViewer,viewerKey} from './emerald-dex-viewer.mjs';
 import {observeDex,dexKey,dexIntent} from './emerald-dex.mjs';
 // Ported from the original Superdream Emerald Start.c, StartMenu.swift,
 // Bag.c, BagText.h, BagIcon.h, BagMenu.swift, Party.c, PartyName.h,
@@ -170,10 +171,10 @@ function promptKey(s,t){
 }
 export function observeFieldMenu(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
- return observeDex(r)||observeSavePrompt(r,menuText)||observeTrainerCard(r,menuText)||observeStart(r)||observeSummary(r,menuText,iconPixels)||observeBagPrompt(r)||observeBag(r)||observeParty(r)
+ return observeDexViewer(r,menuText)||observeDex(r)||observeSavePrompt(r,menuText)||observeTrainerCard(r,menuText)||observeStart(r)||observeSummary(r,menuText,iconPixels)||observeBagPrompt(r)||observeBag(r)||observeParty(r)
 }
 export function menuKey(s,target){
- if(!s?.ready||!s.neutral||s.transition)return 0;if(s.kind==='dex')return dexKey(s,target);if(s.kind==='trainer-card'||s.kind==='save-prompt')return recordMenuKey(s,target);if(s.kind==='summary')return summaryKey(s,target);if(s.kind==='bag-prompt')return promptKey(s,target);if(target.type==='back')return 2;
+ if(!s?.ready||!s.neutral||s.transition)return 0;if(s.kind==='dex-viewer')return viewerKey(s,target);if(s.kind==='dex')return dexKey(s,target);if(s.kind==='trainer-card'||s.kind==='save-prompt')return recordMenuKey(s,target);if(s.kind==='summary')return summaryKey(s,target);if(s.kind==='bag-prompt')return promptKey(s,target);if(target.type==='back')return 2;
  if(target.type==='pocket'&&s.kind==='bag'&&!s.actions.length){const delta=(target.index+5-s.pocket)%5;return delta===0?0:delta<=2?16:32}
  const goal=target.index;if(!Number.isInteger(goal)||goal<0)return 0;
  if(target.type==='action'&&s.actions?.length){if(goal>=s.actions.length||s.actions[goal].id===14)return 0;const cursor=s.kind==='bag'?s.selected:s.cursor;if(goal===cursor)return 1;
@@ -197,6 +198,6 @@ export class MenuChoice{
   if(target.type==='pocket'&&s.pocket===target.index||target.focus&&s.cursor===target.index){this.clear();return 0}
   const key=menuKey(s,target);if(!key)return 0;
   const sig=[s.cursor,s.selected,s.pocket,s.tab,s.slot,s.origin,s.choice,s.quantity,s.prompt,s.menu].join(':');if(this.last?.sig===sig&&tick-this.last.tick<7)return 0;
-  this.last={sig,tick};this.cooldown=2;if(s.kind==='dex'){if(target.type==='row'&&target.jump!=null&&key===1)target.jump=null;else if(['back','previous','next','menu'].includes(target.type)||key===1)this.target=null}else if(s.kind==='summary'){if(target.type==='back'||target.type==='startSwap'||target.type==='place'&&key===1)this.target=null}else if(key===1||key===2||s.kind==='bag-prompt'&&target.type==='adjust')this.target=null;return key
+  this.last={sig,tick};this.cooldown=2;if(s.kind==='dex-viewer')this.target=null;else if(s.kind==='dex'){if(target.type==='row'&&target.jump!=null&&key===1)target.jump=null;else if(['back','previous','next','menu'].includes(target.type)||key===1)this.target=null}else if(s.kind==='summary'){if(target.type==='back'||target.type==='startSwap'||target.type==='place'&&key===1)this.target=null}else if(key===1||key===2||s.kind==='bag-prompt'&&target.type==='adjust')this.target=null;return key
  }
 }

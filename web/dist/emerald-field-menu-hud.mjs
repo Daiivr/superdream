@@ -1,3 +1,4 @@
+import {drawViewerHUD,resetViewerHUD} from './emerald-viewer-hud.mjs';
 import {drawDexHUD,resetDexHUD} from './emerald-dex-hud.mjs';
 import {drawTrainerCard,poseTrainerCard,drawSavePrompt} from './emerald-record-hud.mjs';
 // Native UIKit StartHUD.swift, BagHUD.swift and PartyHUD.swift visual
@@ -91,9 +92,9 @@ function bagPrompt(root,s,onChoice){
  else if(['message','toss-result'].includes(s.prompt)){const b=el('button','bag-prompt-continue',s.waiting?'Continue  ↓':'Speed up text  ›');b.disabled=!s.ready;b.onclick=()=>onChoice({type:'advance'});buttons.append(b)}
  panel.append(buttons);root.append(panel)
 }
-export function resetFieldMenuHud(root){resetDexHUD(root);signature='';previousKind=null;root.hidden=true;root.replaceChildren();root.className='field-menu-hud'}
+export function resetFieldMenuHud(root){resetViewerHUD(root);resetDexHUD(root);signature='';previousKind=null;root.hidden=true;root.replaceChildren();root.className='field-menu-hud'}
 export function drawFieldMenuHud(root,s,onChoice,assetSource=null,catalog=null){
- if(!s)return resetFieldMenuHud(root);if(s.kind==='dex'){if(previousKind!=='dex'){resetFieldMenuHud(root);previousKind='dex'}root.hidden=false;drawDexHUD(root,s,onChoice,row,icon,assetSource,catalog);return}if(previousKind==='dex')resetDexHUD(root);
+ if(!s)return resetFieldMenuHud(root);if(s.kind==='dex-viewer'){if(previousKind!=='dex-viewer'){resetFieldMenuHud(root);previousKind='dex-viewer'}root.hidden=false;drawViewerHUD(root,s,onChoice,assetSource,catalog);return}if(previousKind==='dex-viewer')resetViewerHUD(root);if(s.kind==='dex'){if(previousKind!=='dex'){resetFieldMenuHud(root);previousKind='dex'}root.hidden=false;drawDexHUD(root,s,onChoice,row,icon,assetSource,catalog);return}if(previousKind==='dex')resetDexHUD(root);
  const key=JSON.stringify([s.kind,s.cursor,s.selected,s.rows,s.members?.map(m=>[m.species,m.name,m.hp,m.maxHP,m.level,m.condition,m.heldName,!!m.icon]),s.pocket,s.first,s.actions,s.detail,!!s.icon,s.ready,s.tab,s.slot,s.origin,s.profile,s.moves,s.prompt,s.choice,s.quantity,s.stock,s.message,s.waiting,s.revealed,s.card,s.back,s.colon,s.art,s.record,s.members?.map(m=>m.targetHP),root.clientWidth,root.clientHeight]);
  root.hidden=false;if(key===signature){if(s.kind==='trainer-card')poseTrainerCard(root,s);return;}const oldBody=root.querySelector('.summary-body'),oldScroll=oldBody?.scrollTop||0,oldTab=oldBody?.dataset.tab;signature=key;const first=previousKind!==s.kind;previousKind=s.kind;root.className='field-menu-hud';root.replaceChildren();
  if(s.kind==='start')start(root,s,onChoice);else if(s.kind==='bag')bag(root,s,onChoice);else if(s.kind==='party')party(root,s,onChoice);else if(s.kind==='summary'){summary(root,s,onChoice);const body=root.querySelector('.summary-body');if(oldTab===String(s.tab))body.scrollTop=oldScroll;if(s.cursor>=0&&body.querySelector('.summary-info'))body.scrollTop=Math.max(body.scrollTop,body.scrollHeight-body.clientHeight)}else if(s.kind==='bag-prompt')bagPrompt(root,s,onChoice);else if(s.kind==='trainer-card')drawTrainerCard(root,s,onChoice,row);else if(s.kind==='save-prompt')drawSavePrompt(root,s,onChoice,row);root.dataset.enter=String(first)

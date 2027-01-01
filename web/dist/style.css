@@ -130,3 +130,21 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 .dex-detail-body{flex:1;min-height:0;overflow:auto;padding:4px}.dex-entry-head{display:grid;grid-template-columns:41% minmax(0,59%);align-items:center;gap:5px;min-height:130px}.dex-entry-head .dex-lens{width:min(95%,270px,calc(100cqh - 100px));justify-self:center}.dex-entry-data{padding:2px 10px;min-width:0}.dex-entry-status{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:clamp(11px,3.1cqh,15px);color:#7ff5d4;height:25px}.dex-entry-status[data-caught=true]{color:#ffd251}.dex-footprint{width:25px;height:25px;image-rendering:pixelated}.dex-category{font-weight:650;font-size:clamp(11px,3.6cqh,16px);color:#fff9e6}.dex-measures{display:flex;gap:16px;margin-top:8px}.dex-measure{display:flex;flex-direction:column;gap:2px;min-width:0}.dex-measure small{font-size:clamp(10px,2.9cqh,14px);color:#7ff5d4;font-weight:800}.dex-measure strong{font:750 clamp(13px,4.2cqh,19px) ui-monospace,monospace;white-space:nowrap}.dex-paper{background:#fff9e6;color:#0b1727;padding:12px 20px 15px;font-size:clamp(13px,4cqh,17px);line-height:1.35;font-weight:620;clip-path:polygon(2% 3%,100% 0,97% 91%,0 99%);border-bottom:3px solid #ffd251;margin-top:5px}
 .dex-survey-count{margin-left:auto;color:#ffd251;font-weight:800}.dex-survey-grid{width:min(80%,480px);display:grid;grid-template-columns:repeat(var(--columns),1fr);gap:5px;align-items:center;justify-items:center;margin:auto}.dex-dot{width:3px;height:3px;background:#ffffff2b;border-radius:50%;animation:dex-sweep 1s ease-in-out infinite}.dex-dot[data-mark="1"]{width:7px;height:7px;background:#7ff5d4}.dex-dot[data-mark="2"]{width:9px;height:9px;background:#ffd251}@keyframes dex-sweep{50%{transform:scale(1.25)}}@media(prefers-reduced-motion:reduce){.dex-dot{animation:none}}
 @container(max-height:310px){.dex-line{height:34px;grid-template-columns:32px 30px minmax(0,1fr) 17px;padding:2px 8px}.dex-head{min-height:40px}.dex-line-name{font-size:13px}.dex-entry-head{min-height:112px}.dex-paper{padding:8px 14px 10px}.dex-measures{margin-top:4px;gap:10px}.dex-view-tabs{height:30px}.dex-spotlight .dex-lens{width:min(95%,calc(100cqh - 107px))}}
+/* Native DexViewerHUD: full plate, 44-point nav, original amber replay/size. */
+.field-menu-hud.dex-viewer-menu{pointer-events:auto;background:#060e1a;display:grid;place-items:center;padding:5px 8px}
+.dex-viewer-panel{height:100%;min-height:0;width:min(720px,100%);display:flex;flex-direction:column;gap:5px}
+.dex-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;height:clamp(29px,13cqh,44px)}
+.dex-viewer-title{flex:1;min-width:0;text-align:center;font:900 italic clamp(16px,5cqh,25px) "Avenir Next Condensed","Arial Narrow",system-ui;color:#fff9e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.dex-viewer-button{width:min(92px,23%);height:100%;border:0!important;box-shadow:none!important;border-radius:11px!important;background:#7ff5d41e!important;color:#fff9e6;font:900 italic clamp(11px,3.8cqh,18px) "Avenir Next Condensed","Arial Narrow",system-ui;padding:3px 5px}
+.dex-viewer-button:disabled{opacity:.45!important}
+.dex-viewer-body{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;overflow:hidden}
+.dex-viewer-plate{display:block;object-fit:contain;max-width:100%;max-height:100%;background:#092933;border-radius:16px;overflow:hidden}
+.dex-viewer-footer{height:clamp(32px,13cqh,44px);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.dex-viewer-caption{width:100%;font:900 italic clamp(12px,4cqh,18px) "Avenir Next Condensed",system-ui;color:#ffd251;text-align:center}
+.dex-cry-play{background:#ffd251!important;color:#060e1a!important;width:min(198px,54%);flex:none}
+.dex-viewer-footer button:last-child:not([hidden]){position:absolute;right:0}
+.dex-viewer-footer [hidden]{display:none!important}
+@container(max-height:310px){.dex-viewer-panel{gap:3px}.dex-viewer-plate{border-radius:9px}.dex-viewer-button{border-radius:7px!important}}
+.dex-viewer-footer{margin:0;padding:0;border:0}
+.dex-viewer-footer .dex-viewer-button{display:flex;align-items:center;justify-content:center;height:100%;min-height:0;line-height:1.05}
+.dex-viewer-footer [hidden]{display:none!important}
