@@ -57,6 +57,7 @@ function showRescue(s){
 function showEmerald(s){
  if(s?.phase==='registration'){resetFieldMenuHud(menuHud);resetRescueHud(rescueHud);$('#emerald-canvas').hidden=true;screen.hidden=false;renderClassic(emulator.frame());if(drawRegistration(registrationHud,s,emeraldSource,emeraldCatalog,()=>{if(!paused&&mode==='emerald')registrationClock.request()}))$('#adapter-name').textContent='Emerald · original Pokédex registration';return}
  closeRegistration(registrationHud);
+ if(menuState?.kind==='nav-main'){screen.hidden=true;$('#emerald-canvas').hidden=true;resetRescueHud(rescueHud);drawFieldMenuHud(menuHud,menuState,target=>{if(!paused&&mode==='emerald')menuChoice.request(menuState,target,tickCount)},emeraldSource,emeraldCatalog);$('#adapter-name').textContent='Emerald · original PokéNav';return}
  if(menuState?.kind==='trainer-card')menuState.art=cardArt(emeraldSource,emeraldCatalog,menuState.card);
  if(menuState&&emeraldReady&&emeraldRenderer?.active&&(menuField||['dialogue','market'].includes(menuState.kind)&&s?.phase==='field')){
   const field=s?.phase==='field'?{...s,locked:false}:menuField;
@@ -122,7 +123,7 @@ async function startRom(bytes,name,{sample=false,remember=false}={}){
 function loop(now){
  if(!session)return;raf=requestAnimationFrame(loop);if(paused||document.hidden)return;
  const dt=last?Math.min(100,now-last):1000/emulator.rate;last=now;acc+=dt*emulator.rate/1000;let n=Math.min(5,Math.floor(acc));if(n===5)acc=0;else acc-=n;
- for(let i=0;i<n;i++){emulator.step(inputMask());if(mode==='emerald'&&session.isEmerald&&(singleClock.active||emeraldState?.phase==='registration'||emeraldState?.phase==='rescue'||menuState?.kind==='dialogue'||menuState?.kind==='market'||menuState?.kind==='sell'||menuState?.kind==='dex-viewer'||menuState?.kind==='dex-search'||menuState?.kind==='dex'&&menuState.detail))emeraldState=readEmerald();if(session.isGrove)state=observeGrove(emulator.frame())||state;audio.enqueue(emulator.audio());tickCount++}
+ for(let i=0;i<n;i++){emulator.step(inputMask());if(mode==='emerald'&&session.isEmerald&&(singleClock.active||emeraldState?.phase==='registration'||emeraldState?.phase==='rescue'||menuState?.kind==='nav-main'||menuState?.kind==='dialogue'||menuState?.kind==='market'||menuState?.kind==='sell'||menuState?.kind==='dex-viewer'||menuState?.kind==='dex-search'||menuState?.kind==='dex'&&menuState.detail))emeraldState=readEmerald();if(session.isGrove)state=observeGrove(emulator.frame())||state;audio.enqueue(emulator.audio());tickCount++}
  if(n){if(session.isEmerald&&now-lastObserve>=50){lastObserve=now;updateField()}if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){if(now-lastRender>=33){lastRender=now;showEmerald(emeraldState)}else if(!screen.hidden)renderClassic(emulator.frame());}else if(garden&&state&&now-lastRender>33){lastRender=now;garden.draw(state,now/1000);}}
  if(now-lastFlush>15000){lastFlush=now;flushBattery()}
  if(now-lastStat>=500){let measured=Math.max(0,(emulator.count-lastStatFrame)*1000/(now-lastStat));$('#frame-count').textContent='FRAME '+emulator.count;$('#fps').textContent=measured.toFixed(0)+' FPS';$('#fps').title='Native target '+emulator.rate.toFixed(2)+' Hz';lastStat=now;lastStatFrame=emulator.count;}

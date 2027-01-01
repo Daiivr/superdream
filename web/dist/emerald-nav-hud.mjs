@@ -1,0 +1,42 @@
+// Direct translation of MatchCallLayout, NavigatorInk.device/needle and
+// MatchCallHUD (main menu and power only). Original Superdream copyright
+// 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
+import {nativeStartRow} from './emerald-dex-search-hud.mjs';
+const min=Math.min,max=Math.max,rect=(x=0,y=0,w=0,h=0)=>({x,y,w,h}),cx=r=>r.x+r.w/2,cy=r=>r.y+r.h/2,endX=r=>r.x+r.w,endY=r=>r.y+r.h;
+const square=(x,y,d)=>rect(x-d/2,y-d/2,d,d),put=(e,r)=>Object.assign(e.style,{left:r.x+'px',top:r.y+'px',width:max(0,r.w)+'px',height:max(0,r.h)+'px'});
+export function navLayout(p,W,H){
+ const w=min(660,W-10),h=min(650,H-8),f={title:rect(),detail:rect(),footer:rect(),dial:rect(),buttons:[]};if(w<=120||h<=100)return f;
+ const box=rect(W/2-w/2,H/2-h/2,w,h);if(p.mode==='power'){f.dial=square(cx(box),cy(box),min(w,h)*.58);return f}
+ const count=p.rows.length,bottom=p.message?min(52,max(31,h*.11)):0;f.footer=rect(box.x+5,endY(box)-bottom,w-10,bottom);const room=h-bottom,columns=count>1&&room<count*46+66?2:1,lines=Math.ceil(count/columns),split=columns===1&&count>0&&w>=350&&w>room*1.04,width=min(split?w*.56:w,columns*360),top=split?0:min(room*.42,max(66,room-lines*54)),rowH=Math.floor(min(70,(room-top)/max(1,lines))),listH=lines*rowH,left=split?endX(box)-width:cx(box)-width/2,listY=box.y+(split?(room-listH)/2:(room-listH+top)/2);
+ for(let i=0;i<count;i++)f.buttons.push(rect(left+Math.floor(i/lines)*width/columns,listY+(i%lines)*rowH,width/columns,rowH));
+ const head=rect(box.x,box.y,split?w-width:w,split||!count?room:listY-box.y),stacked=split||!count||head.h>180,d=min(260,head.w*(stacked?.92:.34),stacked?head.h-63:head.h*.97),middle=stacked?cx(head):head.x+d*.55;
+ f.dial=square(middle,stacked?cy(head)-28:cy(head),d);const tx=stacked?head.x:endX(f.dial)+4,ty=stacked?endY(f.dial):cy(head)-32;f.title=rect(tx,ty,endX(head)-tx-4,38);f.detail=rect(tx,endY(f.title),f.title.w,20);return f
+}
+const ns='http://www.w3.org/2000/svg',svg=(tag,a={})=>{const s=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))s.setAttribute(k,v);return s},el=(tag,cls,txt)=>{const n=document.createElement(tag);n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const ink='#070e1b',deep='#10263a',teal='#14606a',sea='#1ab8a2',foam='#8ffed1',paper='#fff8df',lemon='#ffcf46',orange='#ff8527',copper='#b33919',red='#e41236',poppy='#ff5040';let serial=0;
+const pt=(r,t)=>[r*Math.cos(t),r*Math.sin(t)],arc=(r,a,b)=>{const p=pt(r,a),q=pt(r,b);return 'M'+p.join(' ')+' A'+r+' '+r+' 0 '+(b-a>Math.PI?1:0)+' 1 '+q.join(' ')};
+function compass(angle){
+ const s=svg('svg',{viewBox:'-104 -104 208 208','aria-hidden':'true',class:'nav-compass'}),id='nav-'+(++serial),defs=svg('defs');
+ function gradient(name,colors,x1,y1,x2,y2){const g=svg('linearGradient',{id:id+name,gradientUnits:'userSpaceOnUse',x1,y1,x2,y2});colors.forEach((c,i)=>g.append(svg('stop',{offset:i/(colors.length-1),'stop-color':c})));defs.append(g);return 'url(#'+id+name+')'}
+ const shellWash=gradient('shell',[paper,lemon,orange,copper],-39,-67,64,97),glass=gradient('glass',[ink,teal,sea],-22,-34,18,66);s.append(defs);const g=svg('g',{'stroke-linejoin':'round','stroke-linecap':'round'});s.append(g);
+ const circle=(x,y,r,fill,stroke='none',width=0,opacity=1)=>g.append(svg('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':width,opacity}));
+ const path=(d,fill,stroke='none',width=0,transform='',opacity=1)=>g.append(svg('path',{d,fill,stroke,'stroke-width':width,transform,opacity}));
+ for(let i=-3;i<=3;i++)g.append(svg('rect',{x:i*6-3,y:-85,width:6,height:16,rx:2,fill:i<0?paper:lemon,stroke:ink,'stroke-width':4,transform:'rotate('+(.32*180/Math.PI)+')'}));
+ circle(-39,-67,25,ink);circle(-39,-67,21,orange);circle(-40,-69,19,lemon);circle(-40,-69,10,ink);circle(-40,-69,6,teal);
+ const outline='M-66 -34 C-51 -83 25 -91 58 -46 C79 -19 83 4 83 26 C86 66 59 92 23 89 C-35 86 -65 69 -72 49 C-84 20 -79 -6 -66 -34 Z';
+ path(outline,copper,ink,10,'translate(-2 5)');path(outline,shellWash,ink,6);path(arc(71,3.37,4.89),'none',paper,3.2);path(arc(69,3.45,4.17),'none',lemon,2);
+ circle(0,2,65,copper);circle(0,-1,63,ink);path(arc(60,.55,2.9),'none',lemon,2.2);path(arc(59,3.3,5.11),'none',teal,3.2);circle(0,0,54,glass);circle(0,0,51,'none',foam,1.2);circle(0,0,30,'none','#89fede',1,.45);
+ for(let i=0;i<32;i++)path('M0 -46 L0 '+(i%8===0?-36:-43),'none',i===0?lemon:foam,i%8===0?4:1.6,'rotate('+i*11.25+')');
+ path('M-48 0 Q-14 -3 33 -36 Q-33 -75 -48 0 Z','#f8ffea','none',0,'',.14);
+ circle(51,54,14,ink);circle(51,54,11,red);circle(49,51,8,poppy);circle(47,49,3,paper);
+ for(let i=0;i<3;i++)g.append(svg('rect',{x:-2,y:0,width:4,height:7,rx:2,fill:copper,transform:'translate('+(-5+i*10)+' '+(71+i)+') rotate('+(.34*180/Math.PI)+')'}));
+ const hand=svg('g',{class:'nav-hand',transform:'rotate('+angle*180/Math.PI+')','stroke-linejoin':'round'});for(let i=0;i<2;i++)hand.append(svg('path',{d:'M-10 0 L0 -41 L10 0 Z',transform:'rotate('+i*180+')',fill:i?paper:poppy,stroke:ink,'stroke-width':3}));hand.append(svg('circle',{r:9,fill:ink}),svg('circle',{r:5,fill:lemon}));g.append(hand);return s
+}
+function rose(f,W,H){let s=svg('svg',{viewBox:'0 0 '+W+' '+H,class:'nav-rose','aria-hidden':'true'}),id='nav-shade-'+(++serial),defs=svg('defs'),wash=svg('linearGradient',{id,x1:0,y1:0,x2:'.78',y2:'.94'});[teal,deep,ink].forEach((c,i)=>wash.append(svg('stop',{offset:i/2,'stop-color':c})));defs.append(wash);s.append(defs,svg('rect',{width:W,height:H,fill:'url(#'+id+')'}));let r=f.dial.w*.52,x=cx(f.dial),y=cy(f.dial),g=svg('g',{transform:'translate('+x+' '+y+')',fill:'none',stroke:foam,'stroke-width':1.3,opacity:.12});for(const k of [1,1.36,1.97,2.59])g.append(svg('circle',{r:r*k}));for(let i=0;i<72;i++){const a=i*Math.PI/36,p=pt(r*1.09,a),q=pt(r*(i%6===0?1.29:1.14),a);g.append(svg('path',{d:'M'+p.join(' ')+' L'+q.join(' ')}))}s.append(g);const scan=svg('g',{class:'nav-sweep',transform:'translate('+x+' '+y+')',fill:'none',stroke:foam,'stroke-width':min(5,r*.06),'stroke-linecap':'round',opacity:.32}),arcs=svg('g',{class:'nav-sweep-spin'});for(let i=0;i<3;i++)for(const a of [-1.05,Math.PI-1.05])arcs.append(svg('path',{d:arc(r*(1.12+i*.24),a-i*.12,a+.59+i*.12)}));scan.append(arcs);s.append(scan);return s}
+const states=new WeakMap();export function resetNavHUD(root){states.get(root)?.ro.disconnect();states.delete(root)}
+export function drawNavHUD(root,s,choose){
+ const sig=JSON.stringify([s.mode,s.rows,s.cursor,s.message,s.ready,s.closing,s.forced,root.clientWidth,root.clientHeight]);const previous=states.get(root);if(previous?.sig===sig)return;resetNavHUD(root);root.replaceChildren();root.className='field-menu-hud nav-main-hud';root.hidden=false;
+ const heading=el('div','nav-heading','POKéNAV'),detail=el('div','nav-detail','MAIN MENU'),footer=el('div','nav-footer',s.message),dial=el('div','nav-instrument');const angle=.48+s.cursor*.87;dial.append(compass(angle));if(previous&&previous.angle!==angle&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){const delta=Math.atan2(Math.sin(angle-previous.angle),Math.cos(angle-previous.angle));const hand=dial.querySelector('.nav-hand'),from=angle-delta,m=.4,c=6.7,k=125,a=c/(2*m),omega=Math.sqrt(k/m-a*a),duration=.72;const frames=Array.from({length:45},(_,i)=>{const t=duration*i/44,value=angle+(from-angle)*Math.exp(-a*t)*(Math.cos(omega*t)+a/omega*Math.sin(omega*t));return {transform:'rotate('+value*180/Math.PI+'deg)',offset:i/44}});frames[44].transform='rotate('+angle*180/Math.PI+'deg)';hand.animate(frames,{duration:duration*1000,easing:'linear'})}root.append(dial,heading,detail,footer);
+ const icons=['nav-map','nav-chart','nav-phone','nav-ribbon','nav-power'];let rows=s.rows.map((r,i)=>{const b=nativeStartRow(r.name,()=>choose({type:'row',index:i}),{icon:icons[r.id],selected:i===s.cursor,disabled:!s.ready||s.closing});if(s.forced&&r.id!==2)b.setAttribute('aria-description','The tutorial requires Match Call.');root.append(b);return b});heading.hidden=detail.hidden=s.mode==='power'||s.closing;footer.hidden=!s.message||s.closing;for(const row of rows)row.hidden=s.closing;
+ let marks;const layout=()=>{const W=root.clientWidth,H=root.clientHeight,f=navLayout(s,W,H);marks?.remove();marks=rose(f,W,H);root.prepend(marks);put(dial,f.dial);put(heading,f.title);put(detail,f.detail);put(footer,f.footer);rows.forEach((b,i)=>b.layout(f.buttons[i]||rect()))};layout();const ro=new ResizeObserver(()=>{if(root.contains(dial))layout();else ro.disconnect()});ro.observe(root);states.set(root,{sig,ro,angle})
+}
