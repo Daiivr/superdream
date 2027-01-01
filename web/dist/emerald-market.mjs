@@ -97,7 +97,7 @@ function buying(r,s,mask){
  s.quantity=r.half(t+10);s.limit=r.byte(data+10);s.total=r.word(data);
  return s.quantity>0&&s.quantity<=s.limit&&s.limit<=99&&s.total===selected.price*s.quantity
 }
-export function observeMarket(r){
+export function observeMarket(r,advanced=r?.advanced){
  if(!r||r.crc32!==0x1f1c08fb||!r.byte(0x03000f2c))return null;
  const cb=r.word(0x030022c4),reload=cb===0x080860c9||cb===0x080860f5;
  if(![field,buy,loading].includes(cb)&&!reload||![0x08427150,0x08448f98,0x084490d8,0x08449218].includes(r.word(0x02037318)))return null;
@@ -106,7 +106,7 @@ export function observeMarket(r){
  const s={kind:'market',mode:'handoff',frame:r.frame,money,choice:-1,ready:!(r.byte(0x02037fdb)&128),neutral:!r.half(0x030022ec),message:'',cursor:0,count:0,rows:[],quantity:0,limit:0,total:0,waiting:false,returnStep:0},pc=r.word(script);
  if(cb===field)return clerk(r,pc,s)?s:null;
  if(!stockScript(r,pc))return null;
- if(reload){const stage=r.byte(0x030026f8),after=r.word(0x03005dac);if(!r.advanced||stage>3||cb===0x080860c9&&(stage||!task(r,0x081ae459))||(stage<3?after!==0x080dfce1:after||!task(r,returning)))return null;s.mode='browse';s.ready=false;s.returnStep=cb===0x080860c9?1:2+stage;if(!readStock(r,0,s,mask))return null}
+ if(reload){const stage=r.byte(0x030026f8),after=r.word(0x03005dac);if(!advanced||stage>3||cb===0x080860c9&&(stage||!task(r,0x081ae459))||(stage<3?after!==0x080dfce1:after||!task(r,returning)))return null;s.mode='browse';s.ready=false;s.returnStep=cb===0x080860c9?1:2+stage;if(!readStock(r,0,s,mask))return null}
  else if(cb===loading){s.ready=false;return s}
  else if(!buying(r,s,mask))return null;
  return s
@@ -142,4 +142,46 @@ export function marketLayout(available,mode,backHidden=false,count=1){
   o.answers=[0,1].map(i=>rect(x+i*w/2,controlsY,w/2,buttonHeight));
  }
  return o
+}
+
+// MarketMenu.sample retains only immutable cartridge products, and carries
+// closing-list focus only through the exact successive return callbacks.
+export class MarketClock {
+ constructor(){this.products=new Map();this.reset()}
+ reset(){this.page=null;this.frame=null}
+ clear(){this.reset();this.products.clear()}
+ observe(r){
+  if(r?.frame!=null&&this.frame===r.frame)return this.page;
+  const advanced=this.frame!=null&&((this.frame+1)>>>0)===r?.frame;
+  this.frame=r?.frame;
+  const s=observeMarket(r,advanced);if(!s){this.page=null;return null}
+  const old=this.page;
+  if(s.mode==='handoff'){
+   if(!old||old.returnStep){this.page=null;return null}
+   return this.page={...old,ready:false,neutral:false,frame:s.frame}
+  }
+  const rows=[];for(const item of s.rows){let p=this.products.get(item.id);if(!p){p=marketProduct(r,item.id);if(!p){this.page=null;return null}this.products.set(item.id,p)}rows.push({...p,...item})}
+  if(s.returnStep){if(!old||old.mode!=='browse'||old.ready||old.money!==s.money||rows.length!==old.rows.length||rows.some((p,i)=>p.id!==old.rows[i].id||p.owned!==old.rows[i].owned||p.price!==old.rows[i].price)||(!old.returnStep?s.returnStep!==1:s.returnStep<old.returnStep)){this.page=null;return null}s.cursor=old.cursor}
+  return this.page={...s,rows}
+ }
+}
+export class MarketChoice{
+ constructor(){this.clear()}
+ clear(){this.target=null;this.mode=null;this.held=false;this.tapped=false;this.release=false;this.remaining=0}
+ request(s,t){
+  if(!s?.ready)return;
+  if(t.type==='hold'){this.held=!!t.down&&['speech','printing','receipt'].includes(s.mode);if(this.held)this.tapped=true;this.mode=s.mode;return}
+  if(t.type==='continue'&&['speech','printing','receipt'].includes(s.mode)){this.tapped=true;this.mode=s.mode;return}
+  this.target=t;this.mode=s.mode;this.remaining=90;
+ }
+ step(s,manual){
+  if(!s?.ready||manual){this.clear();return manual}
+  if(this.mode&&this.mode!==s.mode){this.clear();return 0}
+  if(this.release){this.release=false;return 0}
+  if(['speech','printing','receipt'].includes(s.mode)&&(this.tapped||this.held)){this.tapped=false;this.release=!this.held;return 1}
+  if(!this.target||this.remaining--<=0){this.clear();return 0}
+  const key=marketKey(s,this.target);if(!key)return 0;
+  this.release=true;if([1,2].includes(key)||this.target.type==='adjust')this.target=null;
+  return key
+ }
 }

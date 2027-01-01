@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 (async()=>{
- const {observeMarket,marketText,marketKey,marketLayout}=await import('../dist/emerald-market.mjs');
+ const {observeMarket,marketText,marketKey,marketLayout,MarketChoice}=await import('../dist/emerald-market.mjs');
  const mem=new Map(),s=(p,v,n=1)=>{for(let i=0;i<n;i++)mem.set(p+i,v>>>(8*i)&255)},g=(p,n)=>Array.from({length:n},(_,i)=>(mem.get(p+i)||0)*2**(i*8)).reduce((a,b)=>a+b,0),r={byte:p=>g(p,1),half:p=>g(p,2),word:p=>g(p,4),crc32:0x1f1c08fb,frame:37,advanced:true};
  const shop=0x02039f60,stock=0x08010000,pc=0x08010100,save=0x02010000,player=0x02011000,mask=0x12345678,base=0x02021fc4,printer=0x020201b0,task=0x03005e00,product=0x085839a0;
  s(0x03000f2c,1);s(0x030022c4,0x08085e5d,4);s(0x02037318,0x08427150,4);s(0x03005d8c,save,4);s(0x03005d90,player,4);s(player+0xac,mask,4);s(save+0x490,1234^mask,4);
@@ -21,6 +21,9 @@ const assert=require('node:assert/strict');
  s(0x02022000,201,4);assert.equal(observeMarket(r),null);
  s(0x02022000,200,4);r.crc32=5;assert.equal(observeMarket(r),null);
  assert.equal(marketText(r,base,3,true),'AB');assert.equal(marketText(r,base,4,true),null);
+ const intent=new MarketChoice(),priceState={kind:'market',mode:'quantity',ready:true,neutral:true};
+ intent.request(priceState,{type:'adjust',delta:1});assert.equal(intent.step(priceState,0),64);assert.equal(intent.step(priceState,0),0);assert.equal(intent.step(priceState,0),0);
+ const speech={mode:'printing',ready:true,neutral:true};intent.request(speech,{type:'hold',down:true});assert.equal(intent.step(speech,0),1);assert.equal(intent.step(speech,0),1);assert.equal(intent.step({...speech,mode:'confirm'},0),0);
  const l=marketLayout({x:0,y:0,width:900,height:480},'browse',false,8);
  assert.equal(l.space.width,600);assert.equal(l.space.x,150);assert.equal(l.band.height,84);assert.equal(l.rowHeight,44);
  const q=marketLayout({x:0,y:0,width:630,height:270},'quantity');assert.equal(q.adjustments.length,4);assert.equal(q.adjustments[0].height,44);assert.equal(q.answers[0].width,300);
