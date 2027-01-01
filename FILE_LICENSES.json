@@ -5494,7 +5494,7 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "32cb31d54179638f4654dc95829074f9cb21649961aca32747228fb1b57a5c47",
+      "sha256": "2c5073830add2de42ddee2962fd6fa083595426d6ce33bfb9c3c0c6ad3071c70",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
@@ -5734,7 +5734,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "1b98e758026449f28895713bdfa2d217e7010b42b3c4918e83171e66706dd571",
+      "sha256": "7335a5fded588fc480151868896f1a911371a73de8f43bd1742c0300798eaa19",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5784,7 +5784,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "404154b91388d4385e62b7cff5c15750a3b7504a9deef030e6ec490dc10103ed",
+      "sha256": "b6618b101388029ef658bc0f7a79c0c3a10f0dd5525c909f5d1f2309ef39efeb",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
