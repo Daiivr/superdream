@@ -5696,6 +5696,1056 @@
       "sha256": "700d527b043e91cccc2058a5d0e26949627afddad497fce2bbad965871fc38de",
       "offset": 686136267,
       "stored": 409600
+    },
+    "grove/0.17.bin": {
+      "bytes": 1393122,
+      "path": "grove/0.17.bin",
+      "sha256": "4bafd39731f398fb4378a5e60504b82080f84b23f3eff56140d8e3f0e9d7c53a",
+      "offset": 137629970,
+      "stored": 1393122
+    },
+    "grove/0.18.bin": {
+      "bytes": 1836037,
+      "path": "grove/0.18.bin",
+      "sha256": "c1d126ea887687bc1e2cd8b519e5a366366d4e205dd3f7bf424742ee447e4c39",
+      "offset": 139023092,
+      "stored": 1836037
+    },
+    "humans/11/scene.bin": {
+      "bytes": 3861216,
+      "path": "humans/11/scene.bin",
+      "sha256": "4703cb419690d9313760c4e8ee453b4a41762f1a613a7d9b1f31f5fdc0a52d81",
+      "offset": 205716533,
+      "stored": 534777
+    },
+    "humans/11/scene.json": {
+      "bytes": 237,
+      "path": "humans/11/scene.json",
+      "sha256": "e74346e27d5803af05b92932faf7a312a9e878a5efbee4758dec030529b58d9a",
+      "offset": 206251310,
+      "stored": 237
+    },
+    "humans/11/t1.png": {
+      "bytes": 349931,
+      "path": "humans/11/t1.png",
+      "sha256": "b22595aec97ba578fd22216725e2fa5e696ad9f55c8d23acc54cb24a55113330",
+      "offset": 206251547,
+      "stored": 349931
+    },
+    "humans/20/scene.bin": {
+      "bytes": 4335728,
+      "path": "humans/20/scene.bin",
+      "sha256": "e90e029479118be6128d666f55e56ea09016bade5fd2b1aa6a35b480c770327e",
+      "offset": 248216999,
+      "stored": 570721
+    },
+    "humans/20/scene.json": {
+      "bytes": 237,
+      "path": "humans/20/scene.json",
+      "sha256": "7956dcc39dc4d0ddf2308cf5d480e9a426f19d34a19b599f102a12a37bac9568",
+      "offset": 248787720,
+      "stored": 237
+    },
+    "humans/20/t1.png": {
+      "bytes": 411268,
+      "path": "humans/20/t1.png",
+      "sha256": "7bf478054c82eae66553ec7596c93f62ccb2bbc55b867f2a94dc0b7aaf97f373",
+      "offset": 248787957,
+      "stored": 411268
+    },
+    "humans/25/scene.bin": {
+      "bytes": 4746020,
+      "path": "humans/25/scene.bin",
+      "sha256": "7d0095c97b3510c42bf5f2c1801ead49632acc0cabd15f387ac2b1c0211865aa",
+      "offset": 265115160,
+      "stored": 614263
+    },
+    "humans/25/scene.json": {
+      "bytes": 237,
+      "path": "humans/25/scene.json",
+      "sha256": "682069608ce3766d1760882dc2b8b1877db13f6dd69249bc9f191b3f5570d0e4",
+      "offset": 265729423,
+      "stored": 237
+    },
+    "humans/25/t1.png": {
+      "bytes": 453242,
+      "path": "humans/25/t1.png",
+      "sha256": "089a6ba9fdfacaf3995fa25dcd5bd7c8bded54cd75535a49e886811a6ce1775e",
+      "offset": 265729660,
+      "stored": 453242
+    },
+    "humans/33/scene.bin": {
+      "bytes": 4475100,
+      "path": "humans/33/scene.bin",
+      "sha256": "d98741d3d713a2b73d5440c4f2968235cfddca26318528a0ac90ce1e27297766",
+      "offset": 272676468,
+      "stored": 555074
+    },
+    "humans/33/scene.json": {
+      "bytes": 237,
+      "path": "humans/33/scene.json",
+      "sha256": "41b5991ce78f24c52332877bdf5d116ace7a63355a77966f406c6e600f096a0f",
+      "offset": 273231542,
+      "stored": 237
+    },
+    "humans/33/t1.png": {
+      "bytes": 433783,
+      "path": "humans/33/t1.png",
+      "sha256": "7bb4ecfffc4bb79534d2d595926b5c533ef6e9f79f772bd7226b635253f97129",
+      "offset": 273231779,
+      "stored": 433783
+    },
+    "humans/36/scene.bin": {
+      "bytes": 8055756,
+      "path": "humans/36/scene.bin",
+      "sha256": "2e8008de1e81f579cd771b775e7563cd2e9eeb2b420acc8312699999f4a67c24",
+      "offset": 275528240,
+      "stored": 1018804
+    },
+    "humans/36/scene.json": {
+      "bytes": 236,
+      "path": "humans/36/scene.json",
+      "sha256": "52ab44b12a0ff6712254aa6902f2f4144bf91140749d0eece92a352d473fcd31",
+      "offset": 276547044,
+      "stored": 236
+    },
+    "humans/36/t1.png": {
+      "bytes": 577839,
+      "path": "humans/36/t1.png",
+      "sha256": "9ed5e9807be6a934595e4d1d51244fed898aa89dc81f9be1cebbe0be3bf2d632",
+      "offset": 276547280,
+      "stored": 577839
+    },
+    "humans/42/scene.bin": {
+      "bytes": 3541180,
+      "path": "humans/42/scene.bin",
+      "sha256": "efbc4936f7d5575b6a75ec57634eed04f2aa2a8660ab8baf7edd6828201eae6d",
+      "offset": 282109291,
+      "stored": 518528
+    },
+    "humans/42/scene.json": {
+      "bytes": 237,
+      "path": "humans/42/scene.json",
+      "sha256": "ca2ada5c01ed49f64b3cf72828901a0025fb458b0ff8e00ffd7b32ac7da73cf2",
+      "offset": 282627819,
+      "stored": 237
+    },
+    "humans/42/t1.png": {
+      "bytes": 354759,
+      "path": "humans/42/t1.png",
+      "sha256": "070f99363d52dbe3e3048b1d05dbe099d047b81da38a5d8a6d4e9b28a360a394",
+      "offset": 282628056,
+      "stored": 354759
+    },
+    "humans/43/scene.bin": {
+      "bytes": 3036224,
+      "path": "humans/43/scene.bin",
+      "sha256": "232832d4b4043ae6698a62f65320a33212118df821906702bd5781174cab3e87",
+      "offset": 282982815,
+      "stored": 468024
+    },
+    "humans/43/scene.json": {
+      "bytes": 237,
+      "path": "humans/43/scene.json",
+      "sha256": "befd17dcd13484465c93f191f5ce6586ca8473aed36f5b47cfb896394da1e432",
+      "offset": 283450839,
+      "stored": 237
+    },
+    "humans/43/t1.png": {
+      "bytes": 329518,
+      "path": "humans/43/t1.png",
+      "sha256": "cb6ec94380f360b5a5ea2bcaf271fc078eed6a77724751dbebc3f19c130d5630",
+      "offset": 283451076,
+      "stored": 329518
+    },
+    "humans/44/scene.bin": {
+      "bytes": 4403056,
+      "path": "humans/44/scene.bin",
+      "sha256": "8efd04a579a80c7d8b6360af2ef34fd9c47520b0e4a5a261ca5af7f22c807032",
+      "offset": 283780594,
+      "stored": 589392
+    },
+    "humans/44/scene.json": {
+      "bytes": 237,
+      "path": "humans/44/scene.json",
+      "sha256": "b6e617054d1708ee93306aad2aceaf7daa1802d148c951ba2afdfcf996df8e98",
+      "offset": 284369986,
+      "stored": 237
+    },
+    "humans/44/t1.png": {
+      "bytes": 504641,
+      "path": "humans/44/t1.png",
+      "sha256": "867c99972e9a1d7d2c81d8e82f44d25a8b19a66794fc319d52ae0c77474d5b36",
+      "offset": 284370223,
+      "stored": 504641
+    },
+    "humans/47/scene.bin": {
+      "bytes": 5202244,
+      "path": "humans/47/scene.bin",
+      "sha256": "19c08d97b3f9cdca3afe10c554fc7b1492d60b0dfdbf4f0fa3acebee519dfbd9",
+      "offset": 287211682,
+      "stored": 615620
+    },
+    "humans/47/scene.json": {
+      "bytes": 237,
+      "path": "humans/47/scene.json",
+      "sha256": "3546594b127891b38cc72498d714fe633d862c92cf842af978b73b6a12fb5cc8",
+      "offset": 287827302,
+      "stored": 237
+    },
+    "humans/47/t1.png": {
+      "bytes": 370870,
+      "path": "humans/47/t1.png",
+      "sha256": "62f0e98bde74f3c9c8af7fa98d0af56b6d5be8dfa74390ffe1040f865009b4ae",
+      "offset": 287827539,
+      "stored": 370870
+    },
+    "humans/50/scene.bin": {
+      "bytes": 5674892,
+      "path": "humans/50/scene.bin",
+      "sha256": "a2a5661334366a71ad7241fe6198a9c75d1e03a76ea88aed7e5b8c736dc02508",
+      "offset": 291497621,
+      "stored": 749809
+    },
+    "humans/50/scene.json": {
+      "bytes": 237,
+      "path": "humans/50/scene.json",
+      "sha256": "4ae28692464f3d24dcdca10e91cd5e0d477818d188d3389c464a10646625c9aa",
+      "offset": 292247430,
+      "stored": 237
+    },
+    "humans/50/t1.png": {
+      "bytes": 520854,
+      "path": "humans/50/t1.png",
+      "sha256": "3834b72f355fd0ce178f9149a6f6408b855fa57d84a5db08d6343cc4f5fa8fe3",
+      "offset": 292247667,
+      "stored": 520854
+    },
+    "humans/66/scene.bin": {
+      "bytes": 5453016,
+      "path": "humans/66/scene.bin",
+      "sha256": "82bc8102d97c249aa9a4788c960b465fc018e57678814ab71b98fa95276defaf",
+      "offset": 304457953,
+      "stored": 662444
+    },
+    "humans/66/scene.json": {
+      "bytes": 237,
+      "path": "humans/66/scene.json",
+      "sha256": "d4d1886b5b66ce0acead43fbc1f6233235a18439e957c2e9f1c3ba667659941a",
+      "offset": 305120397,
+      "stored": 237
+    },
+    "humans/66/t1.png": {
+      "bytes": 513219,
+      "path": "humans/66/t1.png",
+      "sha256": "e813ce264e25dfe41c4e6392878bcf91f3dbcd5bae44a73e58e9ce4e8c5508d5",
+      "offset": 305120634,
+      "stored": 513219
+    },
+    "humans/7/scene.bin": {
+      "bytes": 3325888,
+      "path": "humans/7/scene.bin",
+      "sha256": "7e7b798be91fa4801821222a93586fff82723238a5ef5f9aa7b69febb81f4de6",
+      "offset": 308902961,
+      "stored": 511591
+    },
+    "humans/7/scene.json": {
+      "bytes": 235,
+      "path": "humans/7/scene.json",
+      "sha256": "292a1835333508204bfa358e5c556e6b3354bbf2fdb9aeb2896a78cc7810cf71",
+      "offset": 309414552,
+      "stored": 235
+    },
+    "humans/7/t1.png": {
+      "bytes": 403595,
+      "path": "humans/7/t1.png",
+      "sha256": "c4970a8533f93c0b83e5e2a5edd234b29f0389f49b1dc401c54c1a8367ce6ec1",
+      "offset": 309414787,
+      "stored": 403595
+    },
+    "props/branches.json": {
+      "bytes": 1079,
+      "path": "props/branches.json",
+      "sha256": "85dc982ca846cb8bf21be35883f01a1c144e56b35ab7507dfb380288f85e5a50",
+      "offset": 366941715,
+      "stored": 1079
+    },
+    "props/fruit-1/scene.bin": {
+      "bytes": 17752,
+      "path": "props/fruit-1/scene.bin",
+      "sha256": "13561d4386fd4da1e22c926743b22a13fda8cdc7a8d23ca613084645756119be",
+      "offset": 366966262,
+      "stored": 2500
+    },
+    "props/fruit-1/scene.json": {
+      "bytes": 253,
+      "path": "props/fruit-1/scene.json",
+      "sha256": "12026b622df5ef00c4a3b61e6534a2b502243e951ec99ede20ed7c20a0fda039",
+      "offset": 366968762,
+      "stored": 253
+    },
+    "props/fruit-10/scene.bin": {
+      "bytes": 27456,
+      "path": "props/fruit-10/scene.bin",
+      "sha256": "f59b588f1aa1affc85fd0696bf3fc3e24db0ed974291cdf2f1ec2276a43288f9",
+      "offset": 366969015,
+      "stored": 3133
+    },
+    "props/fruit-10/scene.json": {
+      "bytes": 259,
+      "path": "props/fruit-10/scene.json",
+      "sha256": "fb7672b7c706cd47b66c4df43c2500a4ebd59bafb50941a181b65aeb79304f87",
+      "offset": 366972148,
+      "stored": 259
+    },
+    "props/fruit-11/scene.bin": {
+      "bytes": 35000,
+      "path": "props/fruit-11/scene.bin",
+      "sha256": "f9e6b4808592d4aef29e3c160054d66f8d44aee22cb6ad1921cf22007887a76d",
+      "offset": 366972407,
+      "stored": 3919
+    },
+    "props/fruit-11/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-11/scene.json",
+      "sha256": "94a857c7a896983dcc7b1a475d47645761c6438543d50f0a77206ab7c4f94535",
+      "offset": 366976326,
+      "stored": 257
+    },
+    "props/fruit-12/scene.bin": {
+      "bytes": 43700,
+      "path": "props/fruit-12/scene.bin",
+      "sha256": "9c3ed98f9011e8730a22563aff957081fa47e485fb9e0a10911a4b8f26fe68f3",
+      "offset": 366976583,
+      "stored": 4555
+    },
+    "props/fruit-12/scene.json": {
+      "bytes": 256,
+      "path": "props/fruit-12/scene.json",
+      "sha256": "0b343373b77a39538c4f9e75acd5026afe6491c2917424b2c8b9e606a9293be3",
+      "offset": 366981138,
+      "stored": 256
+    },
+    "props/fruit-13/scene.bin": {
+      "bytes": 57900,
+      "path": "props/fruit-13/scene.bin",
+      "sha256": "ea669fef702e872d764766709eb0dbcdf174d659d928c491eb67c31c60dc1b7c",
+      "offset": 366981394,
+      "stored": 4586
+    },
+    "props/fruit-13/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-13/scene.json",
+      "sha256": "8cb657a320ea855782047d3e39dc82849a3b6a8f963b5463e824386ccf8f8059",
+      "offset": 366985980,
+      "stored": 257
+    },
+    "props/fruit-14/scene.bin": {
+      "bytes": 36060,
+      "path": "props/fruit-14/scene.bin",
+      "sha256": "b2a2f437e9a49cd16af27c17dbb6e3ae98eeb5dda422e888a51083e7b3e8545c",
+      "offset": 366986237,
+      "stored": 4033
+    },
+    "props/fruit-14/scene.json": {
+      "bytes": 253,
+      "path": "props/fruit-14/scene.json",
+      "sha256": "740422f93a9c00efa7101d76ed415ebc36088e58bf14f1c3ef634e9817189dd7",
+      "offset": 366990270,
+      "stored": 253
+    },
+    "props/fruit-15/scene.bin": {
+      "bytes": 65644,
+      "path": "props/fruit-15/scene.bin",
+      "sha256": "56e7845368c04cf861208c9c019b411d2e35113587645beba87332d00bc17d9b",
+      "offset": 366990523,
+      "stored": 3886
+    },
+    "props/fruit-15/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-15/scene.json",
+      "sha256": "5c2c498f6bed6e7cb9a37a5752cb4e299263106cedefc9690357f23c71eead9b",
+      "offset": 366994409,
+      "stored": 257
+    },
+    "props/fruit-16/scene.bin": {
+      "bytes": 137324,
+      "path": "props/fruit-16/scene.bin",
+      "sha256": "99d4e583bb46bbf0579c55c896b99165cb25f37be1d65c8eb07a7ad98852522d",
+      "offset": 366994666,
+      "stored": 6451
+    },
+    "props/fruit-16/scene.json": {
+      "bytes": 255,
+      "path": "props/fruit-16/scene.json",
+      "sha256": "f0e2ac44b149505ae203ad20bb41f6bc909879fbe2be00960c2aae26d765fed7",
+      "offset": 367001117,
+      "stored": 255
+    },
+    "props/fruit-17/scene.bin": {
+      "bytes": 40580,
+      "path": "props/fruit-17/scene.bin",
+      "sha256": "97861b370a2db8324576f51055f39e9e1efff8094ae79baecbaf5068fa1a2dbe",
+      "offset": 367001372,
+      "stored": 3532
+    },
+    "props/fruit-17/scene.json": {
+      "bytes": 258,
+      "path": "props/fruit-17/scene.json",
+      "sha256": "257bcf5a171eefa2028195683535835c4bb1f2b17cc7877c86089c2c5c76f44d",
+      "offset": 367004904,
+      "stored": 258
+    },
+    "props/fruit-18/scene.bin": {
+      "bytes": 120256,
+      "path": "props/fruit-18/scene.bin",
+      "sha256": "0a8c4e13e34e97bd01b983831560552eb5b879e133dc1543227ebcf3e1eaae22",
+      "offset": 367005162,
+      "stored": 10645
+    },
+    "props/fruit-18/scene.json": {
+      "bytes": 259,
+      "path": "props/fruit-18/scene.json",
+      "sha256": "a7418119c15550cf7bd344b211bd4853d439dbf98ca866142e7186227ae7c5b0",
+      "offset": 367015807,
+      "stored": 259
+    },
+    "props/fruit-19/scene.bin": {
+      "bytes": 35396,
+      "path": "props/fruit-19/scene.bin",
+      "sha256": "a778ccf7fea3e6b9dc24e4eb61919514c30b255665e65835c89a00419574a140",
+      "offset": 367016066,
+      "stored": 4352
+    },
+    "props/fruit-19/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-19/scene.json",
+      "sha256": "edb653b7fd0bb45ca4f910d9f02f40c283e44bb39d4b2542563dec5ef535eae3",
+      "offset": 367020418,
+      "stored": 257
+    },
+    "props/fruit-2/scene.bin": {
+      "bytes": 37480,
+      "path": "props/fruit-2/scene.bin",
+      "sha256": "d2b404636fe0594a6691273b02a2656ea6ec4f2bd9020db71960a2305336a1ff",
+      "offset": 367020675,
+      "stored": 2873
+    },
+    "props/fruit-2/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-2/scene.json",
+      "sha256": "05d22ea32465228cfe331b74819c960feb484240ae79b48def6938eb58235267",
+      "offset": 367023548,
+      "stored": 257
+    },
+    "props/fruit-20/scene.bin": {
+      "bytes": 25808,
+      "path": "props/fruit-20/scene.bin",
+      "sha256": "bb20e1c8e858b58230355bcf5d250b19306d01f149252c1f91d2ba4cdef3dca8",
+      "offset": 367023805,
+      "stored": 2540
+    },
+    "props/fruit-20/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-20/scene.json",
+      "sha256": "9fb8dc1dbbf2a9c6e5f6820c4569c3c5791ebdef99c3707f55f06ca1a403c32b",
+      "offset": 367026345,
+      "stored": 257
+    },
+    "props/fruit-21/scene.bin": {
+      "bytes": 54892,
+      "path": "props/fruit-21/scene.bin",
+      "sha256": "e96886dfb61fe765f16ef3def8b52a844dfbe841eda1b66187a719023c681773",
+      "offset": 367026602,
+      "stored": 5311
+    },
+    "props/fruit-21/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-21/scene.json",
+      "sha256": "9cb21b854e276cf84a5460c32088e392767fb0111f29aa4e8cbbc4e755b91429",
+      "offset": 367031913,
+      "stored": 257
+    },
+    "props/fruit-22/scene.bin": {
+      "bytes": 43640,
+      "path": "props/fruit-22/scene.bin",
+      "sha256": "2378743ee68d3f6452d69e13afa0bea6d1476c1432b58e85b2790123ffc089dc",
+      "offset": 367032170,
+      "stored": 3181
+    },
+    "props/fruit-22/scene.json": {
+      "bytes": 256,
+      "path": "props/fruit-22/scene.json",
+      "sha256": "a0c21829e5e7a6496e12e6e2e0751ae9a8db3e4e3707f4886e2a4e4c88856424",
+      "offset": 367035351,
+      "stored": 256
+    },
+    "props/fruit-23/scene.bin": {
+      "bytes": 67800,
+      "path": "props/fruit-23/scene.bin",
+      "sha256": "0b77e214e50188f904a47b3e2dca610341d35e1ae856df40fa7c250a34adcb92",
+      "offset": 367035607,
+      "stored": 5996
+    },
+    "props/fruit-23/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-23/scene.json",
+      "sha256": "003957c1d2c3a7b4df26d78f41713c9745b02119a242bb0c9b91e6bf66e279ce",
+      "offset": 367041603,
+      "stored": 257
+    },
+    "props/fruit-24/scene.bin": {
+      "bytes": 30888,
+      "path": "props/fruit-24/scene.bin",
+      "sha256": "f7c170e452f0cbe3a2a157325fc1986d6470c7edd1878b2547fbb646af58cebc",
+      "offset": 367041860,
+      "stored": 3531
+    },
+    "props/fruit-24/scene.json": {
+      "bytes": 258,
+      "path": "props/fruit-24/scene.json",
+      "sha256": "1b32607e623be4e24469c722383282d823fa907e7755ae44b3fcdf6a5fd62609",
+      "offset": 367045391,
+      "stored": 258
+    },
+    "props/fruit-25/scene.bin": {
+      "bytes": 39828,
+      "path": "props/fruit-25/scene.bin",
+      "sha256": "7ac427c863fb4660fd235859d653392e9d25bd0ac78e01b2f28ec0ef9798076b",
+      "offset": 367045649,
+      "stored": 3306
+    },
+    "props/fruit-25/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-25/scene.json",
+      "sha256": "6a3a26b3b5dcbe8b04ae0d663b473bbcfa2a2a20c1574695978989c3576cb38f",
+      "offset": 367048955,
+      "stored": 257
+    },
+    "props/fruit-26/scene.bin": {
+      "bytes": 40320,
+      "path": "props/fruit-26/scene.bin",
+      "sha256": "9b58e37f241929cd73878bf69fde7004ce2f3b444756df4bc2fc339d57535b3a",
+      "offset": 367049212,
+      "stored": 3464
+    },
+    "props/fruit-26/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-26/scene.json",
+      "sha256": "454bd1010677986a1e4015f5a993f087e59428459545bf76093d004e551330ca",
+      "offset": 367052676,
+      "stored": 257
+    },
+    "props/fruit-27/scene.bin": {
+      "bytes": 86736,
+      "path": "props/fruit-27/scene.bin",
+      "sha256": "f6963ad7f078382f92a68e5bb5e185f1025a2d43da3294315518d1c0de1d3047",
+      "offset": 367052933,
+      "stored": 4192
+    },
+    "props/fruit-27/scene.json": {
+      "bytes": 258,
+      "path": "props/fruit-27/scene.json",
+      "sha256": "fdbefe1060b7ebfe5114fab19276202d53322b5e6da1a4c16bbcd0ce888561a4",
+      "offset": 367057125,
+      "stored": 258
+    },
+    "props/fruit-28/scene.bin": {
+      "bytes": 53316,
+      "path": "props/fruit-28/scene.bin",
+      "sha256": "4bd9e839f1d6f386989d510ff48663ca19d882a55142ba5d49ba6e08eb109969",
+      "offset": 367057383,
+      "stored": 5437
+    },
+    "props/fruit-28/scene.json": {
+      "bytes": 256,
+      "path": "props/fruit-28/scene.json",
+      "sha256": "65be45def7bcefa87176c2b53edd4b29cc0604bab54f33acf1da29eb6c9ce7c2",
+      "offset": 367062820,
+      "stored": 256
+    },
+    "props/fruit-29/scene.bin": {
+      "bytes": 82240,
+      "path": "props/fruit-29/scene.bin",
+      "sha256": "61d9db08289b2e9eb8ed4dff92531cc742de796011f6369d397a5397b83bc9b3",
+      "offset": 367063076,
+      "stored": 4515
+    },
+    "props/fruit-29/scene.json": {
+      "bytes": 254,
+      "path": "props/fruit-29/scene.json",
+      "sha256": "f847aca73ec0cb01c56f30558a6545d14a863026623d1daea674ad37b58842a0",
+      "offset": 367067591,
+      "stored": 254
+    },
+    "props/fruit-3/scene.bin": {
+      "bytes": 17752,
+      "path": "props/fruit-3/scene.bin",
+      "sha256": "4478e9f00d1cb7eacfc48080c9832517f24e132ab2b5160153ab52c9b3707540",
+      "offset": 367067845,
+      "stored": 2747
+    },
+    "props/fruit-3/scene.json": {
+      "bytes": 255,
+      "path": "props/fruit-3/scene.json",
+      "sha256": "f775e518d26c1b63101e767c09c8c22920776d5a6211409f4142e5449f1cd233",
+      "offset": 367070592,
+      "stored": 255
+    },
+    "props/fruit-30/scene.bin": {
+      "bytes": 38436,
+      "path": "props/fruit-30/scene.bin",
+      "sha256": "6b1c549a4f069aee4cb7e45dbada17dbc21581427790ac995a083e19fbeb60c5",
+      "offset": 367070847,
+      "stored": 3808
+    },
+    "props/fruit-30/scene.json": {
+      "bytes": 258,
+      "path": "props/fruit-30/scene.json",
+      "sha256": "8a7a7231e1cf100fd8051a937ee0d4596f598b0c666fa2b608c43ecdab4f35e7",
+      "offset": 367074655,
+      "stored": 258
+    },
+    "props/fruit-31/scene.bin": {
+      "bytes": 53748,
+      "path": "props/fruit-31/scene.bin",
+      "sha256": "3123b55fc1dd7c6c6d067dedb3df659ac58593a8742af37589d60308bf957f84",
+      "offset": 367074913,
+      "stored": 3533
+    },
+    "props/fruit-31/scene.json": {
+      "bytes": 256,
+      "path": "props/fruit-31/scene.json",
+      "sha256": "2918593079c0eca5bb6b2f2a9c7b1069816151ecfd21d3b1ab8eeea64b887f55",
+      "offset": 367078446,
+      "stored": 256
+    },
+    "props/fruit-32/scene.bin": {
+      "bytes": 90728,
+      "path": "props/fruit-32/scene.bin",
+      "sha256": "349c6eb514433a069559232de13be97781d89cceff9829408d2bd19cfee6a16f",
+      "offset": 367078702,
+      "stored": 8122
+    },
+    "props/fruit-32/scene.json": {
+      "bytes": 258,
+      "path": "props/fruit-32/scene.json",
+      "sha256": "5b9509d159827306570e5ff944ed2430ba4440f283b079b4da0221041bc27239",
+      "offset": 367086824,
+      "stored": 258
+    },
+    "props/fruit-33/scene.bin": {
+      "bytes": 92816,
+      "path": "props/fruit-33/scene.bin",
+      "sha256": "8856711ab36007e41b3e996e86874c286f85b4ed7c296aabf3170246a0d94832",
+      "offset": 367087082,
+      "stored": 4368
+    },
+    "props/fruit-33/scene.json": {
+      "bytes": 258,
+      "path": "props/fruit-33/scene.json",
+      "sha256": "1e1775f567b790b4a9776836e3069de02707a040968cdc8eb0fc593ff774e74b",
+      "offset": 367091450,
+      "stored": 258
+    },
+    "props/fruit-34/scene.bin": {
+      "bytes": 63196,
+      "path": "props/fruit-34/scene.bin",
+      "sha256": "36fc22fc1cf94d89872be482729de9fb1010e1640abbbd13b2e000edc1700231",
+      "offset": 367091708,
+      "stored": 5995
+    },
+    "props/fruit-34/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-34/scene.json",
+      "sha256": "c0ed4eeb5c6ca1fcf981b1d75a10bfbcb180dd85b8c244e53dffc39ce8d2f94c",
+      "offset": 367097703,
+      "stored": 257
+    },
+    "props/fruit-35/scene.bin": {
+      "bytes": 70852,
+      "path": "props/fruit-35/scene.bin",
+      "sha256": "aa499ba1f8f2d200ae43e8de15ab2bec419e25343f76e0508be1ae20b32930cc",
+      "offset": 367097960,
+      "stored": 3751
+    },
+    "props/fruit-35/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-35/scene.json",
+      "sha256": "9cbb8792a1b9cc5052d0bf08f941b5f4047b1a59d4b392d4923edac28dd60f3f",
+      "offset": 367101711,
+      "stored": 257
+    },
+    "props/fruit-36/scene.bin": {
+      "bytes": 62100,
+      "path": "props/fruit-36/scene.bin",
+      "sha256": "f7716341dbdcecaea1925878704d9db52f282c25cf2795bb00e0d4836e80f48b",
+      "offset": 367101968,
+      "stored": 6066
+    },
+    "props/fruit-36/scene.json": {
+      "bytes": 256,
+      "path": "props/fruit-36/scene.json",
+      "sha256": "c81b4f92e2f70d06ce418ab833b7376b5e82c0cef90f6b1df0f2f809d92a3ab9",
+      "offset": 367108034,
+      "stored": 256
+    },
+    "props/fruit-37/scene.bin": {
+      "bytes": 69340,
+      "path": "props/fruit-37/scene.bin",
+      "sha256": "b46a18c822767a90a16aca58b44c1e48c6ec0062ed2a54afbdd40f9b376b5eb7",
+      "offset": 367108290,
+      "stored": 4634
+    },
+    "props/fruit-37/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-37/scene.json",
+      "sha256": "952934297a70fbce722bbabd3df24c460bea02fab638b5b8f1fc19f0855074c5",
+      "offset": 367112924,
+      "stored": 257
+    },
+    "props/fruit-38/scene.bin": {
+      "bytes": 48372,
+      "path": "props/fruit-38/scene.bin",
+      "sha256": "5ac9d18bce10e5b5363512af336ad7bd05419dadb1b39f9f898d64fdf354d0ed",
+      "offset": 367113181,
+      "stored": 4195
+    },
+    "props/fruit-38/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-38/scene.json",
+      "sha256": "1415e2c0cc7569fa85c4589ea5e14c7fedc6926af4ea5467e6103249d6ca5c94",
+      "offset": 367117376,
+      "stored": 257
+    },
+    "props/fruit-39/scene.bin": {
+      "bytes": 65800,
+      "path": "props/fruit-39/scene.bin",
+      "sha256": "8a1f9c6580e143960ab9355e3c1a0ef19e20d20952cd323221caf1ec71fce445",
+      "offset": 367117633,
+      "stored": 4445
+    },
+    "props/fruit-39/scene.json": {
+      "bytes": 249,
+      "path": "props/fruit-39/scene.json",
+      "sha256": "e22b4387df21311f40d5bc41f226fb491f0bd84a3cac796abeb2c3c8b0832c41",
+      "offset": 367122078,
+      "stored": 249
+    },
+    "props/fruit-4/scene.bin": {
+      "bytes": 41396,
+      "path": "props/fruit-4/scene.bin",
+      "sha256": "508df5c5ed54006b1d810ce94e66c26f629902f67f4dbe18123fd320b6bbed91",
+      "offset": 367122327,
+      "stored": 3981
+    },
+    "props/fruit-4/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-4/scene.json",
+      "sha256": "6bcb490474514ec2af69f7b163e283eb7622fca6fcd7ded60b6490ecfa12135f",
+      "offset": 367126308,
+      "stored": 257
+    },
+    "props/fruit-40/scene.bin": {
+      "bytes": 175972,
+      "path": "props/fruit-40/scene.bin",
+      "sha256": "f54ae5a5b551047ca8b7b53edfb3cd89d93a1b5ac88f05f4807df84084f4d427",
+      "offset": 367126565,
+      "stored": 13513
+    },
+    "props/fruit-40/scene.json": {
+      "bytes": 259,
+      "path": "props/fruit-40/scene.json",
+      "sha256": "e663c061cdf8583901e47d4fe4e9e08d740f8b166db759ca8cdf4d99874d8762",
+      "offset": 367140078,
+      "stored": 259
+    },
+    "props/fruit-41/scene.bin": {
+      "bytes": 95892,
+      "path": "props/fruit-41/scene.bin",
+      "sha256": "5fa690492bef98414e50bc88c2eca2ba965ce5b27b6e2258780cfc41c2cd899d",
+      "offset": 367140337,
+      "stored": 5247
+    },
+    "props/fruit-41/scene.json": {
+      "bytes": 258,
+      "path": "props/fruit-41/scene.json",
+      "sha256": "f25f13a98c787acaf658def39ebc5705fee91c30457ee7fbc56bf0d5e0bbeb7e",
+      "offset": 367145584,
+      "stored": 258
+    },
+    "props/fruit-42/scene.bin": {
+      "bytes": 45040,
+      "path": "props/fruit-42/scene.bin",
+      "sha256": "ce75bc97e47138d626b9280ad6d4a5bf3bdb726963d5ba66b0ccf5287c80ed1c",
+      "offset": 367145842,
+      "stored": 3191
+    },
+    "props/fruit-42/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-42/scene.json",
+      "sha256": "9ec4dc6fbe7798ba7f8f0f95b3c82055e955b578aa9c4af76628decbb80b3b32",
+      "offset": 367149033,
+      "stored": 257
+    },
+    "props/fruit-43/scene.bin": {
+      "bytes": 73804,
+      "path": "props/fruit-43/scene.bin",
+      "sha256": "32a7db193f1321d09c55de6eb9389ff1776d9c6d5bbab84b58f6b1f2ca5abc7f",
+      "offset": 367149290,
+      "stored": 5916
+    },
+    "props/fruit-43/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-43/scene.json",
+      "sha256": "ef8b07dc06770725a4abe8f5e38e82fb32179898f060d162632833e59ab45190",
+      "offset": 367155206,
+      "stored": 257
+    },
+    "props/fruit-5/scene.bin": {
+      "bytes": 18576,
+      "path": "props/fruit-5/scene.bin",
+      "sha256": "7b6bebd57dd660b669f0ae57c837932334f7a48b03cb5fc9e778ca44f5446de4",
+      "offset": 367155463,
+      "stored": 2637
+    },
+    "props/fruit-5/scene.json": {
+      "bytes": 255,
+      "path": "props/fruit-5/scene.json",
+      "sha256": "fa0d50676afe8d08f5ed1f950e79280d08051f73bea331b4f95d50707e0e0f67",
+      "offset": 367158100,
+      "stored": 255
+    },
+    "props/fruit-6/scene.bin": {
+      "bytes": 74992,
+      "path": "props/fruit-6/scene.bin",
+      "sha256": "49cada77eb372309719f50c34dae37ab9b180cdbe1185ea466a5a9e6971782db",
+      "offset": 367158355,
+      "stored": 2803
+    },
+    "props/fruit-6/scene.json": {
+      "bytes": 256,
+      "path": "props/fruit-6/scene.json",
+      "sha256": "e213aafe674376c8e067155657eac4c3975210c366a4eb4d99ccf304965a3956",
+      "offset": 367161158,
+      "stored": 256
+    },
+    "props/fruit-7/scene.bin": {
+      "bytes": 30272,
+      "path": "props/fruit-7/scene.bin",
+      "sha256": "56b1a490befa4bbd269151e81d72422dd9fede0ddac4455ae9a8a0c830bfe6f4",
+      "offset": 367161414,
+      "stored": 3706
+    },
+    "props/fruit-7/scene.json": {
+      "bytes": 253,
+      "path": "props/fruit-7/scene.json",
+      "sha256": "92650a9e397de3f51fb202aee981945f79c851ed68267d2228476db79f5e42b9",
+      "offset": 367165120,
+      "stored": 253
+    },
+    "props/fruit-8/scene.bin": {
+      "bytes": 69640,
+      "path": "props/fruit-8/scene.bin",
+      "sha256": "190677c96c842005d8a71ed1bc9570f5e1144b6c009adde69b78a28d37379ebd",
+      "offset": 367165373,
+      "stored": 5897
+    },
+    "props/fruit-8/scene.json": {
+      "bytes": 257,
+      "path": "props/fruit-8/scene.json",
+      "sha256": "d366d1c92b04fccc27602d2b4742c751b9d8e933b80e2381c40c9ba94b7f730e",
+      "offset": 367171270,
+      "stored": 257
+    },
+    "props/fruit-9/scene.bin": {
+      "bytes": 96356,
+      "path": "props/fruit-9/scene.bin",
+      "sha256": "45edaa1675e4af491fa052f1d59148f97ee1d70500a2b89f519ace80e51b07e6",
+      "offset": 367171527,
+      "stored": 6213
+    },
+    "props/fruit-9/scene.json": {
+      "bytes": 258,
+      "path": "props/fruit-9/scene.json",
+      "sha256": "30046c76bf98591b0e350d6059e77561b46adbaa62ae41d36237c1e88172df34",
+      "offset": 367177740,
+      "stored": 258
+    },
+    "props/plot-0/scene.bin": {
+      "bytes": 45048,
+      "path": "props/plot-0/scene.bin",
+      "sha256": "54acee6d14ac9e8fd941f222679a1d01669fd3930202f62a1872fec3ce9db5d4",
+      "offset": 367291387,
+      "stored": 2490
+    },
+    "props/plot-0/scene.json": {
+      "bytes": 269,
+      "path": "props/plot-0/scene.json",
+      "sha256": "a1d6f546206b4e8acdcb58c08658bbe9643f4f0b8670a98adc305a75c6ded22b",
+      "offset": 367293877,
+      "stored": 269
+    },
+    "props/plot-1-wet/scene.bin": {
+      "bytes": 84488,
+      "path": "props/plot-1-wet/scene.bin",
+      "sha256": "9ef58dd7c235ddcaa805b57a81a5425c46d206e0af985b39d712015c481bbc8c",
+      "offset": 367294146,
+      "stored": 4086
+    },
+    "props/plot-1-wet/scene.json": {
+      "bytes": 270,
+      "path": "props/plot-1-wet/scene.json",
+      "sha256": "4ab4ad05c9c8ea6ea663050db0ffd30886a7249db2117a2e466c789e0cc4c9ca",
+      "offset": 367298232,
+      "stored": 270
+    },
+    "props/plot-1/scene.bin": {
+      "bytes": 51464,
+      "path": "props/plot-1/scene.bin",
+      "sha256": "8a0f109de87cdfb62086d2ca1cd44af193fd6c50b4a340ef5ac2e63f721f4c33",
+      "offset": 367298502,
+      "stored": 3304
+    },
+    "props/plot-1/scene.json": {
+      "bytes": 269,
+      "path": "props/plot-1/scene.json",
+      "sha256": "76fb9a3bf6357a1e00f220936572b806317d61e24e3d89649b31592293964e49",
+      "offset": 367301806,
+      "stored": 269
+    },
+    "props/plot-2-wet/scene.bin": {
+      "bytes": 95768,
+      "path": "props/plot-2-wet/scene.bin",
+      "sha256": "0e03a0b0d75668af1a6a17ce4dea288c03afa621e0c3eae2a9ff4836efc73cb7",
+      "offset": 367302075,
+      "stored": 5930
+    },
+    "props/plot-2-wet/scene.json": {
+      "bytes": 270,
+      "path": "props/plot-2-wet/scene.json",
+      "sha256": "7213a366c2d5271e9d980d635e91e68eb74ff297d89097a6ba9ff3504e995d51",
+      "offset": 367308005,
+      "stored": 270
+    },
+    "props/plot-2/scene.bin": {
+      "bytes": 62744,
+      "path": "props/plot-2/scene.bin",
+      "sha256": "b30ff3b71ef66dc84cd49e8bb847a557a9de67992e8d0cc2e4503f62ee7d6efc",
+      "offset": 367308275,
+      "stored": 5126
+    },
+    "props/plot-2/scene.json": {
+      "bytes": 269,
+      "path": "props/plot-2/scene.json",
+      "sha256": "3549427da0195a6f31b91893d0e67ccab34f9a8a560e7aaec713148c52e56d81",
+      "offset": 367313401,
+      "stored": 269
+    },
+    "props/plot-3-wet/scene.bin": {
+      "bytes": 304596,
+      "path": "props/plot-3-wet/scene.bin",
+      "sha256": "9b870f5055eae0416b7e643ad7b7abc7c57ee0d933b5309fb0539c03b29d542e",
+      "offset": 367313670,
+      "stored": 19057
+    },
+    "props/plot-3-wet/scene.json": {
+      "bytes": 272,
+      "path": "props/plot-3-wet/scene.json",
+      "sha256": "be012dbe8c39254bd3514462e5f0303fa6934eb9b996c88d4d8d99b2c06c1509",
+      "offset": 367332727,
+      "stored": 272
+    },
+    "props/plot-3/scene.bin": {
+      "bytes": 271572,
+      "path": "props/plot-3/scene.bin",
+      "sha256": "7cdf49563a43ac6d7ce3a2b9a7e0fc43c0a10f3e29c0d820eba89920bae455cb",
+      "offset": 367332999,
+      "stored": 18426
+    },
+    "props/plot-3/scene.json": {
+      "bytes": 272,
+      "path": "props/plot-3/scene.json",
+      "sha256": "651ed8c2105031d292f2c97df061b44a0d6279d77dd7ddba8982bdac7c4d321e",
+      "offset": 367351425,
+      "stored": 272
+    },
+    "props/plot-4-wet/scene.bin": {
+      "bytes": 413796,
+      "path": "props/plot-4-wet/scene.bin",
+      "sha256": "9ba00c7e5005687d1fdd3a4ffa67fe16407d7cf5cdc437261669ca509bd6d95d",
+      "offset": 367351697,
+      "stored": 21822
+    },
+    "props/plot-4-wet/scene.json": {
+      "bytes": 272,
+      "path": "props/plot-4-wet/scene.json",
+      "sha256": "d7fdd125ed7ad90892b17fe7889ca28668fe79293551ae77d12297c0579b813a",
+      "offset": 367373519,
+      "stored": 272
+    },
+    "props/plot-4/scene.bin": {
+      "bytes": 380772,
+      "path": "props/plot-4/scene.bin",
+      "sha256": "774be7e4a5b8481d00995363304471ada9040f12dfa7f81a50c5feb423a66241",
+      "offset": 367373791,
+      "stored": 20945
+    },
+    "props/plot-4/scene.json": {
+      "bytes": 272,
+      "path": "props/plot-4/scene.json",
+      "sha256": "935f55f79c3e3cc3600848f8a00e89fd9c704216a278ac22af34387de7b81865",
+      "offset": 367394736,
+      "stored": 272
+    },
+    "props/plot-5/scene.bin": {
+      "bytes": 271572,
+      "path": "props/plot-5/scene.bin",
+      "sha256": "c0db184060c5bd68095012cd8153ab8a1c11f484223c83df1e9df3fcd7d2c71b",
+      "offset": 367395008,
+      "stored": 19748
+    },
+    "props/plot-5/scene.json": {
+      "bytes": 274,
+      "path": "props/plot-5/scene.json",
+      "sha256": "b14e33f56e0102b396f929827776a79f64702c01874d32baa9dc75e46726afd1",
+      "offset": 367414756,
+      "stored": 274
+    },
+    "props/sapling/scene.bin": {
+      "bytes": 200668,
+      "path": "props/sapling/scene.bin",
+      "sha256": "a7a8f5834042d76a135a8c7a76398148f512435c7dd1603434bc92d050750dfb",
+      "offset": 367421413,
+      "stored": 21560
+    },
+    "props/sapling/scene.json": {
+      "bytes": 270,
+      "path": "props/sapling/scene.json",
+      "sha256": "a7c379673ac3c3a0d95ffbd93b8013a2a2d0269067e92c8f8a9b94108598c281",
+      "offset": 367442973,
+      "stored": 270
+    },
+    "regions/0.17.bin": {
+      "bytes": 27534400,
+      "path": "regions/0.17.bin",
+      "sha256": "6cc32ffe04d8dbb20d35bbf267df6544ac232cf92dbed70b6f024d9b2d4ecf25",
+      "offset": 383159922,
+      "stored": 3043349
+    },
+    "regions/0.18.bin": {
+      "bytes": 32176384,
+      "path": "regions/0.18.bin",
+      "sha256": "49ace16cd926ae55835ba7939fd19786a6552b1310f5c355438221feeaee7621",
+      "offset": 386376316,
+      "stored": 3850271
+    },
+    "strandArena/t1.png": {
+      "bytes": 1997285,
+      "path": "strandArena/t1.png",
+      "sha256": "5009f4ea231246054d8bf978821a19efb90ffe33e7cd2d5d535a76efc74c5e0d",
+      "offset": 734405301,
+      "stored": 1997285
     }
   },
   "parts": [
@@ -5884,6 +6934,24 @@
       "indoor": false,
       "metadata": "regions/0.16.json",
       "mesh": "regions/0.16.bin"
+    },
+    "4352": {
+      "id": 4352,
+      "name": "Route 102",
+      "width": 50,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.17.json",
+      "mesh": "regions/0.17.bin"
+    },
+    "4608": {
+      "id": 4608,
+      "name": "Route 103",
+      "width": 80,
+      "height": 22,
+      "indoor": false,
+      "metadata": "regions/0.18.json",
+      "mesh": "regions/0.18.bin"
     }
   },
   "rescue": {
@@ -5923,6 +6991,20 @@
       "bytes": 5944428,
       "sha256": "dbc8c5a3abba6c10fbe7eb56d1633a9131b90ccb996fae1e434abd82f2cf706e",
       "source": "grove/plants.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.17.raw.bin": {
+      "path": "grove/0.17.raw.bin",
+      "bytes": 3895426,
+      "sha256": "ea19f01bf1bc5cd22e61cec14e4ea119ae03cc73e26c20b6906e5d6a00d14b04",
+      "source": "grove/0.17.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.18.raw.bin": {
+      "path": "grove/0.18.raw.bin",
+      "bytes": 5610693,
+      "sha256": "d646fd0584edb863b4ca9e4783d88942cec72fbfd91c421a31f8a236a4a7634b",
+      "source": "grove/0.18.bin",
       "format": "native-lzfse-raw"
     }
   }

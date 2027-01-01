@@ -43,7 +43,7 @@ const rival={100:0,101:1,105:89};
 // LabProps.swift's exact tile triples and authored furniture offsets. Item
 // props use live actors or clear hide-flag templates, never an invented pickup.
 export function fieldActors(state,map){
- const cast=[state.player,...state.actors].map(a=>({...a}));const ids=new Set(map.propIDs||[]);
+ let cast=[state.player,...state.actors].map(a=>({...a}));const ids=new Set(map.propIDs||[]);
  if(map.id===0x0401){
   const t=state.tiles,layout=t?.length===169?(t[60]===0x3202&&t[61]===0x0631&&t[62]===0x0642?'lab-cartons':t[60]===0x0693&&t[61]===0x0694&&t[62]===0x0695?'lab-table':null):null;
   if(!layout)return [...cast,{id:1100,graphic:-1,px:9,pz:4,facing:1,unsupported:true}];
@@ -54,12 +54,28 @@ export function fieldActors(state,map){
   }
   return cast;
  }
- for(const p of state.props||[])if(ids.has(p.id)&&p.graphic===59&&!cast.some(a=>a.id===p.id&&(a.mapId??state.id)===state.id))cast.push({...p,px:p.x,pz:p.z,facing:1,asset:'props/item'});
+ // PropCatalog.swift removes the original live sprite and replaces it with
+ // the matching save-template mesh, not a generic actor or a stale berry.
+ const props=(state.props||[]).filter(p=>ids.has(p.id));
+ cast=cast.filter(a=>a.id===255||![59,60,82,86].includes(a.graphic)||((a.mapId??state.id)===state.id&&!ids.has(a.id)));
+ const pose=(p,id,asset,x=p.x,z=p.z,lift=0,yaw=0,scale=1)=>({...p,id,mapId:state.id,px:x,pz:z,facing:1,progress:1,action:0,asset:'props/'+asset,lift,yaw,scale});
+ for(const p of props){
+  if(p.graphic===59||p.graphic===82||p.graphic===86){cast.push(pose(p,p.id,{59:'item',82:'sapling',86:'smash'}[p.graphic]));continue}
+  if(p.graphic!==60)continue;
+  const m=p.motion||{stage:p.stage},wet=p.watered&&p.stage===m.stage,stage=m.stage;
+  cast.push(pose(p,p.id,'plot-'+stage+(wet?'-wet':'')));
+  if(stage===5&&p.stage===5&&p.berry>0)for(const [i,v] of (map.berryBranches||[]).slice(0,p.yieldCount).entries())cast.push(pose(p,2000+p.id*16+i,'fruit-'+p.berry,p.x+v[0],p.z+v[2],v[1],v[3]));
+  if(m.pour||m.sparkle)for(let i=0;i<8;i++){
+   const slot=-16*p.id-i,angle=i*2.4;
+   if(m.pour){const t=((m.pour-1+2*i)%16)/16,forward=.88*t-.64,side=.38*t*Math.sin(angle);cast.push(pose(p,slot,'fruit-22',p.x+m.dx*forward-m.dz*side,p.z+m.dz*forward+m.dx*side,.84+.51*t-1.25*t*t,angle,.26))}
+   else{const t=((m.sparkle+5*i)%32+.5)/32,reach=stage>=4?.62:.36;cast.push(pose(p,slot,'fruit-5',p.x+Math.cos(angle)*(reach+.14*t),p.z+Math.sin(angle)*(reach+.14*t),reach*(.48+1.8*t),angle,.4*Math.sin(Math.PI*t)))}
+  }
+ }
  return cast;
 }
 export function actorAsset(actor,map,catalog){
  if(actor.unsupported)return null;
- if(actor.asset&&Object.hasOwn(catalog.entries,actor.asset+'/scene.json'))return {kind:'prop',key:actor.asset,scale:1};
+ if(actor.asset&&Object.hasOwn(catalog.entries,actor.asset+'/scene.json'))return {kind:'prop',key:actor.asset,scale:actor.scale??1};
  if(map.id!==0x0401&&actor.graphic===59&&map.propIDs?.includes(actor.id)&&Object.hasOwn(catalog.entries,'props/item/scene.json'))return {kind:'prop',key:'props/item',scale:1};
  const g=actor.graphic;let id=Object.hasOwn(catalog.entries,`humans/${g}/scene.json`)?g:rival[g];
  if(id!==undefined&&Object.hasOwn(catalog.entries,`humans/${id}/scene.json`))return {kind:'human',key:'humans/'+id,scale:.84};

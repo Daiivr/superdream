@@ -32,6 +32,26 @@ function actor(r,save,index){
  if([63,91,102,107].includes(graphic)&&((action>=66&&action<=69)||(action>=112&&action<=123))){const frame=r.signedHalf(s+58);if(frame>=0&&frame<=16)t=frame/16}
  return {id,index,mapId:(r.byte(o+9)<<8)|r.byte(o+10),x,z,px,pz,facing:r.byte(o+24)&15,action,progress:t,graphic};
 }
+// BerryPlant.c: read only the live berry callback, animation and watering task.
+function berryMotion(r,mapId,plot){
+ const m={stage:plot.stage,sparkle:0,pour:0,dx:0,dz:0};
+ if(plot.stage<1||plot.stage>5)return m;
+ const sprite=(o,i)=>{const slot=r.byte(o+4);if(slot>=64)return 0;const p=SPRITES+68*slot;return (r.byte(p+62)&1)&&r.half(p+46)===i?p:0};
+ let tree=0,player=0,hero=0;
+ for(let i=0;i<16;i++){const o=OBJECT+36*i;if(!(r.byte(o)&1))continue;const id=r.byte(o+8);
+  if(id===255){hero=o;player=sprite(o,i)}
+  else if(id===plot.id&&r.byte(o+9)===(mapId>>>8)&&r.byte(o+10)===(mapId&255)&&r.byte(o+6)===12&&r.half(o+16)===plot.x+7&&r.half(o+18)===plot.z+7)tree=sprite(o,i);
+ }
+ if(!tree||r.word(tree+28)!==0x0808fe2d)return m;
+ const anim=r.byte(tree+42),phase=r.half(tree+48),tick=r.half(tree+50);
+ if(anim>=5)return m;if([1,3,4].includes(phase))m.stage=anim+1;
+ if([3,4].includes(phase)&&tick>=1&&tick<=64)m.sparkle=(phase-3)*64+tick;
+ if(!player||m.sparkle||plot.stage===5||!plot.watered||r.half(0x020375f2)!==plot.id)return m;
+ const dx=plot.x+7-r.half(hero+16),dz=plot.z+7-r.half(hero+18),face=r.byte(hero+24)&15;
+ if(face<1||face>4||dx!==Number(face===4)-Number(face===3)||dz!==Number(face===1)-Number(face===2))return m;
+ for(let i=0;i<16;i++){const t=0x03005e00+40*i;if(!r.byte(t+4)||r.word(t)!==0x080faf65)continue;const cycle=r.half(t+10),left=r.half(player+52);if(cycle<=10&&left<16){m.pour=cycle*16+16-left;m.dx=dx;m.dz=dz}break}
+ return m;
+}
 export function observeEmerald(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
  const callback=r.word(0x030022c4),destinationGroup=r.byte(0x020322e4),destinationNumber=r.byte(0x020322e5),base={frame:r.frame,callback,phase:'classic',destination:destinationGroup<34?destinationGroup|(destinationNumber<<8):-1};
@@ -49,13 +69,15 @@ export function observeEmerald(r,digest){
  const tiles=new Uint16Array(width*height);
  for(let z=0;z<height;z++)for(let x=0;x<width;x++)tiles[z*width+x]=r.half(0x02032318+2*((z+7)*(width+15)+x+7));
  const actors=[];for(let i=0;i<16;i++){const a=actor(r,save,i);if(a&&a.id!==255)actors.push(a);}
- // Original regionProps template and hide-flag check for ordinary pickup objects.
+ // Original regionProps save templates, hide flags and berry growth records.
  const props=[],events=r.word(MAP+4),count=r.byte(events);
  if(ROM(r,events,4)&&count<=64&&RAM(r,save,0x1390))for(let i=0;i<count;i++){
    const object=save+0xc70+24*i,graphic=r.byte(object+1),id=r.byte(object),flag=r.half(object+20);
-   if(graphic!==59||!id||id>64||flag>=0x900||(flag&&(r.byte(save+0x1270+(flag>>>3))&(1<<(flag%8)))))continue;
+   if(![59,60,82,86].includes(graphic)||!id||id>64||flag>=0x900||(flag&&(r.byte(save+0x1270+(flag>>>3))&(1<<(flag%8)))))continue;
    const x=r.signedHalf(object+4),z=r.signedHalf(object+6);if(x<0||x>=width||z<0||z>=height)continue;
-   props.push({id,graphic,x,z});
+   const prop={id,graphic,x,z};
+   if(graphic===60){const slot=r.half(object+14);if(slot>=128||!RAM(r,save,0x1a9c))continue;const tree=save+0x169c+slot*8;prop.berry=r.byte(tree);prop.stage=r.byte(tree+1)&127;prop.yieldCount=r.byte(tree+4);if(prop.stage>5||prop.berry>43)continue;prop.watered=prop.stage>=1&&prop.stage<=4&&!!(r.byte(tree+5)&(1<<(3+prop.stage)));prop.motion=berryMotion(r,r.half(save+4),prop);}
+   props.push(prop);
  }
  return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
 }

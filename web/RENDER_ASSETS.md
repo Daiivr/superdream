@@ -1,6 +1,6 @@
 # Render persistent disk: Emerald graphics only
 
-This is the optional **noncommercial**, first eight connected regions and initial rescue integration for Prism Pocket Preview 0.10. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
+This is the optional **noncommercial**, ten connected regions and initial rescue integration for Prism Pocket Preview 0.11.18. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
 
 ## Disk layout
 
@@ -23,7 +23,7 @@ The optional combined selection indexes 685,096,563 bytes (~685 MB, 2,059 artwor
 
 Render persistent disks exist only at **runtime**, not during build or pre-deploy. Install from a runtime shell after deployment. The disk is only accessible to the service to which it is attached; it prevents scaling that service to multiple instances or zero-downtime deploys. [Official Render documentation](https://render.com/docs/disks).
 
-## Install the eight-region selection
+## Install the ten-region selection
 
 From the web port runtime with Node 22+ and a writable disk, run:
 
@@ -70,3 +70,5 @@ The native rescue light-volume packet (rescue/meadow.bin, 80×80×16 RGBA8) is n
 Preview 0.11.15: two original optional normal appearance texture pairs for Poochyena (286) and Wurmple (290) are pinned in dist/emerald-appearance-assets.json, matching the existing manifest and skin geometry. They are requested only while preparing the initial grass battle. Older installations retain Classic if those exact verified packs are absent. Preview 0.11.16 uses the original dry-meadow Poké Ball actor and trainer grip from the battle pack for normal capture, success and escape. Other ball types and registration/naming remain cartridge video.
 
 Preview 0.11.17 reuses the original battle grip/ball meshes and portrait-mapped field model (humans/89) from the existing authenticated graphics catalog; no new artwork is distributed with the browser build.
+
+Preview 0.11.18 adds full original Route 102 and 103 mesh and Grove packets, original route actors, berry plot and fruit assets, saplings, and the exact strandArena/t1.png shoreline texture. Install into a new generation directory using the current catalog. The original graphics remain operator-installed and streamed on demand; the site build contains only implementation code and asset integrity descriptors.

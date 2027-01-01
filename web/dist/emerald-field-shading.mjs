@@ -5,6 +5,7 @@
 // PolyForm Noncommercial 1.0.0. Specialized Grove, Wind, water, post and battle passes remain separate.
 import * as T from './vendor/three/three.module.min.js';
 import {windCloudGLSL} from './emerald-wind.mjs';
+import {NATIVE_WATER_GLSL} from './emerald-map-water.mjs';
 import {GROVE_LOOK} from './emerald-grove-look.mjs';
 const palette=a=>a.map(v=>'vec3('+v.map(n=>Number.isInteger(n)?n.toFixed(1):n).join(',')+')').join(',');
 
@@ -104,6 +105,7 @@ vec3 rockHash(vec2 u,out float gap){vec2 at=floor(u);vec3 own=vec3(0);float best
 vec3 rockShade(vec3 c,vec3 p,vec3 n,float sun){float gap;vec3 own=rockHash(vec2(p.x+p.y*.45,p.z-p.y*.62)*vec2(2.9,3.7),gap);vec3 m=normalize(n+1.35*(own-.5));float lit=smoothstep(.04,.16,dot(n,vec3(.83,.512,.22))*sun),w=fwidth(p.x)*2.+.002,sky=sat(.14+.74*dot(m,vec3(-.38,.86,.34)));vec3 form=mix(vec3(.30,.37,.33),vec3(1.22,1.20,1.08),sky)*(1.+.30*(own.z-.5))*(1.-.13*reverseSmooth(.04+w,.04-w,gap));form*=mix(vec3(1),vec3(.80,1.06,.55),.75*smoothstep(.45,.75,own.y)*smoothstep(.25,.80,n.y));return c*mix(form,vec3(1.+.16*(own.x-.5)),lit);}
 vec3 rockPaint(vec3 p,vec3 n,float sun){vec2 q=vec2(p.x+p.y*.45,p.z-p.y*.62);float gap,unused;vec3 a=rockHash(q*vec2(2.7,3.3),gap),b=rockHash(q*vec2(9,15),unused),m=normalize(n+.62*(a-.5));float lit=sat(dot(m,vec3(.83,.512,.22)))*sun,moss=n.y+.30*(b.x-.5)+.22*(a.z-.5),w=fwidth(p.x)*1.5+.002;vec3 stone=mix(vec3(.105,.10,.135),vec3(.56,.48,.38),sat(.14+.80*lit+.12*m.y+.06*(a.x-.5)));stone*=1.-.30*reverseSmooth(.035+w,.035-w,gap);float t=clamp(.10+.12*n.y+.38*sat(dot(n,vec3(.83,.512,.22)))*sun+.26*(b.y-.5),0.,.99)*5.;int i=int(t);return mix(stone*(1.-.4*smoothstep(.50,.62,moss)),mix(nativeGrassRamp[i],nativeGrassRamp[i+1],t-float(i)),step(.62,moss));}
 
+/* NATIVE_WATER_FUNCTIONS */
 void main(){
  vec3 p=vWorld,n=normalize(vNormal);vec4 texelColor=hasTexture>0.?texture(paint,vUV):vec4(1.);
  if(shadowPass){if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5)discard;if(kind==2.&&texelColor.a<.45)discard;gl_FragColor=vec4(0.);return;}
@@ -112,6 +114,7 @@ void main(){
  if(kind==2.)texelColor.rgb=min(texelColor.rgb/max(texelColor.a,.2),vec3(1.));
  if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5-1.5*fwidth(p.z))discard;
  if(actor==0.&&(regionDraw!=1.?vTree>.5:(kind==2.||kind==5.))){if(p.y>(regionDraw==1.?.5:1.2)&&canopyGap(p,cameraPosition))discard;if(distance(cameraPosition,p)<3.4)discard;}
+ /* NATIVE_WATER_BRANCH */
  vec3 c=vPigment*texelColor.rgb,raw=c;bool person=kind==8.;
  float sun=sunlight(p,person)*windCloud(p.xz),skyLight=1.36;
  vec2 town=(p.xz+.5)/20.;if(actor==0.&&regionDraw==2.)town-=regionOffset/20.;
@@ -135,8 +138,13 @@ void main(){
 }
 `;
 export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
- const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1)},vertexShader:vertex,fragmentShader:fragment,
- uniforms:{...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false}}});
+ const coast=[44,45,46,48,49].includes(c.material)&&c.actor===0;
+ const seaBranch=`if(actor==0.){vec3 c=kind>=48.?mapWater(kind==49.,p,n,vPigment,vUV,vTree/255.,mapWake(p.xz),cameraPosition,clock,waterHome,windCloud(p.xz),paint):coastSurface(kind,p,n,vPigment,vUV,vTree,cameraPosition,clock,paint);c=grade(c);float away=distance(p.xz,hero);if(kind>=48.)c=mix(c,vec3(.40,.66,.95),.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away));gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ return;}`;
+ const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
+ const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1)},vertexShader:vertex,fragmentShader:shader,
+ uniforms:{...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){

@@ -159,3 +159,7 @@ The dry meadow, plain Poké Ball success and escape sequences now translate Capt
 ## Preview 0.11.17: original early rival encounter
 
 Translate the native early Route 103 rival opening, separate send-out counters and actual original opponent ball art, grip sockets, summoning geometry, command/HP response, and MoveFinish camera, celebration and portrait-mapped field actor. The cartridge still determines all results. The first supported trainer battle is verified in desktop and compact browser views. Other trainer contexts, specialized party switching, registration and result panels retain Classic. 29 automated suites pass.
+
+## Preview 0.11.18: connected Route 102 and Route 103 fields
+
+Added original full-detail regional geometry, checked Grove plant packets, original field costumes and connected-map placement for Route 102 and Route 103. The rendering backend now translates MapWater.metal and the shared NatureSurface water, rock and leaf algorithms for these regions, sampling the original strandArena texture; water depth, near-shore ripples, refraction and foam are driven by native packed geometry and field clock. Region.c, PropCatalog, BerryPlant.c and BerryPlant.swift drive pickup and sapling visibility, berry growth, wet soil, fruit branch poses, watering and sparkle from read-only cartridge state. Additional maps and special actions such as Surf, Cut and berry interaction menus remain outside this preview. The optional graphics install must be updated; no game or optional artwork is distributed.

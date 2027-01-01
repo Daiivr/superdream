@@ -37,6 +37,11 @@ export class EmeraldRenderer {
   if(!this.mapRequests.has(id))this.mapRequests.set(id,(async()=>{
    const spec=this.catalog.areas[id],raw=await checkedAsset(this.source,this.catalog,spec.metadata);
    const meta=normalizeMap(JSON.parse(new TextDecoder().decode(raw)),spec,this.catalog);
+   if(Object.values(meta.graphics).includes(60)&&this.catalog.entries['props/branches.json']){
+    const b=JSON.parse(new TextDecoder().decode(await checkedAsset(this.source,this.catalog,'props/branches.json')));
+    if(!Array.isArray(b)||b.length>16||b.some(v=>!Array.isArray(v)||v.length!==4||!v.every(Number.isFinite)))throw Error('Invalid original berry branch positions');
+    meta.berryBranches=b;
+   }
    if(this.dead)throw Error('Graphics session was closed');
    const root=new T.Group();root.visible=false;this.scene.add(root);
    const m={meta,root,meshes:new Map(),geometries:new Map(),stamp:++this.clock};this.maps.set(id,m);return m;
@@ -72,12 +77,12 @@ export class EmeraldRenderer {
  }
  async nativeMaterial(c,grovePose=0){
   const key=[c.material,c.texture||'none',c.actor||0,!!c.region,grovePose].join(':');
-  if(!this.fieldMaterials.has(key))this.fieldMaterials.set(key,(async()=>{const m=fieldMaterial(c,await this.texture(c.texture,c.material===2),this.fieldUniforms,this.bake,grovePose);return {material:m,shadow:fieldShadowMaterial(m)}})().catch(e=>{this.fieldMaterials.delete(key);throw e}));
+  if(!this.fieldMaterials.has(key))this.fieldMaterials.set(key,(async()=>{const coast=[44,45,46,48,49].includes(c.material)&&c.actor===0;const tex=await this.texture(coast?'strandArena/t1.png':c.texture,c.material===2);if(coast){tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true}const m=fieldMaterial(c,tex,this.fieldUniforms,this.bake,grovePose);return {material:m,shadow:fieldShadowMaterial(m)}})().catch(e=>{this.fieldMaterials.delete(key);throw e}));
   return this.fieldMaterials.get(key)
  }
  setupNativeMesh(mesh,parts,c,map=null){
   mesh.userData.shadow=parts.shadow;mesh.userData.field=parts.material;mesh.userData.chunk=c;
-  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);if(material.uniforms.horizonVeil)material.uniforms.horizonVeil.value=map?.veil||0;if(material.uniforms.grovePose){const g=map?.grove?.map;material.uniforms.grovePose.value=!g?0:c.region?4:g.stones.has(c.i)?3:c.material===5||g.leafy.has(c.i)?2:1}material.uniformsNeedUpdate=true}};
+  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);if(material.uniforms.horizonVeil)material.uniforms.horizonVeil.value=map?.veil||0;if(material.uniforms.waterHome){const at=map?.meta.at||[0,0];material.uniforms.waterHome.value.set(at[0]-(map?.root.position.x||0),at[1]-(map?.root.position.z||0))}if(material.uniforms.grovePose){const g=map?.grove?.map;material.uniforms.grovePose.value=!g?0:c.region?4:g.stones.has(c.i)?3:c.material===5||g.leafy.has(c.i)?2:1}material.uniformsNeedUpdate=true}};
   return mesh
  }
  async prepareGrove(m){
@@ -169,7 +174,7 @@ export class EmeraldRenderer {
   const before=this.placements.map(l=>({...l,map:this.maps.get(l.id)}));for(const p of this.horizon.active)p.root.visible=false;const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
   for(const a of this.people.values())this.scene.remove(a.group);this.people.clear();
   const current=await this.getMap(s.id);if(epoch!==this.epoch||this.dead)return false;
-  this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove);this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
+  this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove);if([0x1100,0x1200].includes(s.id)&&!this.nativeField)throw Error("Original regional Grove graphics are not installed");this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
   for(const m of this.maps.values()){m.veil=0;m.root.visible=false;if(m.grove)m.grove.scene.root.visible=false;}current.root.position.set(0,0,0);current.root.visible=true;current.stamp=++this.clock;
   // Current map models and visible terrain must arrive before enabling 3D.
   await Promise.all([this.populate(s,epoch,{currentOnly:true}),this.ensureActors(s,current.meta,epoch)]);
@@ -195,10 +200,10 @@ export class EmeraldRenderer {
   const cast=fieldActors(s,this.current.meta);
   for(const [id,p] of this.people){
    const a=cast.find(a=>actorKey(a,this.currentId)===id);p.group.visible=!!a;if(!a)continue;
-   if(p.frame===s.frame&&p.placed)continue;p.frame=s.frame;const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=p.placed&&r>.0001&&r<.8;
+   if(p.frame===s.frame&&p.placed)continue;p.frame=s.frame;const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=!a.asset&&p.placed&&r>.0001&&r<.8;
    const yaw=moving?Math.atan2(dx,dz):angle(a.facing);
    const before=p.phase;p.yaw=p.placed?p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw))*.48:yaw;if(moving)p.phase+=r*4.38/.84;p.weight+=((moving?1:0)-p.weight)*.36;const hurry=(a.id===255&&r>.1||a.action>=53&&a.action<=56)&&r>.035&&r<.36;p.sprint+=((hurry?1:0)-p.sprint)*.24;const vault=a.action>=12&&a.action<=15&&a.progress<1,air=4*a.progress*(1-a.progress);if(vault)p.phase=before;else p.phase+=(before-p.phase)*.24*p.sprint;const lift=vault?air*.73:.061*p.sprint*Math.abs(Math.sin(p.phase)),tilt=vault?.18*air*(1-2*a.progress):.105*p.sprint;if(moving||Math.abs(p.weight)>.005||vault||!p.placed)this.shadowDirty=true;
-   p.group.position.set(a.px,.012+(a.lift||0)+lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=tilt;p.group.rotation.y=p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw;p.group.scale.setScalar(p.scale);
+   p.group.position.set(a.px,.012+(a.lift||0)+lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=tilt;p.group.rotation.y=p.key.startsWith("props/")?(a.yaw??0):p.key==='town/5'||p.key==='town/6'?0:p.yaw;p.group.scale.setScalar(a.scale??p.scale);
    for(const mesh of p.parts)if(mesh.morphTargetInfluences){nativeWalkWeights(mesh.morphTargetInfluences,p.phase,p.weight)}
    p.px=a.px;p.pz=a.pz;p.placed=true
   }
@@ -212,7 +217,7 @@ export class EmeraldRenderer {
   const sunKey=regional?[Math.round(s.player.px),Math.round(s.player.pz),s.id].join(':'):'town';
   if(this.sunKey!==sunKey){this.sunKey=sunKey;this.sun=nativeSunProjection(s.player.px,s.player.pz,regional);u.sunMatrix.value.copy(this.sun.matrix);u.sunSpan.value.set(...this.sun.span);this.shadowDirty=true}
   if(this.shadowDirty){
-   const shadowPlanes=new T.Frustum().setFromProjectionMatrix(this.sun.matrix).planes;this.budgetGroves(groves,s,shadowPlanes,true);this.horizon.pass(shadowPlanes,true);const swapped=[];this.scene.traverse(mesh=>{if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
+   const shadowPlanes=new T.Frustum().setFromProjectionMatrix(this.sun.matrix).planes;this.budgetGroves(groves,s,shadowPlanes,true);this.horizon.pass(shadowPlanes,true);const swapped=[];this.scene.traverse(mesh=>{if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10,48,49].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
    this.renderer.setRenderTarget(this.sunTarget);this.renderer.clear();this.renderer.render(this.scene,this.sun.camera);this.renderer.setRenderTarget(null);for(const [mesh,material,visible]of swapped){mesh.material=material;mesh.visible=visible}this.shadowDirty=false;
   }
   this.budgetGroves(groves,s,this.frustum.planes,false);this.horizon.pass(this.frustum.planes,false);this.renderer.render(this.scene,this.camera)
