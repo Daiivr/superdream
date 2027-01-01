@@ -28,16 +28,16 @@ export function planPlacements(map,catalog){
  return [{id:map.id,x:0,z:0},...map.links.filter(l=>Object.hasOwn(catalog.areas,l.id)&&l.id!==map.id)];
 }
 const smooth=(a,b,v)=>{const q=Math.max(0,Math.min(1,(v-a)/(b-a)));return q*q*(3-2*q)};
-export function fieldCamera(x,z,aspect,map){
+export function fieldCamera(x,z,aspect,map,{lead=0,liveRoom=false}={}){
  const lane=(cx,cz,w)=>(1-smooth(w,w+3.55,Math.abs(x-cx)))*(1-smooth(.25,4.8,Math.abs(z-cz)));
  let blocking=map.id===TOWN?Math.max(lane(4,4.45,2.45),lane(15,4.45,2.45),lane(6,12.45,3.5)):map.indoor?.57:0;
  if(map.id!==TOWN)for(const door of map.buildings||[])if(door.length>=2)blocking=Math.max(blocking,lane(door[0],door[1]-3.1,2.3));
- const tilt=.76+.326*blocking,scale=Math.sqrt(Math.min(2.22,Math.max(.97,1.05/aspect))),radius=(map.indoor?11.9:13.6)*scale;
+ const tilt=.76+.326*blocking,fieldScale=Math.sqrt(Math.min(2.22,Math.max(.97,1.05/aspect))),scale=liveRoom?Math.min(fieldScale,1.15):fieldScale,radius=(map.indoor?11.9:13.6)*scale;
  let offset=Math.max(-.78,Math.min(.78,(map.width*.5-.5-x)*.11))*Math.min(1,aspect);
  if(map.links.some(l=>l.x<0&&l.z===0))offset*=smooth(0,5,x);
  if(map.links.some(l=>l.x>0&&l.z===0))offset*=smooth(0,5,map.width-1-x);
- const target=[x+offset,.96,z-.64];
- return {target,eye:[target[0],target[1]+radius*Math.sin(tilt),target[2]+radius*Math.cos(tilt)],fov:2*Math.atan(.38*scale)*180/Math.PI};
+ let target=[x+lead+offset,.96,z-.64];if(liveRoom){const rear=1-smooth(2,Math.max(3,map.height-1),z);target=[target[0],.3,z+rear*(1+smooth(1,1.32,fieldScale))]}
+ return {target,eye:[target[0],target[1]+radius*Math.sin(tilt),target[2]+radius*Math.cos(tilt)],fov:2*Math.atan(.38*scale)*180/Math.PI,scale};
 }
 const rival={100:0,101:1,105:89};
 // LabProps.swift's exact tile triples and authored furniture offsets. Item

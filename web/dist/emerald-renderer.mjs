@@ -3,6 +3,7 @@
 import * as T from './vendor/three/three.module.min.js';
 import {validateChunk,decodeNativeChunk} from './emerald-mesh.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
+import {fieldMaterial,fieldShadowMaterial,metalFieldProjection,nativeSunProjection,nativeWalkWeights} from './emerald-field-shading.mjs';
 import {TOWN,normalizeMap,planPlacements,fieldCamera,supportedField,actorAsset,fieldActors,actorKey} from './emerald-regions.mjs';
 const angle=face=>face===2?Math.PI:face===3?-Math.PI/2:face===4?Math.PI/2:0;
 const nextTick=()=>new Promise(r=>setTimeout(r,0));
@@ -13,17 +14,18 @@ export class EmeraldRenderer {
   this.source=source;this.catalog=catalog;this.canvas=canvas;this.dead=false;
   this.renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:'high-performance'});
   const gl=this.renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info'),gpu=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'';
-  this.software=/software|swiftshader|llvmpipe/i.test(gpu);
+  this.software=!gpu||/software|swiftshader|llvmpipe/i.test(gpu);
   this.renderer.setPixelRatio(this.software?.60:Math.min(1.25,devicePixelRatio||1));this.renderer.outputColorSpace=T.SRGBColorSpace;
-  this.scene=new T.Scene();this.scene.background=new T.Color(0x99c7b2);
-  this.scene.add(new T.HemisphereLight(0xfff0c4,0x7094a1,1.5));const sun=new T.DirectionalLight(0xffedbb,2.0);sun.position.set(32.4,20,8.6);this.scene.add(sun);
+  this.scene=new T.Scene();this.scene.background=new T.Color(0x99c7b2);this.scene.add(new T.HemisphereLight(0xfff0c4,0x7094a1,1.5));const legacySun=new T.DirectionalLight(0xffedbb,2.0);legacySun.position.set(32.4,20,8.6);this.scene.add(legacySun);
+  const size=this.software?768:1600;this.sunTarget=new T.WebGLRenderTarget(size,size,{depthBuffer:true,stencilBuffer:false});this.sunTarget.depthTexture=new T.DepthTexture(size,size,T.UnsignedShortType);this.sunTarget.depthTexture.compareFunction=T.LessEqualCompare;this.sunTarget.depthTexture.minFilter=this.sunTarget.depthTexture.magFilter=T.LinearFilter;
+  this.fieldUniforms={sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},contacts:{value:Array.from({length:4},()=>new T.Vector4())}};this.fieldMaterials=new Map();this.shadowDirty=true;
   this.camera=new T.PerspectiveCamera(42,1,.1,250);
   this.frustum=new T.Frustum();this.matrix=new T.Matrix4();
   this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
   this.currentId=null;this.current=null;this.active=false;this.busy=false;this.last=0;this.epoch=0;this.clock=0;this.error=null;this.blockedActors='';
  }
  // Metadata is small; actual artwork is mounted only when a region is visited.
- async init(){await this.getMap(TOWN)}
+ async init(){await this.getMap(TOWN);try{const bytes=await checkedAsset(this.source,this.catalog,'sun.bin');this.bake=new T.DataTexture(bytes.slice(0,384*384*4),384,384,T.RGBAFormat);this.bake.flipY=false;this.bake.minFilter=this.bake.magFilter=T.LinearFilter;this.bake.needsUpdate=true}catch(e){this.bake=null;this.nativeLightingUnavailable=e.message}}
  supports(s){return supportedField(s,this.catalog)}
  get meshes(){return new Map(Array.from(this.maps).flatMap(([id,m])=>Array.from(m.meshes,([i,mesh])=>[`${id}:${i}`,mesh])))}
  async getMap(id){
@@ -37,22 +39,22 @@ export class EmeraldRenderer {
   })().finally(()=>this.mapRequests.delete(id)));
   return this.mapRequests.get(id);
  }
- async texture(name){
+ async texture(name,linear=false){
   if(!name)return null;
-  if(!this.textures.has(name))this.textures.set(name,(async()=>{
+  const textureKey=name+':'+linear;if(!this.textures.has(textureKey))this.textures.set(textureKey,(async()=>{
    const b=await checkedAsset(this.source,this.catalog,name),url=URL.createObjectURL(new Blob([b],{type:'image/png'}));try{
-    const t=await new T.TextureLoader().loadAsync(url);t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=2;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t;
+    const t=await new T.TextureLoader().loadAsync(url);t.colorSpace=linear?T.NoColorSpace:T.SRGBColorSpace;t.flipY=false;t.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return t;
    }finally{URL.revokeObjectURL(url)}
-  })().catch(e=>{this.textures.delete(name);throw e}));
-  return this.textures.get(name);
+  })().catch(e=>{this.textures.delete(textureKey);throw e}));
+  return this.textures.get(textureKey);
  }
  async material(c){
   const key=c.material+':'+(c.texture||'none');
   if(!this.materials.has(key))this.materials.set(key,(async()=>new T.MeshLambertMaterial({vertexColors:true,map:await this.texture(c.texture),side:T.DoubleSide,alphaTest:c.texture&&c.actor===0?.35:0}))().catch(e=>{this.materials.delete(key);throw e}));
   return this.materials.get(key);
  }
- async geometry(c,pool,animate=false){
-  const step=this.software&&c.actor===0?([3,5,6,7].includes(c.material)?5:c.material===2?2:1):1;
+ async geometry(c,pool,animate=false,native=false){
+  const step=!native&&this.software&&c.actor===0?([3,5,6,7].includes(c.material)?5:c.material===2?2:1):1;
   const key=[c.source,c.vertex,c.start,c.count,c.stride,c.poses,step,animate].join(':');
   if(!pool.has(key))pool.set(key,(async()=>{
    const end=c.vertex+c.stride*(animate?c.poses:1),spanKey=[c.source,c.vertex,end].join(':');let span=this.spans.get(spanKey);
@@ -60,20 +62,30 @@ export class EmeraldRenderer {
    const [vertices,indexBytes]=await Promise.all([span,this.source.read(c.source,c.start,c.start+c.count*4)]);
    const a=decodeNativeChunk(c,vertices,indexBytes,{step,animate});
    if(this.dead)throw Error('Graphics session closed');
-   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(a.positions,3));g.setAttribute('normal',new T.BufferAttribute(a.normals,3));g.setAttribute('color',new T.BufferAttribute(a.colors,3));g.setAttribute('uv',new T.BufferAttribute(a.uv,2));g.setIndex(new T.BufferAttribute(a.indices,1));if(a.poses.length)g.morphAttributes.position=a.poses.map(p=>new T.BufferAttribute(p,3));g.computeBoundingSphere();return g;
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(a.positions,3));g.setAttribute('normal',new T.BufferAttribute(a.normals,3));g.setAttribute('color',new T.BufferAttribute(a.colors,3));g.setAttribute('uv',new T.BufferAttribute(a.uv,2));g.setAttribute('tree',new T.BufferAttribute(a.tree,1));g.setIndex(new T.BufferAttribute(a.indices,1));if(a.poses.length){g.morphAttributes.position=a.poses.map(p=>new T.BufferAttribute(p,3));g.morphAttributes.normal=a.poseNormals.map(p=>new T.BufferAttribute(p,3))}g.computeBoundingSphere();return g;
   })().catch(e=>{pool.delete(key);throw e}));
   return pool.get(key);
  }
+ async nativeMaterial(c){
+  const key=[c.material,c.texture||'none',c.actor||0,!!c.region].join(':');
+  if(!this.fieldMaterials.has(key))this.fieldMaterials.set(key,(async()=>{const m=fieldMaterial(c,await this.texture(c.texture,c.material===2),this.fieldUniforms,this.bake);return {material:m,shadow:fieldShadowMaterial(m)}})().catch(e=>{this.fieldMaterials.delete(key);throw e}));
+  return this.fieldMaterials.get(key)
+ }
+ setupNativeMesh(mesh,parts,c,map=null){
+  mesh.userData.shadow=parts.shadow;mesh.userData.field=parts.material;mesh.userData.chunk=c;
+  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);material.uniformsNeedUpdate=true}};
+  return mesh
+ }
  async loadTerrain(m,c){
-  const [g,material]=await Promise.all([this.geometry(c,m.geometries),this.material(c)]);
+  const native=!!this.bake&&m.meta.indoor,[g,parts]=await Promise.all([this.geometry(c,m.geometries,false,native),native?this.nativeMaterial(c):this.material(c).then(material=>({material,shadow:null}))]);
   if(this.dead||m.disposed)return;
-  const mesh=new T.Mesh(g,material);mesh.visible=false;
+  const mesh=this.setupNativeMesh(new T.Mesh(g,parts.material),parts,c,m);mesh.visible=false;this.shadowDirty=true;
   if(c.region){mesh.position.set(c.x,c.y+.012,c.z);mesh.rotation.y=c.yaw;mesh.scale.setScalar(c.scale)}
   m.root.add(mesh);m.meshes.set(c.i,mesh);
  }
  async getModel(desc){
-  if(this.models.has(desc.key)){const model=await this.models.get(desc.key);model.last=++this.clock;return model}
-  this.models.set(desc.key,(async()=>{
+  const cacheKey=(this.nativeField?'native:':'legacy:')+desc.key;if(this.models.has(cacheKey)){const model=await this.models.get(cacheKey);model.last=++this.clock;return model}
+  this.models.set(cacheKey,(async()=>{
    let chunks;
    if(desc.kind==='town'){
     const town=await this.getMap(TOWN);chunks=town.meta.chunks.filter(c=>c.actor===desc.alias);
@@ -83,10 +95,10 @@ export class EmeraldRenderer {
     chunks=meta.chunks.map(c=>({...validateChunk(c,meta.bytes),source:mesh,texture:c.tex?desc.key+'/t'+c.tex+'.png':null}));
    }
    if(!chunks.length)throw Error('Missing native actor artwork');
-   const pool=new Map(),parts=await Promise.all(chunks.map(async c=>({g:await this.geometry(c,pool,c.poses>1&&!this.software),mat:await this.material(c),chunk:c})));
+   const pool=new Map(),parts=await Promise.all(chunks.map(async c=>({g:await this.geometry(c,pool,c.poses>1&&(this.nativeField||!this.software),this.nativeField),mat:await (this.nativeField?this.nativeMaterial(c):this.material(c).then(material=>({material,shadow:null}))),chunk:c})));
    return {parts,pool,last:++this.clock};
-  })().catch(e=>{this.models.delete(desc.key);throw e}));
-  return this.models.get(desc.key);
+  })().catch(e=>{this.models.delete(cacheKey);throw e}));
+  return this.models.get(cacheKey);
  }
  descriptor(a,map){
   const d=actorAsset(a,map,this.catalog);
@@ -107,8 +119,8 @@ export class EmeraldRenderer {
    }
    if(this.dead||epoch!==this.epoch)return;
    if(old)this.scene.remove(old.group);
-   const group=new T.Group(),parts=model.parts.map(part=>{const mesh=new T.Mesh(part.g,part.mat);group.add(mesh);return mesh});group.visible=false;this.scene.add(group);
-   this.people.set(key,{key:d.key,group,parts,phase:0,yaw:0,px:0,pz:0,placed:false,scale:d.scale});
+   const group=new T.Group(),parts=model.parts.map(part=>{const mesh=this.setupNativeMesh(new T.Mesh(part.g,part.mat.material),part.mat,part.chunk);group.add(mesh);return mesh});group.visible=false;this.scene.add(group);
+   this.people.set(key,{key:d.key,group,parts,frame:null,phase:0,weight:0,sprint:0,yaw:0,px:0,pz:0,placed:false,scale:d.scale});
   }
   for(const [id,a] of this.people)if(!cast.some(c=>actorKey(c,map.id)===id)){this.scene.remove(a.group);this.people.delete(id)}
  }
@@ -116,13 +128,14 @@ export class EmeraldRenderer {
  layout(s){
   const bounds=this.canvas.hidden?this.canvas.parentElement.getBoundingClientRect():this.canvas.getBoundingClientRect(),w=Math.max(2,bounds.width),h=Math.max(2,bounds.height),aspect=w/h;
   if(this.w!==w||this.h!==h){this.w=w;this.h=h;this.renderer.setSize(w,h,false)}
-  const cam=fieldCamera(s.player.px,s.player.pz,aspect,this.current.meta);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.target);this.camera.updateProjectionMatrix();this.camera.updateMatrixWorld();
+  const cam=fieldCamera(s.player.px,s.player.pz,aspect,this.current.meta);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.target);this.camera.updateProjectionMatrix();this.camera.projectionMatrix.copy(metalFieldProjection(aspect,cam.scale));this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();this.camera.updateMatrixWorld();
   this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse))
  }
  visible(c,s,l){
   if(c.actor!==0)return false;
-  const x=s.player.px,z=s.player.pz,rad=this.software?10:14;
+  const x=s.player.px,z=s.player.pz,rad=this.nativeField?Infinity:this.software?10:14;
   if(c.right+l.x<x-rad||c.left+l.x>x+rad||c.far+l.z<z-rad||c.near+l.z>z+rad)return false;
+  if(this.nativeField&&c.region)return !this.frustum.planes.some(p=>p.normal.x*(c.x+l.x)+p.normal.z*(c.z+l.z)+p.constant+(Math.abs(p.normal.x)+Math.abs(p.normal.z))*c.radius+Math.max(-p.normal.y,p.normal.y*(c.top+(c.y||0)))<0);
   return this.frustum.intersectsBox(new T.Box3(new T.Vector3(c.left+l.x-1.4,-2,c.near+l.z-1.4),new T.Vector3(c.right+l.x+1.4,Math.max(2,c.top+(c.y||0)+2),c.far+l.z+1.4)))
  }
  async populate(s,epoch,{currentOnly=false}={}){
@@ -147,7 +160,7 @@ export class EmeraldRenderer {
   const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
   for(const a of this.people.values())this.scene.remove(a.group);this.people.clear();
   const current=await this.getMap(s.id);if(epoch!==this.epoch||this.dead)return false;
-  this.currentId=s.id;this.current=current;this.placements=planPlacements(current.meta,this.catalog);this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);
+  this.currentId=s.id;this.current=current;this.nativeField=!!this.bake&&current.meta.indoor;this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(0,0,0);else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
   for(const m of this.maps.values())m.root.visible=false;current.root.position.set(0,0,0);current.root.visible=true;current.stamp=++this.clock;
   // Current map models and visible terrain must arrive before enabling 3D.
   await Promise.all([this.populate(s,epoch,{currentOnly:true}),this.ensureActors(s,current.meta,epoch)]);
@@ -169,20 +182,30 @@ export class EmeraldRenderer {
    return false;
   }
   this.layout(s);
-  for(const l of this.placements){let m=this.maps.get(l.id);if(!m)continue;for(const c of m.meta.chunks){let mesh=m.meshes.get(c.i);if(mesh)mesh.visible=this.visible(c,s,l)}}
+  for(const l of this.placements){let m=this.maps.get(l.id);if(!m)continue;for(const c of m.meta.chunks){let mesh=m.meshes.get(c.i);if(mesh){const visible=this.visible(c,s,l);if(mesh.visible!==visible)this.shadowDirty=true;mesh.visible=visible}}}
   const cast=fieldActors(s,this.current.meta);
   for(const [id,p] of this.people){
    const a=cast.find(a=>actorKey(a,this.currentId)===id);p.group.visible=!!a;if(!a)continue;
-   const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=p.placed&&r>.0001&&r<.8;
+   if(p.frame===s.frame&&p.placed)continue;p.frame=s.frame;const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=p.placed&&r>.0001&&r<.8;
    const yaw=moving?Math.atan2(dx,dz):angle(a.facing);
-   p.yaw=p.placed?p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw))*.48:yaw;if(moving)p.phase+=r*4.38/.84;
-   p.group.position.set(a.px,.012+(a.lift||0),a.pz);p.group.rotation.y=p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw;p.group.scale.setScalar(p.scale);
-   for(const mesh of p.parts)if(mesh.morphTargetInfluences){const weights=mesh.morphTargetInfluences;weights.fill(0);if(moving&&weights.length){const frame=(p.phase/(Math.PI*2)%1)*weights.length,k=Math.floor(frame);weights[k]=1-(frame-k);weights[(k+1)%weights.length]=frame-k}}
+   const before=p.phase;p.yaw=p.placed?p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw))*.48:yaw;if(moving)p.phase+=r*4.38/.84;p.weight+=((moving?1:0)-p.weight)*.36;const hurry=(a.id===255&&r>.1||a.action>=53&&a.action<=56)&&r>.035&&r<.36;p.sprint+=((hurry?1:0)-p.sprint)*.24;const vault=a.action>=12&&a.action<=15&&a.progress<1,air=4*a.progress*(1-a.progress);if(vault)p.phase=before;else p.phase+=(before-p.phase)*.24*p.sprint;const lift=vault?air*.73:.061*p.sprint*Math.abs(Math.sin(p.phase)),tilt=vault?.18*air*(1-2*a.progress):.105*p.sprint;if(moving||Math.abs(p.weight)>.005||vault||!p.placed)this.shadowDirty=true;
+   p.group.position.set(a.px,.012+(a.lift||0)+lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=tilt;p.group.rotation.y=p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw;p.group.scale.setScalar(p.scale);
+   for(const mesh of p.parts)if(mesh.morphTargetInfluences){nativeWalkWeights(mesh.morphTargetInfluences,p.phase,p.weight)}
    p.px=a.px;p.pz=a.pz;p.placed=true
   }
-  this.renderer.render(this.scene,this.camera);
+  if(this.nativeField)this.renderField(s);else this.renderer.render(this.scene,this.camera);
   if(!this.busy&&performance.now()-this.last>800){this.last=performance.now();this.busy=true;this.populate(s,epoch).catch(e=>{this.error=e}).finally(()=>{if(epoch===this.epoch)this.busy=false})}
   return true;
+ }
+ renderField(s){
+  const u=this.fieldUniforms,regional=s.id!==TOWN;u.hero.value.set(s.player.px,s.player.pz);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
+  const sunKey=regional?[Math.round(s.player.px),Math.round(s.player.pz),s.id].join(':'):'town';
+  if(this.sunKey!==sunKey){this.sunKey=sunKey;this.sun=nativeSunProjection(s.player.px,s.player.pz,regional);u.sunMatrix.value.copy(this.sun.matrix);u.sunSpan.value.set(...this.sun.span);this.shadowDirty=true}
+  if(this.shadowDirty){
+   const swapped=[];this.scene.traverse(mesh=>{if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
+   this.renderer.setRenderTarget(this.sunTarget);this.renderer.clear();this.renderer.render(this.scene,this.sun.camera);this.renderer.setRenderTarget(null);for(const [mesh,material,visible]of swapped){mesh.material=material;mesh.visible=visible}this.shadowDirty=false;
+  }
+  this.renderer.render(this.scene,this.camera)
  }
  dispose(){
   this.dead=true;this.epoch++;
@@ -190,6 +213,6 @@ export class EmeraldRenderer {
   for(const model of this.models.values())model.then(m=>{for(const g of m.pool.values())g.then(g=>g.dispose()).catch(()=>{})}).catch(()=>{});
   for(const m of this.materials.values())m.then(m=>m.dispose()).catch(()=>{});
   for(const t of this.textures.values())t.then(t=>t.dispose()).catch(()=>{});
-  this.spans.clear();this.renderer.dispose()
+  for(const v of this.fieldMaterials.values())v.then(({material,shadow})=>{material.dispose();shadow.dispose()}).catch(()=>{});this.sunTarget.dispose();this.bake?.dispose();this.spans.clear();this.renderer.dispose()
  }
 }

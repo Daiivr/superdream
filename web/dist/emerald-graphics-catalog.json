@@ -3610,6 +3610,13 @@
       "sha256": "f361011f0194c5d0bb8ef97079359c2f4a8fd596d43f412fc234547b3f91e928",
       "stored": 59728,
       "offset": 686076539
+    },
+    "sun.bin": {
+      "bytes": 1949824,
+      "path": "sun.bin",
+      "sha256": "c2fc43d5a74da22eb79cf19d344090927a0e25bc792b75713eb79789302b7bc0",
+      "stored": 1949824,
+      "offset": 736674455
     }
   },
   "parts": [

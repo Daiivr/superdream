@@ -1,0 +1,124 @@
+// Direct GLSL translation of common field material paths, daylight and grade:
+// ios/Packages/Emerald/Sources/Field.metal and Renderer.swift,
+// ios/Rendering/Meadow/{Meadow.h,Meadow.metal,NatureSurface.metal}.
+// Original Superdream copyright 2026 Anshu Chimala/contributors.
+// PolyForm Noncommercial 1.0.0. Specialized Grove, Wind, water, post and battle passes remain separate.
+import * as T from './vendor/three/three.module.min.js';
+
+export function metalFieldProjection(aspect,scale){
+ const t=1/(.38*scale);
+ // Metal NDC z=0..1; WebGL NDC z=-1..1. Only depth row changes.
+ return new T.Matrix4().set(t/aspect,0,0,0,0,t,0,0,0,0,-1.0008,-.2,0,0,-1,0)
+}
+export function nativeSunProjection(x,z,regional){
+ const center=regional?new T.Vector3(Math.round(x),0,Math.round(z)-2):new T.Vector3(10,0,9);
+ const eye=center.clone().add(new T.Vector3(32.4,20,8.6)),camera=new T.Camera();
+ camera.position.copy(eye);camera.lookAt(center);camera.updateMatrixWorld(true);
+ camera.projectionMatrix.set(regional?2/38:2/43,0,0,regional?0:-9/43,0,regional?2/33:1/17,0,0,0,0,regional?-2/72:-2/60,-1,0,0,0,1);
+ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+ return {camera,matrix:new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),span:regional?[1/38,1/33]:[1/43,1/34]}
+}
+const vertex=`
+#include <common>
+#include <morphtarget_pars_vertex>
+varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
+attribute float tree;
+void main(){
+ #include <beginnormal_vertex>
+ #include <morphnormal_vertex>
+ #include <begin_vertex>
+ #include <morphtarget_vertex>
+ vWorld=(modelMatrix*vec4(transformed,1.)).xyz;
+ vNormal=normalize(mat3(modelMatrix)*objectNormal);
+ vPigment=color;vUV=uv;vTree=tree;
+ gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
+}`;
+const fragment=`
+varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
+uniform sampler2D paint,bake;uniform sampler2DShadow shadow;uniform mat4 sunMatrix;
+uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,kind,hasTexture,actor,regionDraw,regional,clock;
+uniform vec4 contacts[4];uniform bool shadowPass;
+out vec4 fragColor;
+#define gl_FragColor fragColor
+float sat(float x){return clamp(x,0.,1.);}
+vec3 grade(vec3 c){return min(c,vec3(.68))+.32*(1.-exp(-max(c-.68,0.)/.32));}
+float rimNoise(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);vec4 h=fract(sin(vec4(0,1,57,58)+i.x+57.*i.y)*43758.55);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}
+bool canopyGap(vec3 p,vec3 eye){vec2 q=p.xz+p.y*vec2(.7,.4);float radius=1.02+.62*rimNoise(q*4.3)+.24*rimNoise(q*13.+5.);float reach=(eye.z-hero.y)/(eye.y-1.);return length(vec2(p.x-hero.x,p.z-hero.y-(p.y-1.)*reach))<radius;}
+float sunlight(vec3 p,bool person){
+ vec3 lift=person?normalize(vec3(1.62,1.,.43))*.5:vec3(0,.017,0);
+ vec3 sc=(sunMatrix*vec4(p+lift,1.)).xyz;vec2 st=sc.xy*.5+.5;float z=sc.z*.5+.5-.00048;
+ if(any(lessThan(st,vec2(0)))||any(greaterThan(st,vec2(1))))return 1.;
+ float texel=1./shadowResolution;vec2 o=clamp(sunSpan*.017,vec2(texel),vec2(2.*texel));
+ vec2 dx=vec2(o.x,0),dy=vec2(0,o.y);
+ float s=4.*texture(shadow,vec3(st,z));
+ s+=2.*(texture(shadow,vec3(st+dx,z))+texture(shadow,vec3(st-dx,z))+texture(shadow,vec3(st+dy,z))+texture(shadow,vec3(st-dy,z)));
+ s+=texture(shadow,vec3(st+o,z))+texture(shadow,vec3(st-o,z))+texture(shadow,vec3(st+dx-dy,z))+texture(shadow,vec3(st-dx+dy,z));
+ return s/16.;
+}
+float standing(vec2 p){float o=0.;for(int i=0;i<4;i++){vec2 d=p-contacts[i].xy;o=max(o,contacts[i].w*exp(-dot(d,d)*contacts[i].z));}return o;}
+vec3 ground(vec3 c,vec3 p,vec3 n,vec3 light,float fade,float sun,float skyLight){
+ vec2 delta=p.xz-hero;delta-=vec2(-1.62,-.43)*clamp(dot(delta,vec2(-1.62,-.43))/2.8093,0.,1.6);
+ float foot=regional>0.?0.:1.-smoothstep(.009,.056,dot(delta,delta));
+ float visibility=mix(light.x,min(light.x,sun),mix(.42,.93,fade))*(1.-.79*foot);
+ float sunlight=.83*smoothstep(.381,.606,visibility)+.17*visibility;
+ vec3 cool=c*(vec3(.30,.41,.50)+vec3(.12,.045,.01)*light.x)+c*c*vec3(.05,.04,.02);
+ vec3 gold=c*vec3(1.113,1.031,.778)+vec3(.04,.03,.012);
+ if(kind==10.){sunlight=sun;cool=c*vec3(.19,.45,.69)*skyLight+vec3(.005,.017,.039);gold=c*vec3(1.39,1.14,.69)*(.78+.31*sat(n.y))+cool*.27;}
+ c=mix(cool*(.675+.36*light.y),gold,sunlight);return c*(1.-standing(p.xz)*vec3(1,.92,.73));
+}
+vec3 litSurface(vec3 c,vec3 p,vec3 n,float sun,bool person){
+ float l=dot(n,normalize(vec3(1.62,1,.43)));
+ float lit=smoothstep(.04,.16,l*sun),top=smoothstep(.56,.99,l),rim=smoothstep(.64,.81,1.-abs(dot(n,normalize(cameraPosition-p))));
+ vec3 fill=c*vec3(.50,.55,.68)+vec3(.006,.008,.016);
+ float skin=person?sat((c.r-c.b*1.15)*2.2)*sat(c.g*5.-.6):0.;
+ fill=mix(fill,c*vec3(.78,.60,.54)+vec3(.010,.008,.012),skin);
+ vec3 bright=c*mix(vec3(1.17,.95,.75),vec3(1.56,1.28,.98),top),shaded=mix(fill,bright,lit);
+ if(kind==2.||kind==5.)shaded=mix(shaded,c,.39);else shaded+=rim*lit*vec3(.25,.145,.074);
+ return shaded;
+}
+void main(){
+ vec3 p=vWorld,n=normalize(vNormal);vec4 texelColor=hasTexture>0.?texture(paint,vUV):vec4(1.);
+ if(shadowPass){if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5)discard;if(kind==2.&&texelColor.a<.45)discard;gl_FragColor=vec4(0.);return;}
+ if((kind==2.||kind==8.)&&texelColor.a<.45)discard;
+ if(kind==2.)texelColor.rgb=min(texelColor.rgb/max(texelColor.a,.2),vec3(1.));
+ if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5-1.5*fwidth(p.z))discard;
+ if(actor==0.&&(regionDraw!=1.?vTree>.5:(kind==2.||kind==5.))){if(p.y>(regionDraw==1.?.5:1.2)&&canopyGap(p,cameraPosition))discard;if(distance(cameraPosition,p)<3.4)discard;}
+ vec3 c=vPigment*texelColor.rgb;bool person=kind==8.;
+ float sun=sunlight(p,person),skyLight=1.36;
+ vec2 town=(p.xz+.5)/20.;if(actor==0.&&regionDraw==2.)town-=regionOffset/20.;
+ vec3 light=(regional>0.||actor==0.&&regionDraw==1.)?vec3(.86,.91,0):texture(bake,town).rgb;
+ float fade=smoothstep(0.,.19,length(max(abs(town-.5)-.5,0.)));light=mix(light,vec3(.87,.81,.01),fade);
+ if(kind==10.||kind==1.||kind==6.||kind==7.){
+  if(actor==0.&&regionDraw==2.){float bank=1.-smoothstep(-.32,2.6,p.z-regionOffset.y);light=mix(light,vec3(.91,.91,0),bank);fade=mix(fade,1.,bank);}
+  if(actor==0.&&regionDraw==1.){float brush=sin(p.x*9.+p.z*5.)*cos(p.z*13.-p.x*4.);c*=1.+.032*brush;light=vec3(.91,.91,0);fade=1.;}
+  c=ground(c,p,n,light,fade,sun,skyLight);
+ }else if(kind==12.){
+  vec3 view=normalize(cameraPosition-p),key=normalize(vec3(9,19,-10));float highlight=pow(sat(dot(n,normalize(view+key))),54.),fres=pow(1.-sat(dot(n,view)),3.);
+  c=c*(.32*skyLight+1.1*sun*smoothstep(-.3,.45,dot(n,key)))+highlight*sun*1.6;c+=vec3(.19,.31,.45)*fres*skyLight;c+=vec3(.28,.43,.58)*fres;
+ }else{
+  if(kind==3.){float grain=dot(texelColor.rgb,vec3(.32,.55,.13));if(vUV.x<.5&&vUV.y>.5){vec3 clay=vPigment.b>1.4?vec3(.068,.28,.38):vec3(.77,.135,.071);c=clay*(.693+.29*vPigment.g)*(.68+.66*grain);}else if(vUV.y>.5)c=mix(vec3(.113,.049,.058),vec3(.41,.161,.084),smoothstep(.033,.43,vPigment.g))*(.738+1.4*grain);else if(vUV.x<.5)c=vec3(1,.873,.64)*vPigment*(.71+.42*grain);else c=mix(vec3(.44,.316,.284),texelColor.rgb,.55)*vPigment;}
+  if(kind==4.){vec2 tile=fract(vUV*2.);if(vUV.x<.5){vec2 q=(vec2(vUV.x*2.,vUV.y)-vec2(.5,.704))*vec2(1,1.85);float diamond=abs(q.x)+abs(q.y);c=mix(mix(vec3(.033,.136,.157),vec3(.112,.383,.352),vUV.y),c,.34);if(diamond<.293)c=vec3(.58,.33,.114);if(diamond<.242)c=vec3(1,.85,.45);}else if(vUV.y>.5){vec2 edge=min(tile,1.-tile);vec3 glass=mix(vec3(.44,.78,.84),vec3(.061,.175,.242),tile.y);if(min(edge.x,edge.y)<.08)glass=vec3(.275,.131,.071);else if(abs(tile.x-.5)<.023||abs(tile.y-.58)<.019)glass=vec3(.87,.675,.436);c=mix(glass,c,.25);}}
+  if(kind==5.)c=vPigment*.72;c=litSurface(c,p,n,sun,person);
+  if(kind==11.)c=mix(c*(.84+.24*n.y+.13*n.x)+vec3(.045,.063,.008)*smoothstep(.5,.8,n.y),vec3(.42,.69,.79),.04+.29*smoothstep(4.,12.,15.-p.z));
+ }
+ gl_FragColor=vec4(grade(c),1.);
+ #include <colorspace_fragment>
+}
+`;
+export function fieldMaterial(c,paint,uniforms,bake){
+ const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,vertexShader:vertex,fragmentShader:fragment,
+ uniforms:{...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},shadowPass:{value:false}}});
+ mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
+}
+export function fieldShadowMaterial(mat){
+ const fragment=`varying vec3 vWorld;varying vec2 vUV;uniform sampler2D paint;uniform float hasTexture,kind,actor,regionDraw;uniform vec2 regionOffset;out vec4 fragColor;void main(){if(actor==0.&&regionDraw==2.&&vWorld.z<regionOffset.y-.5)discard;if(kind==2.&&hasTexture>0.&&texture(paint,vUV).a<.45)discard;fragColor=vec4(0.);}`;
+ const keys=['paint','hasTexture','kind','actor','regionDraw','regionOffset'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
+}
+// Exact native walking phase indices (Renderer.swift): rest first,
+// blend into nearest cyclic pose until the walk reaches full weight.
+export function nativeWalkWeights(weights,phase,weight){
+ weights.fill(0);const n=weights.length;if(!n)return weights;const q=phase/(2*Math.PI),index=(q-Math.floor(q))*n,k=Math.floor(index)%n;
+ if(weight<.97)weights[Math.round(index)%n]=weight;
+ else{const a=index-Math.floor(index);weights[k]=1-a;weights[(k+1)%n]+=a}
+ return weights
+}

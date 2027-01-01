@@ -5494,17 +5494,17 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "482712bd9315f6ae33836b0e23dc9cb7045369707d88a36d4cb78dbd90523cfd",
+      "sha256": "19c868f62b8d337efe92a32c1c7a65d0efb4da55384be8cfd481fad87e33fb02",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
       "license": "MIT",
-      "sha256": "cb2f26c20b20593559e8db73df4ee7f2f3482c718b622c33ba46b90abecb2b4e",
+      "sha256": "bb9d9f3e52a7cdf49734220ac470da08d489ebea3d7c6d4a28b5d0ec70fa901e",
       "source": "web/RENDER_ASSETS.md"
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "5108c349eab078e14be7bd8a551de885a0060d7c1f86208e29a7ce941be48ab1",
+      "sha256": "9bba6b9c2d304e4a0c4097593336c9eb64668a3c31de9738ed18fc1c14bfe4c7",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5557,14 +5557,19 @@
       "sha256": "0ef710d160df781cc66a0d348116e2475fa20426a2678b3cf4da9a8fece82a26",
       "source": "ios/Packages/Emerald/Sources"
     },
+    "web/dist/emerald-field-shading.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "676cf4e08a2f6463934cb37efc914a1740477982b021fd3424e98d82551e7ce6",
+      "source": "ios/Packages/Emerald/Sources/Field.metal; Renderer.swift; ios/Rendering/Meadow/Meadow.h; Meadow.metal; NatureSurface.metal"
+    },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "d21486412fee5526612bb75deb09a32c8153f7607e96ab49051edd01eab0c018",
+      "sha256": "43bf95b627cf0082bc38713ce498f16e6c2d1883dc803633a47dead81a30628d",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-mesh.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "b3e0d2987d4e93899a719aaf7ad3d0f71057dbf74edaa3255c8a1e452aa3dd2f",
+      "sha256": "fd70390c495d7af2fa4db08f907c343d3a0df76f3095211b1d88f1acf87561b3",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift and ios/Rendering/MetalCore/Mesh.h"
     },
     "web/dist/emerald-native-menu-hud.mjs": {
@@ -5589,12 +5594,12 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "4d58916606c28b8d656b87c8bbc11be42d4d612901e08e0d8949a8a0d32882cf",
+      "sha256": "e6b7d3ce18144e5c89d7976f56c693ee176090d61705f810e2862e1c4376c2a5",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "04eebdcffb1f080a1ac67794aae2f1e3147863d2dccae63a485794542ef465f3",
+      "sha256": "ae42b8e5ae0ac80239c5347dd4d3e0b343baf342ec9a2f02dacca09e92e67ef7",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift and EmeraldProfile.swift"
     },
     "web/dist/emerald-rescue-hud.mjs": {
@@ -5654,7 +5659,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "b035e511df44418ee9a4599d57eb21559550db0db77f7f519705b23ecf1f0a73",
+      "sha256": "dacfbf4e4914ab168d0214df5b15344d57e17d754503797e2b372fc88cf7f27a",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5704,7 +5709,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "5385f34040e5cce8046ddd45b13671587eaa9285fd2d4b7220e5e23a6e384ef3",
+      "sha256": "d5ccb19610eed172df222e6a4b73fd4189baa1138b2d4e8c90831d430839fa29",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -5796,6 +5801,11 @@
       "license": "MIT",
       "sha256": "f448646a2a203dba609b95ff2b90f17cbd488f14409544e44e21e17d8415f1b1",
       "source": "web/tests/field-menus.test.cjs"
+    },
+    "web/tests/field-shading.test.cjs": {
+      "license": "MIT",
+      "sha256": "a1d253265e0da1780aa69f8dfd41c2cb801ac2f39e5e0f98cd119b1be1fe8046",
+      "source": "Original browser field-shader and native projection regressions"
     },
     "web/tests/graphics-http.test.cjs": {
       "license": "MIT",

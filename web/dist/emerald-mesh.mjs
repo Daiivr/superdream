@@ -25,16 +25,16 @@ export function decodeNativeChunk(c,vertices,indexBytes,{step=1,animate=false,cr
    if(Math.max(x0,x1,x2)<crop.left||Math.min(x0,x1,x2)>crop.right||Math.max(z0,z1,z2)<crop.near||Math.min(z0,z1,z2)>crop.far)continue}
   for(let u of ids){let k=seen[u];if(k<0){k=source.length;source.push(u);seen[u]=k}indices.push(k)}
  }
- const p=new Float32Array(source.length*3),no=new Float32Array(p.length),color=new Float32Array(p.length),uv=new Float32Array(source.length*2);
+ const p=new Float32Array(source.length*3),no=new Float32Array(p.length),color=new Float32Array(p.length),uv=new Float32Array(source.length*2),tree=new Float32Array(source.length);
  const readPosition=(arr,k,base)=>{arr[k*3]=d.getInt16(base,true)/768;arr[k*3+1]=d.getInt16(base+2,true)/768;arr[k*3+2]=d.getInt16(base+4,true)/768};
  const readNormal=(arr,k,base)=>{let x=d.getUint8(base+10)-128,y=d.getUint8(base+11)-128,z=d.getUint8(base+12)-128,norm=Math.hypot(x,y,z)||1;arr[k*3]=x/norm;arr[k*3+1]=y/norm;arr[k*3+2]=z/norm};
  for(let k=0;k<source.length;k++){
   const at=source[k]*20;readPosition(p,k,at);readNormal(no,k,at);
   uv[k*2]=d.getInt16(at+6,true)/1024;uv[k*2+1]=d.getInt16(at+8,true)/1024;
-  for(let j=0;j<3;j++)color[k*3+j]=(d.getUint8(at+14+j)/160)**2;
+  tree[k]=d.getUint8(at+17);for(let j=0;j<3;j++)color[k*3+j]=(d.getUint8(at+14+j)/160)**2;
  }
  const poses=[],poseNormals=[];if(animate)for(let pose=1;pose<c.poses;pose++){const arr=new Float32Array(p.length),normal=new Float32Array(p.length);for(let k=0;k<source.length;k++){const base=pose*c.stride+source[k]*20;readPosition(arr,k,base);readNormal(normal,k,base)}poses.push(arr);poseNormals.push(normal);}
- return {positions:p,normals:no,colors:color,uv,indices:new Uint32Array(indices),poses,poseNormals,sourceIndices:new Uint32Array(source)};
+ return {positions:p,normals:no,colors:color,uv,tree,indices:new Uint32Array(indices),poses,poseNormals,sourceIndices:new Uint32Array(source)};
 }
 
 // Renderer.swift uses adjacent packed native frames; use the identical linear
