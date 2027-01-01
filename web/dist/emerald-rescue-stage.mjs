@@ -104,7 +104,12 @@ export class RescueStage{
   // Field and rescue share one context; set the dimensions on each handoff.
   const size=this.renderer.getSize(new T.Vector2());if(size.x!==w||size.y!==h)this.renderer.setSize(w,h,false);
   const aspect=w/h,forms=state.mode>=3?[this.models.get(state.ally.id)?.form,this.models.get(state.foe.id)?.form]:undefined,quiet=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  let lens=nativeRescueLens(state.mode,aspect,state.performance,state.departure||0,forms,quiet);if(state.mode>=3&&!quiet&&this.lastCamera)lens=followRescueLens(this.lastCamera,lens,state.frame,aspect);
+  // Source MoveCamera's own reduced-motion framing is a safe visual fallback
+  // for the late faint insert: the current translated moving fit can put
+  // the camera inside the original foreground canopy. Keep the authentic
+  // fighter motion and mesh and use the source calm shot for this interval.
+  const shot=state.performance?.beat,lateFaint=state.general&&shot?.knockout&&(shot.contact??0)>=21;
+  let lens=nativeRescueLens(state.mode,aspect,state.performance,state.departure||0,forms,quiet||lateFaint);if(state.mode>=3&&!quiet&&this.lastCamera)lens=followRescueLens(this.lastCamera,lens,state.frame,aspect);
   this.lastCamera=state.mode>=3&&!quiet?{...lens,tick:state.frame,aspect}:null;
   const cam=rescueCameraFromLens(lens,aspect);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.center);this.camera.updateMatrixWorld(true);this.camera.projectionMatrix.copy(cam.projection);this.camera.projectionMatrixInverse.copy(cam.projection).invert();
 
@@ -120,7 +125,7 @@ export class RescueStage{
   if(!s.performance&&!s.departing)s=this.performance.observe(s)||s;
   if(this.firstFrame===null||s.frame<this.firstFrame)this.firstFrame=s.frame;
   const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;const edge=this.measureStrike(s);const forms=s.mode>=3?[this.models.get(s.ally.id).form,this.models.get(s.foe.id).form]:null;
-  if(s.performance&&forms){const vis=s.performance,stage=this.lane.update(elapsed,vis.beat,vis.hit,vis.release??1,forms,vis.entrance??149,edge);s={...s,performance:{...vis,strike:edge,stage}}}else if(s.mode<3)this.lane.reset();this.layout(s,dt||1);
+  if(s.performance&&forms){const vis=s.performance,stage=this.lane.update(elapsed,vis.beat,vis.hit,vis.release??1,forms,vis.entrance??149,edge,!!s.general);s={...s,performance:{...vis,strike:edge,stage}}}else if(s.mode<3)this.lane.reset();this.layout(s,dt||1);
   for(const model of this.models.values())model.group.visible=false;
   if(s.mode<3){
    for(let i=0;i<3;i++){const desired=i===s.starter?1:0;this.weights[i]+=(desired-this.weights[i])*(1-Math.pow(.83,dt))}
@@ -136,7 +141,7 @@ export class RescueStage{
     if(mon.hp===0&&!falling||pose.scale<.003)continue;
     m.group.visible=true;applyPose(m.group,pose);m.idle(mon.id,t,side,action,{inBattle:true,ally:s.ally.id,beat,pose,throwTime:Math.max(0,vis.releaseFrame-40),sending:vis.releaseFrame>0&&vis.releaseFrame<149,foeThrow:null,foeSpecies:s.foe.id});m.flash(pose.flash)
    }
-   if(vis.releaseFrame<149)this.poseTrainer(s,elapsed,vis.releaseFrame,0,vis.stage);
+   if(vis.releaseFrame<149&&(!s.general||vis.playerOpening))this.poseTrainer(s,elapsed,vis.releaseFrame,0,vis.stage);
   }
   const vis=s.performance,beat=vis?.beat;
   const quiet=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,ballPose=i=>{const m=this.models.get(401+i);return m?.group.visible?(s.mode>=3?m.group.userData.authoredPose:m.group.userData.nativePose):null};

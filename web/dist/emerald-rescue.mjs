@@ -47,7 +47,7 @@ export function rescueOptions(s){
  case 2:return [{label:'Yes',target:0},{label:'No',target:1}];
  case 4:return ['Fight','Bag','Pokémon','Run'].map((label,target)=>({label,target}));
  case 5:return s.ally.moves.map((x,target)=>({label:x.name,detail:x.pp+' / '+x.maxPP+' PP',target}));
- case 3:return [{label:'Continue',target:-1}];
+ case 3:return s.general&&s.choices?[{label:'Yes',target:0},{label:'No',target:1}]:[{label:'Continue',target:-1}];
  default:return[];
  }
 }
@@ -57,10 +57,11 @@ export function choiceKey(s,target){
  if(target===-2)return 2;
  if(s.mode===1&&!s.ready)return 0;
  if(target===-1)return s.mode===3?1:0;
- const max=s.mode===1?2:s.mode===2?1:s.mode===4?3:s.mode===5?s.ally.moves.length-1:-1;
+ const max=s.mode===1?2:s.mode===2||s.general&&s.choices?1:s.mode===4?3:s.mode===5?s.ally.moves.length-1:-1;
  if(!Number.isInteger(target)||target<0||target>max||!Number.isInteger(s.cursor)||s.cursor<0||s.cursor>max)return 0;
  if(target===s.cursor)return 1;
- if(s.mode===2)return target>s.cursor?128:64;
+ if(s.mode===2||s.general&&s.choices)return target>s.cursor?128:64;
+ if(s.general&&s.mode===5&&s.ally.moves.length===3&&s.cursor===1&&target===2)return 32;
  if([4,5].includes(s.mode)&&Math.floor(target/2)!==Math.floor(s.cursor/2))return target>s.cursor?128:64;
  return target>s.cursor?16:32;
 }
@@ -74,6 +75,7 @@ export class RescueChoice{
   if(manual){this.clear();return manual}
   if(!this.intent||!state||state.departing||state.mode!==this.intent.mode||tick>=this.intent.expires){this.clear();return 0}
   if(this.cooldown){this.cooldown--;return 0}
+  if(state.general&&[4,5].includes(state.mode)&&state.neutral===false)return 0;
   if(state.mode===1&&!state.ready&&this.sent?.key===1){this.clear();return 0}
   const key=choiceKey(state,this.intent.target);if(!key)return 0;
   if(this.sent&&this.sent.cursor===state.cursor&&tick-this.sent.tick<6)return 0;

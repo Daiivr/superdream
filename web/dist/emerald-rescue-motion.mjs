@@ -71,6 +71,10 @@ export function neutralPose(side){const shift=(2.05-1.3)*side;return{x:10-side*1
 export function battlePose(side,beat,hit,release=1){
  const p=neutralPose(side),action={coil:0,drive:0,air:0,back:0,voice:0,shock:0,land:0,ready:0,rake:0};
  if(side===1&&release<1){p.scale=release*(2-release);p.flash=1-release;p.y=.62*Math.sin(release*pi)}
+ if(beat?.missed){const age=beat.scriptAge??beat.age,dodge=smooth(age,49,85)*(1-smooth(age,96,138)),lateral=beat.side;
+  if(side!==beat.side){p.x+=.6*lateral*.52*dodge;p.z+=.8*lateral*.52*dodge;p.y+=.12*Math.sin(pi*smooth(age,48,95));p.yaw+=.46*dodge;p.tilt-=.13*dodge;return{pose:p,action}}
+  const raw=battlePose(side,{...beat,missed:false},hit,release),resolve=smooth(age,97,144),weight=1-resolve,base={...p};p.x=base.x+(raw.pose.x-base.x)*weight;p.z=base.z+(raw.pose.z-base.z)*weight;p.yaw=base.yaw+Math.atan2(Math.sin(raw.pose.yaw-base.yaw),Math.cos(raw.pose.yaw-base.yaw))*weight;p.tilt=raw.pose.tilt*weight;p.y=raw.pose.y*weight;p.flash=raw.pose.flash*weight;if(!beat.status){p.x-=.6*lateral*.19*dodge;p.z-=.8*lateral*.19*dodge;p.y+=.14*Math.sin(pi*resolve)}for(const k of Object.keys(action))action[k]=raw.action[k]*weight;return{pose:p,action}
+ }
  if(!beat){if(hit&&hit.side!==side){const k=1-smooth(hit.age,6,32);p.tilt=-.11*k;p.y+=.035*k;if(hit.knockout){p.scale*=1-smooth(hit.age,50,78);p.y+=.54*smooth(hit.age,33,78)}}return{pose:p,action}}
  const a=beat.age,h=beat.contact===null?-1:beat.contact-(beat.move==='tackle'&&beat.side<0?5:beat.move==='pound'?4:0),own=side===beat.side;
  const land=Math.sin(pi*smooth(h,23,36)),finish=smooth(h,7,30),smash=smooth(beat.contact??0,0,5);
