@@ -13,10 +13,10 @@ const env=(t,a,b,c,d)=>smooth(t,a,b)*(1-smooth(t,c,d));
 export function rescueRigBeat(raw){
  if(!raw)return null;
  const age=raw.age,performanceAge=age,impact=raw.contact==null?-1:raw.contact-(raw.move==='tackle'&&raw.side<0?5:raw.move==='pound'?4:0);
- const status=!!raw.status,missed=!!raw.missed,resolve=missed?smooth(age,97,144):status?smooth(age,150,211):smooth(impact,7,37);
- const smash=smooth(raw.contact??0,0,5),force=status?env(age,66,94,157,208):0;
- const pressure=!status?0:raw.move==='leer'?env(age,110,127,146,190):[0,1,2].reduce((p,i)=>p+env(clamp((age-59-i*24)/88)*3.1-(2.6-(raw.side<0?.72:.39)-force*.17),-.24,.10,.10,.96)*(1-i*.13),0);
- return {...raw,age,performanceAge,impact,status,ranged:status,missed,resolve,smash,force,pressure,statusDuration:215,landing:sin(Math.PI*smooth(impact,23,36)),gait:(performanceAge-92)*(Math.PI*2/39),gallop:env(performanceAge,83,102,183,209)*(1-smash)};
+ const status=!!raw.status,missed=!!raw.missed,resolve=missed?smooth(age,97,144):status?smooth(age,raw.move==='stringShot'?299:raw.move==='howl'?174:150,raw.move==='stringShot'?360:raw.move==='howl'?235:211):smooth(impact,7,37);
+ const smash=smooth(raw.contact??0,0,5),force=status?raw.move==='stringShot'?env(age,48,80,193,259):raw.move==='howl'?env(age,45,82,161,218):env(age,66,94,157,208):0;
+ const pressure=(!status||raw.move==='howl')?0:raw.move==='stringShot'?env(age,108,162,252,336):raw.move==='leer'?env(age,110,127,146,190):[0,1,2].reduce((p,i)=>p+env(clamp((age-59-i*24)/88)*3.1-(2.6-(raw.side<0?.72:.39)-force*.17),-.24,.10,.10,.96)*(1-i*.13),0);
+ return {...raw,age,performanceAge,impact,status,ranged:status,missed,resolve,smash,force,pressure,statusDuration:raw.move==='stringShot'?364:raw.move==='howl'?239:215,landing:sin(Math.PI*smooth(impact,23,36)),gait:(performanceAge-92)*(Math.PI*2/39),gallop:env(performanceAge,83,102,183,209)*(1-smash)};
 }
 const hold=b=>b.missed?1-b.resolve:b.status?1-smooth(b.age,b.statusDuration-23,b.statusDuration-1):b.ranged?1:1-smooth(b.age,213,263);
 class Step{

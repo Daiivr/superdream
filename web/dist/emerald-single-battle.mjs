@@ -4,13 +4,15 @@
 // Copyright 2026 Anshu Chimala/contributors; PolyForm Noncommercial 1.0.0.
 import{smooth,clamp}from './emerald-rescue-motion.mjs';
 import{STARTERS}from './emerald-rescue.mjs';
-import{TrainerFinishClock,supportsRivalMeadow} from './emerald-trainer-battle.mjs';
+import{TrainerFinishClock,supportsTrainerMeadow} from './emerald-trainer-battle.mjs';
 import{NativeCaptureClock}from './emerald-capture.mjs';
-const supported=new Set([277,280,283,286,288,290]),moves={1:'pound',10:'scratch',33:'tackle',43:'leer',45:'growl'},lengths={pound:39,scratch:38,tackle:47};
-const status=move=>move==='growl'||move==='leer';
+const supported=new Set([277,280,283,286,288,290]),moves={1:'pound',10:'scratch',33:'tackle',43:'leer',45:'growl',81:'stringShot',336:'howl'},lengths={pound:39,scratch:38,tackle:47};
+const status=move=>move==='growl'||move==='leer'||move==='howl'||move==='stringShot';
 const shiny=m=>((m.personality>>>16)^(m.personality&65535)^(m.trainerID>>>16)^(m.trainerID&65535))<8;
+// Duel.slots: two equal species must never share a pose, eye or skin binding.
+export function battleSlots(ally,foe){return [(ally>=400&&ally<=410)?13000+ally:ally,(foe>=400&&foe<=410)||ally===foe?14000+foe:foe]}
 export function supportsSingleMeadow(f){
- if(!f||!(f.flags===4&&!f.trainer&&[0x1000,0x1200].includes(f.origin)||supportsRivalMeadow(f))||f.count!==2||f.battlers.some(b=>b.absent||!supported.has(b.mon.id)||shiny(b.mon))||[286,290].includes(f.battlers[0].mon.id)||f.battlers[0].mon.id===f.battlers[1].mon.id)return false;
+ if(!f||!(f.flags===4&&!f.trainer&&[0x1000,0x1100,0x1200].includes(f.origin)&&![2,3,4,5,6,7,8].includes(f.terrain)||supportsTrainerMeadow(f))||f.count!==2||f.battlers.some(b=>b.absent||!supported.has(b.mon.id)||shiny(b.mon)))return false;
  return true
 }
 export function strikeCue(f){const fighters=f.battlers,shown=fighters.map(b=>b.shownHP<0?null:b.shownHP),cue={move:0,side:0,shown};if(f.attacker<0||f.attacker>1||f.move<=0)return cue;
@@ -25,7 +27,7 @@ export class NativeStrikePace{
  constructor(age,due){const ratio=Math.max(.01,122-age)/Math.max(1,due);this.release=Math.pow(ratio,ratio>1?.75:.5);this.speed=null}
  step(age,due){let goal;if(due<1)goal=Math.max(0,129-age)*.05;else{const coil=Math.max(0,48-age),rest=Math.max(0,122-Math.max(age,48)),tail=rest/this.release;goal=coil>0&&due>tail+2?coil/(due-tail):(coil+rest)/due}this.speed=this.speed===null?goal:this.speed+(goal-this.speed)*.22;return age+Math.min(7,this.speed)}
 }
-function active(b){if(!b)return false;if(b.missed)return b.age<145;if(b.status)return b.age<215;if(b.contact==null)return b.age<264;const h=b.contact-(b.move==='tackle'&&b.side<0?5:b.move==='pound'?4:0);return h<(b.knockout?90:38)}
+function active(b){if(!b)return false;if(b.missed)return b.age<145;if(b.status)return b.age<(b.move==="stringShot"?364:b.move==="howl"?239:215);if(b.contact==null)return b.age<264;const h=b.contact-(b.move==='tackle'&&b.side<0?5:b.move==='pound'?4:0);return h<(b.knockout?90:38)}
 function visualBeat(b){if(!b)return null;const lead=b.status?0:80,age=b.age+lead*smooth(b.age,0,75);return{move:b.move,side:b.side,status:b.status,age,scriptAge:b.age,contact:b.contact,knockout:b.knockout,missed:b.missed,tempo:b.tempo,collapse:b.collapse||false,strain:(b.progress||0)**2*(1-smooth(b.contact??0,0,11))}}
 const known=m=>m.moves.slice(0,m.moves.findIndex(x=>!x.id)<0?m.moves.length:m.moves.findIndex(x=>!x.id));
 const publicMon=(m,hp,ally)=>({id:m.id,name:(ally&&m.nickname.trim()&&m.nickname!==m.name?m.nickname:m.name).trim(),level:m.level,hp,maxHP:m.maxHP,status:m.status,gender:/[♂♀]$/.test(ally&&m.nickname?m.nickname:m.name)?0:(m.marks?.gender??0),experience:ally?(m.marks?.progress??0):null,moves:known(m).map(x=>({id:x.id,name:x.name,pp:x.pp,maxPP:x.maxPP}))});
@@ -48,7 +50,7 @@ export class SingleMeadowPerformance{
    const {target,...publicCapture}=capture;
    return this.lastVisual={phase:'rescue',general:true,mode:3,frame:f.frame,starter:Math.max(0,STARTERS.indexOf(a.id)),cursor:f.menu===4?f.cursor:-1,ready:true,neutral:f.neutral,caption:this.caption,waiting:f.waiting,choices:f.menu===4,striking:false,ally:publicMon(a,a.hp,true),foe:publicMon(b,b.hp,false),performance:{beat:null,hit:null,entrance:this.entrance,releaseFrame:149,release:1,playerOpening:false,general:true,capture:publicCapture},origin:f.origin}
   }
-  const unsupported=!!(!captureValid||capture||f.menu===2&&f.cursor>=known(a).length||f.reorder||f.battlers.some(x=>x.command===13||x.command===6||x.command===5)||f.outcome&&!([1,2,4].includes(f.outcome)));
+  const unsupported=!!(!captureValid||capture||f.menu===2&&f.cursor>=known(a).length||f.reorder||f.battlers.some(x=>x.command===13)||f.outcome&&!([1,2,4].includes(f.outcome)));
   if(unsupported){this.block=true;this.last=f;this.lastVisual=null;return null}
   if(this.block&&mode>=4){this.block=false;this.beat=null;this.recovery=null;this.clock=null}
   const cue=strikeCue(f),caption=f.text.replace(/\n/g,' ').trim(),move=moves[cue.move];

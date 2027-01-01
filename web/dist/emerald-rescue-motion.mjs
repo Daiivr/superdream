@@ -6,7 +6,7 @@ import {STARTERS} from './emerald-rescue.mjs';
 export const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 export const smooth=(x,a,b)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const envelope=(x,a,b,c,d)=>smooth(x,a,b)*(1-smooth(x,c,d)),pi=Math.PI;
-const contactMoves=new Set(['scratch','pound','tackle']),statusMoves=new Set(['growl','leer']);
+const contactMoves=new Set(['scratch','pound','tackle']),statusMoves=new Set(['growl','leer','howl','stringshot']);
 export function announcement(s){
  if(s?.mode!==3)return null;
  const m=/^(.*?) used ([A-Z ]+)!?$/i.exec(s.caption?.trim()||'');if(!m)return null;
@@ -79,6 +79,18 @@ export function battlePose(side,beat,hit,release=1){
  const a=beat.age,h=beat.contact===null?-1:beat.contact-(beat.move==='tackle'&&beat.side<0?5:beat.move==='pound'?4:0),own=side===beat.side;
  const land=Math.sin(pi*smooth(h,23,36)),finish=smooth(h,7,30),smash=smooth(beat.contact??0,0,5);
  if(beat.status){
+  if(beat.move==='howl'){
+   // MoveTechnique.swift: one inhale and one lift, with planted feet.
+   if(own){const breath=envelope(a,10,40,48,72),call=envelope(a,52,86,144,197);p.tilt=.13*breath-.19*call;action.coil=.13*breath;action.voice=.85*call}
+   return {pose:p,action};
+  }
+  if(beat.move==='stringShot'){
+   // MoveTechnique.swift: followed by its actual native tension envelope.
+   const force=envelope(a,48,80,193,259),pressure=envelope(a,108,162,252,336);
+   if(own){p.tilt=(.14+.033*Math.sin(a*.117))*force;moveForward(p,side,.16*force);action.voice=.55*force}
+   else {const resist=Math.sin(a*.14)*pressure;p.tilt=.13*pressure+.04*resist;moveForward(p,side,.16*pressure);action.coil=.18*pressure;p.yaw+=.11*resist}
+   return {pose:p,action};
+  }
   const charge=envelope(a,32,99,104,128),force=envelope(a,66,94,157,208);
   let pressure=beat.move==='leer'?envelope(a,110,127,146,190):[0,1,2].reduce((sum,i)=>{let x=clamp((a-59-i*24)/88)*3.1-(2.6-(beat.side<0?.72:.39)-force*.17);return sum+envelope(x,-.24,.10,.10,.96)*(1-i*.13)},0);
   if(own){p.tilt=.27*charge-force*(beat.move==='growl'?.26:-.11)+force*Math.sin(a*.19)*.06;moveForward(p,side,.17*force);action.voice=force;action.coil=charge}

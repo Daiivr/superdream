@@ -19,9 +19,10 @@ import {RescuePerformance,battlePose,stagedBattlePose,neutralPose,departurePose,
 import {appearancePalette,appearanceEyes} from './emerald-appearance-motion.mjs';
 import {modelKey} from './emerald-viewer-art.mjs';
 import {nativeWalkWeights} from './emerald-field-shading.mjs';
-import {trainerFoeBall,trainerFinishAlly,trainerFinishSpeaker} from './emerald-trainer-battle.mjs';
+import {trainerFoeBall,trainerFinishAlly,trainerFinishSpeaker,TRAINER_SPEAKERS} from './emerald-trainer-battle.mjs';
 import {captureBall,captureFoe} from './emerald-capture.mjs';
 import {STARTERS,FOE} from './emerald-rescue.mjs';
+import {battleSlots} from './emerald-single-battle.mjs';
 const SOURCE='rescue/scene.bin',LENS=2.58,V=(...p)=>new T.Vector3(...p),Q=(a)=>new T.Quaternion().setFromEuler(new T.Euler(...a,'YXZ'));
 const smooth=(v,a,b)=>{let u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u)};
 function applyPose(group,pose){group.position.set(pose.x,(pose.y||0)+.012,pose.z);group.rotation.set(pose.tilt||0,pose.yaw||0,0,'YXZ');group.scale.setScalar(pose.scale??1);group.userData.nativePose=pose;group.traverse(mesh=>{if(!mesh.isMesh||!mesh.material.uniforms?.flash)return;const u=mesh.material.uniforms;u.lift.value=pose.y||0;u.scale.value=pose.scale??1;u.flash.value=pose.flash||0;u.action.value=pose.open||pose.pitch||0})}
@@ -99,7 +100,7 @@ export class RescueStage{
   }
   const birch=await this.field.getModel({kind:'human',key:'humans/64',scale:1.25}),group=new T.Group();
   for(const part of birch.parts){const c=part.chunk,{material,shadow}=this.lighting.material({...c,actor:8},c.tex?await this.field.texture('humans/64/t'+c.tex+'.png'):null),m=new T.Mesh(part.g,material);m.userData.nativeShadow=shadow;group.add(m);}group.visible=false;this.scene.add(group);this.models.set(8,{group});
-  if(this.dead)throw Error('Stage closed');this.ready=true;this.appearanceTask=Promise.all([...([286,290].map(id=>this.loadAppearance(id).catch(()=>null))),this.loadTrainerSpeaker().catch(()=>null)]);
+  if(this.dead)throw Error('Stage closed');this.ready=true;this.appearanceTask=Promise.all([...([286,290].map(id=>this.loadAppearance(id).catch(()=>null))),...Object.values(TRAINER_SPEAKERS).map(id=>this.loadTrainerSpeaker(id).catch(()=>null))]);
  }
  async loadAppearance(id){
   const read=async name=>JSON.parse(new TextDecoder().decode(await checkedAsset(this.source,this.catalog,name))),index=await read('dex/manifest.json');
@@ -111,28 +112,42 @@ export class RescueStage{
   const parts=await Promise.all(meta.chunks.map(c=>this.part(validateChunk(c,meta.bytes),rig,{path,detail,meta})));if(this.dead)return;
   const model=new RigModel(rig,parts);model.appearance=true;const h=pack.bounds?.[1]?.[1];model.captureHeight=h>=.05&&h<=2.66?h:1.12;model.body=measureBody(parts.map(p=>p.bodyPart));if(!model.body)throw Error('Missing original appearance body');model.form=bodyForm(model.body);model.front=model.body.front;model.back=model.body.back;model.half=model.body.half;model.height=model.body.fullHeight;model.group.visible=false;this.scene.add(model.group);this.models.set(id,model);
  }
- async loadTrainerSpeaker(){
+ async loadTrainerSpeaker(id){
   // MoveFinish.loadPortraits maps portrait 72 to the original field look 89.
   // Use its exact 13 exported rest/walk meshes; no substitute trainer.
-  const path='humans/89/',raw=await checkedAsset(this.source,this.catalog,path+'scene.json'),meta=JSON.parse(new TextDecoder().decode(raw));
-  if(meta.graphics!==89||meta.bytes!==this.catalog.entries[path+'scene.bin']?.bytes||!meta.chunks?.length)throw Error('Missing original speaking trainer');
+  const path='humans/'+id+'/',raw=await checkedAsset(this.source,this.catalog,path+'scene.json'),meta=JSON.parse(new TextDecoder().decode(raw));
+  if(meta.graphics!==id||meta.bytes!==this.catalog.entries[path+'scene.bin']?.bytes||!meta.chunks?.length)throw Error('Missing original speaking trainer');
   const group=new T.Group();
   for(const c of meta.chunks){validateChunk(c,meta.bytes);if(c.poses!==13)throw Error('Invalid original speaker walk');
    const [v,i,tex]=await Promise.all([this.source.read(path+'scene.bin',c.vertex,c.vertex+c.stride*c.poses),this.source.read(path+'scene.bin',c.start,c.start+c.count*4),c.tex?this.field.texture(path+'t'+c.tex+'.png'):null]),a=decodeNativeChunk(c,v,i,{animate:true}),g=new T.BufferGeometry();
    for(const [name,values,n] of [['position',a.positions,3],['normal',a.normals,3],['color',a.colors,3],['uv',a.uv,2],['tree',a.tree,1]])g.setAttribute(name,new T.BufferAttribute(values,n));g.setIndex(new T.BufferAttribute(a.indices,1));
    g.userData.nativeFrames=[a.positions.slice(),...a.poses];g.userData.nativeNormals=[a.normals.slice(),...a.poseNormals];
    const {material,shadow}=this.lighting.material({...c,actor:8135},tex),mesh=new T.Mesh(g,material);mesh.userData.nativeShadow=shadow;mesh.frustumCulled=false;group.add(mesh)
-  }if(this.dead)return;group.visible=false;this.scene.add(group);this.models.set(8135,{group})
+  }if(this.dead)return;group.visible=false;this.scene.add(group);this.models.set("speaker:"+id,{group})
  }
- poseSpeaker(p,stage){
-  const speaker=this.models.get(8135);if(!speaker||!p)return;speaker.group.visible=true;applyPose(speaker.group,placeRescuePose(p,stage));
+ poseSpeaker(p,stage,id){
+  const speaker=this.models.get("speaker:"+id);if(!speaker||!p)return;speaker.group.visible=true;applyPose(speaker.group,placeRescuePose(p,stage));
   for(const mesh of speaker.group.children){const g=mesh.geometry,{nativeFrames,nativeNormals}=g.userData;if(!nativeFrames)continue;const weights=nativeWalkWeights(new Float32Array(nativeFrames.length-1),p.phase,p.weight);
    for(const [name,frames] of [['position',nativeFrames],['normal',nativeNormals]]){const a=g.attributes[name],rest=frames[0];a.array.set(rest);for(let k=0;k<weights.length;k++){const w=weights[k];if(!w)continue;const b=frames[k+1];for(let j=0;j<a.array.length;j++)a.array[j]+=(b[j]-rest[j])*w}a.needsUpdate=true}
   }
  }
+ // Native Duel.slots isolates two identical Pokémon. Share immutable
+ // mesh buffers but bind independent bones, flash, eye and shadow uniforms.
+ fighterKey(s,side){return battleSlots(s.ally.id,s.foe.id)[side>0?0:1]}
+ fighter(s,side){return this.models.get(this.fighterKey(s,side))}
+ ensureFighters(s){
+  for(const [i,mon]of [s.ally,s.foe].entries()){
+   if(!this.models.has(mon.id))return false;const slot=this.fighterKey(s,i===0?1:-1);
+   if(this.models.has(slot))continue;
+   const original=this.models.get(mon.id);if(!original.joints||!original.meshes?.length)return false;
+   const parts=original.meshes.map(m=>{const u=m.material.uniforms,{material,shadow}=this.lighting.material({actor:u.actor.value,material:u.kind.value},u.paint.value);return{geometry:m.geometry,material,shadow,eye:m.userData.nativeEye}});
+   const model=new RigModel(original.joints,parts);for(const k of ['appearance','captureHeight','body','form','front','back','half','height'])model[k]=original[k];
+   model.group.visible=false;model.duplicate=true;this.models.set(slot,model);this.scene.add(model.group);
+  }return true;
+ }
  measureStrike(s){
   const b=s.performance?.beat;if(s.mode<3||!b){this.strike=null;return null}const key=[s.ally.id,s.foe.id,b.move,b.side].join('/');if(this.strike?.key===key)return this.strike;
-  const attacker=b.side>0?s.ally:s.foe,target=b.side>0?s.foe:s.ally,a=this.models.get(attacker.id)?.body,z=this.models.get(target.id)?.body;if(!a||!z)return null;
+  const attacker=b.side>0?s.ally:s.foe,target=b.side>0?s.foe:s.ally,a=this.fighter(s,b.side)?.body,z=this.fighter(s,-b.side)?.body;if(!a||!z)return null;
   const still=neutralPose(b.side),probe={...b,age:b.status?90:206,contact:b.status?null:3,knockout:false},pose=b.status?still:battlePose(b.side,probe,null,1).pose,travel=b.side*(.8*(pose.x-still.x)-.6*(pose.z-still.z)),local={...pose,yaw:pose.yaw-still.yaw};
   const edge=skinContact(bodyShape(a,null,local),bodyShape(z,null),travel);this.strike=edge?{key,...edge}:null;return this.strike;
  }
@@ -140,7 +155,7 @@ export class RescueStage{
   const rect=this.canvas.hidden?this.canvas.parentElement.getBoundingClientRect():this.canvas.getBoundingClientRect(),w=Math.max(2,rect.width),h=Math.max(2,rect.height);
   // Field and rescue share one context; set the dimensions on each handoff.
   const size=this.renderer.getSize(new T.Vector2());if(size.x!==w||size.y!==h)this.renderer.setSize(w,h,false);
-  const aspect=w/h,forms=state.mode>=3?[this.models.get(state.ally.id)?.form,this.models.get(state.foe.id)?.form]:undefined,quiet=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const aspect=w/h,forms=state.mode>=3?[this.fighter(state,1)?.form,this.fighter(state,-1)?.form]:undefined,quiet=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   // Source MoveCamera's own reduced-motion framing is a safe visual fallback
   // for the late faint insert: the current translated moving fit can put
   // the camera inside the original foreground canopy. Keep the authentic
@@ -158,11 +173,11 @@ export class RescueStage{
   if(cast.ball){const ball=this.models.get(401+s.starter);ball.group.visible=cast.ball.scale>.003;applyPose(ball.group,placeRescuePose(cast.ball,stage));ball.group.userData.authoredPose=cast.ball}
  }
  draw(s){
-  if(!this.ready||s?.phase!=='rescue'||s.mode>=3&&(!this.models.has(s.ally.id)||!this.models.has(s.foe.id)))return false;
+  if(!this.ready||s?.phase!=='rescue'||s.mode>=3&&!this.ensureFighters(s))return false;
   if(!s.performance&&!s.departing)s=this.performance.observe(s)||s;
   if(this.firstFrame===null||s.frame<this.firstFrame)this.firstFrame=s.frame;
-  const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;const edge=this.measureStrike(s);const forms=s.mode>=3?[this.models.get(s.ally.id).form,this.models.get(s.foe.id).form]:null;
-  if(s.performance&&forms){const vis=s.performance,captureHeight=this.models.get(s.foe.id)?.captureHeight??({277:1.38,280:1.14,283:1.21,288:1.02}[s.foe.id]||1.12),stage=this.lane.update(elapsed,vis.beat,vis.hit,vis.release??1,forms,vis.entrance??149,edge,!!s.general);s={...s,performance:{...vis,strike:edge,stage,captureHeight,finishSpeaker:this.models.has(8135)}}}else if(s.mode<3)this.lane.reset();this.layout(s,dt||1);
+  const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;const edge=this.measureStrike(s);const forms=s.mode>=3?[this.fighter(s,1).form,this.fighter(s,-1).form]:null;
+  if(s.performance&&forms){const vis=s.performance,captureHeight=this.fighter(s,-1)?.captureHeight??({277:1.38,280:1.14,283:1.21,288:1.02}[s.foe.id]||1.12),stage=this.lane.update(elapsed,vis.beat,vis.hit,vis.release??1,forms,vis.entrance??149,edge,!!s.general);s={...s,performance:{...vis,strike:edge,stage,captureHeight,finishSpeaker:this.models.has("speaker:"+vis.finish?.speaker)}}}else if(s.mode<3)this.lane.reset();this.layout(s,dt||1);
   for(const model of this.models.values())model.group.visible=false;
   let cast=null;
   if(s.mode<3){
@@ -172,11 +187,11 @@ export class RescueStage{
    for(const [id,pose] of [[8,{x:9.04,z:13.55,scale:1.25,yaw:.41}],[400,{x:10.59,z:13.51,yaw:-.2}]]){const m=this.models.get(id);m.group.visible=true;applyPose(m.group,pose)}
    if(s.departing)this.poseTrainer(s,elapsed,0,s.departure);
   }else{
-   const vis=s.performance||{release:1,releaseFrame:149},beat=vis.beat,hit=vis.hit,cap=vis.capture,fronts=[this.models.get(s.ally.id)?.front??.6,this.models.get(s.foe.id)?.front??.6];
+   const vis=s.performance||{release:1,releaseFrame:149},beat=vis.beat,hit=vis.hit,cap=vis.capture,fronts=[this.fighter(s,1)?.front??.6,this.fighter(s,-1)?.front??.6];
    if(cap)cast=captureBall(cap,vis.captureHeight,this.meta.grip,elapsed);
    for(const [side,mon] of [[1,s.ally],[-1,s.foe]]){
-    const m=this.models.get(mon.id);if(!m)continue;const {pose:fallback,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149,vis.strike??null),original=vis.stage?.actual[side>0?0:1]||fallback,raw=vis.stage?.raw[1],captured=side<0&&cap?captureFoe(cap,raw||fallback,vis.captureHeight,cast?.hand):null,poseBase=side<0&&cap?(captured?placeRescuePose(captured,vis.stage):null):original;let pose=poseBase;
-    if(side>0&&pose&&vis.finish)pose=trainerFinishAlly(vis.finish,pose,this.models.has(8135));
+    const m=this.fighter(s,side);if(!m)continue;const {pose:fallback,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149,vis.strike??null),original=vis.stage?.actual[side>0?0:1]||fallback,raw=vis.stage?.raw[1],captured=side<0&&cap?captureFoe(cap,raw||fallback,vis.captureHeight,cast?.hand):null,poseBase=side<0&&cap?(captured?placeRescuePose(captured,vis.stage):null):original;let pose=poseBase;
+    if(side>0&&pose&&vis.finish)pose=trainerFinishAlly(vis.finish,pose,this.models.has("speaker:"+vis.finish.speaker));
     if(side<0&&pose&&vis.foeThrow!=null){const release=smooth(vis.foeThrow,32,57);if(release<1)pose={...pose,scale:release*(2-release),flash:1-release,y:pose.y+.62*Math.sin(release*Math.PI)}}
     const falling=beat?.knockout&&beat.side!==side||hit?.knockout&&hit.side!==side;
     if(!pose||mon.hp===0&&!falling||pose.scale<.003)continue;
@@ -186,7 +201,7 @@ export class RescueStage{
    if(cast?.ball){const ball=this.models.get(401);ball.group.visible=cast.ball.scale>.003;applyPose(ball.group,placeRescuePose(cast.ball,vis.stage));ball.group.userData.authoredPose=cast.ball;}
    if(!cap&&(vis.trainer||vis.releaseFrame<149&&(!s.general||vis.playerOpening)))this.poseTrainer(s,elapsed,vis.releaseFrame,0,vis.stage);
    if(vis.foeThrow!=null){const foeBall=trainerFoeBall(s.starter,vis.foeThrow);if(foeBall){const m=this.models.get(foeBall.id);m.group.visible=foeBall.scale>.003;applyPose(m.group,placeRescuePose(foeBall,vis.stage));m.group.userData.authoredPose=foeBall}}
-   if(vis.finish)this.poseSpeaker(trainerFinishSpeaker(vis.finish),vis.stage);
+   if(vis.finish)this.poseSpeaker(trainerFinishSpeaker(vis.finish),vis.stage,vis.finish.speaker);
   }
   const vis=s.performance,beat=vis?.beat;
   const quiet=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,ballPose=i=>{const m=this.models.get(401+i);return m?.group.visible?(s.mode>=3?m.group.userData.authoredPose:m.group.userData.nativePose):null};
@@ -196,22 +211,22 @@ export class RescueStage{
   else if(vis?.foeThrow!=null&&vis.foeThrow>=0&&vis.foeThrow<=70&&!quiet)ink=this.ink.summon(vis.foeThrow+20,elapsed,ballPose((s.starter+1)%3),this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(stage?.shift[1]||0)),stage,true);
   else if(vis?.capture&&!quiet){this.ink.reset();ink=captureInk(vis.capture,cast,vis.captureHeight,this.camera.position.clone(),stage);}
   else if(s.mode>=3&&beat&&!quiet){
-   const a=this.models.get(beat.side>0?s.ally.id:s.foe.id),species=beat.side>0?s.ally.id:s.foe.id,eye=this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(beat.side>0?stage.shift[1]:stage.shift[0]));
+   const a=this.fighter(s,beat.side),species=beat.side>0?s.ally.id:s.foe.id,eye=this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(beat.side>0?stage.shift[1]:stage.shift[0]));
    ink=this.ink.draw(beat,stage.raw[beat.side>0?0:1],stage.raw[beat.side>0?1:0],eye,{tick:elapsed,body:a.body,palette:a.palette,species,stage});
   }else {this.ink.reset();ink={vertices:[],impact:null,fronts:[]}}
-  if(s.mode>=3&&!quiet)ink.tracks=this.turf.update(elapsed,[s.ally,s.foe].map((mon,i)=>{const m=this.models.get(mon.id);return{id:mon.id,pose:m?.group.visible?(stage?.raw[i]||m.group.userData.nativePose):null}})).map(t=>{if(!stage||t[3]<=0)return t;const p=placeRescuePose({x:t[0],z:t[1]},stage);return[p.x,p.z,t[2],t[3]]});else this.turf.reset();
+  if(s.mode>=3&&!quiet)ink.tracks=this.turf.update(elapsed,[s.ally,s.foe].map((mon,i)=>{const m=this.fighter(s,i===0?1:-1);return{id:this.fighterKey(s,i===0?1:-1),pose:m?.group.visible?(stage?.raw[i]||m.group.userData.nativePose):null}})).map(t=>{if(!stage||t[3]<=0)return t;const p=placeRescuePose({x:t[0],z:t[1]},stage);return[p.x,p.z,t[2],t[3]]});else this.turf.reset();
   this.inkRenderer.update(ink);this.lighting.impact(ink,beat,elapsed*.065);
-  const actors=[];for(const id of s.mode>=3?[s.ally.id,s.foe.id,8135,410]:[277,280,283,288,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}if(cast?.ball){const p=this.models.get(401).group.userData.nativePose;if(this.models.get(401).group.visible){const altitude=Math.max(0,p.y-(.115*1.13+.003-.012)),width=.14*p.scale+.09*altitude;actors.unshift({id:401,x:p.x,z:p.z,captureShadow:[1/Math.max(.001,width*width),.77/(1+7*altitude)],scale:p.scale})}}this.lighting.draw(this.scene,this.camera,actors,ink,quiet);return true
+  const actors=[];for(const id of s.mode>=3?[this.fighterKey(s,1),this.fighterKey(s,-1),"speaker:"+vis?.finish?.speaker,410]:[277,280,283,288,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id:typeof id==="string"?8135:id>=14000?id-14000:id>=13000?id-13000:id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}if(cast?.ball){const p=this.models.get(401).group.userData.nativePose;if(this.models.get(401).group.visible){const altitude=Math.max(0,p.y-(.115*1.13+.003-.012)),width=.14*p.scale+.09*altitude;actors.unshift({id:401,x:p.x,z:p.z,captureShadow:[1/Math.max(.001,width*width),.77/(1+7*altitude)],scale:p.scale})}}this.lighting.draw(this.scene,this.camera,actors,ink,quiet);return true
  }
  anchors(s){
   if(s.mode<3)return null;const marks={};this.camera.updateMatrixWorld(true);
   const clip=this.camera.projectionMatrix.clone().multiply(this.camera.matrixWorldInverse),project=p=>{const q=new T.Vector4(p.x,p.y,p.z,1).applyMatrix4(clip);return q.w>.05?{x:.5+.5*q.x/q.w,y:.5-.5*q.y/q.w}:null};
   for(const [side,mon,key] of [[1,s.ally,"ally"],[-1,s.foe,"foe"]]){
-   const m=this.models.get(mon.id);if(!m?.body)continue;const home=this.lane.live?Math.abs(this.lane.home[side>0?0:1]):rescueHome(m.body.front,s.performance?.entrance??149),post=[10-.8*side*(1.3+home),15+.6*side*(1.3+home)],perch=bodyPerch(m.body,post,[.8*side,-.6*side],project);if(!perch)continue;
+   const m=this.fighter(s,side);if(!m?.body)continue;const home=this.lane.live?Math.abs(this.lane.home[side>0?0:1]):rescueHome(m.body.front,s.performance?.entrance??149),post=[10-.8*side*(1.3+home),15+.6*side*(1.3+home)],perch=bodyPerch(m.body,post,[.8*side,-.6*side],project);if(!perch)continue;
    const p=m.group.userData.nativePose,away=p?Math.abs((p.x-post[0])*.8-(p.z-post[1])*.6)>.5:false;marks[key]={...perch,away};
   }
   return marks;
  }
  exit(){this.firstFrame=null;this.lastFrame=null;this.lastCamera=null;this.strike=null;this.ink.reset();this.turf.reset();this.lane.reset();this.lighting.optics.reset();this.performance.reset()}
- dispose(){this.dead=true;for(const part of this.parts.values())part.then(p=>{p.geometry?.dispose();p.batches?.forEach(g=>g.dispose());p.material.dispose();p.shadow.dispose()}).catch(()=>{});for(const m of this.models.values())m.skeleton?.dispose();const birch=this.models.get(8);birch?.group.traverse(o=>{if(o.isMesh){o.material.dispose();o.userData.nativeShadow?.dispose()}});this.models.get(8135)?.group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();o.userData.nativeShadow?.dispose()}});this.lighting.dispose();this.inkRenderer.dispose();this.models.clear()}
+ dispose(){this.dead=true;for(const part of this.parts.values())part.then(p=>{p.geometry?.dispose();p.batches?.forEach(g=>g.dispose());p.material.dispose();p.shadow.dispose()}).catch(()=>{});for(const m of this.models.values()){m.skeleton?.dispose();if(m.duplicate)for(const mesh of m.meshes){mesh.material.dispose();mesh.userData.nativeShadow?.dispose()}}const birch=this.models.get(8);birch?.group.traverse(o=>{if(o.isMesh){o.material.dispose();o.userData.nativeShadow?.dispose()}});for(const [key,m]of this.models)if(typeof key==="string"&&key.startsWith("speaker:"))m.group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();o.userData.nativeShadow?.dispose()}});this.lighting.dispose();this.inkRenderer.dispose();this.models.clear()}
 }

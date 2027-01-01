@@ -1,11 +1,17 @@
 // Original Superdream Encounter.swift, MoveCamera.swift and MoveCameraFinish.swift.
 // Copyright 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
-// Ordinary early rival, exact normal single meadow. Other arenas and loss
+// Ordinary verified single-trainer meadow encounters. Other arenas and loss
 // presentation remain cartridge video until their native branches are ported.
 import {smooth} from './emerald-rescue-motion.mjs';
 const pi=Math.PI,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),lerp=(a,b,t)=>a+(b-a)*t;
 export function supportsRivalMeadow(f){
  return !!(f?.trainer&&f.flags===12&&f.origin===0x1200&&f.opponent?.id===535&&f.opponent.portrait===72&&f.opponent.partySize===1);
+}
+// MoveCameraFinish.swift portrait -> installed field appearance. Keep the
+// two verified early trainer presentations separate; never substitute a costume.
+export const TRAINER_SPEAKERS=Object.freeze({53:35,72:89});
+export function supportsTrainerMeadow(f){
+ return !!(supportsRivalMeadow(f)||f?.trainer&&f.flags===12&&f.origin===0x1100&&f.opponent?.id===318&&f.opponent.portrait===53&&f.opponent.partySize===1&&![2,3,4,5,6,7,8].includes(f.terrain));
 }
 export function trainerFoeBall(starter,age){
  if(age===null||age<0||age>42)return null;const u=Math.min(1,age/32),open=smooth(age,27,34);
@@ -20,13 +26,13 @@ export class TrainerFinishClock{
  constructor(){this.reset()}
  reset(){this.state=null}
  sample(f){
-  if(!supportsRivalMeadow(f)||f.outcome!==1){this.reset();return null}
-  let s=this.state;if(!s||((f.frame-s.frame)>>>0)>1)s={frame:f.frame,age:0,entrance:null,payment:null,bow:null};
+  if(!supportsTrainerMeadow(f)||f.outcome!==1){this.reset();return null}
+  let s=this.state;if(!s||s.trainer!==f.opponent.id||((f.frame-s.frame)>>>0)>1)s={frame:f.frame,trainer:f.opponent.id,age:0,entrance:null,payment:null,bow:null};
   const dt=(f.frame-s.frame)>>>0;s.frame=f.frame;s.age+=dt;for(const k of ['entrance','payment','bow'])if(s[k]!=null)s[k]+=dt;
   const foe=f.battlers[1],line=f.printerOwner===1?foe.stringID:f.battlers[0].stringID;
   if(foe.command===8&&s.entrance==null)s.entrance=0;
   if(line===12||line===30){if(s.entrance==null){s.entrance=60;s.age=Math.max(s.age,146)}if(line===12&&s.bow==null)s.bow=0;if(line===30&&s.payment==null)s.payment=0}
-  this.state=s;return {...s,won:true,speaker:89}
+  this.state=s;return {...s,won:true,speaker:TRAINER_SPEAKERS[f.opponent.portrait]??null}
  }
 }
 export function trainerFinishAlly(s,p,speaker=true){
