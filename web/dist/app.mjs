@@ -2,22 +2,36 @@ import {Emulator,CORE_VERSION,KEYS,SAMPLE_SHA1,hexDigest,observeGrove,groveKeys}
 import {getLocal,putLocal,downloadBytes} from './storage.mjs';
 import {GbaObservation} from './gba-observation.mjs';
 import {observeEmerald,EMERALD_SHA1} from './emerald-observer.mjs';
+import {fieldName} from './emerald-regions.mjs';
 import {LocalAssets,RemoteAssets} from './emerald-assets.mjs';
 import {CartridgeAudio} from './audio.mjs';
 const $=s=>document.querySelector(s),screen=$('#screen'),canvas=$('#garden'),ctx=screen.getContext('2d',{alpha:false});
 const audio=new CartridgeAudio(),keyMap={ArrowUp:KEYS.UP,ArrowDown:KEYS.DOWN,ArrowLeft:KEYS.LEFT,ArrowRight:KEYS.RIGHT,KeyX:KEYS.A,KeyZ:KEYS.B,KeyA:KEYS.L,KeyS:KEYS.R,Enter:KEYS.START,ShiftRight:KEYS.SELECT},padButtons={0:KEYS.A,1:KEYS.B,4:KEYS.L,5:KEYS.R,8:KEYS.SELECT,9:KEYS.START,12:KEYS.UP,13:KEYS.DOWN,14:KEYS.LEFT,15:KEYS.RIGHT};
 let emulator=null,creation=null,session=null,state=null,garden=null,mode='classic',pending=false,paused=false,last=0,acc=0,raf=0,tickCount=0,displayFrame=null,steer=null,keys=new Set(),touches=new Map(),noticeTimer=0,lastFlush=0,savedRoundtrip=null,modeEpoch=0,lastStat=0,lastStatFrame=0,lastRender=0;
 const player=$('#player'),library=$('#library');
-let emeraldState=null,emeraldRenderer=null,emeraldSource=null,emeraldCatalog=null,emeraldPreparing=false,lastObserve=0,emeraldReady=false;
+let emeraldState=null,emeraldRenderer=null,emeraldSource=null,emeraldCatalog=null,emeraldPreparing=false,lastObserve=0,emeraldReady=false,emeraldBlocked='';
 const readEmerald=()=>session?.isEmerald?observeEmerald(GbaObservation.capture(emulator,session.rom),session.sha1):null;
-function updateField(){emeraldState=readEmerald();const s=emeraldState;$('#field-status').textContent=s?.phase==='field'?('Map '+s.group+'.'+s.number+' · '+s.player.x+', '+s.player.z+' · '+s.actors.length+' actors'+(s.locked?' · scripted':'')+(emeraldReady?' · artwork ready':'')):'Classic scene · waiting for supported field';return s;}
+function updateField(){emeraldState=readEmerald();const s=emeraldState;$('#field-status').textContent=s?.phase==='field'?((emeraldCatalog?.areas?.[s.id]?.name||('Map '+s.group+'.'+s.number))+' · '+s.player.x+', '+s.player.z+' · '+s.actors.length+' actors'+(s.locked?' · scripted':'')+(emeraldReady?' · artwork ready':'')):'Classic scene · waiting for supported field';return s;}
 async function getCatalog(){return emeraldCatalog??(emeraldCatalog=await (await fetch('emerald-graphics-catalog.json')).json())}
-function resetEmerald(){emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;$('#emerald-canvas').hidden=true;}
-async function configureEmerald(source,catalog){const current=session;const {EmeraldRenderer}=await import('./emerald-renderer.mjs');if(!current?.isEmerald||session!==current)return;emeraldRenderer?.dispose();emeraldSource=source;emeraldReady=false;emeraldPreparing=false;const renderer=new EmeraldRenderer($('#emerald-canvas'),source,catalog);emeraldRenderer=renderer;try{await renderer.init()}catch(e){renderer.dispose();if(renderer===emeraldRenderer)emeraldRenderer=null;throw e}if(session!==current||renderer!==emeraldRenderer){renderer.dispose();return}emeraldReady=true;notify('Original Littleroot artwork recognized. Choose Enhanced 3D.');updateField()}
+function resetEmerald(){emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;emeraldBlocked='';$('#emerald-canvas').hidden=true;}
+async function configureEmerald(source,catalog){const current=session;const {EmeraldRenderer}=await import('./emerald-renderer.mjs');if(!current?.isEmerald||session!==current)return;emeraldRenderer?.dispose();emeraldSource=source;emeraldReady=false;emeraldPreparing=false;emeraldBlocked='';const renderer=new EmeraldRenderer($('#emerald-canvas'),source,catalog);emeraldRenderer=renderer;try{await renderer.init()}catch(e){renderer.dispose();if(renderer===emeraldRenderer)emeraldRenderer=null;throw e}if(session!==current||renderer!==emeraldRenderer){renderer.dispose();return}emeraldReady=true;notify('Original field artwork recognized. Choose Enhanced 3D.');updateField()}
 function emeraldFallback(){screen.hidden=false;$('#emerald-canvas').hidden=true;renderClassic(emulator.frame());$('#adapter-name').textContent='Emerald · Classic fallback';}
-function showEmerald(s){if(!emeraldReady||!emeraldRenderer?.supports(s)||s.locked){emeraldFallback();return}if(!emeraldRenderer.active){emeraldFallback();if(!emeraldPreparing){const renderer=emeraldRenderer,epoch=modeEpoch;emeraldPreparing=true;notify('Loading original Littleroot geometry…');renderer.prepare(s).then(()=>{if(epoch===modeEpoch&&mode==='emerald'&&renderer===emeraldRenderer)notify('Littleroot 3D ready')}).catch(e=>{if(renderer===emeraldRenderer){emeraldReady=false;notify('Artwork could not load: '+e.message)}}).finally(()=>{if(renderer===emeraldRenderer)emeraldPreparing=false});}return}
- screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent='Littleroot · native 3D preview';$('#game-hint').textContent='Original geometry and live actors · Classic for menus and other areas';if(!emeraldRenderer.draw(s))emeraldFallback();}
-
+function showEmerald(s){
+ if(!emeraldReady||!emeraldRenderer?.supports(s)||s.locked){emeraldFallback();return}
+ const signature=s.id+':'+s.player.graphic+':'+s.actors.map(a=>(a.mapId??s.id)+':'+a.id+':'+a.graphic).join(',');
+ if(!emeraldRenderer.active||emeraldRenderer.currentId!==s.id){
+  emeraldFallback();
+  if(!emeraldPreparing&&emeraldBlocked!==signature){
+   const renderer=emeraldRenderer,epoch=modeEpoch;emeraldPreparing=true;notify('Loading original '+fieldName(s,emeraldCatalog)+' geometry…');
+   renderer.prepare(s).then(ok=>{if(epoch===modeEpoch&&mode==='emerald'&&renderer===emeraldRenderer){if(ok){emeraldBlocked='';notify(fieldName(s,emeraldCatalog)+' 3D ready')}else emeraldBlocked=signature}})
+   .catch(e=>{if(renderer===emeraldRenderer){emeraldBlocked=signature;notify('Classic fallback: '+e.message)}})
+   .finally(()=>{if(renderer===emeraldRenderer)emeraldPreparing=false});
+  }
+  return;
+ }
+ screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent=fieldName(s,emeraldCatalog)+' · native 3D';$('#game-hint').textContent='Original field art · Classic for unsupported actors, menus and battles';
+ if(!emeraldRenderer.draw(s))emeraldFallback();
+}
 const cover=new Image();cover.onload=()=>$('#sample-cover').getContext('2d').drawImage(cover,0,0);cover.src='samples/cover.png';
 function notify(msg){let el=$('#notice');el.textContent=msg;el.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.hidden=true,4000)}
 function setBusy(v){pending=v;$('#pick').disabled=v;$('#sample').disabled=v;$('#recent-open').disabled=v;}
@@ -45,7 +59,7 @@ async function startRom(bytes,name,{sample=false,remember=false}={}){
   if(garden){garden.last=null;garden.lastTime=null;garden.visits=0;garden.pulse=0;}
   state=isGrove?observeGrove(core.frame()):null;steer=null;mode='classic';modeEpoch++;paused=false;last=0;acc=0;tickCount=0;savedRoundtrip=null;releaseInputs();renderClassic(core.frame());
   player.hidden=false;library.hidden=true;screen.hidden=false;$('#garden').hidden=true;$('#normals').hidden=true;$('#classic').setAttribute('aria-pressed','true');$('#enhanced').setAttribute('aria-pressed','false');$('#enhanced').disabled=!(isGrove||isEmerald);$('#emerald-tools').hidden=!isEmerald;if(isEmerald)updateField();
-  $('#adapter-name').textContent=isGrove?'Grove 3D available':isEmerald?'Emerald · Littleroot preview (artwork required)':'Classic · Enhanced package not ported for this cartridge';
+  $('#adapter-name').textContent=isGrove?'Grove 3D available':isEmerald?'Emerald · native field preview (artwork required)':'Classic · Enhanced package not ported for this cartridge';
   $('#game-title').textContent=session.name;$('#console-type').textContent=core.platform;$('#game-hint').textContent=isGrove?'Guide the bee to the flower.':'Use your keyboard, touch controls or gamepad.';$('#pause').textContent='Pause';$('#paused-overlay').hidden=true;document.body.dataset.game='playing';document.body.dataset.mode=mode;
   lastFlush=performance.now();lastStat=lastFlush;lastStatFrame=core.count;lastRender=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);notify('Cartridge running locally.');
  }catch(e){console.error(e);notify(e.message||'Could not start cartridge.');if(emulator?.loaded&&!session)emulator.close()}
@@ -61,7 +75,7 @@ function loop(now){
 }
 async function switchMode(next){
  if(!session||next===mode||(next==='enhanced'&&mode==='emerald'))return;const epoch=++modeEpoch;
- if(next==='enhanced'&&session.isEmerald){mode='emerald';$('#garden').hidden=true;$('#normals').hidden=true;$('#classic').setAttribute('aria-pressed','false');$('#enhanced').setAttribute('aria-pressed','true');document.body.dataset.mode=mode;updateField();showEmerald(emeraldState);if(!emeraldReady)notify('Choose Import local artwork or Use hosted artwork to enable Littleroot.');return;}
+ if(next==='enhanced'&&session.isEmerald){mode='emerald';$('#garden').hidden=true;$('#normals').hidden=true;$('#classic').setAttribute('aria-pressed','false');$('#enhanced').setAttribute('aria-pressed','true');document.body.dataset.mode=mode;updateField();showEmerald(emeraldState);if(!emeraldReady)notify('Choose Import local artwork or Use hosted artwork to enable supported 3D maps.');return;}
  if(next==='enhanced'){
    if(!session.isGrove)return notify('Enhanced graphics are not available for this cartridge yet.');
    try{

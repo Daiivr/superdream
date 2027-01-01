@@ -5494,17 +5494,17 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "e8b3e3d52ac0a472363401a682773119c31dd566a3033e17b55813a90b981f8e",
+      "sha256": "906e34d72cf8f6f119cf7b99d2fd434abef185117c1b188e84d376b86e1861ba",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
       "license": "MIT",
-      "sha256": "3dfc6a5f8d79a0df48df6331a90cc355b2b204b2a063e3e1498b0e99d7bebe70",
+      "sha256": "193f4e0cd2fef1232694d50ffc22d9d405f7f0c7829b41a118e0be8860df6dfe",
       "source": "web/RENDER_ASSETS.md"
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "bcbe68814c05f1674725ee31132f0473ef14abe2a22e09346ae430b78ad3e0bb",
+      "sha256": "21805acc27fefa37c049db610fd8cd652ca51d798ed5d0ff399a9dc5570f39d3",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5519,12 +5519,12 @@
     },
     "web/dist/emerald-assets.mjs": {
       "license": "MIT",
-      "sha256": "2a4068580a46edac8f04b55413d3e18e9d217e176857716ee2bbe44d7ccabb85",
+      "sha256": "89a30557f9c4e7d0ba9f62ea662469d4663be9885cc3013d862f50ba0ec9da95",
       "source": "web/dist/emerald-assets.mjs"
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "729718da6fada3477bf6efb041a8304945c6de3df29c9a7564b88f6f1e3edc0c",
+      "sha256": "a910717a8b2520bdb57be317b31e97c42ceefdc44e6572125aadacac2c933b3d",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-mesh.mjs": {
@@ -5534,12 +5534,17 @@
     },
     "web/dist/emerald-observer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "22bbc6902386e9bc88f6475ac187b8e8120e8b38cb8934d1475ba277c37a0195",
+      "sha256": "95cdf7478dc1549261d69edbce6001a6e3f57217d523e009ff9df88be9ca83e4",
       "source": "ios/Packages/Emerald/Sources/Region.c and Emerald.c"
+    },
+    "web/dist/emerald-regions.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "4d58916606c28b8d656b87c8bbc11be42d4d612901e08e0d8949a8a0d32882cf",
+      "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "f16ab2b9f5bbb78b391203bb8e5cc58f6813dcd56f2b9ddec2808b8dc87f4472",
+      "sha256": "04eebdcffb1f080a1ac67794aae2f1e3147863d2dccae63a485794542ef465f3",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift and EmeraldProfile.swift"
     },
     "web/dist/gba-observation.mjs": {
@@ -5554,7 +5559,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "3ddc24761c13b58c3dba2d179c80f807e9bf49e68738ce0f59c0a45902de42dc",
+      "sha256": "3576aa86660d06551bbe17b5cec4633168e2c5808aee84281cc279aa6cd3b082",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5569,7 +5574,7 @@
     },
     "web/dist/licenses/index.html": {
       "license": "MIT",
-      "sha256": "c422aaa03f759383b1c27d855c53d0d8014ade26b86d935e03fe780f132c613d",
+      "sha256": "38d22f41431be4d1b2896529174e837800ec606862210f637a9b85eedfd39ed5",
       "source": "web/dist/licenses/index.html"
     },
     "web/dist/licenses/inih-BSD-3-Clause.txt": {
@@ -5604,7 +5609,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "9619641b53c6f1abfe70db37c25fcb8cc3486b23a0b732f8f39460de015b2328",
+      "sha256": "ab2bdfc0e7871c1f8e922fa2424c4e949102c96f42efb0091c11d6c3871b3487",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -5634,7 +5639,7 @@
     },
     "web/scripts/install-emerald-graphics.mjs": {
       "license": "MIT",
-      "sha256": "c7b41ec457c90fccf2da35a43f8bfe3b363710b12fbf3b5e90d6b8d658d9269b",
+      "sha256": "e01c0466337a0982ddcb81bf81e7707de2faac485ea1377829efff8a91e9b798",
       "source": "web/scripts/install-emerald-graphics.mjs"
     },
     "web/scripts/make-cover.cjs": {
@@ -5669,12 +5674,12 @@
     },
     "web/tests/emerald.test.cjs": {
       "license": "MIT",
-      "sha256": "fef9cf096bca857431b0a4e108c203e4d7afa2780f9cdc04d861803c0acca230",
+      "sha256": "e7db7cde71dd71aa18662a20c7122be306191f7f98e3d83f33b182c6adaa70e8",
       "source": "web/tests/emerald.test.cjs"
     },
     "web/tests/graphics-http.test.cjs": {
       "license": "MIT",
-      "sha256": "05f15cbdaf249c8a403f4931e7fe3cdf92b385d13e3de5c0bfdc3ecb161e07a0",
+      "sha256": "8f2a11ad7da37f466e9ca5fa8f28176b63c3ab6ab580dd9d78525f4761f70fbc",
       "source": "web/tests/graphics-http.test.cjs"
     }
   },

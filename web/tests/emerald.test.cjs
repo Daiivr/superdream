@@ -5,6 +5,8 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
  const {observeEmerald,EMERALD_SHA1}=await import('../dist/emerald-observer.mjs');
  const {decodeNativeChunk,validateChunk}=await import('../dist/emerald-mesh.mjs');
  const {expandFrames}=await import('../scripts/install-emerald-graphics.mjs');
+ const {normalizeMap,planPlacements,fieldCamera,fieldActors,actorAsset,actorKey,supportedField}=await import('../dist/emerald-regions.mjs');
+ const catalog=require('../dist/emerald-graphics-catalog.json');
  const ram=Buffer.alloc(GBA_STATE_SIZE),rom=Buffer.alloc(0x500000);
  rom.write('BPEE',0xac);ram.write('BPEE',0x1c);ram.writeUInt32LE(GBA_STATE_MAGIC,0);ram.writeUInt32LE(0x1f1c08fb,8);
  const rOff=a=>a>=0x08000000?[rom,a-0x08000000]:a>=0x03000000?[ram,0x19000+a-0x03000000]:[ram,0x21000+a-0x02000000];
@@ -22,6 +24,13 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
  const c={vertex:0,start:60,stride:60,count:3,poses:1,actor:0,material:0,tex:0,left:0,right:2,near:0,far:1,top:2};
  const mesh=decodeNativeChunk(c,v,i);assert.deepEqual([...mesh.positions],[0,0,0,1,0,0,2,0,0]);assert.equal(mesh.colors[0],1);assert.equal(mesh.normals[1],1);assert.equal(mesh.indices[2],2);i.writeUInt32LE(3,8);assert.throws(()=>decodeNativeChunk(c,v,i));assert.throws(()=>validateChunk({...c,start:61},72));console.log('PASS exact packed native vertex decode and index validation');
  const raw=Buffer.from([1,2,3,4]),fr=Buffer.concat([Buffer.from([0,4,0,0,0]),raw]);assert.deepEqual(expandFrames(fr,4),raw);assert.throws(()=>expandFrames(fr.subarray(0,-1),4));console.log('PASS graphics frame decoder rejects truncation');
+ const house=catalog.areas[1],meta={id:1,width:11,height:9,indoor:true,bytes:catalog.entries[house.mesh].bytes,actors:{1:4},graphics:{1:215},links:[],buildings:[],chunks:[{vertex:0,start:60,count:3,material:0,tex:0,x:3,z:4,radius:2,top:4,yaw:0,scale:1}]};
+ const region=normalizeMap(meta,house,catalog);assert.equal(region.chunks[0].stride,60);assert.equal(region.chunks[0].left,1);assert.equal(region.chunks[0].far,6);assert.deepEqual(planPlacements(region,catalog),[{id:1,x:0,z:0}]);assert.throws(()=>normalizeMap({...meta,width:12},house,catalog));
+ assert.equal(actorAsset({id:1,graphic:215},region,catalog).key,'humans/215');assert.equal(actorAsset({id:1,graphic:97},region,catalog),null);
+ assert.notEqual(actorKey({id:1,mapId:2304},4096),actorKey({id:1,mapId:4096},4096));
+ const camera=fieldCamera(8,7,1.5,region);assert.ok(camera.fov>0&&camera.eye[1]>camera.target[1]);assert.ok(supportedField({phase:'field',id:1,width:11,height:9,player:{graphic:89}},catalog));console.log('PASS native region mesh transforms, identity, exact costumes and separate actor map keys');
+ const lab={id:1025,propIDs:[4,5,6]},tiles=new Uint16Array(169);tiles.set([0x3202,0x0631,0x0642],60);const labState={id:1025,tiles,player:{id:255,graphic:0,px:6,pz:11},actors:[],props:[]};let labCast=fieldActors(labState,lab);
+ assert.equal(labCast.find(a=>a.id===1100).asset,'props/lab-cartons');tiles.set([0x0693,0x0694,0x0695],60);labState.actors=[{id:4,graphic:59,x:8,z:4,px:8,pz:4}];labCast=fieldActors(labState,lab);assert.equal(labCast.find(a=>a.id===1100).asset,'props/lab-table');assert.equal(labCast.find(a=>a.id===4).asset,'props/lab-ball');assert.equal(labState.actors[0].asset,undefined);console.log('PASS original live lab grid chooses cartons or table and ball, without mutating cartridge observation');
  // A private cartridge may optionally be tested by passing explicit local paths.
  // Never track those files in the repo; no fixture state is distributed.
  if(process.env.PRISM_TEST_ROM&&process.env.PRISM_TEST_STATE){
@@ -32,6 +41,10 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
   const read=()=>observeEmerald(GbaObservation.capture(core,game),digest);
   const a=read();assert.equal(a.phase,'field');assert.equal(a.id,0x900);
   for(let j=0;j<48;j++)core.step(KEYS.DOWN);const moved=read();assert.equal(moved.phase,'field');assert.ok(moved.player.z>a.player.z);
-  assert.ok(core.loadState(snapshot));assert.equal(read().player.z,a.player.z);core.close();console.log('PASS private compatible cartridge walks live field and restores position');
+  assert.ok(core.loadState(snapshot));assert.equal(read().player.z,a.player.z);console.log('PASS private compatible cartridge walks live field and restores position');
+  if(process.env.PRISM_TEST_TRANSITIONS){for(let j=0;j<56;j++)core.step(KEYS.UP);for(let j=0;j<100;j++)core.step();const house=read();assert.equal(house.id,1);assert.ok(supportedField(house,catalog));for(let j=0;j<48;j++)core.step(KEYS.DOWN);for(let j=0;j<100;j++)core.step();assert.equal(read().id,0x900);assert.ok(core.loadState(snapshot));console.log('PASS real game door transition to house and back to Littleroot');}
+  if(process.env.PRISM_TEST_ROUTE_STATE){core.loadState(new Uint8Array(fs.readFileSync(process.env.PRISM_TEST_ROUTE_STATE)));const route=read();assert.equal(route.id,0x1000);const copies=route.actors.filter(a=>a.id===1);assert.ok(copies.length>=2);assert.notEqual(actorKey(copies[0],route.id),actorKey(copies[1],route.id));console.log('PASS real Route 101 observation keeps adjacent-map actor identities distinct');}
+  if(process.env.PRISM_TEST_LAB_STATE){core.loadState(new Uint8Array(fs.readFileSync(process.env.PRISM_TEST_LAB_STATE)));const l=read();assert.equal(l.id,0x401);assert.equal(fieldActors(l,{id:l.id,propIDs:[4,5,6]}).find(a=>a.id===1100).asset,'props/lab-cartons');console.log('PASS real laboratory state chooses original carton furniture');}
+  core.close();
  }
 })().catch(e=>{console.error(e);process.exit(1)})

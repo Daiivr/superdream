@@ -30,15 +30,16 @@ function actor(r,save,index){
  const px=x-dx*(1-t),pz=z-dz*(1-t),graphic=actualGraphic(r,save,raw);
  if(action>=12&&action<=15){const frame=r.signedHalf(s+58);if(frame>=0&&frame<=32)t=frame/32}
  if([63,91,102,107].includes(graphic)&&((action>=66&&action<=69)||(action>=112&&action<=123))){const frame=r.signedHalf(s+58);if(frame>=0&&frame<=16)t=frame/16}
- return {id,index,x,z,px,pz,facing:r.byte(o+24)&15,action,progress:t,graphic};
+ return {id,index,mapId:(r.byte(o+9)<<8)|r.byte(o+10),x,z,px,pz,facing:r.byte(o+24)&15,action,progress:t,graphic};
 }
 export function observeEmerald(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
- const callback=r.word(0x030022c4),base={frame:r.frame,callback,phase:'classic'};
+ const callback=r.word(0x030022c4),destinationGroup=r.byte(0x020322e4),destinationNumber=r.byte(0x020322e5),base={frame:r.frame,callback,phase:'classic',destination:destinationGroup<34?destinationGroup|(destinationNumber<<8):-1};
  if(callback!==PLAY)return base;
  const save=r.word(0x03005d8c);if(save&3||!RAM(r,save,0x34))return base;
  const id=r.half(save+4),header=mapHeader(r,id),layout=r.word(MAP);
- if(!header||!ROM(r,layout,24)||r.word(header)!==layout||r.word(MAP+4)!==r.word(header+4))return base;
+ const labAlternate=id===0x0401&&layout===0x08480dac;
+ if(!header||!ROM(r,layout,24)||(!labAlternate&&(r.word(header)!==layout||r.word(MAP+4)!==r.word(header+4))))return base;
  const width=r.word(layout),height=r.word(layout+4),grid=(width+15)*(height+14);
  if(!width||!height||width>1024||height>1024||grid>10240||!RAM(r,0x02032318,grid*2))return base;
  const playerIndex=r.byte(0x02037594);
@@ -48,5 +49,13 @@ export function observeEmerald(r,digest){
  const tiles=new Uint16Array(width*height);
  for(let z=0;z<height;z++)for(let x=0;x<width;x++)tiles[z*width+x]=r.half(0x02032318+2*((z+7)*(width+15)+x+7));
  const actors=[];for(let i=0;i<16;i++){const a=actor(r,save,i);if(a&&a.id!==255)actors.push(a);}
- return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
+ // Original regionProps template and hide-flag check for ordinary pickup objects.
+ const props=[],events=r.word(MAP+4),count=r.byte(events);
+ if(ROM(r,events,4)&&count<=64&&RAM(r,save,0x1390))for(let i=0;i<count;i++){
+   const object=save+0xc70+24*i,graphic=r.byte(object+1),id=r.byte(object),flag=r.half(object+20);
+   if(graphic!==59||!id||id>64||flag>=0x900||(flag&&(r.byte(save+0x1270+(flag>>>3))&(1<<(flag%8)))))continue;
+   const x=r.signedHalf(object+4),z=r.signedHalf(object+6);if(x<0||x>=width||z<0||z>=height)continue;
+   props.push({id,graphic,x,z});
+ }
+ return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
 }

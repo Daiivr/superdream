@@ -1,7 +1,7 @@
 // A local directory or a same-origin, operator-authorized asset server.
 // Never uploads files. Asset bytes and ROM bytes are independent.
 export class LocalAssets {
- constructor(files,catalog){this.files=new Map();this.catalog=catalog;for(const f of files){const name=f.name;if(catalog.entries[name]&&f.size===catalog.entries[name].bytes)this.files.set(name,f)}}
+ constructor(files,catalog){this.files=new Map();this.catalog=catalog;for(const f of files){const relative=f.webkitRelativePath?.split('/').slice(1).join('/'), name=relative||f.name;if(Object.hasOwn(catalog.entries,name)&&f.size===catalog.entries[name].bytes)this.files.set(name,f)}}
  async read(name,start=0,end=this.catalog.entries[name]?.bytes){const e=this.catalog.entries[name],f=this.files.get(name);if(!e||!f||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||end<=start||end>e.bytes)throw Error('Missing or invalid graphics asset: '+name);return new Uint8Array(await f.slice(start,end).arrayBuffer())}
  has(name){return this.files.has(name)}
 }

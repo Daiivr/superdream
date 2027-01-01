@@ -1,32 +1,35 @@
 # Render persistent disk: Emerald graphics only
 
-This is the optional **noncommercial**, first Littleroot scene integration for Prism Pocket Preview 0.2. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
+This is the optional **noncommercial**, first eight connected-region integration for Prism Pocket Preview 0.3. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
 
 ## Disk layout
 
 Use the persistent disk mount you already have (for example `/var/data`):
 
 ```
-/var/data/prism/emerald-v2/
+/var/data/prism/emerald-field-03/
   rights.json
   scene.bin
   scene.json
   t1.png ... t24.png
+  regions/
+  humans/
+  props/
 ```
 
-The first town's verified files total 218,505,044 bytes (~219 MB). The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
+The eight-region verified selection totals 340,661,909 bytes (~341 MB, 99 artwork files). The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
 
 Render persistent disks exist only at **runtime**, not during build or pre-deploy. Install from a runtime shell after deployment. The disk is only accessible to the service to which it is attached; it prevents scaling that service to multiple instances or zero-downtime deploys. [Official Render documentation](https://render.com/docs/disks).
 
-## Install the first town
+## Install the eight-region selection
 
 From the web port runtime with Node 22+ and a writable disk, run:
 
 ```sh
-node scripts/install-emerald-graphics.mjs /var/data/prism/emerald-v2
+node scripts/install-emerald-graphics.mjs /var/data/prism/emerald-field-03
 ```
 
-This is opt-in. It only fetches the three official graphics release parts covering Littleroot's mesh, manifest, and textures. It checks pinned SHA-256 digests before decompressing, validates every selected member, writes to a new generation directory atomically, and refuses an existing destination. The installed files are **artwork only**, not ROMs. For local/offline work, pass a directory with verified `part-14.brd`, `part-15.brd`, `part-16.brd` files as the second argument; the same checks apply.
+This is opt-in. It fetches only the eight official graphics release parts containing the selected maps, meshes, textures and actor models. A browser player streams individual ranges and never downloads the whole pack up front. It checks pinned SHA-256 digests before decompressing, validates every selected member, writes to a new generation directory atomically, and refuses an existing destination. The installed files are **artwork only**, not ROMs. For local/offline work, pass a directory with verified `part-05.brd`, `part-06.brd`, `part-07.brd`, `part-08.brd`, `part-12.brd`, `part-14.brd`, `part-15.brd`, `part-16.brd` files as the second argument; the same checks apply.
 
 ## Existing Node/Express service
 
@@ -41,8 +44,8 @@ app.use(graphicsHandler({
 }));
 ```
 
-Adapt the auth callback to your existing verified account/session and graphics-access policy; keep authentication enabled. Set `PRISM_GRAPHICS_ROOT=/var/data/prism/emerald-v2` on the service. If mounting Prism Pocket under a subpath, route the exact relative `graphics/emerald-v2/` URL to the same handler, stripping only the known application prefix. Expose the web build at the same origin; the player never sends ROM bytes to this route. The handler responds to GET/HEAD for the pinned asset filenames only, supports bounded byte ranges, rejects unauthenticated requests and refuses ROM/save paths. Do not make the entire disk public.
+Adapt the auth callback to your existing verified account/session and graphics-access policy; keep authentication enabled. Set `PRISM_GRAPHICS_ROOT=/var/data/prism/emerald-field-03` on the service. If mounting Prism Pocket under a subpath, route the exact relative `graphics/emerald-v2/` URL to the same handler, stripping only the known application prefix. Expose the web build at the same origin; the player never sends ROM bytes to this route. The handler responds to GET/HEAD for the pinned asset filenames only, supports bounded byte ranges, rejects unauthenticated requests and refuses ROM/save paths. Do not make the entire disk public.
 
-The player can also select a locally extracted artwork directory without a server. Click **Use hosted artwork** after importing the compatible cartridge, then **Enhanced 3D** when in Littleroot. Unsupported scenes and scripted dialogue remain Classic for now. Browser-rendered native mesh geometry is an initial port, not a complete Meadow shader or gameplay-scene conversion. The actual Render account and deployment have not been accessed or changed.
+The player can also select a locally extracted artwork directory without a server. Click **Use hosted artwork** after importing the compatible cartridge, then **Enhanced 3D** when in a supported field. Unsupported scenes and scripted dialogue remain Classic for now. Browser-rendered native mesh geometry is an initial port, not a complete Meadow shader or gameplay-scene conversion. The actual Render account and deployment have not been accessed or changed.
 
-The prototype browser uses the original scene's chunk format, texture slots and coordinate system, fetching individual native spans on demand. Moving the start screen forward, creating a true multi-region asset streaming service, and validating phones/GPUs remain future milestones.
+The prototype browser uses the original scene's chunk format, texture slots and coordinate system, fetching individual native spans on demand. The current map and immediately linked native regions are streamed independently, with previous-map mesh reuse and a bounded region cache. Unsupported scripted actors and battles remain Classic. Porting the remaining regions, scene variants, menus/battles, and physical phone/GPU validation are next.

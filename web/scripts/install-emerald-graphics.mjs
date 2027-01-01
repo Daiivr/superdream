@@ -1,4 +1,4 @@
-// Import only the original artwork for the first Littleroot preview from pinned
+// Import only the original artwork for the first connected-region preview from pinned
 // upstream CC-BY-NC graphics parts. No cartridge, saves, executable code or music.
 // Run by an operator only after reviewing the catalog rights.
 import fs from 'node:fs/promises';
@@ -46,13 +46,14 @@ async function main(){
   let decoded=Buffer.concat(chunks);
   if(e.stored<e.bytes){if(decoded.subarray(0,8).toString()!=='SDBLOCK1'||decoded.readUInt32LE(8)!==e.bytes)throw Error('Wrong compact member');decoded=expandFrames(decoded.subarray(12),e.bytes)}
   if(decoded.length!==e.bytes||hash(decoded)!==e.sha256)throw Error('Asset integrity failure: '+name);
-  await fs.writeFile(path.join(stage,name),decoded,{flag:'wx'});
+  if(!/^(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)||name.includes('..'))throw Error('Unsafe installed path');
+  const file=path.join(stage,name);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,decoded,{flag:'wx'});
  }
  await fs.writeFile(path.join(stage,'rights.json'),JSON.stringify(catalog.rights,null,2)+'\n');
  // Refuse overwrites of any existing destination.
  try{await fs.lstat(dest);throw Error('Destination exists; choose a new generation directory')}catch(err){if(err.code!=='ENOENT')throw err}
  await fs.rename(stage,dest);
- console.log('Verified Littleroot art installed. Keep this directory outside Git and site build output.');
+ console.log('Verified first-region artwork installed. Keep this directory outside Git and site build output.');
  }finally{await fs.rm(tmp,{recursive:true,force:true});await fs.rm(stage,{recursive:true,force:true})}
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===path.resolve(process.argv[1]))main().catch(e=>{console.error(e.message);process.exitCode=1});
