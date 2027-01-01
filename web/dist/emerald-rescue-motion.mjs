@@ -113,8 +113,8 @@ export function battlePose(side,beat,hit,release=1){
 export function departurePose(p,age){const absorb=smooth(age,6,31);return{...p,z:p.z+(16.33-p.z)*absorb,scale:p.scale*(1-absorb),y:p.y+.27*Math.sin(pi*absorb),flash:Math.sin(pi*absorb)}}
 
 // Native Encounter.pitch and stageThrow: authored trainer morph frames and hand grips.
-export function trainerThrow(grip,starter,elapsed,releaseFrame,departure=0){
- const t=Math.max(0,releaseFrame-40),waiting=.42*(1+Math.sin(elapsed*.046))*(1-smooth(t,0,12));
+export function trainerThrow(grip,starter,elapsed,releaseFrame,departure=0,trainerOpening=false){
+ const t=Math.max(0,releaseFrame-(trainerOpening?63:40)),waiting=.42*(1+Math.sin(elapsed*.046))*(1-smooth(t,0,12));
  const phase=waiting+Math.min(12,t<18?t/6:t<30?3+(t-18)/4:6+(t-30)/4),drive=envelope(t,14,32,36,58);
  const base={x:7.24,z:15.52,yaw:1.32,scale:1,pitch:drive},index=Math.min(5,Math.floor(phase)),u=clamp(phase-index);
  if(!Array.isArray(grip)||grip.length<7)return{trainer:base,phase};

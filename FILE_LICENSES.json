@@ -5494,17 +5494,17 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "4eac47e994b6eac7438d58369c3f7deb15ba775a3ac303fefd5e3fc12e2e0c44",
+      "sha256": "bf818053d416e4894018e45dec3140d2a2a9ba84e14a942e05c930103841ac13",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
       "license": "MIT",
-      "sha256": "1c3a0183b2608e466aa099ebe419aececdce89484cc6a06786521f798d89dc74",
+      "sha256": "a5c45fc50734ef5155f120d44474503182f0e1d5c1212fb88fb80aa704f8a3d4",
       "source": "web/RENDER_ASSETS.md"
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "7d20c1c494239c172853535f48b9b91d6fdcfdd6ecb1b7f6d9d71ad3f02184ae",
+      "sha256": "324122cfaa73e64c6ed42c620f94954616eec237a20ed420b9135d7a9802c635",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5659,7 +5659,7 @@
     },
     "web/dist/emerald-rescue-camera.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "db387f867ea71747598c7d1020c030c3893e151e2cadede3681a39ae04b400a9",
+      "sha256": "348b1224b35d0855462a83340f6eed3e0e34e9d08b20e65ebbc92f52c5a41d5f",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; Field.metal; MoveCamera.swift; BattleStage.swift; ios/Rendering/Meadow/Meadow.metal"
     },
     "web/dist/emerald-rescue-eyes.mjs": {
@@ -5669,17 +5669,17 @@
     },
     "web/dist/emerald-rescue-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "08abbfdd5e517f58692b7994f8459a33cd1dc723776d3ab18246dac4fd540148",
+      "sha256": "97cde779d3f43a9d4cb069f6ea1ceddfa4a70b8914db226cb5f37b870871b480",
       "source": "ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift"
     },
     "web/dist/emerald-rescue-ink.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "059b5c905709ee528b33dcc3af2e625d2ca64e25a79834f9fa832e2bb87df375",
+      "sha256": "4430c0fe4576d7f35f09f5c19fc8d0f3a3946ca0e40805621ba5634b313155f0",
       "source": "web/dist/emerald-rescue-ink.mjs"
     },
     "web/dist/emerald-rescue-motion.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "e857c8bb86eb1bf662d556bd1d107c1369e72010f00846cae42f2df46f911fe1",
+      "sha256": "8cb7a6f19da414c0b09c9ea43f569a423df98ad1f648ad5085f761dbe24192d3",
       "source": "ios/Packages/Emerald/Sources"
     },
     "web/dist/emerald-rescue-optics.mjs": {
@@ -5699,7 +5699,7 @@
     },
     "web/dist/emerald-rescue-stage.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "5a9946aa32a5488e80c248ccb57647723853df780b24d5ebe46ae7fbfcd64e59",
+      "sha256": "63966c47af6634a2fc844f77dceaddf75ddbfad1e14339245e18db18f8f83714",
       "source": "ios/Packages/Emerald/Sources"
     },
     "web/dist/emerald-rescue.mjs": {
@@ -5709,7 +5709,7 @@
     },
     "web/dist/emerald-single-battle.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "0071664ff6d5576d69b9f2231dbc55a6ab2927aedcc76ea2d58eb0aefc44f234",
+      "sha256": "1c9af8809e83e086e291ce56530ddfe6b30fd15a5c1da08dcb64dcb7bc1e9a07",
       "source": "web/dist/emerald-single-battle.mjs"
     },
     "web/dist/emerald-size-models.json": {
@@ -5731,6 +5731,11 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "218a241c5bcbbd856010e78e414e580855a6c8fd866f8111588b6075bf56f8d3",
       "source": "web/dist/emerald-torchic-rig.mjs"
+    },
+    "web/dist/emerald-trainer-battle.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "62749f484ef9a08837078e7c6cdedd6d824f9845a36555b4b1a4ea84cbaf4813",
+      "source": "web/dist/emerald-trainer-battle.mjs"
     },
     "web/dist/emerald-viewer-art.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5759,7 +5764,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "e948366ad543dabf4dff552ddcdff348dee235c4c30a45c539a737b55783b963",
+      "sha256": "735ee1ed7ad30da5e2bea3de67352d9337dc7e6e1cf73fa30620e011e9c4442e",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5809,7 +5814,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "f21798be61da1eafc3e65e3489b8416cb92222f7f0b6ccb016935d57674da8a5",
+      "sha256": "5335c401345b1355c9d1dac92ea115abba2f384e978a03194d985e418d162f47",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -6006,6 +6011,11 @@
       "license": "MIT",
       "sha256": "f7665fa7c220637673b07064a4a7f1c076ebc6e3cc1f0bbb15e75c59d0217547",
       "source": "web/tests/torchic-rig.test.cjs"
+    },
+    "web/tests/trainer-battle.test.cjs": {
+      "license": "MIT",
+      "sha256": "a94fda8801a84d69f20960de5f64aab081bc0b82c43ea05d04a6915ac9951b82",
+      "source": "web/tests/trainer-battle.test.cjs"
     },
     "web/tests/wind.test.cjs": {
       "license": "MIT",

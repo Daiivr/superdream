@@ -71,9 +71,9 @@ export class RescueInkMotion{
    if(i===starter){const strength=sin(pi*smooth(t,25,98));if(strength>0)for(let j=0;j<11;j++){const time=(t+j*3.6)*.094,dir=V(cos(time),sin(time),sin(j*4)),p=add(center,dir,strength*(.19+.17*Math.abs(cos(j)))),w=V(0,.014*strength,0);g.strip([add(p,dir,-.08),add(p,dir,.02)],[w,w],C(1,.58,.18,strength),2)}}
   }return g
  }
- summon(t,tick,ball,eye,stage){
-  if(this.key!=='summon'){this.reset();this.key='summon'}const g=new InkGeometry(),origin=V(8.96,.73,15.78),view=norm(eye.clone().sub(origin)),right=norm(cross(up,view)),vertical=cross(view,right);
-  if(t>=31&&ball){if(this.path.at(-1)?.tick!==tick)this.path.push({tick,point:V(ball.x,ball.y,ball.z)});this.path=this.path.filter(v=>tick>=v.tick&&tick-v.tick<=7);const curve=this.path.map(v=>v.point),width=curve.map((_,i)=>scaled(vertical,.042*i/curve.length));g.strip(curve,width,C(.38,.82,1,.78),1)}
+ summon(t,tick,ball,eye,stage,opponent=false){
+  const key=opponent?'foe-summon':'summon';if(this.key!==key){this.reset();this.key=key}const g=new InkGeometry(),origin=opponent?V(11.04,.73,14.22):V(8.96,.73,15.78),view=norm(eye.clone().sub(origin)),right=norm(cross(up,view)),vertical=cross(view,right);
+  if(t>=(opponent?21:31)&&ball){if(this.path.at(-1)?.tick!==tick)this.path.push({tick,point:V(ball.x,ball.y,ball.z)});this.path=this.path.filter(v=>tick>=v.tick&&tick-v.tick<=7);const curve=this.path.map(v=>v.point),width=curve.map((_,i)=>scaled(vertical,.042*i/curve.length));g.strip(curve,width,C(.38,.82,1,.78),1)}
   if(t<=50)return placeInk(g,stage);
   const age=t-50,glow=smooth(age,0,4)*(1-smooth(age,5,16)),lift=smooth(age,0,28);
   g.spiral(origin,up,lift,.16+.77*lift,.91,C(.12,.73,1,1.18),3);

@@ -44,7 +44,7 @@ function prepareRescue(){
 function showRescue(s){
  if(!emeraldReady||!emeraldRenderer){emeraldFallback();return}
  if(!rescueStage?.ready){emeraldFallback();prepareRescue();return}
- screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent=s.general?'Emerald · native wild battle':s.mode<3?'Route 101 · native starter scene':'Route 101 · native rescue battle';
+ screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent=s.general?(s.performance?.trainer?'Emerald · native trainer battle':'Emerald · native wild battle'):s.mode<3?'Route 101 · native starter scene':'Route 101 · native rescue battle';
  $('#game-hint').textContent='Original game controls all choices, HP and PP';
  if(!rescueStage.draw(s)){emeraldFallback();return}
  rescueShown=true;drawRescueHud(rescueHud,s,target=>{if(paused||mode!=='emerald'||emeraldState?.phase!=='rescue')return;rescueChoice.request(emeraldState,target,tickCount)},()=>switchMode('classic'),rescueStage.anchors(s))

@@ -4,12 +4,13 @@
 // Copyright 2026 Anshu Chimala/contributors; PolyForm Noncommercial 1.0.0.
 import{smooth,clamp}from './emerald-rescue-motion.mjs';
 import{STARTERS}from './emerald-rescue.mjs';
+import{TrainerFinishClock,supportsRivalMeadow} from './emerald-trainer-battle.mjs';
 import{NativeCaptureClock}from './emerald-capture.mjs';
 const supported=new Set([277,280,283,286,288,290]),moves={1:'pound',10:'scratch',33:'tackle',43:'leer',45:'growl'},lengths={pound:39,scratch:38,tackle:47};
 const status=move=>move==='growl'||move==='leer';
 const shiny=m=>((m.personality>>>16)^(m.personality&65535)^(m.trainerID>>>16)^(m.trainerID&65535))<8;
 export function supportsSingleMeadow(f){
- if(!f||f.flags!==4||![0x1000,0x1200].includes(f.origin)||f.trainer||f.count!==2||f.battlers.some(b=>b.absent||!supported.has(b.mon.id)||shiny(b.mon))||[286,290].includes(f.battlers[0].mon.id)||f.battlers[0].mon.id===f.battlers[1].mon.id)return false;
+ if(!f||!(f.flags===4&&!f.trainer&&[0x1000,0x1200].includes(f.origin)||supportsRivalMeadow(f))||f.count!==2||f.battlers.some(b=>b.absent||!supported.has(b.mon.id)||shiny(b.mon))||[286,290].includes(f.battlers[0].mon.id)||f.battlers[0].mon.id===f.battlers[1].mon.id)return false;
  return true
 }
 export function strikeCue(f){const fighters=f.battlers,shown=fighters.map(b=>b.shownHP<0?null:b.shownHP),cue={move:0,side:0,shown};if(f.attacker<0||f.attacker>1||f.move<=0)return cue;
@@ -30,14 +31,14 @@ const known=m=>m.moves.slice(0,m.moves.findIndex(x=>!x.id)<0?m.moves.length:m.mo
 const publicMon=(m,hp,ally)=>({id:m.id,name:(ally&&m.nickname.trim()&&m.nickname!==m.name?m.nickname:m.name).trim(),level:m.level,hp,maxHP:m.maxHP,status:m.status,gender:/[♂♀]$/.test(ally&&m.nickname?m.nickname:m.name)?0:(m.marks?.gender??0),experience:ally?(m.marks?.progress??0):null,moves:known(m).map(x=>({id:x.id,name:x.name,pp:x.pp,maxPP:x.maxPP}))});
 function newBeat(move,side,raw,missed=false){return{move,side,status:status(move),age:0,contact:null,knockout:false,scriptMove:raw,tempo:1,missed,pace:null}}
 export class SingleMeadowPerformance{
- constructor(){this.captureClock=new NativeCaptureClock();this.reset()}
- reset(){this.captureClock.reset();this.last=null;this.active=false;this.block=false;this.playerOpening=false;this.releaseFrame=0;this.entrance=0;this.beat=null;this.recovery=null;this.clock=null;this.bars=[null,null];this.landed=null;this.doomed=null;this.caption='';this.lastVisual=null}
+ constructor(){this.captureClock=new NativeCaptureClock();this.finishClock=new TrainerFinishClock();this.reset()}
+ reset(){this.captureClock.reset();this.finishClock.reset();this.trainerOpening=false;this.foeThrow=null;this.last=null;this.active=false;this.block=false;this.playerOpening=false;this.releaseFrame=0;this.entrance=0;this.beat=null;this.recovery=null;this.clock=null;this.bars=[null,null];this.landed=null;this.doomed=null;this.caption='';this.lastVisual=null}
  // A reader discontinuity can be a bag/party handoff. Re-enter on a valid
  // ordinary frame; never invent an actor, a hit, or a sprite in that gap.
  observe(f){
   if(!supportsSingleMeadow(f)){this.reset();return null}if(this.last&&f.frame===this.last.frame)return this.lastVisual;
   const a=f.battlers[0].mon,b=f.battlers[1].mon,now=[a,b],ident=(p,q)=>p.id===q.id&&p.personality===q.personality&&p.trainerID===q.trainerID,prior=this.last,consecutive=prior&&f.frame===prior.frame+1,same=prior&&now.every((m,i)=>ident(m,prior.battlers[i].mon)),dt=consecutive?1:Math.min(12,Math.max(1,f.frame-(prior?.frame??f.frame-1))),mode=f.menu===1?4:f.menu===2?5:3;
-  if(!same||!prior||f.frame<prior.frame||f.frame-prior.frame>12){this.reset();this.playerOpening=f.battlers[0].command===7||f.battlers[0].command===16&&f.battlers[0].stringID===0;this.releaseFrame=this.playerOpening?0:149}
+  if(!same||!prior||f.frame<prior.frame||f.frame-prior.frame>12){this.reset();this.playerOpening=f.battlers[0].command===7||!f.trainer&&f.battlers[0].command===16&&f.battlers[0].stringID===0;this.trainerOpening=f.trainer&&this.playerOpening;this.foeThrow=this.trainerOpening?-1:null;this.releaseFrame=this.playerOpening?0:149}
   const captureValid=this.captureClock.sample(f),capture=this.captureClock.state,capturing=captureValid&&capture?.kind===4&&!capture.returning;
   // Only the ordinary plain Poké Ball branch is ported. A restored throw
   // without the observed release edge, a different ball, or registration
@@ -73,8 +74,9 @@ export class SingleMeadowPerformance{
   if(f.menu||!this.playerOpening)this.releaseFrame=149;if(caption.startsWith('Go!')||this.releaseFrame>0)this.releaseFrame=Math.min(this.releaseFrame+dt,149);
   const display=now.map((m,i)=>{if(cue.shown[i]!==null&&cue.shown[i]!==undefined)this.bars[i]=cue.shown[i];else if(!prior||!same||m.hp!==prior.battlers[i].mon.hp||mode>=4)this.bars[i]=null;return this.bars[i]??m.hp});
   if(this.doomed!==null&&display[this.doomed>0?1:0]===0){this.recovery={...newBeat('tackle',this.doomed,33),age:200,contact:30,knockout:true,collapse:true};this.doomed=null}
-  this.caption=caption;this.last=f;
-  const beat=visualBeat(this.recovery||this.beat),release=smooth(Math.max(0,this.releaseFrame-40),52,79),starter=Math.max(0,STARTERS.includes(a.id)?STARTERS.indexOf(a.id):1);
-  return this.lastVisual={phase:'rescue',general:true,mode,frame:f.frame,starter,cursor:mode>=4||f.menu===4?f.cursor:-1,ready:true,neutral:f.neutral,caption,waiting:f.waiting,choices:f.menu===4,striking:this.landed!==null&&caption.includes(' used '),ally:publicMon(a,display[0],true),foe:publicMon(b,display[1],false),performance:{beat,hit:null,entrance:this.entrance,releaseFrame:this.releaseFrame,release,playerOpening:this.playerOpening,general:true},origin:f.origin}
+  if(this.foeThrow!==null&&this.foeThrow>=0)this.foeThrow=this.foeThrow<112?this.foeThrow+dt:null;if(mode>=4)this.foeThrow=null;if(f.trainer&&caption!==this.caption&&caption.endsWith('!')&&caption.includes(' sent out '))this.foeThrow=0;
+  const finish=this.finishClock.sample(f);this.caption=caption;this.last=f;
+  const beat=visualBeat(this.recovery||this.beat),release=smooth(Math.max(0,this.releaseFrame-(this.trainerOpening?63:40)),52,79),starter=Math.max(0,STARTERS.includes(a.id)?STARTERS.indexOf(a.id):1);
+  return this.lastVisual={phase:'rescue',general:true,mode,frame:f.frame,starter,cursor:mode>=4||f.menu===4?f.cursor:-1,ready:true,neutral:f.neutral,caption,waiting:f.waiting,choices:f.menu===4,striking:this.landed!==null&&caption.includes(' used '),ally:publicMon(a,display[0],true),foe:publicMon(b,display[1],false),performance:{beat,hit:null,entrance:this.entrance,releaseFrame:this.releaseFrame,release,playerOpening:this.playerOpening,general:true,trainer:!!f.trainer,trainerOpening:this.trainerOpening,foeThrow:this.foeThrow,finish},origin:f.origin}
  }
 }
