@@ -1,0 +1,94 @@
+name: Native device personal-test build
+on:
+  push:
+    branches:
+      - native-ipa-build-20270101
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app
+    steps:
+      - name: Fetch the unchanged original upstream source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: achimala/superdream
+          ref: 5a0f263e1a998c8618c9e100c6b8d89aa08a2998
+          persist-credentials: false
+      - name: Verify source and prepare iPhone SDK
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = 5a0f263e1a998c8618c9e100c6b8d89aa08a2998
+          python3 -B tools/check_source.py
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          command -v cmake || brew install cmake
+          command -v xcodegen || brew install xcodegen
+          xcrun --sdk iphoneos metal --version || xcodebuild -downloadComponent MetalToolchain
+          ./setup phone
+      - name: Build original enhanced app for physical iPhone
+        run: |
+          set -eu
+          xcodebuild -project ios/superdream.xcodeproj -scheme superdream -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/DD" \
+            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Validate native product and encrypt personal-testing IPA
+        run: |
+          set -euo pipefail
+          umask 077
+          app="$RUNNER_TEMP/DD/Build/Products/Release-iphoneos/superdream.app"
+          python3 -B ios/Console/build.py --product "$app"
+          python3 - "$app" <<'PY'
+          import plistlib,sys,pathlib
+          app=pathlib.Path(sys.argv[1])
+          p=plistlib.loads((app/'Info.plist').read_bytes())
+          assert p['CFBundleExecutable']=='superdream'
+          assert p['CFBundleIdentifier']=='ai.dreamslate.superdream'
+          assert p['CFBundleSupportedPlatforms']==['iPhoneOS']
+          assert p['MinimumOSVersion']=='18.0'
+          assert (app/'default.metallib').stat().st_size>0
+          assert not (app/'embedded.mobileprovision').exists()
+          for f in app.rglob('*'):
+              assert f.suffix.lower() not in {'.gba','.gb','.gbc','.rom','.sav','.state','.prismpack','.dreampack'}
+          print('Validated:', p['CFBundleShortVersionString'], p['MinimumOSVersion'], p['CFBundleSupportedPlatforms'])
+          PY
+          xcrun vtool -show-build "$app/superdream"
+          file "$app/superdream"
+          work="$RUNNER_TEMP/private-ipa"
+          out="$RUNNER_TEMP/encrypted-ipa"
+          mkdir -p "$work/Payload" "$out"
+          ditto "$app" "$work/Payload/superdream.app"
+          (cd "$work" && zip -q -r Superdream.ipa Payload && unzip -tq Superdream.ipa && shasum -a 256 Superdream.ipa > "$out/SHA256SUMS")
+          cat > "$work/recipient.pem" <<'PEM'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyQuDJ5WBSCf3dwC1ykXd
+          9kNf4kjVmfYcTMsKirDdf7pEu7yfJjqj8C0XxwB64VRYoaf+ZJfuMxKKdjrLfTLy
+          VKGhhNvERY8+rQDA7+zyZqCMJ/i0Rmz2l/xYp+HFvGmFYDU6FbJnEo/AduJrTALx
+          XV+i0Xy1JTS9Sb6lqrVH1YXSrdbPGrK8OCOipsYTAqrcDvz7oYWpF6LsC1kCPWa9
+          +lHwbYj36kfvLK+jrk3i2GpCZxV0JtvQUesE35RWzVTpaaqJD47ZHMQNML4H4JPy
+          mpyqZs9XtOC4abe7/6Z2KZvgNDgVf/8FLXnbOk9nC0Hm4Xjv1rtEAqUqiwV3SM/0
+          d1CykIMpEuqZyt2dS7X+6izIY7OiHZXHr7hVPgqzMVQgElT+rGBDGJ0tfWgxK2m+
+          ZhGyGSwGQMlbXT1NjdQ0re84w6hhXtU842qL2duY6qfAgVkjDRwS3YUu+jJORtZ8
+          AxwNacmKCFFgqdvxPfu7FMp2KW0+YG1omfP5RtdivRJNAgMBAAE=
+          -----END PUBLIC KEY-----
+          PEM
+          OPENSSL="$(brew --prefix openssl@3)/bin/openssl"
+          "$OPENSSL" version
+          "$OPENSSL" rand -hex 32 > "$work/secret"
+          "$OPENSSL" pkeyutl -encrypt -pubin -inkey "$work/recipient.pem" -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 -in "$work/secret" -out "$out/secret.rsa"
+          "$OPENSSL" enc -aes-256-cbc -salt -pbkdf2 -iter 200000 -pass file:"$work/secret" -in "$work/Superdream.ipa" -out "$out/Superdream.ipa.encrypted"
+          (cd "$out" && shasum -a 256 Superdream.ipa.encrypted secret.rsa)
+          rm -rf "$work"
+          git diff --exit-code
+          echo "The uploaded artifact contains ciphertext only, never the IPA or cartridge."
+      - name: Upload encrypted personal-test output only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: superdream-personal-encrypted
+          path: ${{ runner.temp }}/encrypted-ipa/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
