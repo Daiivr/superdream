@@ -1,0 +1,34 @@
+// Adapted from Superdream's Mesh.h (MIT) and Emerald Renderer.swift (PolyForm Noncommercial).
+// Copyright 2026 Anshu Chimala and contributors.
+// Native packed vertex ABI from MetalCore/Mesh.h and Emerald Renderer.swift.
+// Scene metadata/geometry remain external copyrighted artwork. Only the decoder is included.
+// The same 20-byte vertex units, square-root color encoding and UInt32 indices are used.
+export function validateChunk(c,bytes){
+ const int=x=>Number.isSafeInteger(x)&&x>=0;
+ if(!c||![c.start,c.count,c.vertex,c.stride,c.poses,c.tex,c.material,c.actor].every(int)||
+   c.stride<20||c.stride%20||!c.count||c.count%3||!c.poses||c.poses>64||c.tex>64||
+   c.vertex%4||c.start%4||c.vertex+c.stride*c.poses>c.start||c.start+c.count*4>bytes||
+   ![c.left,c.right,c.near,c.far,c.top].every(Number.isFinite)||c.left>c.right||c.near>c.far)
+   throw Error('Invalid native mesh span');
+ return c;
+}
+export function decodeNativeChunk(c,vertices,indexBytes,{step=1,animate=false}={}){
+ validateChunk(c,Math.max(c.start+c.count*4,c.vertex+c.stride*c.poses));
+ if(vertices.byteLength!==c.stride*(animate?c.poses:1)||indexBytes.byteLength!==c.count*4)throw Error('Wrong mesh bytes');
+ const n=c.stride/20,d=new DataView(vertices.buffer,vertices.byteOffset,vertices.byteLength),iv=new DataView(indexBytes.buffer,indexBytes.byteOffset,indexBytes.byteLength);
+ let seen=new Int32Array(n);seen.fill(-1);
+ const source=[],indices=[];
+ for(let i=0;i<c.count;i+=3*Math.max(1,step)){
+  for(let j=0;j<3;j++){let u=iv.getUint32((i+j)*4,true);if(u>=n)throw Error('Index outside native vertex span');let k=seen[u];if(k<0){k=source.length;source.push(u);seen[u]=k}indices.push(k)}
+ }
+ const p=new Float32Array(source.length*3),no=new Float32Array(p.length),color=new Float32Array(p.length),uv=new Float32Array(source.length*2);
+ const readPosition=(arr,k,base)=>{arr[k*3]=d.getInt16(base,true)/768;arr[k*3+1]=d.getInt16(base+2,true)/768;arr[k*3+2]=d.getInt16(base+4,true)/768};
+ const readNormal=(arr,k,base)=>{let x=d.getUint8(base+10)-128,y=d.getUint8(base+11)-128,z=d.getUint8(base+12)-128,norm=Math.hypot(x,y,z)||1;arr[k*3]=x/norm;arr[k*3+1]=y/norm;arr[k*3+2]=z/norm};
+ for(let k=0;k<source.length;k++){
+  const at=source[k]*20;readPosition(p,k,at);readNormal(no,k,at);
+  uv[k*2]=d.getInt16(at+6,true)/1024;uv[k*2+1]=d.getInt16(at+8,true)/1024;
+  for(let j=0;j<3;j++)color[k*3+j]=(d.getUint8(at+14+j)/160)**2;
+ }
+ const poses=[];if(animate)for(let pose=1;pose<c.poses;pose++){const arr=new Float32Array(p.length);for(let k=0;k<source.length;k++)readPosition(arr,k,pose*c.stride+source[k]*20);poses.push(arr);}
+ return {positions:p,normals:no,colors:color,uv,indices:new Uint32Array(indices),poses};
+}

@@ -1,10 +1,23 @@
 import {Emulator,CORE_VERSION,KEYS,SAMPLE_SHA1,hexDigest,observeGrove,groveKeys} from './core.mjs';
 import {getLocal,putLocal,downloadBytes} from './storage.mjs';
+import {GbaObservation} from './gba-observation.mjs';
+import {observeEmerald,EMERALD_SHA1} from './emerald-observer.mjs';
+import {LocalAssets,RemoteAssets} from './emerald-assets.mjs';
 import {CartridgeAudio} from './audio.mjs';
 const $=s=>document.querySelector(s),screen=$('#screen'),canvas=$('#garden'),ctx=screen.getContext('2d',{alpha:false});
 const audio=new CartridgeAudio(),keyMap={ArrowUp:KEYS.UP,ArrowDown:KEYS.DOWN,ArrowLeft:KEYS.LEFT,ArrowRight:KEYS.RIGHT,KeyX:KEYS.A,KeyZ:KEYS.B,KeyA:KEYS.L,KeyS:KEYS.R,Enter:KEYS.START,ShiftRight:KEYS.SELECT},padButtons={0:KEYS.A,1:KEYS.B,4:KEYS.L,5:KEYS.R,8:KEYS.SELECT,9:KEYS.START,12:KEYS.UP,13:KEYS.DOWN,14:KEYS.LEFT,15:KEYS.RIGHT};
 let emulator=null,creation=null,session=null,state=null,garden=null,mode='classic',pending=false,paused=false,last=0,acc=0,raf=0,tickCount=0,displayFrame=null,steer=null,keys=new Set(),touches=new Map(),noticeTimer=0,lastFlush=0,savedRoundtrip=null,modeEpoch=0,lastStat=0,lastStatFrame=0,lastRender=0;
 const player=$('#player'),library=$('#library');
+let emeraldState=null,emeraldRenderer=null,emeraldSource=null,emeraldCatalog=null,emeraldPreparing=false,lastObserve=0,emeraldReady=false;
+const readEmerald=()=>session?.isEmerald?observeEmerald(GbaObservation.capture(emulator,session.rom),session.sha1):null;
+function updateField(){emeraldState=readEmerald();const s=emeraldState;$('#field-status').textContent=s?.phase==='field'?('Map '+s.group+'.'+s.number+' · '+s.player.x+', '+s.player.z+' · '+s.actors.length+' actors'+(s.locked?' · scripted':'')+(emeraldReady?' · artwork ready':'')):'Classic scene · waiting for supported field';return s;}
+async function getCatalog(){return emeraldCatalog??(emeraldCatalog=await (await fetch('emerald-graphics-catalog.json')).json())}
+function resetEmerald(){emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;$('#emerald-canvas').hidden=true;}
+async function configureEmerald(source,catalog){const current=session;const {EmeraldRenderer}=await import('./emerald-renderer.mjs');if(!current?.isEmerald||session!==current)return;emeraldRenderer?.dispose();emeraldSource=source;emeraldReady=false;emeraldPreparing=false;const renderer=new EmeraldRenderer($('#emerald-canvas'),source,catalog);emeraldRenderer=renderer;try{await renderer.init()}catch(e){renderer.dispose();if(renderer===emeraldRenderer)emeraldRenderer=null;throw e}if(session!==current||renderer!==emeraldRenderer){renderer.dispose();return}emeraldReady=true;notify('Original Littleroot artwork recognized. Choose Enhanced 3D.');updateField()}
+function emeraldFallback(){screen.hidden=false;$('#emerald-canvas').hidden=true;renderClassic(emulator.frame());$('#adapter-name').textContent='Emerald · Classic fallback';}
+function showEmerald(s){if(!emeraldReady||!emeraldRenderer?.supports(s)||s.locked){emeraldFallback();return}if(!emeraldRenderer.active){emeraldFallback();if(!emeraldPreparing){const renderer=emeraldRenderer,epoch=modeEpoch;emeraldPreparing=true;notify('Loading original Littleroot geometry…');renderer.prepare(s).then(()=>{if(epoch===modeEpoch&&mode==='emerald'&&renderer===emeraldRenderer)notify('Littleroot 3D ready')}).catch(e=>{if(renderer===emeraldRenderer){emeraldReady=false;notify('Artwork could not load: '+e.message)}}).finally(()=>{if(renderer===emeraldRenderer)emeraldPreparing=false});}return}
+ screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent='Littleroot · native 3D preview';$('#game-hint').textContent='Original geometry and live actors · Classic for menus and other areas';if(!emeraldRenderer.draw(s))emeraldFallback();}
+
 const cover=new Image();cover.onload=()=>$('#sample-cover').getContext('2d').drawImage(cover,0,0);cover.src='samples/cover.png';
 function notify(msg){let el=$('#notice');el.textContent=msg;el.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.hidden=true,4000)}
 function setBusy(v){pending=v;$('#pick').disabled=v;$('#sample').disabled=v;$('#recent-open').disabled=v;}
@@ -22,17 +35,17 @@ async function startRom(bytes,name,{sample=false,remember=false}={}){
   if(!window.WebAssembly||!crypto?.subtle)throw new Error('This browser cannot run the secure WebAssembly player.');
   // Audio activation happens while the import/sample click remains user initiated.
   audio.unlock().catch(()=>{});
-  const digest=await hexDigest(bytes),sha1=await hexDigest(bytes,'SHA-1'),isGrove=sha1===SAMPLE_SHA1;
+  const digest=await hexDigest(bytes),sha1=await hexDigest(bytes,'SHA-1'),isGrove=sha1===SAMPLE_SHA1,isEmerald=sha1===EMERALD_SHA1;
   let core=await getCore();if(session)await flushBattery();core.close();
   const platform=/\.gba$/i.test(name)?0:/\.(gb|gbc)$/i.test(name)?1:-1;
   core.boot(bytes,platform);const battery=await getLocal('battery:'+digest).catch(()=>null);if(battery)core.loadBattery(battery);
   for(let n=0;n<12;n++){core.step();core.audio()}
-  session={digest,sha1,isGrove,name:isGrove?'Sunseed Grove':titleFromName(name),frameAtStart:core.count};
+  resetEmerald();session={digest,sha1,isGrove,isEmerald,rom:isEmerald?bytes:null,name:isGrove?'Sunseed Grove':titleFromName(name),frameAtStart:core.count};
   if(remember&&!sample)await putLocal('recent',{bytes,name}).catch(()=>notify('Cartridge opened; browser storage could not remember it.'));
   if(garden){garden.last=null;garden.lastTime=null;garden.visits=0;garden.pulse=0;}
   state=isGrove?observeGrove(core.frame()):null;steer=null;mode='classic';modeEpoch++;paused=false;last=0;acc=0;tickCount=0;savedRoundtrip=null;releaseInputs();renderClassic(core.frame());
-  player.hidden=false;library.hidden=true;screen.hidden=false;$('#garden').hidden=true;$('#normals').hidden=true;$('#classic').setAttribute('aria-pressed','true');$('#enhanced').setAttribute('aria-pressed','false');$('#enhanced').disabled=!isGrove;
-  $('#adapter-name').textContent=isGrove?'Grove 3D available':'Classic · Enhanced package not ported for this cartridge';
+  player.hidden=false;library.hidden=true;screen.hidden=false;$('#garden').hidden=true;$('#normals').hidden=true;$('#classic').setAttribute('aria-pressed','true');$('#enhanced').setAttribute('aria-pressed','false');$('#enhanced').disabled=!(isGrove||isEmerald);$('#emerald-tools').hidden=!isEmerald;if(isEmerald)updateField();
+  $('#adapter-name').textContent=isGrove?'Grove 3D available':isEmerald?'Emerald · Littleroot preview (artwork required)':'Classic · Enhanced package not ported for this cartridge';
   $('#game-title').textContent=session.name;$('#console-type').textContent=core.platform;$('#game-hint').textContent=isGrove?'Guide the bee to the flower.':'Use your keyboard, touch controls or gamepad.';$('#pause').textContent='Pause';$('#paused-overlay').hidden=true;document.body.dataset.game='playing';document.body.dataset.mode=mode;
   lastFlush=performance.now();lastStat=lastFlush;lastStatFrame=core.count;lastRender=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);notify('Cartridge running locally.');
  }catch(e){console.error(e);notify(e.message||'Could not start cartridge.');if(emulator?.loaded&&!session)emulator.close()}
@@ -42,12 +55,13 @@ function loop(now){
  if(!session)return;raf=requestAnimationFrame(loop);if(paused||document.hidden)return;
  const dt=last?Math.min(100,now-last):1000/emulator.rate;last=now;acc+=dt*emulator.rate/1000;let n=Math.min(5,Math.floor(acc));if(n===5)acc=0;else acc-=n;
  for(let i=0;i<n;i++){emulator.step(inputMask());if(session.isGrove)state=observeGrove(emulator.frame())||state;audio.enqueue(emulator.audio());tickCount++}
- if(n){if(mode==='classic')renderClassic(emulator.frame());else if(garden&&state&&now-lastRender>33){lastRender=now;garden.draw(state,now/1000);}}
+ if(n){if(session.isEmerald&&now-lastObserve>=50){lastObserve=now;updateField()}if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){if(now-lastRender>=33){lastRender=now;showEmerald(emeraldState)}else if(!screen.hidden)renderClassic(emulator.frame());}else if(garden&&state&&now-lastRender>33){lastRender=now;garden.draw(state,now/1000);}}
  if(now-lastFlush>15000){lastFlush=now;flushBattery()}
  if(now-lastStat>=500){let measured=Math.max(0,(emulator.count-lastStatFrame)*1000/(now-lastStat));$('#frame-count').textContent='FRAME '+emulator.count;$('#fps').textContent=measured.toFixed(0)+' FPS';$('#fps').title='Native target '+emulator.rate.toFixed(2)+' Hz';lastStat=now;lastStatFrame=emulator.count;}
 }
 async function switchMode(next){
- if(!session||next===mode)return;const epoch=++modeEpoch;
+ if(!session||next===mode||(next==='enhanced'&&mode==='emerald'))return;const epoch=++modeEpoch;
+ if(next==='enhanced'&&session.isEmerald){mode='emerald';$('#garden').hidden=true;$('#normals').hidden=true;$('#classic').setAttribute('aria-pressed','false');$('#enhanced').setAttribute('aria-pressed','true');document.body.dataset.mode=mode;updateField();showEmerald(emeraldState);if(!emeraldReady)notify('Choose Import local artwork or Use hosted artwork to enable Littleroot.');return;}
  if(next==='enhanced'){
    if(!session.isGrove)return notify('Enhanced graphics are not available for this cartridge yet.');
    try{
@@ -56,17 +70,17 @@ async function switchMode(next){
     $('#adapter-name').textContent='Grove WebGL scene · real cartridge state';$('#game-hint').textContent='Tap or drag to guide the bee; or use the D-pad.';
    }catch(e){console.error(e);notify('WebGL 2 could not start. Classic mode remains available.');return}
    finally{if(session?.isGrove)$('#enhanced').disabled=false;}
- }else{mode='classic';screen.hidden=false;$('#garden').hidden=true;$('#normals').hidden=true;steer=null;renderClassic(emulator.frame());$('#adapter-name').textContent='Original cartridge pixels';$('#game-hint').textContent=session.isGrove?'Guide the bee to the flower.':'Classic cartridge running.'}
+ }else{mode='classic';screen.hidden=false;$('#emerald-canvas').hidden=true;$('#garden').hidden=true;$('#normals').hidden=true;steer=null;renderClassic(emulator.frame());$('#adapter-name').textContent='Original cartridge pixels';$('#game-hint').textContent=session.isGrove?'Guide the bee to the flower.':'Classic cartridge running.'}
  $('#classic').setAttribute('aria-pressed',String(mode==='classic'));$('#enhanced').setAttribute('aria-pressed',String(mode==='enhanced'));document.body.dataset.mode=mode;
 }
 async function closeGame(){
- if(!session)return;modeEpoch++;cancelAnimationFrame(raf);raf=0;await flushBattery();audio.clear();releaseInputs();emulator.close();session=null;state=null;mode='classic';last=0;paused=false;player.hidden=true;library.hidden=false;document.body.dataset.game='library';
+ if(!session)return;modeEpoch++;cancelAnimationFrame(raf);raf=0;await flushBattery();audio.clear();releaseInputs();emulator.close();resetEmerald();session=null;state=null;mode='classic';last=0;paused=false;player.hidden=true;library.hidden=false;document.body.dataset.game='library';
  // Keep the renderer allocated and reuse it for subsequent Grove sessions; reset its observation/visit counters.
  if(garden){garden.last=null;garden.lastTime=null;garden.visits=0;garden.pulse=0;}await refreshRecent()
 }
 function captureState(){let bytes=emulator?.saveState();if(!bytes)throw new Error('Open a cartridge first.');return {digest:session.digest,core:CORE_VERSION,bytes}}
 function loadState(record){if(!record||record.digest!==session?.digest||record.core!==CORE_VERSION)throw new Error('This state belongs to a different ROM or emulator build.');
- if(!emulator.loadState(record.bytes instanceof Uint8Array?record.bytes:new Uint8Array(record.bytes)))throw new Error('mGBA rejected the state.');audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;if(session.isGrove)state=observeGrove(emulator.frame())||state;if(mode==='classic')renderClassic(emulator.frame());else garden?.draw(state,performance.now()/1000);notify('State restored.');}
+ if(!emulator.loadState(record.bytes instanceof Uint8Array?record.bytes:new Uint8Array(record.bytes)))throw new Error('mGBA rejected the state.');audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;if(session.isGrove)state=observeGrove(emulator.frame())||state;if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){updateField();showEmerald(emeraldState)}else garden?.draw(state,performance.now()/1000);notify('State restored.');}
 function safeName(){return (session?.name||'cartridge').replace(/[^a-zA-Z0-9_-]/g,'_')}
 async function refreshRecent(){const recent=await getLocal('recent').catch(()=>null);$('#recent').hidden=!recent;if(recent)$('#recent-open').textContent=titleFromName(recent.name)}
 $('#pick').onclick=()=>{$('#rom-file').value='';$('#rom-file').click()};$('#rom-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!/\.(gba|gb|gbc)$/i.test(f.name)||f.size>32*1024*1024||f.size<192)return notify('Choose an unzipped .gba, .gb or .gbc ROM up to 32 MB.');try{await startRom(new Uint8Array(await f.arrayBuffer()),f.name,{remember:$('#remember-rom').checked})}catch(e){notify(e.message)}};
@@ -74,6 +88,9 @@ $('#sample').onclick=async()=>{try{audio.unlock().catch(()=>{});const response=a
 $('#recent-open').onclick=async()=>{const q=await getLocal('recent').catch(()=>null);if(q)await startRom(new Uint8Array(q.bytes),q.name);};$('#recent-remove').onclick=async()=>{await putLocal('recent',null);refreshRecent();notify('Forgot the remembered ROM. Battery saves remain local.')};
 $('#library-back').onclick=closeGame;$('#pause').onclick=()=>setPaused(!paused);$('#mute').onclick=async()=>{audio.setMuted(!audio.muted);$('#mute').textContent=audio.muted?'Sound off':'Sound on';if(!audio.muted)try{if(!await audio.unlock())notify('Sound unavailable until the browser permits audio.')}catch{notify('Sound unavailable.')}};$('#reset').onclick=async()=>{if(!session)return;await flushBattery();emulator.reset();audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;releaseInputs();notify('Cartridge restarted.')};
 $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('#machine').requestFullscreen)await $('#machine').requestFullscreen();else notify('Fullscreen is unavailable in this browser. Rotate to landscape instead.')}catch{notify('Fullscreen is not available.')}};
+$('#pick-graphics').onclick=()=>{$('#graphics-files').value='';$('#graphics-files').click()};
+$('#graphics-files').onchange=async e=>{if(!session?.isEmerald)return;try{const catalog=await getCatalog(),source=new LocalAssets(e.target.files,catalog);if(!source.has('scene.json')||!source.has('scene.bin'))throw Error('Choose the extracted Littleroot artwork folder.');await configureEmerald(source,catalog)}catch(e){notify(e.message)}};
+$('#server-graphics').onclick=async()=>{if(!session?.isEmerald)return;try{const catalog=await getCatalog(),source=new RemoteAssets('graphics/emerald-v2/',catalog);await configureEmerald(source,catalog)}catch(e){notify('Hosted artwork unavailable. Use a local artwork folder.')}};
 $('#classic').onclick=()=>switchMode('classic');$('#enhanced').onclick=()=>switchMode('enhanced');$('#normals').onclick=()=>{if(!garden)return;garden.setNormals(!garden.inspecting);$('#normals').setAttribute('aria-pressed',String(garden.inspecting));if(paused)garden.draw(state,performance.now()/1000)};
 $('#save-state').onclick=async()=>{try{const record=captureState();await putLocal('state:'+session.digest,record);savedRoundtrip=record;notify('State saved to this device.')}catch(e){notify(e.message)}};
 $('#load-state').onclick=async()=>{try{const record=await getLocal('state:'+session.digest).catch(()=>savedRoundtrip);if(!record)return notify('No saved state for this cartridge.');loadState(record)}catch(e){notify(e.message)}};
