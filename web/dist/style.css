@@ -234,3 +234,79 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 /* UIScrollView contentSize has the viewport width; never expose horizontal bars. */
 .dex-search-menu .search-scroll,.dex-search-menu .search-result-list{overflow-x:hidden}
 .search-body-content{overflow-x:clip}
+/* StartHUD.swift, BagHUD.swift and PartyHUD.swift: native logical-point frames. */
+.field-menu-hud.native-start{background:linear-gradient(96deg,transparent,rgb(0 0 0 / 40%));pointer-events:none}
+.native-start .search-stroke{pointer-events:auto}
+.field-menu-hud.native-bag{pointer-events:auto;background:linear-gradient(150deg,rgb(6% 27% 31%),rgb(2.6% 5% 9.4%))}
+.field-menu-hud.native-party{pointer-events:auto;background:linear-gradient(138deg,rgb(6.5% 28.8% 30.6%),rgb(2.7% 5.2% 10%))}
+.native-menu-art,.native-party-seal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.native-menu-key,.native-bag-heading,.native-bag-row,.native-bag-row-name,.native-bag-row-qty,.native-bag-icon,.native-bag-detail,.native-bag-action-name,.native-menu-scroll,.native-party-heading,.native-party-count,.native-party-prompt,.native-party-card,.native-party-face,.native-party-name,.native-party-status,.native-party-score,.native-party-bar,.native-party-fill,.native-party-held-art,.native-party-carried,.native-party-speech{position:absolute;margin:0}
+.native-menu-key,.native-bag-row,.native-party-card{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important;border-radius:0;padding:0}
+.native-menu-key{color:rgb(100% 97.8% 90.5% / 75%)}
+.native-menu-key .search-glyph{width:20px;height:20px;left:50%;top:50%;transform:translate(-50%,-50%);color:inherit}
+.native-menu-key[data-selected=true],.native-menu-scroll>.native-menu-key{color:rgb(100% 80.6% 28%)}
+.native-bag-heading,.native-bag-action-name{font:900 italic 24px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;color:rgb(100% 97.8% 90.5%);display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.native-bag-action-name{font-size:23px;justify-content:flex-end}
+.native-bag-detail{font:500 15px/1.25 system-ui;color:rgb(100% 97.8% 90.5%);display:flex;align-items:center;overflow:hidden}
+.screen-frame .native-bag-icon,.native-bag-icon{object-fit:contain;image-rendering:pixelated}
+.native-menu-scroll{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y}
+.native-scroll-content{position:relative;width:100%}
+.native-bag-row-name,.native-bag-row-qty{display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.native-bag-row-name{font:900 italic 21px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;color:rgb(100% 97.8% 90.5%)}
+.native-bag-row-qty{font:800 15px/1 ui-monospace,monospace;color:rgb(100% 80.6% 28%);justify-content:flex-end}
+.native-bag-row::after{content:"";position:absolute;bottom:0;left:14px;right:14px;height:1px;background:rgb(100% 97.8% 90.5% / 13%)}
+.native-bag-veil,.native-party-veil{position:absolute;inset:0;width:100%;height:100%;border:0!important;box-shadow:none!important;border-radius:0;background:rgb(2.6% 5% 9.4% / 85%)!important;padding:0;transform:none!important}
+.native-party-veil{background:rgb(2.7% 5.2% 10% / 86%)!important}
+.native-party-heading,.native-party-count{font:900 italic 27px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;display:flex;align-items:center;white-space:nowrap;color:rgb(100% 97.6% 90%)}
+.native-party-count{font-size:21px;color:rgb(100% 80% 28%);justify-content:flex-end}
+.native-party-prompt{font:700 16px/1.2 system-ui;color:rgb(100% 97.6% 90%);display:flex;align-items:center;overflow:hidden}
+.native-party-card>*:not(.native-menu-art){z-index:1}
+.native-party-face{mask-image:linear-gradient(to right,#000 0%,#000 77%,transparent 100%)}
+.native-party-card[data-egg=true] .native-party-face{mask:none}
+.native-party-face img,.native-party-face canvas,.native-party-held-art canvas,.native-party-held-art svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.native-party-face .menu-item-icon,.native-party-held-art canvas{image-rendering:pixelated}
+.native-party-name,.native-party-status,.native-party-score,.native-party-carried{display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgb(100% 97.6% 90%);text-align:left}
+.native-party-name{font:900 italic 26px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui}
+.native-party-status{font:800 13px/1 system-ui;color:rgb(100% 80% 28%)}
+.native-party-score{font:700 14px/1 ui-monospace,monospace;justify-content:flex-end}
+.native-party-carried{font:800 12px/1 system-ui;color:rgb(100% 80% 28%)}
+.native-party-bar{border-radius:3px;background:rgb(2.7% 5.2% 10%)}
+.native-party-fill{border-radius:2px}
+.native-party-subject:disabled{opacity:1}
+.native-party-speech{padding:5px 15px;border-radius:17px;background:rgb(100% 97.6% 90%);color:rgb(2.7% 5.2% 10%);font:700 17px/1.25 system-ui;display:flex;align-items:center}
+.native-party-card[data-egg=true][data-focused=true] .native-egg{animation:native-egg-rock 2.6s ease-in-out infinite}
+@keyframes native-egg-rock{0%{transform:rotate(0)}11%{transform:rotate(-.09rad)}22%{transform:rotate(.075rad)}31%{transform:rotate(-.025rad)}40%,100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.native-egg{animation:none!important}}
+.screen-frame:has(.native-bag:not([hidden])),.screen-frame:has(.native-party:not([hidden])){touch-action:auto}
+.native-party-card:disabled,.native-bag-row:disabled{opacity:1!important}
+.native-party-face{mask-image:linear-gradient(to bottom,#000 0%,#000 77%,transparent 100%)}
+
+/* StartRow uses its own chalk/yellow palette, not the SearchStroke palette. */
+.search-stroke[data-start-row=true] .search-stroke-value{color:rgb(100% 97.7% 91.6%)}
+.search-stroke[data-start-row=true] .search-glyph{color:rgb(100% 97.7% 91.6% / 78%)}
+.search-stroke[data-start-row=true][data-selected=true] .search-glyph{color:rgb(100% 81.2% 29.5%)}
+.search-stroke[data-start-row=true] .search-stroke-art{filter:drop-shadow(1px 3px 2px rgb(0 0 0 / 27%))}
+.native-party-card{isolation:isolate}
+.native-party-veil{z-index:2}
+.native-party-sheet{z-index:3}
+/* PartySummaryHUD.swift: same portrait priority, logical points and tabs. */
+.field-menu-hud.native-summary{background:linear-gradient(150deg,rgb(5% 29% 33%),rgb(2.7% 5.2% 10%));pointer-events:auto}
+.native-summary-face,.native-summary-name,.native-summary-subtitle,.native-summary-tab,.native-summary-label,.native-summary-value,.native-summary-bar,.native-summary-move,.native-summary-move-title,.native-summary-move-tag,.native-summary-move-stock,.native-summary-info{position:absolute;margin:0}
+.native-summary-face img,.native-summary-face canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.native-summary-face canvas{image-rendering:pixelated}
+.native-summary-name{font:900 italic 28px/1.1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;color:rgb(100% 97.7% 91.6%);display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.native-summary-subtitle{font:600 14px/20px system-ui;color:rgb(100% 83% 31%);white-space:nowrap;overflow:hidden}
+.native-summary-tab,.native-summary-move{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0;padding:0;transform:none!important;color:rgb(100% 97.7% 91.6%)}
+.native-summary-tab{font:900 italic 17px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui}
+.native-summary-tab[data-selected=true]{color:rgb(100% 83% 31%)}
+.native-summary-label,.native-summary-value,.native-summary-move-title,.native-summary-move-tag,.native-summary-move-stock{display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.native-summary-label{font:600 15px/1.1 system-ui;color:rgb(100% 83% 31%)}
+.native-summary-value{font:900 italic 19px/1.1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;color:rgb(100% 97.7% 91.6%);justify-content:flex-end}
+.native-summary-bar{background:rgb(34% 97% 70%);border-radius:1.5px}
+.native-summary-move-title{font:900 italic 21px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui}
+.native-summary-move-tag{font:600 13px/1 system-ui;color:rgb(100% 83% 31%)}
+.native-summary-move-stock{font:600 14px/1 system-ui;justify-content:flex-end}
+.native-summary-info{font:600 17px/1.25 system-ui;color:rgb(100% 97.7% 91.6%);white-space:pre-line;display:flex;align-items:center;overflow:hidden}
+.screen-frame:has(.native-summary:not([hidden])){touch-action:auto}
+.native-start-visual{position:absolute;inset:0;pointer-events:none}
+.search-stroke[data-start-row=true][data-selected=true] .search-stroke-art{animation:none}

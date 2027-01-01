@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+(async()=>{
+ const {startFrames,bagFrames,partyFrames,partySheetFrames,summaryFrames}=await import('../dist/emerald-native-menu-hud.mjs');
+ let f=startFrames(900,480,7,true);assert.deepEqual(f.space,{x:160,y:59,w:580,h:417});assert.equal(f.frames[0].x,514);assert.ok(f.frames.every(i=>i.w===226));assert.equal(f.frames[0].h,417/7);
+ f=startFrames(630,270,7,true);assert.equal(f.frames[0].w,163.8);assert.equal(f.frames[4].x,315);
+ const bag=bagFrames(900,480,{pocket:1,first:0,rows:[{},{}],count:2,actions:[]});assert.deepEqual(bag.space,{x:150,y:4,w:600,h:472});assert.equal(bag.tabs[1].x,488);assert.equal(bag.icon.h,66);assert.equal(bag.lines[0].h,60);assert.equal(bag.lines[1].y,60);
+ const party=partyFrames(900,480,1);assert.deepEqual(party.cards[0],{x:230,y:122,w:440,h:154});assert.equal(party.close.x,757);const sheet=partySheetFrames(party.space,3);assert.equal(sheet.subject.h,90);assert.equal(sheet.rows.length,3);assert.ok(sheet.rows.every(x=>x.w===480));
+ const summary=summaryFrames(900,480,{tab:2,count:1});assert.equal(summary.space.w,600);assert.ok(Math.abs(summary.face.w-99.12)<1e-8);assert.ok(Math.abs(summary.body.y-152.12)<1e-8);assert.equal(summary.tabs[2].x,450);console.log('PASS direct StartHUD, BagHUD, PartyHUD and Summary frame calculations');
+ if(process.env.PRISM_TEST_ROM&&process.env.PRISM_TEST_PARTY_AUDIT){const {observeFieldMenu}=await import('../dist/emerald-field-menus.mjs'),{GbaObservation}=await import('../dist/gba-observation.mjs'),{EMERALD_SHA1}=await import('../dist/emerald-observer.mjs'),data=fs.readFileSync(process.env.PRISM_TEST_ROM);assert.equal(crypto.createHash('sha1').update(data).digest('hex'),EMERALD_SHA1);const read=p=>observeFieldMenu(new GbaObservation(fs.readFileSync(p),data),EMERALD_SHA1);
+ const p=read(process.env.PRISM_TEST_PARTY_AUDIT);assert.equal(p.kind,'party');assert.equal(p.members[0].iconID,280);assert.equal(p.members[0].species,280);assert.match(p.rosterPrompt,/Choose POKéMON/);
+ if(process.env.PRISM_TEST_BAG_AUDIT){const b=read(process.env.PRISM_TEST_BAG_AUDIT);assert.equal(b.kind,'bag');assert.equal(b.pocket,1);assert.equal(b.rows[0].name,'POKé BALL');assert.equal(b.rows[0].quantity,5);assert.ok(b.icon.pixels.some(n=>n>0))}
+ const catalog=JSON.parse(fs.readFileSync(__dirname+'/../dist/emerald-graphics-catalog.json'));assert.equal(catalog.entries['rescue/face280.png'].sha256,catalog.entries['dex/280/face.png'].sha256);console.log('PASS actual native Party bust identity/prompt and real Bag quantity/icon; original rescue/Dex pack hash identity')}
+})().catch(e=>{console.error(e);process.exit(1)})

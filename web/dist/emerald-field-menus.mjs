@@ -1,6 +1,6 @@
 import {observeDexSearch,SearchChoice,searchKey} from './emerald-dex-search.mjs';
 import {observeDexViewer,viewerKey} from './emerald-dex-viewer.mjs';
-import {observeDex,dexKey,dexIntent} from './emerald-dex.mjs';
+import {observeDex,dexKey,dexIntent,unpack} from './emerald-dex.mjs';
 // Ported from the original Superdream Emerald Start.c, StartMenu.swift,
 // Bag.c, BagText.h, BagIcon.h, BagMenu.swift, Party.c, PartyName.h,
 // PartyRoster.h and PartyMenu.swift. Copyright 2026 Anshu Chimala and
@@ -80,6 +80,14 @@ export function observeBag(r){
  return{kind:'bag',frame:r.frame,pocket,first,count,visible,cursor,rows,actions:actions.map((id,index)=>({id,index,name:id===14?'':bagActions[id]})),selected,detail,icon,ready:!(r.byte(0x02037fdb)&128),neutral:!r.half(0x030022ec)}
 }
 const growth=[0,0,0,0,0,0,1,1,2,3,2,3,1,1,2,3,2,3,1,1,2,3,2,3];
+function marketItemIcon(r,item){
+ if(!item||item>=377||r.half(ITEM+44*item+14)!==item)return null;const pixelsPtr=r.word(0x08614410+8*item),palPtr=r.word(0x08614414+8*item);
+ if(r.word(pixelsPtr)!==(288<<8|0x10)||r.word(palPtr)!==(32<<8|0x10))return null;
+ const tiles=unpack(r,pixelsPtr,288),pal=unpack(r,palPtr,32);if(!tiles||!pal)return null;
+ const colors=Array.from({length:16},(_,i)=>{let p=pal[i*2]|pal[i*2+1]<<8;return [Math.floor((p&31)*255/31),Math.floor((p>>5&31)*255/31),Math.floor((p>>10&31)*255/31),i?255:0]});
+ const pixels=new Uint8Array(24*24*4);for(let y=0;y<24;y++)for(let x=0;x<24;x++){const tile=Math.floor(y/8)*3+Math.floor(x/8),pair=tiles[tile*32+(y%8)*4+Math.floor((x%8)/2)];pixels.set(colors[(pair>>(x%2*4))&15],4*(y*24+x))}return{width:24,pixels};
+}
+function livePartyIconID(r,sprite){const sheet=r.word(sprite+12);if(!sheet)return 0;for(let i=1;i<440;i++)if(r.word(0x0857bca8+4*i)===sheet)return i;return 0}
 export function partyRecord(r,mon){
  if(!RAM(mon,100))return null;const kind=r.byte(mon+19)&7;if(kind===6)return{species:412,name:'EGG',egg:true};
  if(kind!==2||r.byte(mon+18)!==2)return null;
@@ -96,12 +104,12 @@ export function observeParty(r){
  const p=r.word(PARTY),fn=r.word(TASK);if(!RAM(p,24)||![0x081b1371,0x081b36fd].includes(r.word(p))||![0x081b1371,0x081b3731].includes(fn))return null;
  const count=r.byte(0x020244e9),selected=r.byte(PARTY+13);if(count<1||count>6||selected>=count&&selected!==7)return null;
  const members=[],list=r.word(0x0203cedc);
- for(let i=0;i<count;i++){const member=partyRecord(r,0x020244ec+i*100);if(!member||!RAM(list,16*6))return null;const id=r.byte(list+16*i+9),sprite=0x02020630+68*id;if(id>=64||!(r.byte(sprite+62)&1))return null;members.push({...member,index:i,icon:iconPixels(r,sprite)})}
+ for(let i=0;i<count;i++){const member=partyRecord(r,0x020244ec+i*100);if(!member||!RAM(list,16*6))return null;const id=r.byte(list+16*i+9),sprite=0x02020630+68*id;if(id>=64||!(r.byte(sprite+62)&1))return null;const iconID=livePartyIconID(r,sprite);if(!iconID||!!member.egg!==(iconID===412))return null;members.push({...member,index:i,iconID,icon:iconPixels(r,sprite),heldArt:marketItemIcon(r,member.item)})}
  let actions=[],cursor=selected;
  if(fn===0x081b3731){const n=r.byte(p+23);cursor=r.byte(0x0203cd92);if(selected>=count||n<2||n>8||cursor>=n||r.byte(0x0203cd94)!==n-1)return null;
   for(let i=0;i<n;i++){const id=r.byte(p+15+i),ptr=r.word(0x08615c08+8*id);if(!(id<=10||id>=19&&id<=32)||!ROM(ptr,24))return null;const name=menuText(r,ptr,24);if(!name)return null;actions.push({id,index:i,name})}
  }
- return{kind:'party',frame:r.frame,count,cursor,selected,members,actions,ready:!(r.byte(0x02037fdb)&128),neutral:!r.half(0x030022ec)}
+ return{kind:'party',frame:r.frame,count,cursor,selected,members,actions,rosterPrompt:menuText(r,0x02021fc4,96)||'',ready:!(r.byte(0x02037fdb)&128),neutral:!r.half(0x030022ec)}
 }
 // Ordinary field Bag item prompts, native Bag.c print cursor and recipient
 // rules. Other game routes retain the Classic cartridge display.

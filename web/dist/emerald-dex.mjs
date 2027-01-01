@@ -48,7 +48,7 @@ function rows(r,s){
  const name=flags&1?decode(r,NAMES+id*11,11):'';if(flags&1&&!name)return null;result.push({index:i,number,species:flags&1?id:0,name,caught:flags===3})}
  return result
 }
-function unpack(r,p,length){
+export function unpack(r,p,length){
  if(!rom(r,p,4)||(p&3)||r.byte(p)!==0x10||r.word(p)>>>8<length)return null;p+=4;
  const out=new Uint8Array(length);let i=0;
  while(i<length){if(!rom(r,p,1))return null;const bits=r.byte(p++);for(let mask=128;mask&&i<length;mask>>=1){if(!rom(r,p,1))return null;const b=r.byte(p++);if(bits&mask){if(!rom(r,p,1))return null;const back=1+(b&15)*256+r.byte(p++);if(back>i)return null;for(let j=0;j<(b>>4)+3&&i<length;j++,i++)out[i]=out[i-back]}else out[i++]=b}}

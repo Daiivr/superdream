@@ -5,15 +5,15 @@ const el=(t,c='',v)=>{let n=document.createElement(t);if(c)n.className=c;if(v!=n
 const btn=(label,cls,fn,disabled=false)=>{let b=el('button',cls,label);b.type='button';b.disabled=disabled;b.onclick=fn;return b};
 let artwork=new WeakMap();
 export function clearDexArt(source){const c=source&&artwork.get(source);if(c){for(const e of c.values())if(e.url)URL.revokeObjectURL(e.url);artwork.delete(source)}}
-export function requestFace(source,catalog,id){
+export function requestFace(source,catalog,id,preferRescue=false){
  if(!source||!catalog||!id)return Promise.resolve(null);let c=artwork.get(source);if(!c){c=new Map();artwork.set(source,c)}
- if(c.has(id)){let e=c.get(id);c.delete(id);c.set(id,e);return e.task}
- let paths=['dex/'+id+'/face.png','rescue/face'+id+'.png'].filter(p=>catalog.entries[p]);if(!paths.length)return Promise.resolve(null);
- const e={url:null,task:null};c.set(id,e);
- e.task=(async()=>{for(const p of paths){try{const bytes=await checkedAsset(source,catalog,p);if(artwork.get(source)!==c||c.get(id)!==e)return null;e.url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));return e.url}catch{}}return null})()
+ const cacheKey=(preferRescue?"party:":"dex:")+id;if(c.has(cacheKey)){let e=c.get(cacheKey);c.delete(cacheKey);c.set(cacheKey,e);return e.task}
+ let paths=['dex/'+id+'/face.png','rescue/face'+id+'.png'];if(preferRescue)paths.reverse();paths=paths.filter(p=>catalog.entries[p]);if(!paths.length)return Promise.resolve(null);
+ const e={url:null,task:null};c.set(cacheKey,e);
+ e.task=(async()=>{for(const p of paths){try{const bytes=await checkedAsset(source,catalog,p);if(artwork.get(source)!==c||c.get(cacheKey)!==e)return null;e.url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));return e.url}catch{}}return null})()
  // Original NSCache limits to 40 decoded face portraits. Keep modest
  // additional pending entries to avoid cancelling visible loads.
- if(c.size>48)for(let [k,v] of c){if(k===id)continue;if(v.url){URL.revokeObjectURL(v.url);c.delete(k)}if(c.size<=40)break}
+ if(c.size>48)for(let [k,v] of c){if(k===cacheKey)continue;if(v.url){URL.revokeObjectURL(v.url);c.delete(k)}if(c.size<=40)break}
  return e.task
 }
 function sprite(s,row,source,catalog,icon,watch){
