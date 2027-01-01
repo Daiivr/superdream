@@ -5,7 +5,8 @@
 // native bind skin, partial idle tracks and actual-health response.
 import * as T from './vendor/three/three.module.min.js';
 import {readBodyPart,measureBody,nativeMeasureEye,bodyForm,bodyPerch,bodyShape,skinContact} from './emerald-rescue-body.mjs';
-import {nativeRescueLens,followRescueLens,rescueCameraFromLens,rescueHome} from './emerald-rescue-camera.mjs';
+import {RescueInkMotion,RescueInkRenderer} from './emerald-rescue-ink.mjs';
+import {rescueStageLens,nativeRescueLens,followRescueLens,rescueCameraFromLens,rescueHome} from './emerald-rescue-camera.mjs';
 import {RescueLighting,rescueGroundBatches} from './emerald-rescue-shading.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
 import {validateChunk,decodeNativeChunk,sampleNativePose} from './emerald-mesh.mjs';
@@ -33,9 +34,9 @@ class RigModel{
  flash(value){for(const m of this.meshes)m.material.uniforms.flash.value=Math.max(0,Math.min(1,value||0))}
  idle(species,time,side,action,event={}){
   const tick=Math.round(time*60),eyes=rescueEyes(species,{tick,...event});for(const m of this.meshes)if(m.userData.nativeEye)m.material.uniforms.eyeUV.value.set(...eyes);
-  if(species===283){bindPalette(this.joints,this.bones,mudkipPalette(this.joints,{tick,...event}));return}
-  if(species===277||species===288){bindPalette(this.joints,this.bones,rescuePalette(this.joints,species,{tick:Math.round(time*60),...event}));return}
-  if(species===280){bindPalette(this.joints,this.bones,torchicPalette(this.joints,{tick:Math.round(time*60),hero:side===1,...event}));return}
+  if(species===283){this.palette=mudkipPalette(this.joints,{tick,...event});bindPalette(this.joints,this.bones,this.palette);return}
+  if(species===277||species===288){this.palette=rescuePalette(this.joints,species,{tick,...event});bindPalette(this.joints,this.bones,this.palette);return}
+  if(species===280){this.palette=torchicPalette(this.joints,{tick,hero:side===1,...event});bindPalette(this.joints,this.bones,this.palette);return}
   const m=idleRig(species,time,side,action),world=[];
   for(let i=0;i<this.joints.length;i++){
    const j=this.joints[i],parent=j.parent>=0?this.joints[j.parent]:null,b=this.bones[i],q=Q(m.angles[j.name]||[0,0,0]);
@@ -50,7 +51,7 @@ export class RescueStage{
   this.field=field;this.canvas=canvas;this.source=source;this.catalog=catalog;this.renderer=field.renderer;this.software=field.software;
   this.scene=new T.Scene();this.scene.background=new T.Color().setRGB(.52,.78,1);this.lighting=new RescueLighting(this.renderer,field);
   this.camera=new T.PerspectiveCamera(42,1,.1,100);this.ground=new T.Group();this.scene.add(this.ground);
-  this.models=new Map();this.parts=new Map();this.weights=[0,1,0];this.ready=false;this.dead=false;this.firstFrame=null;this.lastHP=null;this.hit={ally:-1000,foe:-1000};this.lastDraw=0;this.performance=new RescuePerformance();this.lastCamera=null;this.strike=null;
+  this.ink=new RescueInkMotion();this.inkRenderer=new RescueInkRenderer();this.scene.add(this.inkRenderer.mesh);this.models=new Map();this.parts=new Map();this.weights=[0,1,0];this.ready=false;this.dead=false;this.firstFrame=null;this.lastHP=null;this.hit={ally:-1000,foe:-1000};this.lastDraw=0;this.performance=new RescuePerformance();this.lastCamera=null;this.strike=null;
  }
  async part(c,rig=null){
   const key=[c.vertex,c.start,c.count,c.tex,c.skin??''].join(':');
@@ -136,6 +137,12 @@ export class RescueStage{
    }
    if(vis.releaseFrame<149)this.poseTrainer(s,elapsed,vis.releaseFrame,0);
   }
+  const vis=s.performance,beat=vis?.beat;
+  let ink;if(s.mode>=3&&beat&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+   const a=this.models.get(beat.side>0?s.ally.id:s.foe.id),species=beat.side>0?s.ally.id:s.foe.id,forms=[this.models.get(s.ally.id).form,this.models.get(s.foe.id).form],stage=rescueStageLens(beat,vis.hit,vis.release??1,forms,vis.entrance??149,vis.strike),eye=this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(beat.side>0?stage.shift[1]:stage.shift[0]));
+   ink=this.ink.draw(beat,stage.raw[beat.side>0?0:1],stage.raw[beat.side>0?1:0],eye,{tick:elapsed,body:a.body,palette:a.palette,species,stage});
+  }else {this.ink.reset();ink={vertices:[],impact:null,fronts:[]}}
+  this.inkRenderer.update(ink);this.lighting.impact(ink,beat);
   const actors=[];for(const id of [277,280,283,288,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}this.lighting.draw(this.scene,this.camera,actors);return true
  }
  anchors(s){
@@ -147,6 +154,6 @@ export class RescueStage{
   }
   return marks;
  }
- exit(){this.firstFrame=null;this.lastFrame=null;this.lastCamera=null;this.strike=null;this.performance.reset()}
- dispose(){this.dead=true;for(const part of this.parts.values())part.then(p=>{p.geometry?.dispose();p.batches?.forEach(g=>g.dispose());p.material.dispose();p.shadow.dispose()}).catch(()=>{});for(const m of this.models.values())m.skeleton?.dispose();const birch=this.models.get(8);birch?.group.traverse(o=>{if(o.isMesh){o.material.dispose();o.userData.nativeShadow?.dispose()}});this.lighting.dispose();this.models.clear()}
+ exit(){this.firstFrame=null;this.lastFrame=null;this.lastCamera=null;this.strike=null;this.ink.reset();this.performance.reset()}
+ dispose(){this.dead=true;for(const part of this.parts.values())part.then(p=>{p.geometry?.dispose();p.batches?.forEach(g=>g.dispose());p.material.dispose();p.shadow.dispose()}).catch(()=>{});for(const m of this.models.values())m.skeleton?.dispose();const birch=this.models.get(8);birch?.group.traverse(o=>{if(o.isMesh){o.material.dispose();o.userData.nativeShadow?.dispose()}});this.lighting.dispose();this.inkRenderer.dispose();this.models.clear()}
 }
