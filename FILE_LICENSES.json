@@ -5494,7 +5494,7 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "072caf8be326bc4afe62969b2177380d3ff5b055511c73f9cb21a1e4f24b6211",
+      "sha256": "48ffdac99cdf0ed53e89a51e6ec05c7fa27fea16d2e4829724f1ea9ff1bb86af",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
@@ -5637,6 +5637,11 @@
       "sha256": "598f23cd574ca650fadbdacbfdc00e0761c439825124a8d20a0d336e293652e3",
       "source": "ios/Packages/Emerald/Sources"
     },
+    "web/dist/emerald-rescue-rig.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "acbca0ae7b8becb2f3473d4573fed875cd2336659021f9691449e800673a1ed5",
+      "source": "web/dist/emerald-rescue-rig.mjs"
+    },
     "web/dist/emerald-rescue-shading.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "e471095d88246114aa76c1aff08dd44cce5edfafc25b6ee055ecd9bec5c881ad",
@@ -5644,7 +5649,7 @@
     },
     "web/dist/emerald-rescue-stage.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "1eb3d2f78b761b7083f10f4356f367719b2ea7a6bad495906189b91b2005efc4",
+      "sha256": "9601c31998a924f045ad0e7686cd068aff94bf289b1db36fd23d6019effbd50c",
       "source": "ios/Packages/Emerald/Sources"
     },
     "web/dist/emerald-rescue.mjs": {
@@ -5666,6 +5671,11 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "b8af919c845481e1e91b739983571289023630e3ac8c28e1d1582339720e420f",
       "source": "ios/Packages/Emerald/Sources/PartySummary.c; ios/Packages/Emerald/Sources/PartySummary.swift"
+    },
+    "web/dist/emerald-torchic-rig.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "218a241c5bcbbd856010e78e414e580855a6c8fd866f8111588b6075bf56f8d3",
+      "source": "web/dist/emerald-torchic-rig.mjs"
     },
     "web/dist/emerald-viewer-art.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5694,7 +5704,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "c7a65dfd18049d82ccc172dcfbc45a4d48032a6c27a8d3cf158dfc5ac01d6d82",
+      "sha256": "41069b251b26c8b56cb8d21428bd6110daa0d2c29afed6cbb32fb7fbc9107a54",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5744,7 +5754,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "7ded14bbae61d37934a7ab932f26ced3e17b31321e85debdf215445ed5e71f6d",
+      "sha256": "7d5ffb06cfaa2f3ba05f1508e9e716f56c168803effa786aa3cd22ffccf6fb3a",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -5882,6 +5892,11 @@
       "sha256": "cef2112c5dd3f74b11d959f660b64568602906027f3b19a84431a003406b309a",
       "source": "web/tests/rescue-motion.test.cjs"
     },
+    "web/tests/rescue-native-rig.test.cjs": {
+      "license": "MIT",
+      "sha256": "630548322261c5cffee08317755b64d8cc6cc8ae8b51a7598cfe16e7da37f52e",
+      "source": "web/tests/rescue-native-rig.test.cjs"
+    },
     "web/tests/rescue.test.cjs": {
       "license": "MIT",
       "sha256": "6648b160afc8f8765da12cf8ddd81ecebeb90cae137d6aa7a99e7b13df63fb78",
@@ -5891,6 +5906,11 @@
       "license": "MIT",
       "sha256": "4683da46002c1255b3730ec89c4c2bf0b904bcc0ab6864ae105086849be766de",
       "source": "Original web-port tests"
+    },
+    "web/tests/torchic-rig.test.cjs": {
+      "license": "MIT",
+      "sha256": "f7665fa7c220637673b07064a4a7f1c076ebc6e3cc1f0bbb15e75c59d0217547",
+      "source": "web/tests/torchic-rig.test.cjs"
     },
     "web/tests/wind.test.cjs": {
       "license": "MIT",

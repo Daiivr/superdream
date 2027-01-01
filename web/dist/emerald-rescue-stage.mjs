@@ -8,6 +8,8 @@ import {measureRescueBody,nativeRescueLens,followRescueLens,rescueCameraFromLens
 import {RescueLighting,rescueGroundBatches} from './emerald-rescue-shading.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
 import {validateChunk,decodeNativeChunk,sampleNativePose} from './emerald-mesh.mjs';
+import {rescuePalette} from './emerald-rescue-rig.mjs';
+import {torchicPalette,bindPalette} from './emerald-torchic-rig.mjs';
 import {validateRig,decodeSkin,idleRig} from './emerald-skin.mjs';
 import {RescuePerformance,battlePose,stagedBattlePose,neutralPose,departurePose,trainerThrow} from './emerald-rescue-motion.mjs';
 import {STARTERS,FOE} from './emerald-rescue.mjs';
@@ -26,7 +28,9 @@ class RigModel{
   this.meshes=meshes;this.skeleton=new T.Skeleton(this.bones);this.skeleton.calculateInverses();for(const mesh of meshes)mesh.bind(this.skeleton,new T.Matrix4());
  }
  flash(value){for(const m of this.meshes)m.material.uniforms.flash.value=Math.max(0,Math.min(1,value||0))}
- idle(species,time,side,action){
+ idle(species,time,side,action,event={}){
+  if(species===277||species===288){bindPalette(this.joints,this.bones,rescuePalette(this.joints,species,{tick:Math.round(time*60),...event}));return}
+  if(species===280){bindPalette(this.joints,this.bones,torchicPalette(this.joints,{tick:Math.round(time*60),hero:side===1,...event}));return}
   const m=idleRig(species,time,side,action),world=[];
   for(let i=0;i<this.joints.length;i++){
    const j=this.joints[i],parent=j.parent>=0?this.joints[j.parent]:null,b=this.bones[i],q=Q(m.angles[j.name]||[0,0,0]);
@@ -105,7 +109,7 @@ export class RescueStage{
   for(const model of this.models.values())model.group.visible=false;
   if(s.mode<3){
    for(let i=0;i<3;i++){const desired=i===s.starter?1:0;this.weights[i]+=(desired-this.weights[i])*(1-Math.pow(.83,dt))}
-   for(let pose of starterPoses(this.weights,elapsed*.065)){if(s.departing)pose=departurePose(pose,s.departure);const m=this.models.get(pose.species);m.group.visible=pose.scale>.003;applyPose(m.group,pose);m.idle(pose.species,t,1);m.flash(pose.flash)}
+   for(let pose of starterPoses(this.weights,elapsed*.065)){if(s.departing)pose=departurePose(pose,s.departure);const m=this.models.get(pose.species);m.group.visible=pose.scale>.003;applyPose(m.group,pose);m.idle(pose.species,t,1,null,{starter:s.starter,inBattle:false,hero:false,ally:0});m.flash(pose.flash)}
    for(let i=0;i<3;i++){const m=this.models.get(401+i);m.group.visible=true;applyPose(m.group,{x:10+(i-1)*1.61,z:16.33,y:.19-.44*smooth(s.departure||0,32,60),scale:1.18+.44*this.weights[i],tilt:-.39,yaw:0,flash:Math.sin(Math.PI*smooth(s.departure||0,6,31))})}
    for(const [id,pose] of [[8,{x:9.04,z:13.55,scale:1.25,yaw:.41}],[400,{x:10.59,z:13.51,yaw:-.2}]]){const m=this.models.get(id);m.group.visible=true;applyPose(m.group,pose)}
    if(s.departing)this.poseTrainer(s,elapsed,0,s.departure);
@@ -115,7 +119,7 @@ export class RescueStage{
     const m=this.models.get(mon.id);if(!m)continue;const {pose,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149);
     const falling=beat?.knockout&&beat.side!==side||hit?.knockout&&hit.side!==side;
     if(mon.hp===0&&!falling||pose.scale<.003)continue;
-    m.group.visible=true;applyPose(m.group,pose);m.idle(mon.id,t,side,action);m.flash(pose.flash)
+    m.group.visible=true;applyPose(m.group,pose);m.idle(mon.id,t,side,action,{inBattle:true,ally:s.ally.id,beat,pose,throwTime:Math.max(0,vis.releaseFrame-40),foeThrow:vis.entrance,foeSpecies:s.foe.id});m.flash(pose.flash)
    }
    if(vis.releaseFrame<149)this.poseTrainer(s,elapsed,vis.releaseFrame,0);
   }
