@@ -7299,6 +7299,125 @@
       "sha256": "8e711c8fc2e706893207ceee697566e8f2aea4bf177ce4f0db030f202e494f73",
       "stored": 805,
       "offset": 684878831
+    },
+    "grove/0.3.bin": {
+      "bytes": 1499278,
+      "path": "grove/0.3.bin",
+      "sha256": "8dee4709f28b029a917d67d30472f4f7f4bf302d4cf562ab5ce6eb46683b6c6b",
+      "stored": 1499278,
+      "offset": 156022453
+    },
+    "grove/24.11.bin": {
+      "bytes": 2625595,
+      "path": "grove/24.11.bin",
+      "sha256": "91c534b4898932de2f630d42de866f6df8b7dadb1d61cfe58fcdf670e9cb6051",
+      "stored": 2625595,
+      "offset": 190028280
+    },
+    "humans/116/scene.bin": {
+      "bytes": 4765000,
+      "path": "humans/116/scene.bin",
+      "sha256": "fad526dae3f304324f189e074a1ec8d95e9978255ac4b092709b8a8482e07a3e",
+      "stored": 621045,
+      "offset": 209113077
+    },
+    "humans/116/scene.json": {
+      "bytes": 238,
+      "path": "humans/116/scene.json",
+      "sha256": "5989fc957cd9049ecdfa16df3e98cb394d63dd32256ccbf319ea0faaffb5be57",
+      "stored": 238,
+      "offset": 209734122
+    },
+    "humans/116/t1.png": {
+      "bytes": 433288,
+      "path": "humans/116/t1.png",
+      "sha256": "9938be6d2b07f52da3581ed11b71a16a79d69c593fb7858cf81ce36df9cae939",
+      "stored": 433288,
+      "offset": 209734360
+    },
+    "humans/117/scene.bin": {
+      "bytes": 3751720,
+      "path": "humans/117/scene.bin",
+      "sha256": "4919590572ed30161b2cd1432e7884da4b5c157cdb8cfa014c6762e523597e28",
+      "stored": 535092,
+      "offset": 210167648
+    },
+    "humans/117/scene.json": {
+      "bytes": 239,
+      "path": "humans/117/scene.json",
+      "sha256": "7b06f818dbb2657e6dcfb551402ee344af132762ca323e3965f97944e1dfb38e",
+      "stored": 239,
+      "offset": 210702740
+    },
+    "humans/117/t1.png": {
+      "bytes": 408513,
+      "path": "humans/117/t1.png",
+      "sha256": "8369e5f357290f6534dfbcab7975b996bfc8f83118edafce9e720a00ba5968fb",
+      "stored": 408513,
+      "offset": 210702979
+    },
+    "humans/12/scene.bin": {
+      "bytes": 4645648,
+      "path": "humans/12/scene.bin",
+      "sha256": "40a316a4cb79553145638a92ad4a8e7a7877a5f434387a8fa625b8fd761b9613",
+      "stored": 620395,
+      "offset": 213262921
+    },
+    "humans/12/scene.json": {
+      "bytes": 237,
+      "path": "humans/12/scene.json",
+      "sha256": "1d5d6c9afd299af1fa17faa8c195c235ed5cf059aea3da00ea2fc9ecea4a27a2",
+      "stored": 237,
+      "offset": 213883316
+    },
+    "humans/12/t1.png": {
+      "bytes": 392993,
+      "path": "humans/12/t1.png",
+      "sha256": "35e888d77d024336d5aab34ec0bfcb570fc7b9ca50b372ead197b58a25713421",
+      "stored": 392993,
+      "offset": 213883553
+    },
+    "humans/13/scene.bin": {
+      "bytes": 3471204,
+      "path": "humans/13/scene.bin",
+      "sha256": "5a2f6b85c3ede201a9f058397595fe876218a3d3ae6adebb70cc8d86f68d09a4",
+      "stored": 498337,
+      "offset": 225833460
+    },
+    "humans/13/scene.json": {
+      "bytes": 236,
+      "path": "humans/13/scene.json",
+      "sha256": "4e4f12d40dbf6967d727505445951541dac7833a0cd9fb328e70baf18d72d107",
+      "stored": 236,
+      "offset": 226331797
+    },
+    "humans/13/t1.png": {
+      "bytes": 352391,
+      "path": "humans/13/t1.png",
+      "sha256": "e680ef12006bacade73c8ced4e29c7c8a3ae3a696d98728fcb163cdd49b9700f",
+      "stored": 352391,
+      "offset": 226332033
+    },
+    "regions/0.3.bin": {
+      "bytes": 31605548,
+      "path": "regions/0.3.bin",
+      "sha256": "9e29ff784b84a01b538bec7432ce849c239da610382e6c81f689fee24d3c6d29",
+      "stored": 3261587,
+      "offset": 435386761
+    },
+    "regions/24.11.bin": {
+      "bytes": 62606960,
+      "path": "regions/24.11.bin",
+      "sha256": "f679bb4d15e2ad11322d4b3543a24cd341222e8d773e0416eb4111b0c86db658",
+      "stored": 7600300,
+      "offset": 617270062
+    },
+    "regions/24.11.json": {
+      "bytes": 391224,
+      "path": "regions/24.11.json",
+      "sha256": "e90993d90ab4f1d410c0d1315638121717596316b366ea9a9c9a84c288f8a131",
+      "stored": 391224,
+      "offset": 624870362
     }
   },
   "parts": [
@@ -7631,6 +7750,24 @@
       "indoor": true,
       "metadata": "regions/8.6.json",
       "mesh": "regions/8.6.bin"
+    },
+    "768": {
+      "id": 768,
+      "name": "Rustboro City",
+      "width": 40,
+      "height": 60,
+      "indoor": false,
+      "metadata": "regions/0.3.json",
+      "mesh": "regions/0.3.bin"
+    },
+    "2840": {
+      "id": 2840,
+      "name": "Petalburg Woods",
+      "width": 48,
+      "height": 44,
+      "indoor": false,
+      "metadata": "regions/24.11.json",
+      "mesh": "regions/24.11.bin"
     }
   },
   "rescue": {
@@ -7698,6 +7835,20 @@
       "bytes": 7868832,
       "sha256": "c22465f2d47521b0d074a965112f032d25a03d7bfcaff6a8a77c74b573ad3265",
       "source": "grove/0.19.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.3.raw.bin": {
+      "path": "grove/0.3.raw.bin",
+      "bytes": 6209729,
+      "sha256": "b1248c9414f23174e7abf6801b6cbca078c29bd7afcd111f3bee04cff1e20d08",
+      "source": "grove/0.3.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/24.11.raw.bin": {
+      "path": "grove/24.11.raw.bin",
+      "bytes": 5876045,
+      "sha256": "87ff25fed75a36bb0879935b7dcde007e7fa0f02d92f48a5be45611198be59e0",
+      "source": "grove/24.11.bin",
       "format": "native-lzfse-raw"
     }
   }

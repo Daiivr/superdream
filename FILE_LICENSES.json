@@ -5604,7 +5604,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "c109df5b7650623796a12edc295d40546d5f1dbee0816c57fd468262f3b0a1d9",
+      "sha256": "2ebcc1ad8e42459ea94ba5fb283c5125bdd31850526f7721b20bd58760cb6a2d",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5679,7 +5679,7 @@
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "bb0304535d53351c131a0f98dede3d79f3a71fb1750285f5502cc2da5b1126ac",
+      "sha256": "d46638e1ada514ee665c00b731d827d4d683e7c784ace2b432d50616c52883f3",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift and EmeraldProfile.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
@@ -6101,6 +6101,11 @@
       "license": "MIT",
       "sha256": "a90f801d50f4c943d3ed30ef966584369d5fe01e88359e91cf8c845b08024569",
       "source": "Web port regression tests for Wind.swift; Wind.h; Wind.metal"
+    },
+    "web/tests/woods-rustboro.test.cjs": {
+      "license": "MIT",
+      "source": "web/tests/woods-rustboro.test.cjs",
+      "sha256": "b5232da4ad5833f7187bb2bd22806defe55e3225c5413f32251c2851b038d16e"
     }
   },
   "inventory": {
