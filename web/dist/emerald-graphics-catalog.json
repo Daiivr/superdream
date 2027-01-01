@@ -803,6 +803,83 @@
       "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
       "offset": 694923720,
       "stored": 4747
+    },
+    "paper/badge-1.png": {
+      "bytes": 27318,
+      "path": "paper/badge-1.png",
+      "sha256": "ec1d9238c30afe0d16738624a212b7ec9511bfeadd8761234297589cf362bb83",
+      "stored": 27318,
+      "offset": 365757695
+    },
+    "paper/badge-2.png": {
+      "bytes": 36092,
+      "path": "paper/badge-2.png",
+      "sha256": "a9a6443a4a7e63f6c1911b4c36ca198f0d5d4105ddf0aa0fc2c2a0e23c2b299f",
+      "stored": 36092,
+      "offset": 365785013
+    },
+    "paper/badge-3.png": {
+      "bytes": 23524,
+      "path": "paper/badge-3.png",
+      "sha256": "8003d8d7e910cb0b700517dffffe8f3d251b9fceffdeb750d7e979a675af5c28",
+      "stored": 23524,
+      "offset": 365821105
+    },
+    "paper/badge-4.png": {
+      "bytes": 34837,
+      "path": "paper/badge-4.png",
+      "sha256": "80a5ba432ab704fd95a9a53f82cd7d76e978f9e0a33508046c9b25beaf34329c",
+      "stored": 34837,
+      "offset": 365844629
+    },
+    "paper/badge-5.png": {
+      "bytes": 34825,
+      "path": "paper/badge-5.png",
+      "sha256": "36be18ff1186259dc24ecaf016b625dfcf42873fee39bbd9cab78f60015d97cc",
+      "stored": 34825,
+      "offset": 365879466
+    },
+    "paper/badge-6.png": {
+      "bytes": 27712,
+      "path": "paper/badge-6.png",
+      "sha256": "801603dfb5117655236fdde105c10415e10670225e4e45fb487607b35b4aeb58",
+      "stored": 27712,
+      "offset": 365914291
+    },
+    "paper/badge-7.png": {
+      "bytes": 27663,
+      "path": "paper/badge-7.png",
+      "sha256": "038d3b2afff1e67006c5dc5ef668d17900f8daba891ecaa9f0abec1542a612cd",
+      "stored": 27663,
+      "offset": 365942003
+    },
+    "paper/badge-8.png": {
+      "bytes": 34465,
+      "path": "paper/badge-8.png",
+      "sha256": "d1e0f3c93b334b77eab96cc68ff96e472c90ae24b64b464018b5b4aad318a4cd",
+      "stored": 34465,
+      "offset": 365969666
+    },
+    "paper/card-a.png": {
+      "bytes": 419667,
+      "path": "paper/card-a.png",
+      "sha256": "b35875b8db06b240d7a8b7e8096d689eacb87ae4e98a640b7015acab80fe0032",
+      "stored": 419667,
+      "offset": 366004131
+    },
+    "paper/card-b.png": {
+      "bytes": 486880,
+      "path": "paper/card-b.png",
+      "sha256": "864565f810c512af9575f9d5198e1ba8c69b8bceb3874f976f596346267b05c1",
+      "stored": 486880,
+      "offset": 366423798
+    },
+    "paper/crest.png": {
+      "bytes": 8762,
+      "path": "paper/crest.png",
+      "sha256": "e2e48f0345c848dac53a47c0b1cb850bfe710f2cb53fffe0586ad964ced516ef",
+      "stored": 8762,
+      "offset": 366910678
     }
   },
   "parts": [

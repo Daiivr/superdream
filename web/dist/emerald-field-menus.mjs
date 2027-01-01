@@ -3,6 +3,7 @@
 // PartyRoster.h and PartyMenu.swift. Copyright 2026 Anshu Chimala and
 // contributors; PolyForm Noncommercial 1.0.0. No game memory writes.
 import {observeSummary,summaryKey,summaryDone} from './emerald-summary.mjs';
+import {observeTrainerCard,observeSavePrompt,recordMenuKey} from './emerald-record-menus.mjs';
 import {EMERALD_SHA1} from './emerald-observer.mjs';
 export const START_ACTIONS=['Pokédex','Pokémon','Bag','PokéNav','Trainer','Save','Option','Exit'];
 export const POCKETS=['Items','Poké Balls','TMs & HMs','Berries','Key Items'];
@@ -168,10 +169,10 @@ function promptKey(s,t){
 }
 export function observeFieldMenu(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
- return observeStart(r)||observeSummary(r,menuText,iconPixels)||observeBagPrompt(r)||observeBag(r)||observeParty(r)
+ return observeSavePrompt(r,menuText)||observeTrainerCard(r,menuText)||observeStart(r)||observeSummary(r,menuText,iconPixels)||observeBagPrompt(r)||observeBag(r)||observeParty(r)
 }
 export function menuKey(s,target){
- if(!s?.ready||!s.neutral||s.transition)return 0;if(s.kind==='summary')return summaryKey(s,target);if(s.kind==='bag-prompt')return promptKey(s,target);if(target.type==='back')return 2;
+ if(!s?.ready||!s.neutral||s.transition)return 0;if(s.kind==='trainer-card'||s.kind==='save-prompt')return recordMenuKey(s,target);if(s.kind==='summary')return summaryKey(s,target);if(s.kind==='bag-prompt')return promptKey(s,target);if(target.type==='back')return 2;
  if(target.type==='pocket'&&s.kind==='bag'&&!s.actions.length){const delta=(target.index+5-s.pocket)%5;return delta===0?0:delta<=2?16:32}
  const goal=target.index;if(!Number.isInteger(goal)||goal<0)return 0;
  if(target.type==='action'&&s.actions?.length){if(goal>=s.actions.length||s.actions[goal].id===14)return 0;const cursor=s.kind==='bag'?s.selected:s.cursor;if(goal===cursor)return 1;
@@ -185,10 +186,10 @@ export function menuKey(s,target){
  return 0
 }
 export class MenuChoice{
- constructor(){this.clear()}
+ constructor(){this.manualDown=false;this.clear()}
  clear(){this.target=null;this.cooldown=0;this.last=null}
- request(s,target,tick){if(!s?.ready)return;this.target={...target,kind:s.kind,prompt:s.prompt,actions:!!s.actions?.length,expires:tick+180};this.last=null;this.cooldown=0}
- step(s,tick,manual=0){if(manual){this.clear();return manual}const target=this.target;if(!s||!target||target.kind!==s.kind||target.prompt!==s.prompt||target.actions!==!!s.actions?.length||tick>=target.expires){this.clear();return 0}
+ request(s,target,tick){if(!s?.ready)return;this.target={...target,kind:s.kind,prompt:s.prompt,message:s.kind==='save-prompt'?s.message:undefined,waiting:s.kind==='save-prompt'?s.waiting:undefined,actions:!!s.actions?.length,expires:tick+180};this.last=null;this.cooldown=0}
+ step(s,tick,manual=0){const accept=s?.record?.leftIsA?513:1,down=!!(manual&accept),fresh=down&&!this.manualDown&&!(manual&~accept);this.manualDown=down;if(manual){this.clear();return s?.kind==='save-prompt'&&(!fresh||!s.ready)?manual&~accept:manual}const target=this.target;if(!s||!target||target.kind!==s.kind||target.prompt!==s.prompt||s.kind==='save-prompt'&&(target.message!==s.message||target.waiting!==s.waiting)||target.actions!==!!s.actions?.length||tick>=target.expires){this.clear();return 0}
   if(this.cooldown){this.cooldown--;return 0}
   if(s.transition)return 0;
   if(s.kind==='summary'&&summaryDone(s,target)||s.kind==='bag-prompt'&&target.type==='member'&&s.cursor===target.index){this.clear();return 0}

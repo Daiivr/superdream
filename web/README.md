@@ -49,3 +49,9 @@ Ported the ordinary Start menu, standard five-pocket Bag list and item actions, 
 Ported the ordinary field-party Summary reader, four tabs and moves navigation from the original Emerald package, including live cartridge stats, trainer information, ability, PP and contest data, and the native cartridge portrait. Ported the ordinary field Bag recipient, message, quantity and confirmation controls; input always goes through the emulator and unsupported contexts remain in Classic mode. Private tests verified real move reordering, Potion healing from 18 to 20 HP with stock consumed, no-effect refusal and cancelling a toss. The browser layout is responsive; physical-device testing and specialized menu variants are still pending.
 
 Run `node tests/summary-prompts.test.cjs` for input guards. Optional private fixture environment variables are documented in that file; no test ROMs or save states are distributed.
+
+## Preview 0.8: Trainer Card and native save prompts
+
+The original Trainer Card reader and front/reverse print design now use real trainer statistics and fold phase, with the original 11 portrait/crest/badge assets available on demand from the pinned graphics pack. The normal field Save prompt reads the cartridge’s summary, expanded printer and actual decision state; Yes and No are ordinary GBA inputs. The original Option screen remains Classic because upstream has no custom Option HUD. Private cartridge tests verified both card faces, Save No, real flash-write success, and an actual text-speed setting change. Separate responsive browser replay checked the two card faces and Save question. Specialized menu contexts and physical-device testing remain open.
+
+Run `node tests/record-menus.test.cjs` for input guards; optional private ROM and Start-state inputs are documented in the test.

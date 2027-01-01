@@ -1,6 +1,6 @@
 # Render persistent disk: Emerald graphics only
 
-This is the optional **noncommercial**, first eight connected regions and initial rescue integration for Prism Pocket Preview 0.7. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
+This is the optional **noncommercial**, first eight connected regions and initial rescue integration for Prism Pocket Preview 0.8. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
 
 ## Disk layout
 
@@ -17,7 +17,7 @@ Use the persistent disk mount you already have (for example `/var/data`):
   props/
 ```
 
-The verified region and rescue selection totals 415,060,346 bytes (~415 MB, 113 artwork files). The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
+The verified region and rescue selection totals 416,222,091 bytes (~416 MB, 124 artwork files). The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
 
 Render persistent disks exist only at **runtime**, not during build or pre-deploy. Install from a runtime shell after deployment. The disk is only accessible to the service to which it is attached; it prevents scaling that service to multiple instances or zero-downtime deploys. [Official Render documentation](https://render.com/docs/disks).
 
@@ -49,3 +49,5 @@ Adapt the auth callback to your existing verified account/session and graphics-a
 The player can also select a locally extracted artwork directory without a server. Click **Use hosted artwork** after importing the compatible cartridge, then **Enhanced 3D** when in a supported field. Unsupported scenes and scripted dialogue remain Classic for now. Browser-rendered native mesh geometry is an initial port, not a complete Meadow shader or gameplay-scene conversion. The actual Render account and deployment have not been accessed or changed.
 
 The prototype browser uses the original scene's chunk format, texture slots and coordinate system, fetching individual native spans on demand. The current map and immediately linked native regions are streamed independently, with previous-map mesh reuse and a bounded region cache. Original rescue models, original trainer animation poses and native mesh/skin ranges load on demand; Route 101 preloads the rescue stage. Unsupported scripted actors and other battles remain Classic. Porting the remaining regions, scene variants, menus/battles, and physical phone/GPU validation are next.
+
+Trainer Card prints (two trainer portraits, crest, eight badges) are checked against the pinned pack directory and loaded only when required. For an existing graphics installation from Preview 0.7 or earlier, install the current selection into a **new directory**, then select that directory or switch the authorized server route; no private ROMs/saves are required. The card’s data and flip timing come from the running cartridge.

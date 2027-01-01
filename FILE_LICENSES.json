@@ -5494,17 +5494,17 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "67db6f8d0157d49b37dc75ade5b238acf41c0993197d924d28c98a836c443515",
+      "sha256": "bbc7ba17ca7fae8da14091533d807df8d29cf510a2520fe96ef3da2f283513b7",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
       "license": "MIT",
-      "sha256": "1dd55f45b4a2e646916fe7f3dba5d4bf5812cf6b8834565faadad3b998062c2f",
+      "sha256": "06654d998bbd9355e3247b222fd680a3f7986c06463fc79ef2bac4b5969de891",
       "source": "web/RENDER_ASSETS.md"
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "f463ba4b5cf606df42e7062e06eedc3cfa7e703c4d1930ca93d5036f4607da20",
+      "sha256": "4ac4d7ff4f796eb96768f88a291af0656fedc5e0adc2098628d5faa7755575bf",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5524,17 +5524,17 @@
     },
     "web/dist/emerald-field-menu-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "65a6f3696dc9173bd3d07093a0cd7336fff3b343517226a96334cc0d48f0d5df",
+      "sha256": "18e4530da074cf136f97da72a4aeb340801d3e9c1de53d3be3138568f3d638e0",
       "source": "ios/Packages/Emerald/Sources; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift"
     },
     "web/dist/emerald-field-menus.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "db4f89aee1e06545233b1879365c76ae7a2457c6fd1ba5a03ba7a3a8dd7303e8",
+      "sha256": "6346d254616cded22899c47beef777bb9b1281ff6ee54e84f6e8c6dd6584cc87",
       "source": "ios/Packages/Emerald/Sources"
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "1c4c062fa4fae3acc323c3c5c8fd9b04bc0ea6ed17b7b73e323feaf918d83700",
+      "sha256": "49f2922fa1d527f022641bef8b27efec4c526fc5184023230f4f7fdd5213c257",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-mesh.mjs": {
@@ -5546,6 +5546,16 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "95cdf7478dc1549261d69edbce6001a6e3f57217d523e009ff9df88be9ca83e4",
       "source": "ios/Packages/Emerald/Sources/Region.c and Emerald.c"
+    },
+    "web/dist/emerald-record-hud.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "5b448c1d656a820090b4621c1833a56250991baf87b993e72f1e6cb0f421de87",
+      "source": "ios/Packages/Emerald/Sources/TrainerCardHUD.swift; PrintedArt.swift; SavePrompt.swift"
+    },
+    "web/dist/emerald-record-menus.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "b6ebf7c5219e65488220d18925e13c75c5710b06559c2af9c8be99f55040dfac",
+      "source": "ios/Packages/Emerald/Sources/TrainerCard.c; TrainerCard.swift; SavePrompt.c; SavePrompt.swift; StartReturn.h"
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5599,7 +5609,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "873bf0fb99812809f813592b81c7540ea377ba3b0a969969508edc92b82d481a",
+      "sha256": "e6dbc95499291bd7fbb3bc18b5d2609b73338230d727c82ee71d49e7611e4110",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5614,7 +5624,7 @@
     },
     "web/dist/licenses/index.html": {
       "license": "MIT",
-      "sha256": "02a77f1a016562bc3b2b28db6b310bcd5660491b489ca9848444d15743e13b6d",
+      "sha256": "692b3c54ace39abdeee0e755729f3a578fb4ec18de2a63db55649b519a4882ae",
       "source": "web/dist/licenses/index.html"
     },
     "web/dist/licenses/inih-BSD-3-Clause.txt": {
@@ -5649,7 +5659,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "86bb10da4228fa4941001ba6f43cfca28f4591da3ed458e58665fe712cd6e64c",
+      "sha256": "8fd6a9b2c5244b5fb9770c140065e19f9904bd7b507e784bc72c143525913eeb",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -5664,8 +5674,8 @@
     },
     "web/dist/style.css": {
       "license": "MIT AND PolyForm-Noncommercial-1.0.0",
-      "sha256": "ed48e9768b9c62c036f4f1ff807a9209cc65a2ed3eae9a13639a1a78f73d95f6",
-      "source": "web/dist/style.css; ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift; ios/Packages/Emerald/Sources/StartHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/PartyHUD.swift; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift"
+      "sha256": "6d5096fca145ac652b861b4f2cb4f3f6e8e3c87ad45c6f24b9ed509e76a8f786",
+      "source": "web/dist/style.css; ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift; ios/Packages/Emerald/Sources/StartHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/PartyHUD.swift; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/TrainerCardHUD.swift; ios/Packages/Emerald/Sources/SavePrompt.swift"
     },
     "web/scripts/dev-server.mjs": {
       "license": "MIT",
@@ -5726,6 +5736,11 @@
       "license": "MIT",
       "sha256": "8f2a11ad7da37f466e9ca5fa8f28176b63c3ab6ab580dd9d78525f4761f70fbc",
       "source": "web/tests/graphics-http.test.cjs"
+    },
+    "web/tests/record-menus.test.cjs": {
+      "license": "MIT",
+      "sha256": "219b118475f209852fe27ba31213ae6b29c675cf399fb3a2192ac9d87a284c4a",
+      "source": "Original web-port tests"
     },
     "web/tests/rescue-motion.test.cjs": {
       "license": "MIT",

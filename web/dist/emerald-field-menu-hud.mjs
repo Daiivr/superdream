@@ -1,3 +1,4 @@
+import {drawTrainerCard,poseTrainerCard,drawSavePrompt} from './emerald-record-hud.mjs';
 // Native UIKit StartHUD.swift, BagHUD.swift and PartyHUD.swift visual
 // adaptation. Original Superdream copyright 2026 Anshu Chimala/contributors,
 // PolyForm Noncommercial 1.0.0. Browser equivalents for UIKit fonts/icons.
@@ -92,7 +93,7 @@ function bagPrompt(root,s,onChoice){
 export function resetFieldMenuHud(root){signature='';previousKind=null;root.hidden=true;root.replaceChildren();root.className='field-menu-hud'}
 export function drawFieldMenuHud(root,s,onChoice){
  if(!s)return resetFieldMenuHud(root);
- const key=JSON.stringify([s.kind,s.cursor,s.selected,s.rows,s.members?.map(m=>[m.species,m.name,m.hp,m.maxHP,m.level,m.condition,m.heldName,!!m.icon]),s.pocket,s.first,s.actions,s.detail,!!s.icon,s.ready,s.tab,s.slot,s.origin,s.profile,s.moves,s.prompt,s.choice,s.quantity,s.stock,s.message,s.waiting,s.members?.map(m=>m.targetHP),root.clientWidth,root.clientHeight]);
- root.hidden=false;if(key===signature)return;const oldBody=root.querySelector('.summary-body'),oldScroll=oldBody?.scrollTop||0,oldTab=oldBody?.dataset.tab;signature=key;const first=previousKind!==s.kind;previousKind=s.kind;root.className='field-menu-hud';root.replaceChildren();
- if(s.kind==='start')start(root,s,onChoice);else if(s.kind==='bag')bag(root,s,onChoice);else if(s.kind==='party')party(root,s,onChoice);else if(s.kind==='summary'){summary(root,s,onChoice);const body=root.querySelector('.summary-body');if(oldTab===String(s.tab))body.scrollTop=oldScroll;if(s.cursor>=0&&body.querySelector('.summary-info'))body.scrollTop=Math.max(body.scrollTop,body.scrollHeight-body.clientHeight)}else if(s.kind==='bag-prompt')bagPrompt(root,s,onChoice);root.dataset.enter=String(first)
+ const key=JSON.stringify([s.kind,s.cursor,s.selected,s.rows,s.members?.map(m=>[m.species,m.name,m.hp,m.maxHP,m.level,m.condition,m.heldName,!!m.icon]),s.pocket,s.first,s.actions,s.detail,!!s.icon,s.ready,s.tab,s.slot,s.origin,s.profile,s.moves,s.prompt,s.choice,s.quantity,s.stock,s.message,s.waiting,s.revealed,s.card,s.back,s.colon,s.art,s.record,s.members?.map(m=>m.targetHP),root.clientWidth,root.clientHeight]);
+ root.hidden=false;if(key===signature){if(s.kind==='trainer-card')poseTrainerCard(root,s);return;}const oldBody=root.querySelector('.summary-body'),oldScroll=oldBody?.scrollTop||0,oldTab=oldBody?.dataset.tab;signature=key;const first=previousKind!==s.kind;previousKind=s.kind;root.className='field-menu-hud';root.replaceChildren();
+ if(s.kind==='start')start(root,s,onChoice);else if(s.kind==='bag')bag(root,s,onChoice);else if(s.kind==='party')party(root,s,onChoice);else if(s.kind==='summary'){summary(root,s,onChoice);const body=root.querySelector('.summary-body');if(oldTab===String(s.tab))body.scrollTop=oldScroll;if(s.cursor>=0&&body.querySelector('.summary-info'))body.scrollTop=Math.max(body.scrollTop,body.scrollHeight-body.clientHeight)}else if(s.kind==='bag-prompt')bagPrompt(root,s,onChoice);else if(s.kind==='trainer-card')drawTrainerCard(root,s,onChoice,row);else if(s.kind==='save-prompt')drawSavePrompt(root,s,onChoice,row);root.dataset.enter=String(first)
 }
