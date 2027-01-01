@@ -1,6 +1,6 @@
 // Original Superdream Encounter.swift, MoveCamera.swift and MoveCameraFinish.swift.
 // Copyright 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
-// Ordinary verified single-trainer meadow encounters. Other arenas and loss
+// Ordinary verified trainer meadow encounters. Other arenas and loss
 // presentation remain cartridge video until their native branches are ported.
 import {smooth} from './emerald-rescue-motion.mjs';
 const pi=Math.PI,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),lerp=(a,b,t)=>a+(b-a)*t;
@@ -8,10 +8,10 @@ export function supportsRivalMeadow(f){
  return !!(f?.trainer&&f.flags===12&&f.origin===0x1200&&f.opponent?.id===535&&f.opponent.portrait===72&&f.opponent.partySize===1);
 }
 // MoveCameraFinish.swift portrait -> installed field appearance. Keep the
-// two verified early trainer presentations separate; never substitute a costume.
-export const TRAINER_SPEAKERS=Object.freeze({53:35,72:89});
+// verified early trainer presentations separate; never substitute a costume.
+export const TRAINER_SPEAKERS=Object.freeze({53:35,72:89,73:36});
 export function supportsTrainerMeadow(f){
- return !!(supportsRivalMeadow(f)||f?.trainer&&f.flags===12&&f.origin===0x1100&&f.opponent?.id===318&&f.opponent.portrait===53&&f.opponent.partySize===1&&![2,3,4,5,6,7,8].includes(f.terrain));
+ return !!(supportsRivalMeadow(f)||f?.trainer&&f.flags===12&&f.origin===0x1100&&((f.opponent?.id===318&&f.opponent.portrait===53&&f.opponent.partySize===1)||(f.opponent?.id===615&&f.opponent.portrait===73&&f.opponent.partySize===2))&&![2,3,4,5,6,7,8].includes(f.terrain));
 }
 export function trainerFoeBall(starter,age){
  if(age===null||age<0||age>42)return null;const u=Math.min(1,age/32),open=smooth(age,27,34);
