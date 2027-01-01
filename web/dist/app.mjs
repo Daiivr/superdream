@@ -4,6 +4,8 @@ import {GbaObservation} from './gba-observation.mjs';
 import {observeEmerald,EMERALD_SHA1} from './emerald-observer.mjs';
 import {fieldName} from './emerald-regions.mjs';
 import {observeRescue,RescueChoice} from './emerald-rescue.mjs';
+import {observeFieldMenu,MenuChoice} from './emerald-field-menus.mjs';
+import {drawFieldMenuHud,resetFieldMenuHud} from './emerald-field-menu-hud.mjs';
 import {RescuePerformance} from './emerald-rescue-motion.mjs';
 import {drawRescueHud,resetRescueHud} from './emerald-rescue-hud.mjs';
 import {LocalAssets,RemoteAssets} from './emerald-assets.mjs';
@@ -13,14 +15,15 @@ const audio=new CartridgeAudio(),keyMap={ArrowUp:KEYS.UP,ArrowDown:KEYS.DOWN,Arr
 let emulator=null,creation=null,session=null,state=null,garden=null,mode='classic',pending=false,paused=false,last=0,acc=0,raf=0,tickCount=0,displayFrame=null,steer=null,keys=new Set(),touches=new Map(),noticeTimer=0,lastFlush=0,savedRoundtrip=null,modeEpoch=0,lastStat=0,lastStatFrame=0,lastRender=0;
 const player=$('#player'),library=$('#library');
 let emeraldState=null,emeraldRenderer=null,emeraldSource=null,emeraldCatalog=null,emeraldPreparing=false,lastObserve=0,emeraldReady=false,emeraldBlocked='';
+const menuChoice=new MenuChoice(),menuHud=$('#field-menu-hud');let menuState=null,menuField=null;
 const rescueClock=new RescuePerformance(),rescueChoice=new RescueChoice(),rescueHud=$('#rescue-hud');let rescueStage=null,rescuePreparing=false,rescueBlocked=false,rescueShown=false;
-const readEmerald=()=>{if(!session?.isEmerald)return null;const memory=GbaObservation.capture(emulator,session.rom);const rescue=observeRescue(memory,session.sha1);return rescueClock.observe(rescue,memory?.frame)||observeEmerald(memory,session.sha1)};
+const readEmerald=()=>{if(!session?.isEmerald)return null;const memory=GbaObservation.capture(emulator,session.rom);const observedMenu=observeFieldMenu(memory,session.sha1);menuState=observedMenu?.transition?(menuState?.kind===observedMenu.kind?{...menuState,transition:true,ready:false,neutral:false}:null):observedMenu;const rescue=observeRescue(memory,session.sha1);return rescueClock.observe(rescue,memory?.frame)||observeEmerald(memory,session.sha1)};
 function updateField(){emeraldState=readEmerald();const s=emeraldState;$('#field-status').textContent=s?.phase==='field'?((emeraldCatalog?.areas?.[s.id]?.name||('Map '+s.group+'.'+s.number))+' · '+s.player.x+', '+s.player.z+' · '+s.actors.length+' actors'+(s.locked?' · scripted':'')+(emeraldReady?' · artwork ready':'')):s?.phase==='rescue'?'Original rescue · '+(s.mode<3?'starter selection':'battle'):'Classic scene · waiting for supported field';return s;}
 async function getCatalog(){return emeraldCatalog??(emeraldCatalog=await (await fetch('emerald-graphics-catalog.json')).json())}
 function resetRescue(){rescueClock.reset();rescueStage?.dispose();rescueStage=null;rescuePreparing=false;rescueBlocked=false;rescueShown=false;rescueChoice.clear();resetRescueHud(rescueHud)}
-function resetEmerald(){resetRescue();emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;emeraldBlocked='';$('#emerald-canvas').hidden=true;}
+function resetEmerald(){menuState=null;menuField=null;menuChoice.clear();resetFieldMenuHud(menuHud);resetRescue();emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;emeraldBlocked='';$('#emerald-canvas').hidden=true;}
 async function configureEmerald(source,catalog){const current=session;const {EmeraldRenderer}=await import('./emerald-renderer.mjs');if(!current?.isEmerald||session!==current)return;resetRescue();emeraldRenderer?.dispose();emeraldSource=source;emeraldReady=false;emeraldPreparing=false;emeraldBlocked='';const renderer=new EmeraldRenderer($('#emerald-canvas'),source,catalog);emeraldRenderer=renderer;try{await renderer.init()}catch(e){renderer.dispose();if(renderer===emeraldRenderer)emeraldRenderer=null;throw e}if(session!==current||renderer!==emeraldRenderer){renderer.dispose();return}emeraldReady=true;notify('Original field artwork recognized. Choose Enhanced 3D.');updateField()}
-function emeraldFallback(){resetRescueHud(rescueHud);screen.hidden=false;$('#emerald-canvas').hidden=true;renderClassic(emulator.frame());$('#adapter-name').textContent='Emerald · Classic fallback';}
+function emeraldFallback(){resetFieldMenuHud(menuHud);resetRescueHud(rescueHud);screen.hidden=false;$('#emerald-canvas').hidden=true;renderClassic(emulator.frame());$('#adapter-name').textContent='Emerald · Classic fallback';}
 function prepareRescue(){
  if(!emeraldReady||!emeraldRenderer||rescueStage?.ready||rescuePreparing||rescueBlocked)return;
  const renderer=emeraldRenderer,epoch=modeEpoch;rescuePreparing=true;
@@ -40,6 +43,15 @@ function showRescue(s){
  rescueShown=true;drawRescueHud(rescueHud,s,target=>{if(paused||mode!=='emerald'||emeraldState?.phase!=='rescue')return;rescueChoice.request(emeraldState,target,tickCount)},()=>switchMode('classic'),rescueStage.anchors(s))
 }
 function showEmerald(s){
+ if(menuState&&emeraldReady&&emeraldRenderer?.active&&menuField){
+  const field=s?.phase==='field'?{...s,locked:false}:menuField;
+  if(emeraldRenderer.supports(field)&&emeraldRenderer.currentId===field.id){
+   screen.hidden=true;$('#emerald-canvas').hidden=false;emeraldRenderer.draw(field);
+   resetRescueHud(rescueHud);drawFieldMenuHud(menuHud,menuState,target=>{if(paused||mode!=='emerald')return;menuChoice.request(menuState,target,tickCount)});
+   $('#adapter-name').textContent='Emerald · original '+menuState.kind+' menu';return;
+  }
+ }
+ resetFieldMenuHud(menuHud);
  if(s?.phase==='rescue'){showRescue(s);return}
  if(s?.phase==='field'&&s.id===0x1000&&emeraldReady&&emeraldRenderer?.active&&!emeraldPreparing)prepareRescue();
  if(rescueShown){rescueShown=false;rescueChoice.clear();rescueStage?.exit();resetRescueHud(rescueHud)}
@@ -56,13 +68,13 @@ function showEmerald(s){
   return;
  }
  screen.hidden=true;$('#emerald-canvas').hidden=false;$('#adapter-name').textContent=fieldName(s,emeraldCatalog)+' · native 3D';$('#game-hint').textContent='Original field art · Classic for unsupported actors and scenes';
- if(!emeraldRenderer.draw(s))emeraldFallback();
+ if(!emeraldRenderer.draw(s))emeraldFallback();else menuField=s;
 }
 const cover=new Image();cover.onload=()=>$('#sample-cover').getContext('2d').drawImage(cover,0,0);cover.src='samples/cover.png';
 function notify(msg){let el=$('#notice');el.textContent=msg;el.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.hidden=true,4000)}
 function setBusy(v){pending=v;$('#pick').disabled=v;$('#sample').disabled=v;$('#recent-open').disabled=v;}
-function inputMask(){let mask=0;for(const k of keys)mask|=keyMap[k]||0;for(const v of touches.values())mask|=v;for(const pad of navigator.getGamepads?.()||[]){if(!pad)continue;for(const [i,key] of Object.entries(padButtons))if(pad.buttons[i]?.pressed)mask|=key;if(pad.axes[0]<-.45)mask|=KEYS.LEFT;if(pad.axes[0]>.45)mask|=KEYS.RIGHT;if(pad.axes[1]<-.45)mask|=KEYS.UP;if(pad.axes[1]>.45)mask|=KEYS.DOWN;}if(mask&(KEYS.LEFT|KEYS.RIGHT))steer=null;if(mask&(KEYS.UP|KEYS.DOWN))steer=null;if(mode==='enhanced')mask|=groveKeys(state,steer);if(mode==='emerald'&&session?.isEmerald)return rescueChoice.step(emeraldState,tickCount,mask);return mask;}
-function releaseInputs(){rescueChoice.clear();keys.clear();touches.clear();steer=null;document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
+function inputMask(){let mask=0;for(const k of keys)mask|=keyMap[k]||0;for(const v of touches.values())mask|=v;for(const pad of navigator.getGamepads?.()||[]){if(!pad)continue;for(const [i,key] of Object.entries(padButtons))if(pad.buttons[i]?.pressed)mask|=key;if(pad.axes[0]<-.45)mask|=KEYS.LEFT;if(pad.axes[0]>.45)mask|=KEYS.RIGHT;if(pad.axes[1]<-.45)mask|=KEYS.UP;if(pad.axes[1]>.45)mask|=KEYS.DOWN;}if(mask&(KEYS.LEFT|KEYS.RIGHT))steer=null;if(mask&(KEYS.UP|KEYS.DOWN))steer=null;if(mode==='enhanced')mask|=groveKeys(state,steer);if(mode==='emerald'&&session?.isEmerald){if(menuState)return menuChoice.step(menuState,tickCount,mask);menuChoice.clear();return rescueChoice.step(emeraldState,tickCount,mask)}return mask;}
+function releaseInputs(){menuChoice.clear();rescueChoice.clear();keys.clear();touches.clear();steer=null;document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))}
 function setPaused(v){if(!session)return;paused=v;last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;releaseInputs();audio.clear();$('#pause').textContent=v?'Resume':'Pause';$('#paused-overlay').hidden=!v;document.body.dataset.paused=String(v);if(v)flushBattery();else if(!audio.muted)audio.unlock().catch(()=>{})}
 async function getCore(){if(!creation){creation=Emulator.create(window.createMgbaModule,{locateFile:f=>new URL('vendor/mgba/'+f,location.href).href,print:()=>{},printErr:()=>{}}).then(c=>emulator=c).catch(e=>{creation=null;throw e});}return creation}
 function titleFromName(name){return name.replace(/\.(gba|gbc|gb)$/i,'')}
@@ -110,7 +122,7 @@ async function switchMode(next){
     $('#adapter-name').textContent='Grove WebGL scene · real cartridge state';$('#game-hint').textContent='Tap or drag to guide the bee; or use the D-pad.';
    }catch(e){console.error(e);notify('WebGL 2 could not start. Classic mode remains available.');return}
    finally{if(session?.isGrove)$('#enhanced').disabled=false;}
- }else{mode='classic';rescueChoice.clear();resetRescueHud(rescueHud);screen.hidden=false;$('#emerald-canvas').hidden=true;$('#garden').hidden=true;$('#normals').hidden=true;steer=null;renderClassic(emulator.frame());$('#adapter-name').textContent='Original cartridge pixels';$('#game-hint').textContent=session.isGrove?'Guide the bee to the flower.':'Classic cartridge running.'}
+ }else{mode='classic';menuChoice.clear();resetFieldMenuHud(menuHud);rescueChoice.clear();resetRescueHud(rescueHud);screen.hidden=false;$('#emerald-canvas').hidden=true;$('#garden').hidden=true;$('#normals').hidden=true;steer=null;renderClassic(emulator.frame());$('#adapter-name').textContent='Original cartridge pixels';$('#game-hint').textContent=session.isGrove?'Guide the bee to the flower.':'Classic cartridge running.'}
  $('#classic').setAttribute('aria-pressed',String(mode==='classic'));$('#enhanced').setAttribute('aria-pressed',String(mode==='enhanced'));document.body.dataset.mode=mode;
 }
 async function closeGame(){
@@ -120,13 +132,13 @@ async function closeGame(){
 }
 function captureState(){let bytes=emulator?.saveState();if(!bytes)throw new Error('Open a cartridge first.');return {digest:session.digest,core:CORE_VERSION,bytes}}
 function loadState(record){if(!record||record.digest!==session?.digest||record.core!==CORE_VERSION)throw new Error('This state belongs to a different ROM or emulator build.');
- rescueChoice.clear();rescueClock.reset();rescueStage?.exit();if(!emulator.loadState(record.bytes instanceof Uint8Array?record.bytes:new Uint8Array(record.bytes)))throw new Error('mGBA rejected the state.');audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;if(session.isGrove)state=observeGrove(emulator.frame())||state;if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){updateField();showEmerald(emeraldState)}else garden?.draw(state,performance.now()/1000);notify('State restored.');}
+ menuChoice.clear();menuState=null;menuField=null;resetFieldMenuHud(menuHud);rescueChoice.clear();rescueClock.reset();rescueStage?.exit();if(!emulator.loadState(record.bytes instanceof Uint8Array?record.bytes:new Uint8Array(record.bytes)))throw new Error('mGBA rejected the state.');audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;if(session.isGrove)state=observeGrove(emulator.frame())||state;if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){updateField();showEmerald(emeraldState)}else garden?.draw(state,performance.now()/1000);notify('State restored.');}
 function safeName(){return (session?.name||'cartridge').replace(/[^a-zA-Z0-9_-]/g,'_')}
 async function refreshRecent(){const recent=await getLocal('recent').catch(()=>null);$('#recent').hidden=!recent;if(recent)$('#recent-open').textContent=titleFromName(recent.name)}
 $('#pick').onclick=()=>{$('#rom-file').value='';$('#rom-file').click()};$('#rom-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(!/\.(gba|gb|gbc)$/i.test(f.name)||f.size>32*1024*1024||f.size<192)return notify('Choose an unzipped .gba, .gb or .gbc ROM up to 32 MB.');try{await startRom(new Uint8Array(await f.arrayBuffer()),f.name,{remember:$('#remember-rom').checked})}catch(e){notify(e.message)}};
 $('#sample').onclick=async()=>{try{audio.unlock().catch(()=>{});const response=await fetch('samples/sunseed.gba');if(!response.ok)throw new Error('Sample cartridge could not be retrieved.');await startRom(new Uint8Array(await response.arrayBuffer()),'sunseed.gba',{sample:true})}catch(e){notify(e.message)}};
 $('#recent-open').onclick=async()=>{const q=await getLocal('recent').catch(()=>null);if(q)await startRom(new Uint8Array(q.bytes),q.name);};$('#recent-remove').onclick=async()=>{await putLocal('recent',null);refreshRecent();notify('Forgot the remembered ROM. Battery saves remain local.')};
-$('#library-back').onclick=closeGame;$('#pause').onclick=()=>setPaused(!paused);$('#mute').onclick=async()=>{audio.setMuted(!audio.muted);$('#mute').textContent=audio.muted?'Sound off':'Sound on';if(!audio.muted)try{if(!await audio.unlock())notify('Sound unavailable until the browser permits audio.')}catch{notify('Sound unavailable.')}};$('#reset').onclick=async()=>{if(!session)return;await flushBattery();emulator.reset();rescueClock.reset();rescueStage?.exit();audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;releaseInputs();notify('Cartridge restarted.')};
+$('#library-back').onclick=closeGame;$('#pause').onclick=()=>setPaused(!paused);$('#mute').onclick=async()=>{audio.setMuted(!audio.muted);$('#mute').textContent=audio.muted?'Sound off':'Sound on';if(!audio.muted)try{if(!await audio.unlock())notify('Sound unavailable until the browser permits audio.')}catch{notify('Sound unavailable.')}};$('#reset').onclick=async()=>{if(!session)return;await flushBattery();emulator.reset();menuState=null;menuField=null;menuChoice.clear();resetFieldMenuHud(menuHud);rescueClock.reset();rescueStage?.exit();audio.clear();last=0;acc=0;lastStat=performance.now();lastStatFrame=emulator.count;releaseInputs();notify('Cartridge restarted.')};
 $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('#machine').requestFullscreen)await $('#machine').requestFullscreen();else notify('Fullscreen is unavailable in this browser. Rotate to landscape instead.')}catch{notify('Fullscreen is not available.')}};
 $('#pick-graphics').onclick=()=>{$('#graphics-files').value='';$('#graphics-files').click()};
 $('#graphics-files').onchange=async e=>{if(!session?.isEmerald)return;try{const catalog=await getCatalog(),source=new LocalAssets(e.target.files,catalog);if(!source.has('scene.json')||!source.has('scene.bin'))throw Error('Choose the extracted Littleroot artwork folder.');await configureEmerald(source,catalog)}catch(e){notify(e.message)}};

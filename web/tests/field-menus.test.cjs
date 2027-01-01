@@ -1,0 +1,29 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
+(async()=>{
+ const {observeFieldMenu,MenuChoice,menuKey,partyRecord}=await import('../dist/emerald-field-menus.mjs');
+ const {GbaObservation,GBA_STATE_MAGIC,GBA_STATE_SIZE}=await import('../dist/gba-observation.mjs');
+ const {EMERALD_SHA1}=await import('../dist/emerald-observer.mjs');
+ const state=Buffer.alloc(GBA_STATE_SIZE),rom=Buffer.alloc(0x600000);rom.write('BPEE',0xac);state.write('BPEE',0x1c);state.writeUInt32LE(GBA_STATE_MAGIC,0);state.writeUInt32LE(0x1f1c08fb,8);
+ const offset=a=>a>=0x08000000?[rom,a-0x08000000]:a>=0x03000000?[state,0x19000+a-0x03000000]:[state,0x21000+a-0x02000000],w=(a,v)=>{let [b,o]=offset(a);b.writeUInt32LE(v>>>0,o)},h=(a,v)=>{let [b,o]=offset(a);b.writeUInt16LE(v,o)},byte=(a,v)=>{let [b,o]=offset(a);b[o]=v},label=(a,s)=>{for(let i=0;i<s.length;i++)byte(a+i,s.charCodeAt(i)-65+187);byte(a+s.length,255)},read=()=>new GbaObservation(state,rom);
+ w(0x030022c4,0x08085e5d);byte(0x03000f2c,1);w(0x03005e00,0x0809fa35);byte(0x03005e04,1);byte(0x03005e08,1);w(0x03005df4,0x0809fac5);byte(0x0203760f,5);byte(0x0203760e,1);byte(0x0203cd92,1);byte(0x0203cd94,4);[2,4,5,6,7].forEach((v,i)=>byte(0x02037610+i,v));w(0x03005d90,0x02001000);label(0x02001000,'TEST');
+ const start=observeFieldMenu(read(),EMERALD_SHA1);assert.equal(start.rows[1].name,'TEST');assert.equal(start.cursor,1);assert.equal(menuKey(start,{type:'row',index:0}),64);assert.equal(observeFieldMenu(read(),'wrong'),null);byte(0x02037612,2);assert.equal(observeFieldMenu(read(),EMERALD_SHA1),null);
+ const choice=new MenuChoice();choice.request(start,{type:'row',index:2},0);assert.equal(choice.step(start,0),128);assert.equal(choice.step(start,1),0);assert.equal(choice.step(start,2),0);assert.equal(choice.step({...start,cursor:2},3),1);assert.equal(choice.step(start,4),0);console.log('PASS exact Start task, action list, name, cursor and neutral-input intent');
+ // Native field Bag callback/list task and encrypted inventory quantity.
+ w(0x030022c4,0x081aad5d);w(0x0203ce58,0x08086195);w(0x0203ce54,0x02005000);w(0x03005e00,0x081abd29);h(0x03005e08,1);w(0x03005e28,0x081ae459);byte(0x03005e2c,1);
+ h(0x03005e30+12,2);h(0x03005e30+14,2);h(0x03005e30+24,0);h(0x03005e30+26,0);w(0x02039dd8,0x02006000);byte(0x02039ddc,30);h(0x020010ac,0xabcd);h(0x02006000,13);h(0x02006002,0xabcd^3);const entry=0x085839a0+13*44;label(entry,'POTION');h(entry+14,13);byte(entry+26,1);
+ let bag=observeFieldMenu(read(),EMERALD_SHA1);assert.equal(bag.rows[0].name,'POTION');assert.equal(bag.rows[0].quantity,3);assert.equal(bag.rows[1].name,'CLOSE BAG');assert.equal(menuKey(bag,{type:'pocket',index:4}),32);h(0x02006002,0xabcd);assert.equal(observeFieldMenu(read(),EMERALD_SHA1),null);console.log('PASS validated Bag list and actual encrypted inventory quantity');
+ // Party record checksum and public roster fields, not invented creature data.
+ const mon=0x020244ec;w(mon,0);w(mon+4,0x11223344);label(mon+8,'TORCHIC');byte(mon+18,2);byte(mon+19,2);for(let i=0;i<12;i++)w(mon+32+i*4,0x11223344);w(mon+32,0x11223344^280);h(mon+28,280);byte(mon+84,5);h(mon+86,19);h(mon+88,19);let p=partyRecord(read(),mon);assert.equal(p.name,'TORCHIC');assert.equal(p.hp,19);assert.equal(p.species,280);h(mon+28,279);assert.equal(partyRecord(read(),mon),null);console.log('PASS native Party encrypted growth checksum and actual public stats');
+ if(process.env.PRISM_TEST_ROM&&process.env.PRISM_TEST_START_MENU){
+  const data=fs.readFileSync(process.env.PRISM_TEST_ROM),digest=crypto.createHash('sha1').update(data).digest('hex');assert.equal(digest,EMERALD_SHA1);
+  const {Emulator}=await import('../dist/core.mjs');const core=await Emulator.create(require('../dist/vendor/mgba/mgba.js'),{wasmBinary:fs.readFileSync(__dirname+'/../dist/vendor/mgba/mgba.wasm')});core.boot(data,0);const load=p=>assert.ok(core.loadState(fs.readFileSync(p))),sample=()=>observeFieldMenu(GbaObservation.capture(core,data),digest);
+  load(process.env.PRISM_TEST_START_MENU);let s=sample();assert.equal(s.kind,'start');assert.equal(s.rows[0].id,2);
+  const run=(target,predicate)=>{const driver=new MenuChoice();let page=sample();driver.request(page,target,0);for(let tick=0;tick<240;tick++){if(tick%3===0)page=sample();if(predicate(page))return page;core.step(driver.step(page,tick))}throw Error('Actual menu failed to advance')};
+  s=run({type:'row',index:0},x=>x?.kind==='bag'&&x.ready);assert.equal(s.rows.at(-1).name,'CLOSE BAG');console.log('PASS actual Start → Bag via ordinary A input');
+  s=run({type:'pocket',index:1},x=>x?.kind==='bag'&&x.pocket===1&&x.ready);assert.equal(s.pocket,1);console.log('PASS actual Bag changes pocket via D-pad input');
+  s=run({type:'back'},x=>x?.kind==='start'&&x.ready);assert.equal(s.rows[0].id,2);console.log('PASS actual Bag → Start via B');
+  if(process.env.PRISM_TEST_BAG_POTION){load(process.env.PRISM_TEST_BAG_POTION);s=sample();assert.equal(s.kind,'bag');assert.equal(s.rows[0].name,'POTION');assert.equal(s.rows[0].quantity,1);assert.ok(s.icon?.pixels.some(n=>n>0));assert.match(s.detail,/20 points/);s=run({type:'row',index:0},x=>x?.kind==='bag'&&x.actions.length>0);assert.equal(s.actions[0].name,'Use');s=run({type:'action',index:3},x=>x?.kind==='bag'&&!x.actions.length);assert.equal(s.rows[0].quantity,1);console.log('PASS actual Potion quantity, description, original sprite, and item actions without modifying inventory')}
+  if(process.env.PRISM_TEST_PARTY_MENU){load(process.env.PRISM_TEST_PARTY_MENU);s=sample();assert.equal(s.kind,'party');assert.equal(s.members.length,1);assert.ok(s.members[0].hp>0);const picked=run({type:'row',index:0},x=>x?.kind==='party'&&x.actions.length>0);assert.ok(picked.actions.some(a=>a.name.toUpperCase()==='SUMMARY'));console.log('PASS actual Party roster and member action navigation')}
+  core.close()
+ }
+})().catch(e=>{console.error(e);process.exit(1)})

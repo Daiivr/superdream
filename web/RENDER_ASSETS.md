@@ -1,6 +1,6 @@
 # Render persistent disk: Emerald graphics only
 
-This is the optional **noncommercial**, first eight connected regions and initial rescue integration for Prism Pocket Preview 0.5. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
+This is the optional **noncommercial**, first eight connected regions and initial rescue integration for Prism Pocket Preview 0.6. The current browser runtime does not include the artwork or Nintendo ROMs. Cartridge bytes, state, and battery saves remain in each user's browser. The original graphics copyright and CC BY-NC attribution are recorded in `dist/emerald-graphics-catalog.json` and the Credits page; this does not grant rights in the underlying game IP. Only install/serve artwork for which you have the necessary rights.
 
 ## Disk layout
 
