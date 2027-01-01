@@ -134,14 +134,14 @@ export function nativeApproach(move){
  const leave=Array.from({length:end-6},(_,i)=>i+6).find(t=>travel(200,t)<peak*.93)??9,start=Math.min(Math.max(7,leave-1),end-18),settled=Array.from({length:end-start-4},(_,i)=>start+4+i).find(t=>travel(200,t)<peak*.14)??end,back=[start,Math.min(end-1,Math.max(settled,start+19))];
  const plan={go,back,leap,gap};approachCache.set(move,plan);return plan
 }
-export function stagedBattlePose(side,beat,hit,release,fronts=[.6,.6],entrance=149){
+export function stagedBattlePose(side,beat,hit,release,fronts=[.6,.6],entrance=149,edge=null){
  const result=battlePose(side,beat,hit,release),p=result.pose,home=fronts.map(front=>Math.min(.75+Math.min(1.5,Math.max(0,front-.75)*.85),Math.max(0,entrance*.028)));
  const ownIndex=side>0?0:1;moveForward(p,side,-(home[ownIndex]-.75));
  if(beat&&!beat.status&&beat.side===side){
   const plan=nativeApproach(beat.move),u=clamp((beat.age-plan.go[0])/(plan.go[1]-plan.go[0])),run=.45*u+.55*u*u*(3-2*u),blow=beat.contact===null?0:smooth(beat.contact,0,4),quit=beat.contact===null?smooth(beat.age,232,262):smooth(beat.contact,plan.back[0],plan.back[1]),close=(.88*run+(1-.88*run)*blow)*(1-quit);
-  let gap=plan.gap;
+  let gap=edge?.gap??plan.gap;
   if(beat.contact!==null&&beat.contact<=4){const a=battlePose(1,beat,null,1).pose,b=battlePose(-1,beat,null,1).pose,raw=.8*(b.x-a.x)-.6*(b.z-a.z)-1.5;if(Math.abs(raw-gap)<.7)gap=raw}
-  const room=clamp(fronts[0]+fronts[1]-.10-gap,-1.9,2.6);
+  const room=clamp((edge?edge.reach+edge.surface:fronts[0]+fronts[1])-.10-gap,-1.9,2.6);
   moveForward(p,side,(home[0]+home[1]-room)*close);p.y+=plan.leap*4*u*(1-u)*(beat.contact===null?1:0)
  }
  return result

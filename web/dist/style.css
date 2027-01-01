@@ -350,3 +350,6 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 .native-card-key-disc{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#9bf5c6;color:#091f32;font:800 16px/1 system-ui}
 .native-card-key[data-key=B] .native-card-key-disc{background:#ffd477}
 .card-spark{filter:drop-shadow(0 0 5px #ffd477)}
+
+/* Native StagePlate positions and source brush tail driven by StageBoard. */
+.rescue-health.attached.native-board{width:140px;height:41px;transform:translate(-50%,-50%);transition:none;padding:3px 13px 5px}.rescue-health.attached.native-board:after{display:none}.rescue-health.native-board .rescue-health-row strong{font-size:18px;line-height:20px;text-overflow:clip;min-width:0}.rescue-health.native-board .rescue-health-row span{font-size:13px;line-height:15px}.rescue-health.native-board .rescue-hp-text{font-size:10px}.rescue-health.native-board .rescue-hp-track{height:6px}

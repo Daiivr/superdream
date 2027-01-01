@@ -4,7 +4,8 @@
 // This first visual rescue pass covers the authored starter and battle stages,
 // native bind skin, partial idle tracks and actual-health response.
 import * as T from './vendor/three/three.module.min.js';
-import {measureRescueBody,nativeRescueLens,followRescueLens,rescueCameraFromLens,rescueHome} from './emerald-rescue-camera.mjs';
+import {readBodyPart,measureBody,nativeMeasureEye,bodyForm,bodyPerch,bodyShape,skinContact} from './emerald-rescue-body.mjs';
+import {nativeRescueLens,followRescueLens,rescueCameraFromLens,rescueHome} from './emerald-rescue-camera.mjs';
 import {RescueLighting,rescueGroundBatches} from './emerald-rescue-shading.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
 import {validateChunk,decodeNativeChunk,sampleNativePose} from './emerald-mesh.mjs';
@@ -49,7 +50,7 @@ export class RescueStage{
   this.field=field;this.canvas=canvas;this.source=source;this.catalog=catalog;this.renderer=field.renderer;this.software=field.software;
   this.scene=new T.Scene();this.scene.background=new T.Color().setRGB(.52,.78,1);this.lighting=new RescueLighting(this.renderer,field);
   this.camera=new T.PerspectiveCamera(42,1,.1,100);this.ground=new T.Group();this.scene.add(this.ground);
-  this.models=new Map();this.parts=new Map();this.weights=[0,1,0];this.ready=false;this.dead=false;this.firstFrame=null;this.lastHP=null;this.hit={ally:-1000,foe:-1000};this.lastDraw=0;this.performance=new RescuePerformance();this.lastCamera=null;
+  this.models=new Map();this.parts=new Map();this.weights=[0,1,0];this.ready=false;this.dead=false;this.firstFrame=null;this.lastHP=null;this.hit={ally:-1000,foe:-1000};this.lastDraw=0;this.performance=new RescuePerformance();this.lastCamera=null;this.strike=null;
  }
  async part(c,rig=null){
   const key=[c.vertex,c.start,c.count,c.tex,c.skin??''].join(':');
@@ -62,13 +63,15 @@ export class RescueStage{
    const a=decodeNativeChunk(c,v,i,{animate});
    const g=new T.BufferGeometry();for(const [name,values,n] of [['position',a.positions,3],['normal',a.normals,3],['color',a.colors,3],['uv',a.uv,2],['tree',a.tree,1]])g.setAttribute(name,new T.BufferAttribute(values,n));g.setIndex(new T.BufferAttribute(a.indices,1));
    if(animate){g.userData.nativeFrames=[a.positions.slice(),...a.poses];g.userData.nativeNormals=[a.normals.slice(),...a.poseNormals];g.attributes.position.setUsage(T.DynamicDrawUsage);g.attributes.normal.setUsage(T.DynamicDrawUsage);}
+   let bodyPart=null;
    if(rig){
     if(!Number.isSafeInteger(c.skin)||c.skin<0||c.skin+c.stride/20*8>this.meta.bytes)throw Error('Invalid native model skin');
     const b=await this.source.read(SOURCE,c.skin,c.skin+c.stride/20*8),skin=decodeSkin(b,a.sourceIndices,c.stride/20,rig.length);
     g.setAttribute('skinIndex',new T.BufferAttribute(skin.indices,4));g.setAttribute('skinWeight',new T.BufferAttribute(skin.weights,4));
+    bodyPart=readBodyPart(v,b,nativeMeasureEye(c.actor,c.tex));
    }
    g.computeBoundingSphere();g.computeBoundingBox();
-   return{geometry:g,material,shadow,eye:isRescueEye(c.actor,c.tex)};
+   return{geometry:g,material,shadow,bodyPart,eye:isRescueEye(c.actor,c.tex)};
   })().catch(e=>{this.parts.delete(key);throw e}));
   return this.parts.get(key)
  }
@@ -83,11 +86,17 @@ export class RescueStage{
    const rig=meta.rigs?.[String(id)],parts=await Promise.all(chunks.filter(c=>c.actor===id).map(c=>this.part(c,rig)));
    if(!parts.length)throw Error('Missing original rescue model '+id);
    let model;if(rig)model=new RigModel(rig,parts);else{const group=new T.Group();for(const p of parts){const m=new T.Mesh(p.geometry,p.material);m.userData.nativeShadow=p.shadow;group.add(m)}model={group}}
-   model.front=Math.max(...parts.map(p=>p.geometry.boundingBox.max.z));model.back=-Math.min(...parts.map(p=>p.geometry.boundingBox.min.z));model.half=Math.max(...parts.map(p=>p.geometry.boundingBox.max.x));model.height=Math.max(...parts.map(p=>p.geometry.boundingBox.max.y));if(STARTERS.includes(id)||id===FOE)model.form=measureRescueBody(parts);model.group.visible=false;this.scene.add(model.group);this.models.set(id,model)
+   model.front=Math.max(...parts.map(p=>p.geometry.boundingBox.max.z));model.back=-Math.min(...parts.map(p=>p.geometry.boundingBox.min.z));model.half=Math.max(...parts.map(p=>p.geometry.boundingBox.max.x));model.height=Math.max(...parts.map(p=>p.geometry.boundingBox.max.y));if(STARTERS.includes(id)||id===FOE){model.body=measureBody(parts.map(p=>p.bodyPart).filter(Boolean));if(!model.body)throw Error('Missing original body pins');model.form=bodyForm(model.body);model.front=model.body.front;for(const p of parts)p.bodyPart=null;}model.group.visible=false;this.scene.add(model.group);this.models.set(id,model)
   }
   const birch=await this.field.getModel({kind:'human',key:'humans/64',scale:1.25}),group=new T.Group();
   for(const part of birch.parts){const c=part.chunk,{material,shadow}=this.lighting.material({...c,actor:8},c.tex?await this.field.texture('humans/64/t'+c.tex+'.png'):null),m=new T.Mesh(part.g,material);m.userData.nativeShadow=shadow;group.add(m);}group.visible=false;this.scene.add(group);this.models.set(8,{group});
   if(this.dead)throw Error('Stage closed');this.ready=true
+ }
+ measureStrike(s){
+  const b=s.performance?.beat;if(s.mode<3||!b){this.strike=null;return null}const key=[s.ally.id,s.foe.id,b.move,b.side].join('/');if(this.strike?.key===key)return this.strike;
+  const attacker=b.side>0?s.ally:s.foe,target=b.side>0?s.foe:s.ally,a=this.models.get(attacker.id)?.body,z=this.models.get(target.id)?.body;if(!a||!z)return null;
+  const still=neutralPose(b.side),probe={...b,age:b.status?90:206,contact:b.status?null:3,knockout:false},pose=b.status?still:battlePose(b.side,probe,null,1).pose,travel=b.side*(.8*(pose.x-still.x)-.6*(pose.z-still.z)),local={...pose,yaw:pose.yaw-still.yaw};
+  const edge=skinContact(bodyShape(a,null,local),bodyShape(z,null),travel);this.strike=edge?{key,...edge}:null;return this.strike;
  }
  layout(state,dt){
   const rect=this.canvas.hidden?this.canvas.parentElement.getBoundingClientRect():this.canvas.getBoundingClientRect(),w=Math.max(2,rect.width),h=Math.max(2,rect.height);
@@ -109,7 +118,7 @@ export class RescueStage{
   if(!this.ready||s?.phase!=='rescue')return false;
   if(!s.performance&&!s.departing)s=this.performance.observe(s)||s;
   if(this.firstFrame===null||s.frame<this.firstFrame)this.firstFrame=s.frame;
-  const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;this.layout(s,dt||1);
+  const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;const edge=this.measureStrike(s);if(s.performance)s={...s,performance:{...s.performance,strike:edge}};this.layout(s,dt||1);
   for(const model of this.models.values())model.group.visible=false;
   if(s.mode<3){
    for(let i=0;i<3;i++){const desired=i===s.starter?1:0;this.weights[i]+=(desired-this.weights[i])*(1-Math.pow(.83,dt))}
@@ -120,7 +129,7 @@ export class RescueStage{
   }else{
    const vis=s.performance||{release:1,releaseFrame:149},beat=vis.beat,hit=vis.hit,fronts=[this.models.get(s.ally.id)?.front??.6,this.models.get(s.foe.id)?.front??.6];
    for(const [side,mon] of [[1,s.ally],[-1,s.foe]]){
-    const m=this.models.get(mon.id);if(!m)continue;const {pose,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149);
+    const m=this.models.get(mon.id);if(!m)continue;const {pose,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149,vis.strike??null);
     const falling=beat?.knockout&&beat.side!==side||hit?.knockout&&hit.side!==side;
     if(mon.hp===0&&!falling||pose.scale<.003)continue;
     m.group.visible=true;applyPose(m.group,pose);m.idle(mon.id,t,side,action,{inBattle:true,ally:s.ally.id,beat,pose,throwTime:Math.max(0,vis.releaseFrame-40),sending:vis.releaseFrame>0&&vis.releaseFrame<149,foeThrow:null,foeSpecies:s.foe.id});m.flash(pose.flash)
@@ -130,12 +139,14 @@ export class RescueStage{
   const actors=[];for(const id of [277,280,283,288,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}this.lighting.draw(this.scene,this.camera,actors);return true
  }
  anchors(s){
-  if(s.mode<3)return null;const marks={};
+  if(s.mode<3)return null;const marks={};this.camera.updateMatrixWorld(true);
+  const clip=this.camera.projectionMatrix.clone().multiply(this.camera.matrixWorldInverse),project=p=>{const q=new T.Vector4(p.x,p.y,p.z,1).applyMatrix4(clip);return q.w>.05?{x:.5+.5*q.x/q.w,y:.5-.5*q.y/q.w}:null};
   for(const [side,mon,key] of [[1,s.ally,"ally"],[-1,s.foe,"foe"]]){
-   const m=this.models.get(mon.id),f=m?.form,home=rescueHome(f?.front??.6,s.performance?.entrance??149),post=[10-.8*side*(1.3+home),15+.6*side*(1.3+home)],project=q=>V(post[0]+side*(.8*q[2]-.6*q[0]),q[1]+.012,post[1]+side*(-.6*q[2]-.8*q[0])).project(this.camera),head=project(f?.top||[0,.8,.2]);for(const q of f?.ridge||[]){const p=project(q);if(Math.abs(p.x-head.x)<.34)head.y=Math.max(head.y,p.y)}marks[key]={x:Math.max(12,Math.min(88,(head.x+1)*50)),y:Math.max(12,Math.min(58,(1-head.y)*50))}}
-
-  if(Math.abs(marks.ally.x-marks.foe.x)<18&&Math.abs(marks.ally.y-marks.foe.y)<12){marks.ally.x=Math.max(12,marks.ally.x-9);marks.foe.x=Math.min(88,marks.foe.x+9)}return marks
+   const m=this.models.get(mon.id);if(!m?.body)continue;const home=rescueHome(m.body.front,s.performance?.entrance??149),post=[10-.8*side*(1.3+home),15+.6*side*(1.3+home)],perch=bodyPerch(m.body,post,[.8*side,-.6*side],project);if(!perch)continue;
+   const p=m.group.userData.nativePose,away=p?Math.abs((p.x-post[0])*.8-(p.z-post[1])*.6)>.5:false;marks[key]={...perch,away};
+  }
+  return marks;
  }
- exit(){this.firstFrame=null;this.lastFrame=null;this.lastCamera=null;this.performance.reset()}
+ exit(){this.firstFrame=null;this.lastFrame=null;this.lastCamera=null;this.strike=null;this.performance.reset()}
  dispose(){this.dead=true;for(const part of this.parts.values())part.then(p=>{p.geometry?.dispose();p.batches?.forEach(g=>g.dispose());p.material.dispose();p.shadow.dispose()}).catch(()=>{});for(const m of this.models.values())m.skeleton?.dispose();const birch=this.models.get(8);birch?.group.traverse(o=>{if(o.isMesh){o.material.dispose();o.userData.nativeShadow?.dispose()}});this.lighting.dispose();this.models.clear()}
 }
