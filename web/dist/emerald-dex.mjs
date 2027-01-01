@@ -63,7 +63,7 @@ function portrait(r,id){
  const out={width:64,pixels};cache.set(id,out);return out
 }
 function entry(r,row){
- if(!row.species)return null;const ptr=r.word(PRINTS+4*row.species);if(!rom(r,ptr,32))return null;const footprint=Array.from(r.copy(ptr,32));if(!row.caught)return{footprint};
+ if(!row.species)return null;const ptr=r.word(PRINTS+4*row.species);if(!rom(r,ptr,32))return null;const footprint=Array.from(r.copy(ptr,32));if(!row.caught)return{footprint,unknownCategory:(decode(r,0x085e86b8,32)||"UNKNOWN").toUpperCase()};
  const a=ENTRIES+32*r.half(NATIONAL+2*(row.species-1)),category=decode(r,a,12),text=decode(r,r.word(a+16),192);
  if(!category||!text)return null;return{footprint,category,text,inches:Math.floor((Math.floor(r.half(a+12)*10000/254)+5)/10),tenthsLb:Math.floor((Math.floor(r.half(a+14)*100000/4536)+5)/10)}
 }

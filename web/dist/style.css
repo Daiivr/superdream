@@ -130,21 +130,64 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 .dex-detail-body{flex:1;min-height:0;overflow:auto;padding:4px}.dex-entry-head{display:grid;grid-template-columns:41% minmax(0,59%);align-items:center;gap:5px;min-height:130px}.dex-entry-head .dex-lens{width:min(95%,270px,calc(100cqh - 100px));justify-self:center}.dex-entry-data{padding:2px 10px;min-width:0}.dex-entry-status{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:clamp(11px,3.1cqh,15px);color:#7ff5d4;height:25px}.dex-entry-status[data-caught=true]{color:#ffd251}.dex-footprint{width:25px;height:25px;image-rendering:pixelated}.dex-category{font-weight:650;font-size:clamp(11px,3.6cqh,16px);color:#fff9e6}.dex-measures{display:flex;gap:16px;margin-top:8px}.dex-measure{display:flex;flex-direction:column;gap:2px;min-width:0}.dex-measure small{font-size:clamp(10px,2.9cqh,14px);color:#7ff5d4;font-weight:800}.dex-measure strong{font:750 clamp(13px,4.2cqh,19px) ui-monospace,monospace;white-space:nowrap}.dex-paper{background:#fff9e6;color:#0b1727;padding:12px 20px 15px;font-size:clamp(13px,4cqh,17px);line-height:1.35;font-weight:620;clip-path:polygon(2% 3%,100% 0,97% 91%,0 99%);border-bottom:3px solid #ffd251;margin-top:5px}
 .dex-survey-count{margin-left:auto;color:#ffd251;font-weight:800}.dex-survey-grid{width:min(80%,480px);display:grid;grid-template-columns:repeat(var(--columns),1fr);gap:5px;align-items:center;justify-items:center;margin:auto}.dex-dot{width:3px;height:3px;background:#ffffff2b;border-radius:50%;animation:dex-sweep 1s ease-in-out infinite}.dex-dot[data-mark="1"]{width:7px;height:7px;background:#7ff5d4}.dex-dot[data-mark="2"]{width:9px;height:9px;background:#ffd251}@keyframes dex-sweep{50%{transform:scale(1.25)}}@media(prefers-reduced-motion:reduce){.dex-dot{animation:none}}
 @container(max-height:310px){.dex-line{height:34px;grid-template-columns:32px 30px minmax(0,1fr) 17px;padding:2px 8px}.dex-head{min-height:40px}.dex-line-name{font-size:13px}.dex-entry-head{min-height:112px}.dex-paper{padding:8px 14px 10px}.dex-measures{margin-top:4px;gap:10px}.dex-view-tabs{height:30px}.dex-spotlight .dex-lens{width:min(95%,calc(100cqh - 107px))}}
-/* Native DexViewerHUD: full plate, 44-point nav, original amber replay/size. */
-.field-menu-hud.dex-viewer-menu{pointer-events:auto;background:#060e1a;display:grid;place-items:center;padding:5px 8px}
-.dex-viewer-panel{height:100%;min-height:0;width:min(720px,100%);display:flex;flex-direction:column;gap:5px}
-.dex-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;height:clamp(29px,13cqh,44px)}
-.dex-viewer-title{flex:1;min-width:0;text-align:center;font:900 italic clamp(16px,5cqh,25px) "Avenir Next Condensed","Arial Narrow",system-ui;color:#fff9e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
-.dex-viewer-button{width:min(92px,23%);height:100%;border:0!important;box-shadow:none!important;border-radius:11px!important;background:#7ff5d41e!important;color:#fff9e6;font:900 italic clamp(11px,3.8cqh,18px) "Avenir Next Condensed","Arial Narrow",system-ui;padding:3px 5px}
-.dex-viewer-button:disabled{opacity:.45!important}
-.dex-viewer-body{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;overflow:hidden}
-.dex-viewer-plate{display:block;object-fit:contain;max-width:100%;max-height:100%;background:#092933;border-radius:16px;overflow:hidden}
-.dex-viewer-footer{height:clamp(32px,13cqh,44px);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
-.dex-viewer-caption{width:100%;font:900 italic clamp(12px,4cqh,18px) "Avenir Next Condensed",system-ui;color:#ffd251;text-align:center}
-.dex-cry-play{background:#ffd251!important;color:#060e1a!important;width:min(198px,54%);flex:none}
-.dex-viewer-footer button:last-child:not([hidden]){position:absolute;right:0}
+/* Literal DexViewerHUD.swift layoutSubviews and palette. */
+.field-menu-hud.dex-viewer-menu{pointer-events:auto;background:rgb(2.5% 5.5% 10.2%);display:block;padding:0}
+.dex-viewer-panel{position:absolute;inset:0;overflow:hidden}
+.dex-viewer-header,.dex-viewer-body,.dex-viewer-footer{position:absolute;inset:0;margin:0;padding:0;border:0;pointer-events:none}
+.dex-viewer-title,.dex-viewer-caption,.dex-viewer-button,.dex-viewer-plate{position:absolute;margin:0}
+.dex-viewer-title,.dex-viewer-caption{display:grid;place-items:center;white-space:pre;overflow:hidden;font-family:"Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui,sans-serif;font-weight:900;font-style:italic;line-height:1}
+.dex-viewer-title{font-size:25px;color:rgb(100% 97.7% 90%)}
+.dex-viewer-caption{font-size:18px;color:rgb(100% 82% 32%)}
+.dex-viewer-button{display:grid;place-items:center;pointer-events:auto;white-space:pre;border:0!important;box-shadow:none!important;border-radius:11px!important;background:rgb(50% 96% 83% / 12%)!important;color:rgb(100% 97.7% 90%);font:900 italic 18px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui,sans-serif;padding:0;transform:none!important;transition:none}
+.dex-viewer-button:disabled{color:rgb(100% 97.7% 90% / 45%);opacity:1!important}
+.dex-viewer-plate{display:block;background:rgb(3.5% 16% 20%);border-radius:16px;overflow:hidden;max-width:none;max-height:none}
+.dex-viewer-footer .dex-cry-play{background:rgb(100% 82% 32%)!important;color:rgb(2.5% 5.5% 10.2%)}
+.dex-viewer-footer .dex-cry-play:disabled{color:rgb(2.5% 5.5% 10.2% / 50%)}
 .dex-viewer-footer [hidden]{display:none!important}
-@container(max-height:310px){.dex-viewer-panel{gap:3px}.dex-viewer-plate{border-radius:9px}.dex-viewer-button{border-radius:7px!important}}
-.dex-viewer-footer{margin:0;padding:0;border:0}
-.dex-viewer-footer .dex-viewer-button{display:flex;align-items:center;justify-content:center;height:100%;min-height:0;line-height:1.05}
-.dex-viewer-footer [hidden]{display:none!important}
+@container(max-width:380px){.dex-viewer-title{font-size:clamp(15px,6cqw,25px)}.dex-viewer-button,.dex-viewer-caption{font-size:clamp(12px,4.5cqw,18px)}}
+
+/* Direct IndexBook.swift translation (masthead, row strokes and optical lens). */
+.field-menu-hud.dex-menu{background:linear-gradient(111deg,rgb(6% 27% 29%),rgb(3.3% 10% 16%),rgb(2.5% 5.5% 10.2%));padding:3px 6px}
+.dex-head{height:56px;min-height:56px;flex:0 0 56px;padding:0;gap:0;border:0;position:relative;margin-bottom:4px}
+.dex-head:after{content:"";position:absolute;left:4px;right:4px;bottom:-2px;height:1px;background:rgb(100% 97.7% 90% / 22%)}
+@container(max-height:305px){.dex-head{height:49px;min-height:49px;flex-basis:49px}}
+.dex-title{position:relative;display:block;height:100%;min-width:0;flex:0 1 min(170px,calc(100% - 216px));padding:0!important;background:transparent!important;clip-path:none!important;border:0!important;overflow:visible;color:rgb(100% 97.7% 90%);text-align:left}
+.dex-title-region,.dex-title-label,.dex-title-arrow{position:absolute;z-index:1;white-space:nowrap;overflow:hidden}
+.dex-title-region{left:17px;right:17px;top:calc(50% - 18px);height:12px;font:900 10px/12px system-ui,sans-serif;color:rgb(100% 82% 32%)}
+.dex-title-label{left:14px;right:35px;top:calc(50% - 9px);height:27px;font:900 italic 25px/27px "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui,sans-serif}
+.dex-title-arrow{right:18px;top:calc(50% - 7px);width:15px;height:15px;font:900 18px/15px system-ui;color:rgb(100% 82% 32%)}
+.dex-stroke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.dex-counters{gap:0}.dex-counter{width:min(86px,calc((100cqw - 44px)*.27));height:100%;justify-content:center;border-radius:0;color:rgb(100% 97.7% 90%)}
+.dex-counter strong{color:rgb(100% 97.7% 90%);font:900 20px/25px ui-monospace,monospace}
+.dex-counter small{font:900 10px/14px system-ui;color:rgb(50% 96% 83%)}
+.dex-counter[data-filter=caught] small{color:rgb(100% 82% 32%)}
+.dex-key{min-width:44px;width:44px;height:100%;padding:0;font:900 22px/1 system-ui;background:transparent!important;color:rgb(100% 97.7% 90%);border-radius:0}
+.dex-list{container-type:inline-size;padding:0}.dex-line{position:relative;height:clamp(48px,calc((100cqh - 66px)/6),64px);grid-template-columns:31px min(44px,18cqw) minmax(1px,1fr) 17px;gap:0;padding:0 15px 0 12px;border:0!important}
+.dex-line[aria-pressed=true]{background:transparent!important;clip-path:none!important;border:0!important}
+.dex-line:not([aria-pressed=true])::after{content:"";position:absolute;bottom:0;left:11px;right:13px;height:.7px;background:rgb(100% 97.7% 90% / 12%)}
+.dex-line>*:not(.dex-stroke){position:relative;z-index:1}.dex-line .dex-portrait{max-height:44px;width:100%}.dex-line-number{font:700 13px/1 ui-monospace,monospace}.dex-line-name{font:900 italic 19px/1.1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;margin-left:6px}.dex-line[aria-pressed=true] .dex-line-number{color:rgb(100% 97.7% 90%)}.dex-line[aria-pressed=true] .dex-line-status{color:rgb(100% 82% 32%)}
+@container(max-width:190px){.dex-line{grid-template-columns:31px 0 minmax(0,1fr) 17px}.dex-line .dex-portrait{visibility:hidden}.dex-title-label{font-size:19px}}
+.dex-lens{width:min(100%,270px,calc(100cqh - 160px));aspect-ratio:1;background:none;border:0;border-radius:0;box-shadow:none;position:relative;isolation:isolate;overflow:visible}
+.dex-lens::before,.dex-lens::after{display:none}
+.dex-lens-art{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.screen-frame .dex-lens .dex-portrait,.dex-lens .dex-portrait{position:absolute;inset:2px;width:auto;height:auto;overflow:visible}
+.dex-lens .dex-face,.dex-lens .menu-item-icon{filter:drop-shadow(1px 5px 4px rgb(2.5% 5.5% 10.2% / 53%));animation:dex-lens-focus .24s ease-out}
+@keyframes dex-lens-focus{from{transform:scale(.87)}to{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.dex-lens .dex-face,.dex-lens .menu-item-icon{animation:none}}
+.dex-unknown{color:rgb(100% 97.7% 90% / 55%);font:900 italic 72px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui}
+.dex-spotlight{padding:0;gap:0}.dex-spotlight .dex-spot-number{height:24px;line-height:24px;font-size:15px}.dex-spotlight .dex-name{font-size:24px;line-height:30px;height:30px;margin:3px 0 0}.dex-action{font-size:12px;line-height:21px;height:21px}
+.dex-view-tabs{height:42px;gap:4px;padding:2px}.dex-view-tab{border-radius:11px;font:900 italic 18px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui}
+.dex-detail-body{padding:0}.dex-entry-head{grid-template-columns:42.5% minmax(0,57.5%);gap:0;min-height:130px}.dex-entry-head .dex-lens{width:min(100%,320px,calc(100cqh - 156px))}.dex-entry-data{padding:0 12px 0 0}
+.dex-entry-data .dex-name{font-size:33px;line-height:38px;margin:0}.dex-category{font-size:14px;line-height:19px}.dex-entry-status{font-size:12px;line-height:17px;height:17px}.dex-measures{display:grid;grid-template-columns:43% 57%;gap:0;margin-top:8px}.dex-measure small{font-size:11px;line-height:14px}.dex-measure strong{font-size:18px;line-height:25px}
+.dex-paper{position:relative;background:transparent!important;clip-path:none!important;border:0!important;margin-top:3px;padding:17px 24px 17px 20px;line-height:1.35;font:500 17px/1.35 system-ui;min-height:50px}.dex-paper-text,.dex-paper-lock{position:relative;z-index:1}.dex-paper-locked{padding-left:50px}.dex-paper-lock{position:absolute;left:20px;top:50%;transform:translateY(-50%);color:rgb(85% 4.5% 18%);font-size:20px}
+@container(max-height:330px){.dex-paper{font-size:15px}}
+
+.dex-page-content{position:relative;width:100%;min-height:1px}
+.dex-page-content .dex-entry-head,.dex-page-content .dex-entry-data{display:block;min-height:0;padding:0}
+.dex-page-content .dex-lens{max-width:none}
+.dex-page-content .dex-name,.dex-page-content .dex-entry-status,.dex-page-content .dex-category{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center}
+.dex-page-content .dex-paper{margin:0;display:block}
+.dex-page-content .dex-measure{display:flex;flex-direction:column;gap:0;overflow:hidden}
+.dex-title{flex-basis:min(170px,calc(100% - 44px - 2 * min(86px,(100% - 44px)*.27)))}
+
+.dex-spotlight .dex-lens{width:min(270px,100%,max(1px,calc(100cqh - 157px)))}
+@container(max-height:305px){.dex-spotlight .dex-lens{width:min(270px,100%,max(1px,calc(100cqh - 150px)))}}

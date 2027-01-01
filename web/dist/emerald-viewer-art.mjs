@@ -16,13 +16,25 @@ function strokes(c,segments,color,w,a=1){c.beginPath();for(const p of segments){
 function survey(c,sections,pins,random){
  const banks=[];for(let i=0;i<420;i++)if(sections[i]<50&&!seaID(sections[i]))banks.push([i%28,Math.floor(i/28),.84+random()*.55,.82+random()*.48]);for(const pin of pins)banks.push([pin.x+(pin.width-1)/2,pin.y+(pin.height-1)/2,pin.width/2+.66,pin.height/2+.58]);
  if(!banks.length)return;
- // CGPath.normalized in the original makes the union coastline. Fill the
- // union of expanding bank rings in Canvas, never individual internal strokes.
- const bankPath=(expand=0)=>{const p=new Path2D();for(let [x,y,w,h] of banks){p.moveTo(x+w+expand,y);p.ellipse(x,y,w+expand,h+expand,0,0,Math.PI*2)}return p};
- for(let [w,col,a] of [[.7,0x34c2c7,.17],[.46,0x7df4dd,.18],[.34,0xc0ffff,.48],[.295,0x47bfc0,1],[.165,0xeafad2,1],[.095,0xe9c582,1]]){c.fillStyle=rgba(col,a);c.fill(bankPath(w))}
- const p=bankPath(),minX=Math.min(...banks.map(b=>b[0]-b[2])),maxX=Math.max(...banks.map(b=>b[0]+b[2])),minY=Math.min(...banks.map(b=>b[1]-b[3])),maxY=Math.max(...banks.map(b=>b[1]+b[3]));c.save();c.clip(p);
+ // Translate CGPath.normalized(): union the actual ellipses, then stroke
+ // only arcs exposed on the union boundary. Root-finding at intersections
+ // retains the smooth original coast rather than painting overlapping rings.
+ const p=new Path2D(),coast=new Path2D(),tau=2*Math.PI;
+ for(let i=0;i<banks.length;i++){
+  const [x,y,w,h]=banks[i];p.moveTo(x+w,y);p.ellipse(x,y,w,h,0,0,tau);
+  const neighbors=banks.filter((b,j)=>i!==j&&Math.abs(b[0]-x)<b[2]+w&&Math.abs(b[1]-y)<b[3]+h);
+  const exposed=t=>{const px=x+w*Math.cos(t),py=y+h*Math.sin(t);return !neighbors.some(([cx,cy,rx,ry])=>((px-cx)/rx)**2+((py-cy)/ry)**2<1-1e-10)};
+  const intervals=[],steps=256;let was=exposed(0),start=was?0:null;
+  for(let j=1;j<=steps;j++){const t=tau*j/steps,next=exposed(t);if(next!==was){let a=t-tau/steps,b=t;for(let z=0;z<20;z++){const m=(a+b)/2;if(exposed(m)===was)a=m;else b=m}
+   const cut=(a+b)/2;if(was){intervals.push([start,cut]);start=null}else start=cut;was=next}}
+  if(was)intervals.push([start,tau]);for(const [a,b] of intervals){coast.moveTo(x+w*Math.cos(a),y+h*Math.sin(a));coast.ellipse(x,y,w,h,0,a,b)}
+ }
+ const strokeCoast=(w,col,a=1)=>{c.strokeStyle=rgba(col,a);c.lineWidth=w;c.stroke(coast)};
+ for(let [w,col,a] of [[1.4,0x34c2c7,.17],[.92,0x7df4dd,.18],[.68,0xc0ffff,.48],[.59,0x47bfc0,1],[.33,0xeafad2,1],[.19,0xe9c582,1]])strokeCoast(w,col,a);
+ const minX=Math.min(...banks.map(b=>b[0]-b[2])),maxX=Math.max(...banks.map(b=>b[0]+b[2])),minY=Math.min(...banks.map(b=>b[1]-b[3])),maxY=Math.max(...banks.map(b=>b[1]+b[3]));c.save();c.clip(p);
  const g=c.createLinearGradient(maxX,maxY,minX,minY);g.addColorStop(0,'#3e936e');g.addColorStop(1,'#7aba6e');c.fillStyle=g;c.fillRect(minX,minY,maxX-minX,maxY-minY);
- for(let i=0;i<Math.floor((maxX-minX)*(maxY-minY)*2);i++)oval(c,minX+random()*(maxX-minX),minY+random()*(maxY-minY),random()*1.4,random()*.96,random()>.4?0xe0df60:0x0d6b5d,.14);c.restore()
+ for(let i=0;i<Math.floor((maxX-minX)*(maxY-minY)*2);i++)oval(c,minX+random()*(maxX-minX),minY+random()*(maxY-minY),random()*1.4,random()*.96,random()>.4?0xe0df60:0x0d6b5d,.14);
+ strokeCoast(.61,0xaed171,.35);strokeCoast(.19,0xe4d788,.72);c.restore()
 }
 const charts=new Map();
 function chartBase(chart,w,h){
@@ -33,7 +45,7 @@ function chartBase(chart,w,h){
  compass(c,25.8,.85);survey(c,chart.sections,chart.pins,random);
  const {roads,shipping}=roadSegments(chart.sections,chart.pins);for(let i=0;i<420;i++)if(chart.sections[i]>=39&&chart.sections[i]<=43)oval(c,i%28,Math.floor(i/28),.06,.06,0xaddaec,.62);
  strokes(c,roads,0x744521,.43,.65);strokes(c,roads,0xe79442,.32);strokes(c,roads,0xffe8a7,.154);strokes(c,shipping,0x154969,.37,.71);strokes(c,shipping,0x43bfd5,.23,.8);c.setLineDash([.14,.19]);strokes(c,shipping,0xe4fcfc,.1,.93);c.setLineDash([]);
- for(const pin of chart.pins){let x=pin.x+(pin.width-1)/2,y=pin.y+(pin.height-1)/2,r=.31,w=pin.width-1,h=pin.height-1;c.beginPath();c.roundRect(x-w/2-r,y-h/2-r,w+2*r,h+2*r,r);c.strokeStyle=rgba(0x102639);c.lineWidth=.22;c.stroke();c.fillStyle='#25415b';c.fill();c.strokeStyle='#a3c6c3';c.lineWidth=.12;c.stroke();line(c,[x-.1,y,x+.1,y],0xacc4c8,.078)}
+ for(const pin of chart.pins){let x=pin.x+(pin.width-1)/2,y=pin.y+(pin.height-1)/2,r=.31,w=pin.width-1,h=pin.height-1;c.beginPath();c.roundRect(x-w/2-r,y-h/2-r,w+2*r,h+2*r,r);c.save();c.beginPath();c.roundRect(x-w/2-r,y-h/2-r+.14,w+2*r,h+2*r,r);c.strokeStyle=rgba(0x092942,.48);c.lineWidth=.24;c.stroke();c.restore();c.beginPath();c.roundRect(x-w/2-r,y-h/2-r,w+2*r,h+2*r,r);c.strokeStyle=rgba(0x102639);c.lineWidth=.22;c.stroke();c.fillStyle='#25415b';c.fill();c.strokeStyle='#a3c6c3';c.lineWidth=.12;c.stroke();line(c,[x-.1,y,x+.1,y],0xacc4c8,.078)}
  c.beginPath();c.roundRect(-1.38,-1.38,29.76,16.76,.65);c.strokeStyle=rgba(0xb2e0d6,.49);c.lineWidth=.044;c.stroke();
  if(charts.size>2)charts.delete(charts.keys().next().value);charts.set(key,canvas);return canvas
 }
