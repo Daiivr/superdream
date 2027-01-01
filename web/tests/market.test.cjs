@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict');
+(async()=>{
+ const {observeMarket,marketText,marketKey,marketLayout}=await import('../dist/emerald-market.mjs');
+ const mem=new Map(),s=(p,v,n=1)=>{for(let i=0;i<n;i++)mem.set(p+i,v>>>(8*i)&255)},g=(p,n)=>Array.from({length:n},(_,i)=>(mem.get(p+i)||0)*2**(i*8)).reduce((a,b)=>a+b,0),r={byte:p=>g(p,1),half:p=>g(p,2),word:p=>g(p,4),crc32:0x1f1c08fb,frame:37,advanced:true};
+ const shop=0x02039f60,stock=0x08010000,pc=0x08010100,save=0x02010000,player=0x02011000,mask=0x12345678,base=0x02021fc4,printer=0x020201b0,task=0x03005e00,product=0x085839a0;
+ s(0x03000f2c,1);s(0x030022c4,0x08085e5d,4);s(0x02037318,0x08427150,4);s(0x03005d8c,save,4);s(0x03005d90,player,4);s(player+0xac,mask,4);s(save+0x490,1234^mask,4);
+ s(0x03000e48,pc,4);s(pc-5,0x86);s(pc-4,stock,4);s(shop,0x08098f3d,4);s(shop+4,0x08589a10,4);s(shop+8,stock,4);s(shop+12,1);s(stock,1,2);
+ s(task,0x080dfb89,4);s(task+4,1);s(0x0203cd94,2);s(0x0203cd92,1);
+ [187,188,255].forEach((v,i)=>s(base+i,v));s(printer,base+3,4);s(printer+5,1);
+ let m=observeMarket(r);assert.equal(m.mode,'counter');assert.equal(m.money,1234);assert.equal(m.cursor,1);assert.equal(m.message,'AB');assert.equal(marketKey(m,{type:'row',index:0}),64);assert.equal(marketKey(m,{type:'row',index:1}),1);
+ s(pc-5,0x87);assert.equal(observeMarket(r),null);s(pc-5,0x86);
+ s(0x030022c4,0x080dfd65,4);s(shop+16,0x02020000,4);s(shop+20,0x02012000,4);s(shop+24,0x02013000,4);
+ s(task,0x081ae459,4);let d=task+8;s(d,0x02012000,4);s(d+4,0x080e003d,4);s(d+8,0x080e0115,4);s(d+12,2,2);s(d+14,2,2);
+ s(0x02012000,0x02013000,4);s(0x02012004,1,4);s(0x02012008,0x02013010,4);s(0x0201200c,0xfffffffe,4);let t=task+40;s(t,0x080e0ac9,4);s(t+4,1);
+ s(product+44+14,1,2);s(product+44+16,100,2);s(product+44+26,1);
+ s(0x02039dd8,0x02014000,4);s(0x02039ddc,30);s(0x02039de0,0x02015000,4);s(0x02039de4,16);
+ s(0x02014000,1,2);s(0x02014002,3^(mask&65535),2);s(0x02014004,1,2);s(0x02014006,7^(mask&65535),2);
+ m=observeMarket(r);assert.equal(m.mode,'browse');assert.deepEqual(m.rows.map(x=>[x.id,x.price,x.owned]),[[1,100,10],[0,0,0]]);
+ s(t,0x080e0d89,4);s(t+18,1,2);s(t+10,2,2);s(0x0202200a,9);s(0x02022000,200,4);s(product+44,187);s(product+45,255);s(0x085e93f1,188);s(0x085e93f2,255);
+ m=observeMarket(r);assert.equal(m.mode,'quantity');assert.equal(m.message,'AB');assert.equal(m.total,200);assert.equal(marketKey(m,{type:'adjust',delta:-10}),32);assert.equal(marketKey(m,{type:'review'}),1);
+ s(0x02022000,201,4);assert.equal(observeMarket(r),null);
+ s(0x02022000,200,4);r.crc32=5;assert.equal(observeMarket(r),null);
+ assert.equal(marketText(r,base,3,true),'AB');assert.equal(marketText(r,base,4,true),null);
+ const l=marketLayout({x:0,y:0,width:900,height:480},'browse',false,8);
+ assert.equal(l.space.width,600);assert.equal(l.space.x,150);assert.equal(l.band.height,84);assert.equal(l.rowHeight,44);
+ const q=marketLayout({x:0,y:0,width:630,height:270},'quantity');assert.equal(q.adjustments.length,4);assert.equal(q.adjustments[0].height,44);assert.equal(q.answers[0].width,300);
+ console.log('PASS original Market task, clerk, list, encrypted stock stacks, quantity and total invariants, input and revision rejection');
+})().catch(e=>{console.error(e);process.exit(1)});

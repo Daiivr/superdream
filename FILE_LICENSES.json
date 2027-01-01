@@ -5632,6 +5632,11 @@
       "sha256": "29dfaa68963adc63a00718f31c8aa5eb7c146f519d17201e25449b7ed08c9ed6",
       "source": "ios/Packages/Emerald/Sources/MapWater.metal; ios/Rendering/Meadow/NatureSurface.metal; MeadowNoise.h; Field.metal"
     },
+    "web/dist/emerald-market.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "fa93f226309e454d45879014897fd4112c9cafdda4d1ae94ba89bb9417e3a592",
+      "source": "ios/Packages/Emerald/Sources/Market.c; ios/Packages/Emerald/Sources/Market.swift"
+    },
     "web/dist/emerald-mesh.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "fd70390c495d7af2fa4db08f907c343d3a0df76f3095211b1d88f1acf87561b3",
@@ -5976,6 +5981,11 @@
       "license": "MIT",
       "sha256": "48341b55f912d6bb5bec8814e2fba8b871736d30c8a86c5b5dc2e058666b1657",
       "source": "Web regression tests for original Horizon layout and handoff"
+    },
+    "web/tests/market.test.cjs": {
+      "license": "MIT",
+      "sha256": "cc5462f42983a646a47e1766adaa64b7d62df6be96eb6f4ff2a8242553d664d1",
+      "source": "web/tests/market.test.cjs"
     },
     "web/tests/mudkip-rig.test.cjs": {
       "license": "MIT",
