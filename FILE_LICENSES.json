@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "14d80c3935a57cdfb4d4ae530accb1a8b6e6d4b2d98b4c2e9dcbfddd4b3e884a",
+      "sha256": "edb3a87997a676f5bd2324b3965e48526162ab76fa944b4034052498aa46b70c",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5577,14 +5577,24 @@
       "sha256": "d14463eabfb2198abacd08cf3bc743c80da465c54f21d2e46208989db2750373",
       "source": "ios/Packages/Emerald/Sources/IndexBook.c; IndexBook.h; IndexBook.swift"
     },
+    "web/dist/emerald-dialogue-hud.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "056a16eb6c8e9fc14d8ca8ebd6d4a5f9747254505347978240592f6ac456e6a5",
+      "source": "ios/Packages/Emerald/Sources/Emerald.c; ios/Packages/Emerald/Sources/DialogueSession.swift; ios/Packages/Emerald/Sources/DialogueHUD.swift"
+    },
+    "web/dist/emerald-dialogue.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "9c7f11998bd3b774275b5e3eaf212450b0a3eb35dc4734cc76c9eebb8c18dea1",
+      "source": "ios/Packages/Emerald/Sources/Emerald.c; ios/Packages/Emerald/Sources/DialogueSession.swift; ios/Packages/Emerald/Sources/DialogueHUD.swift"
+    },
     "web/dist/emerald-field-menu-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "613c7e5ed6ec65da77a0781b8e83be05e0c0b73fc1ac16f6dd380dd3a3e93c45",
+      "sha256": "d3d848918fbeb7c31acf0a273affd0678dea44afc2694f908a56d7ae14a10dbb",
       "source": "ios/Packages/Emerald/Sources; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift"
     },
     "web/dist/emerald-field-menus.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "0ef710d160df781cc66a0d348116e2475fa20426a2678b3cf4da9a8fece82a26",
+      "sha256": "89d10e48ed7d26741695657597eb1e36f76a3f584588bdd24713c8aac5035974",
       "source": "ios/Packages/Emerald/Sources"
     },
     "web/dist/emerald-field-shading.mjs": {
@@ -5779,7 +5789,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "b4f5154d63d3367f100b577b552a43042875122b978a38b80d495fe22234f864",
+      "sha256": "d2a0806ffb471432d44ec32d9e56e69027947a8b5cfdd010ed0f203161aae31a",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5844,7 +5854,7 @@
     },
     "web/dist/style.css": {
       "license": "MIT AND PolyForm-Noncommercial-1.0.0",
-      "sha256": "57964ba6ddf415a5ebad3ff17e26812c760e4ee5bc5e668b56a4439c045e759d",
+      "sha256": "ec74a6e76e1a1d63993050bd98108c29747a98d62d9ffe09e2f022172e687ac0",
       "source": "web/dist/style.css; ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift; ios/Packages/Emerald/Sources/StartHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/PartyHUD.swift; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/TrainerCardHUD.swift; ios/Packages/Emerald/Sources/SavePrompt.swift; ios/Packages/Emerald/Sources/IndexBook.swift; DexViewer.swift; ios/Packages/Emerald/Sources/DexSearch.swift"
     },
     "web/scripts/decode-grove.mjs": {
@@ -5931,6 +5941,11 @@
       "license": "MIT",
       "sha256": "cd4bdee7c1d62b6c5bd4e447a882b5f83796716cf0ab40d085df9e0b8ea62bff",
       "source": "Original web-port tests"
+    },
+    "web/tests/dialogue.test.cjs": {
+      "license": "MIT",
+      "sha256": "bcd0e93c1638923425666219fad02447ae5a8b7bafd6c805356e8f04d63a0712",
+      "source": "web/tests/dialogue.test.cjs"
     },
     "web/tests/emerald.test.cjs": {
       "license": "MIT",
