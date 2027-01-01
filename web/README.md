@@ -55,3 +55,9 @@ Run `node tests/summary-prompts.test.cjs` for input guards. Optional private fix
 The original Trainer Card reader and front/reverse print design now use real trainer statistics and fold phase, with the original 11 portrait/crest/badge assets available on demand from the pinned graphics pack. The normal field Save prompt reads the cartridge’s summary, expanded printer and actual decision state; Yes and No are ordinary GBA inputs. The original Option screen remains Classic because upstream has no custom Option HUD. Private cartridge tests verified both card faces, Save No, real flash-write success, and an actual text-speed setting change. Separate responsive browser replay checked the two card faces and Save question. Specialized menu contexts and physical-device testing remain open.
 
 Run `node tests/record-menus.test.cjs` for input guards; optional private ROM and Start-state inputs are documented in the test.
+
+## Preview 0.9: original Pokédex IndexBook
+
+Ported the original Pokédex list and detail readers, search-independent numeric/ordered indexes, native Start shortcuts, seen/caught filters, and original 390-face catalog. Unknown rows preserve mystery; seen-only entries reveal only a name, portrait and footprint, and caught entries include actual classification, height, weight and description. Private cartridge gameplay obtained a starter, defeated the rival and received the Pokédex normally. Actual navigation opened Torchic’s entry, moved to the seen-only Mudkip, returned to the list and opened native Area in Classic. Four original portraits and responsive list/entry/filter behavior were verified in the browser with actual readback. Search and enhanced Area, Cry and Size are still Classic until ported.
+
+Run `node tests/dex.test.cjs` for the list/entry/revision/input guards; optional private ROM and Start snapshot support live verification.

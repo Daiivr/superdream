@@ -1,3 +1,5 @@
+import {clearDexArt} from './emerald-dex-hud.mjs';
+import {clearDexPortraits} from './emerald-dex.mjs';
 import {cardArt,releaseCardArt} from './emerald-record-hud.mjs';
 import {Emulator,CORE_VERSION,KEYS,SAMPLE_SHA1,hexDigest,observeGrove,groveKeys} from './core.mjs';
 import {getLocal,putLocal,downloadBytes} from './storage.mjs';
@@ -22,8 +24,8 @@ const readEmerald=()=>{if(!session?.isEmerald)return null;const memory=GbaObserv
 function updateField(){emeraldState=readEmerald();const s=emeraldState;$('#field-status').textContent=s?.phase==='field'?((emeraldCatalog?.areas?.[s.id]?.name||('Map '+s.group+'.'+s.number))+' · '+s.player.x+', '+s.player.z+' · '+s.actors.length+' actors'+(s.locked?' · scripted':'')+(emeraldReady?' · artwork ready':'')):s?.phase==='rescue'?'Original rescue · '+(s.mode<3?'starter selection':'battle'):'Classic scene · waiting for supported field';return s;}
 async function getCatalog(){return emeraldCatalog??(emeraldCatalog=await (await fetch('emerald-graphics-catalog.json')).json())}
 function resetRescue(){rescueClock.reset();rescueStage?.dispose();rescueStage=null;rescuePreparing=false;rescueBlocked=false;rescueShown=false;rescueChoice.clear();resetRescueHud(rescueHud)}
-function resetEmerald(){releaseCardArt(emeraldSource);menuState=null;menuField=null;lastBagIcon=null;menuChoice.clear();resetFieldMenuHud(menuHud);resetRescue();emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;emeraldBlocked='';$('#emerald-canvas').hidden=true;}
-async function configureEmerald(source,catalog){const current=session;const {EmeraldRenderer}=await import('./emerald-renderer.mjs');if(!current?.isEmerald||session!==current)return;resetRescue();releaseCardArt(emeraldSource);emeraldRenderer?.dispose();emeraldSource=source;emeraldReady=false;emeraldPreparing=false;emeraldBlocked='';const renderer=new EmeraldRenderer($('#emerald-canvas'),source,catalog);emeraldRenderer=renderer;try{await renderer.init()}catch(e){renderer.dispose();if(renderer===emeraldRenderer)emeraldRenderer=null;throw e}if(session!==current||renderer!==emeraldRenderer){renderer.dispose();return}emeraldReady=true;notify('Original field artwork recognized. Choose Enhanced 3D.');updateField()}
+function resetEmerald(){clearDexArt(emeraldSource);clearDexPortraits();releaseCardArt(emeraldSource);menuState=null;menuField=null;lastBagIcon=null;menuChoice.clear();resetFieldMenuHud(menuHud);resetRescue();emeraldRenderer?.dispose();emeraldRenderer=null;emeraldSource=null;emeraldReady=false;emeraldPreparing=false;emeraldState=null;lastObserve=0;emeraldBlocked='';$('#emerald-canvas').hidden=true;}
+async function configureEmerald(source,catalog){const current=session;const {EmeraldRenderer}=await import('./emerald-renderer.mjs');if(!current?.isEmerald||session!==current)return;resetRescue();clearDexArt(emeraldSource);releaseCardArt(emeraldSource);emeraldRenderer?.dispose();emeraldSource=source;emeraldReady=false;emeraldPreparing=false;emeraldBlocked='';const renderer=new EmeraldRenderer($('#emerald-canvas'),source,catalog);emeraldRenderer=renderer;try{await renderer.init()}catch(e){renderer.dispose();if(renderer===emeraldRenderer)emeraldRenderer=null;throw e}if(session!==current||renderer!==emeraldRenderer){renderer.dispose();return}emeraldReady=true;notify('Original field artwork recognized. Choose Enhanced 3D.');updateField()}
 function emeraldFallback(){resetFieldMenuHud(menuHud);resetRescueHud(rescueHud);screen.hidden=false;$('#emerald-canvas').hidden=true;renderClassic(emulator.frame());$('#adapter-name').textContent='Emerald · Classic fallback';}
 function prepareRescue(){
  if(!emeraldReady||!emeraldRenderer||rescueStage?.ready||rescuePreparing||rescueBlocked)return;
@@ -49,7 +51,7 @@ function showEmerald(s){
   const field=s?.phase==='field'?{...s,locked:false}:menuField;
   if(emeraldRenderer.supports(field)&&emeraldRenderer.currentId===field.id){
    screen.hidden=true;$('#emerald-canvas').hidden=false;emeraldRenderer.draw(field);
-   resetRescueHud(rescueHud);drawFieldMenuHud(menuHud,menuState,target=>{if(paused||mode!=='emerald')return;menuChoice.request(menuState,target,tickCount)});
+   resetRescueHud(rescueHud);drawFieldMenuHud(menuHud,menuState,target=>{if(paused||mode!=='emerald')return;menuChoice.request(menuState,target,tickCount)},emeraldSource,emeraldCatalog);
    $('#adapter-name').textContent='Emerald · original '+menuState.kind+' menu';return;
   }
  }

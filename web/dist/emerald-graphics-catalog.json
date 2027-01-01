@@ -880,6 +880,2736 @@
       "sha256": "e2e48f0345c848dac53a47c0b1cb850bfe710f2cb53fffe0586ad964ced516ef",
       "stored": 8762,
       "offset": 366910678
+    },
+    "dex/1/face.png": {
+      "bytes": 45943,
+      "path": "dex/1/face.png",
+      "sha256": "a6e10df1fded35cd5130e57d32b07b1f6c050c10aee15a4a42d04e570f37cdbc",
+      "stored": 45943,
+      "offset": 6534899
+    },
+    "dex/10/face.png": {
+      "bytes": 65303,
+      "path": "dex/10/face.png",
+      "sha256": "686dbddc24b7ce53b6c2cea2d86078b9f9524de504856aa66b6bded5abd6cb98",
+      "stored": 65303,
+      "offset": 6757205
+    },
+    "dex/100/face.png": {
+      "bytes": 57383,
+      "path": "dex/100/face.png",
+      "sha256": "0478b180744514987a50bc4b455ec2b7a0549b708d6d1e6889c76a1fd9a4fe0f",
+      "stored": 57383,
+      "offset": 6981615
+    },
+    "dex/101/face.png": {
+      "bytes": 71437,
+      "path": "dex/101/face.png",
+      "sha256": "a5998fbad6131bd8c295345356009083201c0b850588a0bea3ff22687d8d8176",
+      "stored": 71437,
+      "offset": 7215144
+    },
+    "dex/102/face.png": {
+      "bytes": 57530,
+      "path": "dex/102/face.png",
+      "sha256": "f724a14dfd2fca1cef3d60cff2f0ca8b3b70d228a830a018f55f1d7436738aba",
+      "stored": 57530,
+      "offset": 7445965
+    },
+    "dex/103/face.png": {
+      "bytes": 53385,
+      "path": "dex/103/face.png",
+      "sha256": "6579c35c9d84b1c6fa4c12a3f667b3d7d385a7601c4d6455993c87d8d1e615a0",
+      "stored": 53385,
+      "offset": 7659006
+    },
+    "dex/104/face.png": {
+      "bytes": 71390,
+      "path": "dex/104/face.png",
+      "sha256": "ba8843be9b265bb6631239d0754288f1372223a87db7c1121f7cddbdfd75c4cf",
+      "stored": 71390,
+      "offset": 7897811
+    },
+    "dex/105/face.png": {
+      "bytes": 66222,
+      "path": "dex/105/face.png",
+      "sha256": "171d07023aaab559a608b1f5cb514261ade91a1465d99638fedf00f6c5a939df",
+      "stored": 66222,
+      "offset": 8155884
+    },
+    "dex/106/face.png": {
+      "bytes": 42959,
+      "path": "dex/106/face.png",
+      "sha256": "10c750b7bc8f33d9c454ee930a48fbd529bd5caf30f1c03ca92484b37f91d1ee",
+      "stored": 42959,
+      "offset": 8401564
+    },
+    "dex/107/face.png": {
+      "bytes": 60824,
+      "path": "dex/107/face.png",
+      "sha256": "947b1cd12ebce9e5bfaf557868e0628e2ca201b3879fd4f1148dac6d36bd95e7",
+      "stored": 60824,
+      "offset": 8655455
+    },
+    "dex/108/face.png": {
+      "bytes": 71655,
+      "path": "dex/108/face.png",
+      "sha256": "7d3f289458bf77250fe5b8eda8cc21b42d7baa950ae2426d48afe9a0ceffd66e",
+      "stored": 71655,
+      "offset": 8942476
+    },
+    "dex/109/face.png": {
+      "bytes": 63025,
+      "path": "dex/109/face.png",
+      "sha256": "6b74c0cb187c1578560790a1b0c830a49f82b3561703ca53b8af5d0ed2c5a115",
+      "stored": 63025,
+      "offset": 9209665
+    },
+    "dex/11/face.png": {
+      "bytes": 41733,
+      "path": "dex/11/face.png",
+      "sha256": "3c87ec76befc30f4d7803f9571d6dfda6834388e5c54a6da610c41cfbcd77194",
+      "stored": 41733,
+      "offset": 9413400
+    },
+    "dex/110/face.png": {
+      "bytes": 50033,
+      "path": "dex/110/face.png",
+      "sha256": "c0d2cc3ec251fb1e36dcd2f11a07b9bcbcc1246d0ffb149194f52d968ebeed35",
+      "stored": 50033,
+      "offset": 9617104
+    },
+    "dex/111/face.png": {
+      "bytes": 72164,
+      "path": "dex/111/face.png",
+      "sha256": "b888ae08c02ad571957ccb4765368e6f931bd5b6d593c4477f8c0d899be18a05",
+      "stored": 72164,
+      "offset": 9849654
+    },
+    "dex/112/face.png": {
+      "bytes": 61961,
+      "path": "dex/112/face.png",
+      "sha256": "47d0e52626de90594beddd645f795a50834c6c68f1ff49366a87c261fde99d50",
+      "stored": 61961,
+      "offset": 10081075
+    },
+    "dex/113/face.png": {
+      "bytes": 61862,
+      "path": "dex/113/face.png",
+      "sha256": "89c32a1640ab4e1345a5eaba6014a77fee2bd75f0ba0fc07615e895a45240420",
+      "stored": 61862,
+      "offset": 10334301
+    },
+    "dex/114/face.png": {
+      "bytes": 70859,
+      "path": "dex/114/face.png",
+      "sha256": "e4f42303fea140d7704e4748acc888224f1b4153a69477b2361cc7bda68e7831",
+      "stored": 70859,
+      "offset": 10619984
+    },
+    "dex/115/face.png": {
+      "bytes": 48084,
+      "path": "dex/115/face.png",
+      "sha256": "01d250d43caa5a2d0b94ccd233a354b1f615ce41757297cc85b6a4e8a1fa72e8",
+      "stored": 48084,
+      "offset": 10884605
+    },
+    "dex/116/face.png": {
+      "bytes": 36084,
+      "path": "dex/116/face.png",
+      "sha256": "3653422ec5d454ff9946e650aaf338bf918cd92548d3f3d5b8a77db759aa1338",
+      "stored": 36084,
+      "offset": 11090427
+    },
+    "dex/117/face.png": {
+      "bytes": 44363,
+      "path": "dex/117/face.png",
+      "sha256": "1b3f6f352edc4f57e20eeaece58add76e584013a5dd3d16762ca23384135ff91",
+      "stored": 44363,
+      "offset": 11275355
+    },
+    "dex/118/face.png": {
+      "bytes": 46397,
+      "path": "dex/118/face.png",
+      "sha256": "4fddb706b9419ba1f5a2848540b03f20be5898248aa08c3fa3b80ad8f4265336",
+      "stored": 46397,
+      "offset": 11478532
+    },
+    "dex/119/face.png": {
+      "bytes": 45072,
+      "path": "dex/119/face.png",
+      "sha256": "8cf04dcbb9822bd0bd540537813235e72a96318fc946973213abf1d05ba694b7",
+      "stored": 45072,
+      "offset": 11693124
+    },
+    "dex/12/face.png": {
+      "bytes": 82149,
+      "path": "dex/12/face.png",
+      "sha256": "d5da04df80bf072578ddd5e68e5f1d57d5b529fac444751e6abe92a3851d7300",
+      "stored": 82149,
+      "offset": 11962369
+    },
+    "dex/120/face.png": {
+      "bytes": 61606,
+      "path": "dex/120/face.png",
+      "sha256": "ca44a99bc4b6d5cfb32d35ce649c5873d73f2d0b4e9b43f36b359ba6404c829b",
+      "stored": 61606,
+      "offset": 12238852
+    },
+    "dex/121/face.png": {
+      "bytes": 51047,
+      "path": "dex/121/face.png",
+      "sha256": "59edc2cbbff48757062f15da5dbab10eea991d78330b8f5396bdbf8a735309f9",
+      "stored": 51047,
+      "offset": 12463594
+    },
+    "dex/122/face.png": {
+      "bytes": 42479,
+      "path": "dex/122/face.png",
+      "sha256": "b8264c68ffad40870d71786666dc26312aa65841e77c9e6bd267014b1860ec6e",
+      "stored": 42479,
+      "offset": 12674776
+    },
+    "dex/123/face.png": {
+      "bytes": 56990,
+      "path": "dex/123/face.png",
+      "sha256": "774bf48eff9f9064dcffb3bcddc8a480ab7d5a59a8fed1b908d8d6e376269f17",
+      "stored": 56990,
+      "offset": 12889058
+    },
+    "dex/124/face.png": {
+      "bytes": 51808,
+      "path": "dex/124/face.png",
+      "sha256": "6c952ffe75c8a7986d2144a98f6a24b722b2efa890cbf08b0c85dde124db4a88",
+      "stored": 51808,
+      "offset": 13124055
+    },
+    "dex/125/face.png": {
+      "bytes": 75290,
+      "path": "dex/125/face.png",
+      "sha256": "915eac08751cd757075090fb5afd74ba01b2368bb6331de8fd8a4c39105e5bc7",
+      "stored": 75290,
+      "offset": 13404061
+    },
+    "dex/126/face.png": {
+      "bytes": 51348,
+      "path": "dex/126/face.png",
+      "sha256": "15d78db1bc6eea5f7eaa5f0877b9cf8c32a89b0998eff871feb2dc6c0b6f6a87",
+      "stored": 51348,
+      "offset": 13672667
+    },
+    "dex/127/face.png": {
+      "bytes": 42498,
+      "path": "dex/127/face.png",
+      "sha256": "674b61b19bafc8cd328f866d1f8b3ebb7abeffc34403f2cd40235f2758833acd",
+      "stored": 42498,
+      "offset": 13887584
+    },
+    "dex/128/face.png": {
+      "bytes": 62330,
+      "path": "dex/128/face.png",
+      "sha256": "1dc7e2920485272d4d382d282bde2b0fbbeb001d3c0ca8c139511453338190c5",
+      "stored": 62330,
+      "offset": 14118810
+    },
+    "dex/129/face.png": {
+      "bytes": 56155,
+      "path": "dex/129/face.png",
+      "sha256": "a842d153b9d10bb12cda2d14b234ffd73a4baad8de4b2ff95bee7f836b07ba6d",
+      "stored": 56155,
+      "offset": 14361652
+    },
+    "dex/13/face.png": {
+      "bytes": 55742,
+      "path": "dex/13/face.png",
+      "sha256": "1e869b703d8e1f15a838bcbfca48c29a0911e79832bceb8bb7d7ef50ba8c448a",
+      "stored": 55742,
+      "offset": 14575010
+    },
+    "dex/130/face.png": {
+      "bytes": 43184,
+      "path": "dex/130/face.png",
+      "sha256": "489e0c399f493808f85c46f0fdb2f6e81eec61eb1419df3d669b8b5aeb6cf044",
+      "stored": 43184,
+      "offset": 14791359
+    },
+    "dex/131/face.png": {
+      "bytes": 45332,
+      "path": "dex/131/face.png",
+      "sha256": "2e6b601404bb227f6e00b6c71550b9c2bdf2c3b0c84e98e47e3d7e8a065d0b35",
+      "stored": 45332,
+      "offset": 15003750
+    },
+    "dex/132/face.png": {
+      "bytes": 52447,
+      "path": "dex/132/face.png",
+      "sha256": "e4476a48f9053afc3aa699fb9e838b3c5146c13d58372b87170423cf68c5ce86",
+      "stored": 52447,
+      "offset": 15211346
+    },
+    "dex/133/face.png": {
+      "bytes": 65073,
+      "path": "dex/133/face.png",
+      "sha256": "bd7931814d0b625880a427126cd33d3f0de5394e1b963ba698c2a198c1c340d8",
+      "stored": 65073,
+      "offset": 15445968
+    },
+    "dex/134/face.png": {
+      "bytes": 40008,
+      "path": "dex/134/face.png",
+      "sha256": "e80da2324c5c26d031265d74dbdaabfdb77dc2b239ca80ce210c9fc8af629245",
+      "stored": 40008,
+      "offset": 15662462
+    },
+    "dex/135/face.png": {
+      "bytes": 57062,
+      "path": "dex/135/face.png",
+      "sha256": "aa2adef8af84efaef5cdcd4ab3e6bbf5925d341f1195b9704f389d580197e562",
+      "stored": 57062,
+      "offset": 15870673
+    },
+    "dex/136/face.png": {
+      "bytes": 66581,
+      "path": "dex/136/face.png",
+      "sha256": "c32e7c6f4ce4067c3654327d7ddb0cdfc11c622dd54ccf8922d710554f987558",
+      "stored": 66581,
+      "offset": 16117335
+    },
+    "dex/137/face.png": {
+      "bytes": 56384,
+      "path": "dex/137/face.png",
+      "sha256": "781cafdd4b8129d45ea7f830c91892bdd57e99bc0217b60ae3e969e7fc9edb10",
+      "stored": 56384,
+      "offset": 16342590
+    },
+    "dex/138/face.png": {
+      "bytes": 74520,
+      "path": "dex/138/face.png",
+      "sha256": "8bd672499d462e8dd6354769dee594647043cb32212f19f7e8700282bdd4b676",
+      "stored": 74520,
+      "offset": 16564866
+    },
+    "dex/139/face.png": {
+      "bytes": 84201,
+      "path": "dex/139/face.png",
+      "sha256": "98fecbeb82ee0dd197870e7557f73da856afe28f41715f67d5fa66d0e22bbb02",
+      "stored": 84201,
+      "offset": 16838839
+    },
+    "dex/14/face.png": {
+      "bytes": 54252,
+      "path": "dex/14/face.png",
+      "sha256": "52a7e09351f5477b31d921792e4dccb581b56ace44aea887fd7f7add393111f7",
+      "stored": 54252,
+      "offset": 17088121
+    },
+    "dex/140/face.png": {
+      "bytes": 41949,
+      "path": "dex/140/face.png",
+      "sha256": "f5af271b233e20797ddfdf84ac947aeb039ca33e2dfbe9c8f0567a877938b6fc",
+      "stored": 41949,
+      "offset": 17281331
+    },
+    "dex/141/face.png": {
+      "bytes": 76594,
+      "path": "dex/141/face.png",
+      "sha256": "dc2e9046e7587547ebc1ce569978087c14e31fac318c6c27dc119a9af5c56e50",
+      "stored": 76594,
+      "offset": 17507985
+    },
+    "dex/142/face.png": {
+      "bytes": 39514,
+      "path": "dex/142/face.png",
+      "sha256": "bf2230eccf2f8591f2fc88deac7b6408cf0c3827375b2a7e66193e78c6144650",
+      "stored": 39514,
+      "offset": 17751191
+    },
+    "dex/143/face.png": {
+      "bytes": 77876,
+      "path": "dex/143/face.png",
+      "sha256": "85673545c19e1a56e8538a713e7dc1d1c5623393e969844a562fe77cc09f05f3",
+      "stored": 77876,
+      "offset": 18011014
+    },
+    "dex/144/face.png": {
+      "bytes": 18725,
+      "path": "dex/144/face.png",
+      "sha256": "b33e66eda9a8bbc77def1dbe17d8f34d5c47486a35be77d8ca426dbd98294f16",
+      "stored": 18725,
+      "offset": 18243728
+    },
+    "dex/145/face.png": {
+      "bytes": 29324,
+      "path": "dex/145/face.png",
+      "sha256": "98cc98e8b14a32bbc8b02f40d8d53a6b47339c3cc3df6fe8a9065b1c274a72d2",
+      "stored": 29324,
+      "offset": 18411993
+    },
+    "dex/146/face.png": {
+      "bytes": 44696,
+      "path": "dex/146/face.png",
+      "sha256": "99262435305993648ab7e089b85073d407218b116bfbce20f06ce1f67314291c",
+      "stored": 44696,
+      "offset": 18637194
+    },
+    "dex/147/face.png": {
+      "bytes": 60505,
+      "path": "dex/147/face.png",
+      "sha256": "fd2cbe937de740fea4a17a469029316eb9e9be54e01c44dfe7dafa77cddf9cec",
+      "stored": 60505,
+      "offset": 18887996
+    },
+    "dex/148/face.png": {
+      "bytes": 51513,
+      "path": "dex/148/face.png",
+      "sha256": "407ef7e61bd1323f4349e19bf1517f45f0e2eb423c2d7926cc6f4be290475ee6",
+      "stored": 51513,
+      "offset": 19134218
+    },
+    "dex/149/face.png": {
+      "bytes": 52376,
+      "path": "dex/149/face.png",
+      "sha256": "d8fe7fd8c83e4dc9c971390cf802671c9ad352cf00db498637ae19d851f27045",
+      "stored": 52376,
+      "offset": 19397294
+    },
+    "dex/15/face.png": {
+      "bytes": 54277,
+      "path": "dex/15/face.png",
+      "sha256": "6b2dc98bdf7206488b6969e24dd07d1fe71564e3efb668e15b5a7a1fd007ac9b",
+      "stored": 54277,
+      "offset": 19638433
+    },
+    "dex/150/face.png": {
+      "bytes": 51485,
+      "path": "dex/150/face.png",
+      "sha256": "e48d15f9f13eccdda23c27cbf7fc3dd52603d851cb65dc767f5327232fda4b90",
+      "stored": 51485,
+      "offset": 19872438
+    },
+    "dex/151/face.png": {
+      "bytes": 54073,
+      "path": "dex/151/face.png",
+      "sha256": "f275ad634de2e085bee221086e6ea6d0dd7a9e562b6f82834438132dc0e89077",
+      "stored": 54073,
+      "offset": 20119064
+    },
+    "dex/152/face.png": {
+      "bytes": 73425,
+      "path": "dex/152/face.png",
+      "sha256": "f455e6ad15bd9e471277081ed771c1895c61dd587297f2fcd5da148e7a7222e7",
+      "stored": 73425,
+      "offset": 20359276
+    },
+    "dex/153/face.png": {
+      "bytes": 65837,
+      "path": "dex/153/face.png",
+      "sha256": "edbc5b9eae69dce743f768c21b0317b927a768c3fae28db15a563245ba94d6bf",
+      "stored": 65837,
+      "offset": 20594983
+    },
+    "dex/154/face.png": {
+      "bytes": 58024,
+      "path": "dex/154/face.png",
+      "sha256": "0c784ad1d632aa0e0c57bea309b05e74ee02650c29632f74dac429260d4cd120",
+      "stored": 58024,
+      "offset": 20831475
+    },
+    "dex/155/face.png": {
+      "bytes": 73710,
+      "path": "dex/155/face.png",
+      "sha256": "68c877cf87a1998303845245e84a7d5f66314401165e80ba36cc6d22db35d6bc",
+      "stored": 73710,
+      "offset": 21087557
+    },
+    "dex/156/face.png": {
+      "bytes": 55582,
+      "path": "dex/156/face.png",
+      "sha256": "55aca48ea7e6ccc408e152c3a08bafcf2fad4c39bccab839ffb24e40ac791dc3",
+      "stored": 55582,
+      "offset": 21342710
+    },
+    "dex/157/face.png": {
+      "bytes": 76369,
+      "path": "dex/157/face.png",
+      "sha256": "e68a36ef9a3e13fd4044789ec66aa16d0d3da36f992c8548a41dfa4c1add7490",
+      "stored": 76369,
+      "offset": 21611749
+    },
+    "dex/158/face.png": {
+      "bytes": 64702,
+      "path": "dex/158/face.png",
+      "sha256": "325dde0a762022f3f554ebc7adeee21b0bcbf124c17449179876d1c8bb0235cc",
+      "stored": 64702,
+      "offset": 21883485
+    },
+    "dex/159/face.png": {
+      "bytes": 56430,
+      "path": "dex/159/face.png",
+      "sha256": "9c2ad6d4f7e8c819ba48251325e06725bde6baaa3411e4b41285a35eeb9a0d32",
+      "stored": 56430,
+      "offset": 22121505
+    },
+    "dex/16/face.png": {
+      "bytes": 58552,
+      "path": "dex/16/face.png",
+      "sha256": "3cac135530f5e1f5471331f3602ab7dc6dfc7fbcd56776f40370bfda723afb1c",
+      "stored": 58552,
+      "offset": 22356624
+    },
+    "dex/160/face.png": {
+      "bytes": 78832,
+      "path": "dex/160/face.png",
+      "sha256": "4dd7f303349fd183e40fe512eaf84a503390ada7bc827febf4cab71e7ce649de",
+      "stored": 78832,
+      "offset": 22617193
+    },
+    "dex/161/face.png": {
+      "bytes": 55232,
+      "path": "dex/161/face.png",
+      "sha256": "2378401dfb9f4d608e2010ca633a239ba766532ceb376babc05ea74dda8a61e8",
+      "stored": 55232,
+      "offset": 22884901
+    },
+    "dex/162/face.png": {
+      "bytes": 50192,
+      "path": "dex/162/face.png",
+      "sha256": "aead9f398675534dd6d56b614f198610e1c857f238832e82919185aec624aaf2",
+      "stored": 50192,
+      "offset": 23130805
+    },
+    "dex/163/face.png": {
+      "bytes": 66858,
+      "path": "dex/163/face.png",
+      "sha256": "b1ce03cbda6e2cea44c02cd10d25f1e7f7e6b54391a73ca0f27282572a90202b",
+      "stored": 66858,
+      "offset": 23371143
+    },
+    "dex/164/face.png": {
+      "bytes": 59078,
+      "path": "dex/164/face.png",
+      "sha256": "6c0df2395a3367ffcea0163aa22002c9bfb20530a959a2f30c0eafd8e744e56f",
+      "stored": 59078,
+      "offset": 23604533
+    },
+    "dex/165/face.png": {
+      "bytes": 64581,
+      "path": "dex/165/face.png",
+      "sha256": "9b24087d7dca6401f2fe58cc151f60f47d58b2be9b494e81d8291d23c116eeeb",
+      "stored": 64581,
+      "offset": 23842885
+    },
+    "dex/166/face.png": {
+      "bytes": 60403,
+      "path": "dex/166/face.png",
+      "sha256": "3701cebb551f9f7e05b274eb5e1efabfc405da2694a1ac3aaa4e2812d84b8f9a",
+      "stored": 60403,
+      "offset": 24089422
+    },
+    "dex/167/face.png": {
+      "bytes": 48954,
+      "path": "dex/167/face.png",
+      "sha256": "9466cee660be005cb67dd122a4d30f7b427cb426c40fce64b8ee6a3553651a2c",
+      "stored": 48954,
+      "offset": 24312905
+    },
+    "dex/168/face.png": {
+      "bytes": 48924,
+      "path": "dex/168/face.png",
+      "sha256": "a2c770684dbd10a36089b84cf24fc114e1e60c1dbf5072722b915b5077bdb500",
+      "stored": 48924,
+      "offset": 24524590
+    },
+    "dex/169/face.png": {
+      "bytes": 33335,
+      "path": "dex/169/face.png",
+      "sha256": "e29cf021e66cf7e0c7fe5344b7f8ba7dc240e582c93c4e58c2081d8d2a09ca3d",
+      "stored": 33335,
+      "offset": 24743719
+    },
+    "dex/17/face.png": {
+      "bytes": 41832,
+      "path": "dex/17/face.png",
+      "sha256": "cb0d32e950b20dd1a08bfb7a45608bca8ef941352d56b6c14f6137fa7a47e875",
+      "stored": 41832,
+      "offset": 24983265
+    },
+    "dex/170/face.png": {
+      "bytes": 50114,
+      "path": "dex/170/face.png",
+      "sha256": "bbaf38cc1ee4efb05e86230317cc86479c0070c86c076be1a204312aa595a17d",
+      "stored": 50114,
+      "offset": 25204178
+    },
+    "dex/171/face.png": {
+      "bytes": 55379,
+      "path": "dex/171/face.png",
+      "sha256": "0286025eaff749ac736797dace140b40bffe59b53309ad08e495c6ffc0083b64",
+      "stored": 55379,
+      "offset": 25401344
+    },
+    "dex/172/face.png": {
+      "bytes": 69463,
+      "path": "dex/172/face.png",
+      "sha256": "8f0cc1c30af71ae246eb10001718dfd78ee9ae100f4d3b5ed1ec5b24961c262b",
+      "stored": 69463,
+      "offset": 25642110
+    },
+    "dex/173/face.png": {
+      "bytes": 65437,
+      "path": "dex/173/face.png",
+      "sha256": "8db647d2536503ac98889cadd4b71f3bc91a1534b4081f1badf28b0fc1d723a7",
+      "stored": 65437,
+      "offset": 25909219
+    },
+    "dex/174/face.png": {
+      "bytes": 68242,
+      "path": "dex/174/face.png",
+      "sha256": "4041a7c39bab66126ca1e63d88cf86961f9d293752095e2e443af1c96772c931",
+      "stored": 68242,
+      "offset": 26179169
+    },
+    "dex/175/face.png": {
+      "bytes": 62437,
+      "path": "dex/175/face.png",
+      "sha256": "ff93c63b8c929468817a1659f6306c951d9c69b092873832320e0abfc53f5b76",
+      "stored": 62437,
+      "offset": 26425443
+    },
+    "dex/176/face.png": {
+      "bytes": 37803,
+      "path": "dex/176/face.png",
+      "sha256": "b3f716a1a081c15bc9bcc6af0c61f027ae90dfa8711def3b1464eaea31c4bc4c",
+      "stored": 37803,
+      "offset": 26629824
+    },
+    "dex/177/face.png": {
+      "bytes": 68051,
+      "path": "dex/177/face.png",
+      "sha256": "0f87dbb3ab3040de80a6030809f92dd9b090ccbc00d4aad655d251e397954b44",
+      "stored": 68051,
+      "offset": 26839659
+    },
+    "dex/178/face.png": {
+      "bytes": 47066,
+      "path": "dex/178/face.png",
+      "sha256": "8bbba7bbcb4d7dced617c302e3854fd69a930a72a62e2c33299699362bf6f5cb",
+      "stored": 47066,
+      "offset": 27049358
+    },
+    "dex/179/face.png": {
+      "bytes": 65245,
+      "path": "dex/179/face.png",
+      "sha256": "3b02e85000f8a13ae5517f74baf1aa05b8ddd9d2a4808c92284c8f85803fa8d4",
+      "stored": 65245,
+      "offset": 27281369
+    },
+    "dex/18/face.png": {
+      "bytes": 21204,
+      "path": "dex/18/face.png",
+      "sha256": "0b2184d4e6d9376de2569a30ceabbd16a9f292ff081d90a4366d4b09c469357a",
+      "stored": 21204,
+      "offset": 27520035
+    },
+    "dex/180/face.png": {
+      "bytes": 49849,
+      "path": "dex/180/face.png",
+      "sha256": "e062d495af07e526162630dfb1040c8fbe4558912e06ac34dc8940c3e12cc695",
+      "stored": 49849,
+      "offset": 27741051
+    },
+    "dex/181/face.png": {
+      "bytes": 50526,
+      "path": "dex/181/face.png",
+      "sha256": "ea0696b92159c484458c311529088d51641d50b0c68b74072a343d21c8c6ec94",
+      "stored": 50526,
+      "offset": 27976610
+    },
+    "dex/182/face.png": {
+      "bytes": 51818,
+      "path": "dex/182/face.png",
+      "sha256": "ca0fa390a517f7bf31c89f449cd1bde76ae5e89a5e2d15c2684dc95f1829edc9",
+      "stored": 51818,
+      "offset": 28204896
+    },
+    "dex/183/face.png": {
+      "bytes": 66815,
+      "path": "dex/183/face.png",
+      "sha256": "c4dc373471b2ffd835e3854e4a3746ad2e73f864b674f7c190df9c326cb2f15f",
+      "stored": 66815,
+      "offset": 28432355
+    },
+    "dex/184/face.png": {
+      "bytes": 48877,
+      "path": "dex/184/face.png",
+      "sha256": "ee9a5d465776beeb8d1c0c8472cf0cd438adae8fa5dec1df2a598e98e45c245b",
+      "stored": 48877,
+      "offset": 28655080
+    },
+    "dex/185/face.png": {
+      "bytes": 64975,
+      "path": "dex/185/face.png",
+      "sha256": "ef9ad542b3e216f6c71d7c2a216728568749fa0ffe33504fc63168115a5e3e73",
+      "stored": 64975,
+      "offset": 28893904
+    },
+    "dex/186/face.png": {
+      "bytes": 67495,
+      "path": "dex/186/face.png",
+      "sha256": "3d7d91b827b129baf5458796930ce2e0b7ae4da7f42b9d37fa2ef2862f4311c9",
+      "stored": 67495,
+      "offset": 29152371
+    },
+    "dex/187/face.png": {
+      "bytes": 51179,
+      "path": "dex/187/face.png",
+      "sha256": "3f9287b4d3205ebc75f3496340286170504e81d5c2ae4e65d409863776c2ff83",
+      "stored": 51179,
+      "offset": 29366811
+    },
+    "dex/188/face.png": {
+      "bytes": 55356,
+      "path": "dex/188/face.png",
+      "sha256": "aa82a5212ecf5528216fe7888bf48177aa0dcd1c7c04ac49fe3d3ea805d47018",
+      "stored": 55356,
+      "offset": 29556540
+    },
+    "dex/189/face.png": {
+      "bytes": 58000,
+      "path": "dex/189/face.png",
+      "sha256": "afe2c775b716eef47c6640fd0b3be7a097c546674005061c954dc0cb7873afc4",
+      "stored": 58000,
+      "offset": 29765442
+    },
+    "dex/19/face.png": {
+      "bytes": 57325,
+      "path": "dex/19/face.png",
+      "sha256": "70841478f82f619d0bdf3454dcf4a68f6029bd09e33f51f1633936b0aafd581a",
+      "stored": 57325,
+      "offset": 29998568
+    },
+    "dex/190/face.png": {
+      "bytes": 54661,
+      "path": "dex/190/face.png",
+      "sha256": "cea65e812b46ec59af166fe3a76bf63667f52ba23d9a10c2267f0e7d2a5a88f4",
+      "stored": 54661,
+      "offset": 30252039
+    },
+    "dex/191/face.png": {
+      "bytes": 39986,
+      "path": "dex/191/face.png",
+      "sha256": "2cf83d59f4d0cb945fdb690f5629bcc971801d261214f3329e8171561af57dd2",
+      "stored": 39986,
+      "offset": 30461808
+    },
+    "dex/192/face.png": {
+      "bytes": 59247,
+      "path": "dex/192/face.png",
+      "sha256": "a4b258c217ca12a8474e254c78493318fea75bfaa8c73c42312b855efe5a707c",
+      "stored": 59247,
+      "offset": 30652283
+    },
+    "dex/193/face.png": {
+      "bytes": 24019,
+      "path": "dex/193/face.png",
+      "sha256": "44f10e73f842263ac562221a4ce52196f7d9f0bf3a9fbee0a2f3bfa22c30c767",
+      "stored": 24019,
+      "offset": 30848834
+    },
+    "dex/194/face.png": {
+      "bytes": 49084,
+      "path": "dex/194/face.png",
+      "sha256": "0c1766ea0add974e271cdbdd27a12c9bb9899899fe0f4da356330f5494d09049",
+      "stored": 49084,
+      "offset": 31042461
+    },
+    "dex/195/face.png": {
+      "bytes": 28925,
+      "path": "dex/195/face.png",
+      "sha256": "1208310b1298b251c7728851cb1d8251ea3e6a21677d0962f94d12a2a6c6827f",
+      "stored": 28925,
+      "offset": 31234073
+    },
+    "dex/196/face.png": {
+      "bytes": 53215,
+      "path": "dex/196/face.png",
+      "sha256": "fe53cb9c1817dd62f3dd9bd02fbcc318dbc07b3f4943e144b8579235b5b38148",
+      "stored": 53215,
+      "offset": 31431499
+    },
+    "dex/197/face.png": {
+      "bytes": 49472,
+      "path": "dex/197/face.png",
+      "sha256": "953d92baa39f6dcbf7e34f11e60e8ac7f3cd3d2adf7aca91190db2038c50f129",
+      "stored": 49472,
+      "offset": 31656368
+    },
+    "dex/198/face.png": {
+      "bytes": 33186,
+      "path": "dex/198/face.png",
+      "sha256": "960bc23cede7abb597726493b132147edbd1a19d2b3071ed5fe145090d888c96",
+      "stored": 33186,
+      "offset": 31867395
+    },
+    "dex/199/face.png": {
+      "bytes": 62471,
+      "path": "dex/199/face.png",
+      "sha256": "66820c4760fd1804249aeac9e94250e5068bfba57b854befa3cfe8432c2ab516",
+      "stored": 62471,
+      "offset": 32093250
+    },
+    "dex/2/face.png": {
+      "bytes": 52660,
+      "path": "dex/2/face.png",
+      "sha256": "8a66a66dd52a22b46e6802f22d419d9441d1570fc5784fd153563850669ab02c",
+      "stored": 52660,
+      "offset": 32330342
+    },
+    "dex/20/face.png": {
+      "bytes": 37461,
+      "path": "dex/20/face.png",
+      "sha256": "eac13f3a6c13eef39ba2f8d3240fdcd30557fe094687300cd6c6f08da0798096",
+      "stored": 37461,
+      "offset": 32548166
+    },
+    "dex/200/face.png": {
+      "bytes": 66634,
+      "path": "dex/200/face.png",
+      "sha256": "fdab174a6bc2a56b252cff0786cc38e0c5d2536d172771e3c4c0acdeba8e58da",
+      "stored": 66634,
+      "offset": 32789227
+    },
+    "dex/201/face.png": {
+      "bytes": 53785,
+      "path": "dex/201/face.png",
+      "sha256": "4a1176bc2559ad91f32c15608260cdee0015affe7a4e370372574c18cc293042",
+      "stored": 53785,
+      "offset": 37865518
+    },
+    "dex/202/face.png": {
+      "bytes": 51580,
+      "path": "dex/202/face.png",
+      "sha256": "87ee4b57423a88f6fe3e81ad104cc24c5911d6bfb25b9f0579e1f23b7175320c",
+      "stored": 51580,
+      "offset": 38075732
+    },
+    "dex/203/face.png": {
+      "bytes": 43157,
+      "path": "dex/203/face.png",
+      "sha256": "23096a700bb0b8456d505f46482b9565c7341538eb4a85132d54cf76eb53e926",
+      "stored": 43157,
+      "offset": 38297855
+    },
+    "dex/204/face.png": {
+      "bytes": 56499,
+      "path": "dex/204/face.png",
+      "sha256": "88b2573a0e087c7cf3ee65b3f6237504fe3bb63966df08a1ee19f441563e81b3",
+      "stored": 56499,
+      "offset": 38544683
+    },
+    "dex/205/face.png": {
+      "bytes": 75951,
+      "path": "dex/205/face.png",
+      "sha256": "f2a8ce21764b5c1d0a706d61d36e9b7dd09c67f0faf3c4c568720587181affb2",
+      "stored": 75951,
+      "offset": 38800775
+    },
+    "dex/206/face.png": {
+      "bytes": 39896,
+      "path": "dex/206/face.png",
+      "sha256": "cd566f1ef09bbce8125c5faea42a6f7b1f6d463b90458e1319a857e9aba8b3c9",
+      "stored": 39896,
+      "offset": 39025659
+    },
+    "dex/207/face.png": {
+      "bytes": 43324,
+      "path": "dex/207/face.png",
+      "sha256": "9d1bed92e1a774011355594dcf7aa3ed50b52d9d116affad26d6713e4d1aefa0",
+      "stored": 43324,
+      "offset": 39227005
+    },
+    "dex/208/face.png": {
+      "bytes": 69652,
+      "path": "dex/208/face.png",
+      "sha256": "ae4c65eb273a499329aaa8462e4c2366a5baa0f3bd49b05d6dc2fbaf5a40adb0",
+      "stored": 69652,
+      "offset": 39516972
+    },
+    "dex/209/face.png": {
+      "bytes": 74887,
+      "path": "dex/209/face.png",
+      "sha256": "56802d7122a55c87afe80f902242735482500e173c7e00b0cb93b829b0159624",
+      "stored": 74887,
+      "offset": 39844870
+    },
+    "dex/21/face.png": {
+      "bytes": 57085,
+      "path": "dex/21/face.png",
+      "sha256": "d65e88cf135d096a207ea05048589886e70ea08590555f3c49574a135333a286",
+      "stored": 57085,
+      "offset": 40090759
+    },
+    "dex/210/face.png": {
+      "bytes": 72992,
+      "path": "dex/210/face.png",
+      "sha256": "2ae76a2a4796477390930b04d6a822d7dfe3a2c81e2b041d8bf4f8586eebaeef",
+      "stored": 72992,
+      "offset": 40339762
+    },
+    "dex/211/face.png": {
+      "bytes": 67269,
+      "path": "dex/211/face.png",
+      "sha256": "e39f44fdee4532b1a917886de30df817d3c482ad8de474892e931fad59700c60",
+      "stored": 67269,
+      "offset": 40621930
+    },
+    "dex/212/face.png": {
+      "bytes": 54537,
+      "path": "dex/212/face.png",
+      "sha256": "dced95f3a2ae9376e6ca2d121d8bb6e243195dba3578691ea0ab01a8ea1887c1",
+      "stored": 54537,
+      "offset": 40868272
+    },
+    "dex/213/face.png": {
+      "bytes": 77524,
+      "path": "dex/213/face.png",
+      "sha256": "27f95ee7f47dd8c8b124379176d3b25c3bc7cba92a1d5666be1bbe675d806cc3",
+      "stored": 77524,
+      "offset": 41123505
+    },
+    "dex/214/face.png": {
+      "bytes": 68349,
+      "path": "dex/214/face.png",
+      "sha256": "0a6427b9d2887e6b5374cd91a172ef01dc64f4db94d4951953f0a332f1569108",
+      "stored": 68349,
+      "offset": 41403410
+    },
+    "dex/215/face.png": {
+      "bytes": 57631,
+      "path": "dex/215/face.png",
+      "sha256": "029b834434e8bd28f0d1829add20d532e7ff7faba57e16108821d2274029f14f",
+      "stored": 57631,
+      "offset": 41664627
+    },
+    "dex/216/face.png": {
+      "bytes": 73781,
+      "path": "dex/216/face.png",
+      "sha256": "adc0ebaeac67323440f535923282f72bc57e0b3019439d57c1555d261fac18e0",
+      "stored": 73781,
+      "offset": 41933461
+    },
+    "dex/217/face.png": {
+      "bytes": 77933,
+      "path": "dex/217/face.png",
+      "sha256": "a504039ff7c40f908ecf1bc34e968e01f63fcb764eb87fbe94d16389cd5ab5d3",
+      "stored": 77933,
+      "offset": 42226061
+    },
+    "dex/218/face.png": {
+      "bytes": 68159,
+      "path": "dex/218/face.png",
+      "sha256": "689dd10d0f7ddef2c76fe2b27024381a5dd6de580ff4a88899d8ac9579aa029e",
+      "stored": 68159,
+      "offset": 42498610
+    },
+    "dex/219/face.png": {
+      "bytes": 68557,
+      "path": "dex/219/face.png",
+      "sha256": "b2a421d1e6f8a86d5d9c716053c2a94912d6c136df7f67549ffc0aac266f1172",
+      "stored": 68557,
+      "offset": 42738705
+    },
+    "dex/22/face.png": {
+      "bytes": 34000,
+      "path": "dex/22/face.png",
+      "sha256": "67df50ab61ca3041195f413076e336fc62f2e9bd877f8e20f4595586509aabfb",
+      "stored": 34000,
+      "offset": 42946123
+    },
+    "dex/220/face.png": {
+      "bytes": 71478,
+      "path": "dex/220/face.png",
+      "sha256": "2ee6a203338bb07ea23843939bc07d55556cd2fe711860e1165c0beb2996fe74",
+      "stored": 71478,
+      "offset": 43163762
+    },
+    "dex/221/face.png": {
+      "bytes": 62203,
+      "path": "dex/221/face.png",
+      "sha256": "1abf92269e963d151b7d3540bc12a73f6f90448c8386ad776f0353329682eb92",
+      "stored": 62203,
+      "offset": 43427031
+    },
+    "dex/222/face.png": {
+      "bytes": 81766,
+      "path": "dex/222/face.png",
+      "sha256": "1c1cfced7ef0cab0cb70001d384666874f51ce303e1fc81f8aed2fecb24292aa",
+      "stored": 81766,
+      "offset": 43709119
+    },
+    "dex/223/face.png": {
+      "bytes": 68514,
+      "path": "dex/223/face.png",
+      "sha256": "456a932cfc7ef1bae6f612d65970a4988717553b208b388aecf367e69739e6c8",
+      "stored": 68514,
+      "offset": 43975337
+    },
+    "dex/224/face.png": {
+      "bytes": 64489,
+      "path": "dex/224/face.png",
+      "sha256": "d30f487c0931178e687e968c842b7b470932aa3326c09e9b36b5ef4bb4f501c7",
+      "stored": 64489,
+      "offset": 44238038
+    },
+    "dex/225/face.png": {
+      "bytes": 62569,
+      "path": "dex/225/face.png",
+      "sha256": "d2897ebb9189e607ad1d1db439bfbc2a21e6bf21b2ef4751fa85d653c801cb1e",
+      "stored": 62569,
+      "offset": 44500181
+    },
+    "dex/226/face.png": {
+      "bytes": 24710,
+      "path": "dex/226/face.png",
+      "sha256": "f5004ee7734422a79a419f4701de1cd3bd960173ef5a0ce120a6929142c1ae04",
+      "stored": 24710,
+      "offset": 44706866
+    },
+    "dex/227/face.png": {
+      "bytes": 52352,
+      "path": "dex/227/face.png",
+      "sha256": "8184f57f3b2d441fe501587e3936477e29a535e4dbe7cd655b908bc46a2240cd",
+      "stored": 52352,
+      "offset": 44919391
+    },
+    "dex/228/face.png": {
+      "bytes": 74657,
+      "path": "dex/228/face.png",
+      "sha256": "379ea0f897b2fd0d4cbdb2833f1dffb057e261e2be235d3a644aed8638e3b317",
+      "stored": 74657,
+      "offset": 45177332
+    },
+    "dex/229/face.png": {
+      "bytes": 57840,
+      "path": "dex/229/face.png",
+      "sha256": "ff3851f114fa418643b11c38e4dcb40ec850bbe8e1f85a5b9ba26ad53e69f732",
+      "stored": 57840,
+      "offset": 45434372
+    },
+    "dex/23/face.png": {
+      "bytes": 67179,
+      "path": "dex/23/face.png",
+      "sha256": "c345f6b5c320732e121eb6b7e85232c57253a2e5b67a28ce2b3eb7a39b0659c7",
+      "stored": 67179,
+      "offset": 45679529
+    },
+    "dex/230/face.png": {
+      "bytes": 43640,
+      "path": "dex/230/face.png",
+      "sha256": "799d935018da62166f193c664182dbae4bc8b2cfb289a2f89eabc29f9da4a8fb",
+      "stored": 43640,
+      "offset": 45903673
+    },
+    "dex/231/face.png": {
+      "bytes": 59174,
+      "path": "dex/231/face.png",
+      "sha256": "273e0372b23b165256bf754de8661836bd7c51a03053f3a16a141e7ae8e740dd",
+      "stored": 59174,
+      "offset": 46117212
+    },
+    "dex/232/face.png": {
+      "bytes": 70597,
+      "path": "dex/232/face.png",
+      "sha256": "9ebfd40b5748ed5e03c7bec95bcc2aae39a64c25e545141915c9e5d90408512a",
+      "stored": 70597,
+      "offset": 46360335
+    },
+    "dex/233/face.png": {
+      "bytes": 42148,
+      "path": "dex/233/face.png",
+      "sha256": "4b483c3f7aebc361288f4edc703ab6f5a618080e4ed499985dfe7c90508c066c",
+      "stored": 42148,
+      "offset": 46583306
+    },
+    "dex/234/face.png": {
+      "bytes": 51265,
+      "path": "dex/234/face.png",
+      "sha256": "aebfcb3792480b9c7c1b9796c5722f527b4b6c75d3f9078d21f63e7bb1240890",
+      "stored": 51265,
+      "offset": 46788114
+    },
+    "dex/235/face.png": {
+      "bytes": 59516,
+      "path": "dex/235/face.png",
+      "sha256": "e9cd39ec1666147520f0adc88fcaf72c82ce08a5995c4525a357c85f4e328f8b",
+      "stored": 59516,
+      "offset": 47035947
+    },
+    "dex/236/face.png": {
+      "bytes": 47112,
+      "path": "dex/236/face.png",
+      "sha256": "b0d78d49f9f06b1e1f7ee013abf4ad3554d5d854e781fcdf862913311301f8c9",
+      "stored": 47112,
+      "offset": 47285253
+    },
+    "dex/237/face.png": {
+      "bytes": 59963,
+      "path": "dex/237/face.png",
+      "sha256": "68fd991fc9a683bd3aee9c0f74df9bfcddba129f65a24d1e02891bca2cdee7da",
+      "stored": 59963,
+      "offset": 47530225
+    },
+    "dex/238/face.png": {
+      "bytes": 56100,
+      "path": "dex/238/face.png",
+      "sha256": "d2948f0f1591ca03ea9f23699309f1f0dd08edfa34fcdd0b6025b6d12b6202ae",
+      "stored": 56100,
+      "offset": 47776337
+    },
+    "dex/239/face.png": {
+      "bytes": 72920,
+      "path": "dex/239/face.png",
+      "sha256": "abcd0eabd3e22d5894997f32703378cd5e3edb8cd95633032deb873a4cb96d40",
+      "stored": 72920,
+      "offset": 48033600
+    },
+    "dex/24/face.png": {
+      "bytes": 64910,
+      "path": "dex/24/face.png",
+      "sha256": "35d49ecb7a69ba341a8d3a4bd1be682e7f2f89dee36692a0ff028fc52fdd2c95",
+      "stored": 64910,
+      "offset": 48309591
+    },
+    "dex/240/face.png": {
+      "bytes": 53346,
+      "path": "dex/240/face.png",
+      "sha256": "6ba3a32326217b09f487c1c935eaeed79269ea3619549a55101c73e41a78ccd9",
+      "stored": 53346,
+      "offset": 48553914
+    },
+    "dex/241/face.png": {
+      "bytes": 75279,
+      "path": "dex/241/face.png",
+      "sha256": "96438e0e83c085aa53d56621e0991154db4eafa596db2b964a49c1b2d9b46508",
+      "stored": 75279,
+      "offset": 48824371
+    },
+    "dex/242/face.png": {
+      "bytes": 60071,
+      "path": "dex/242/face.png",
+      "sha256": "154f2dd4aca69253d5a460e4e9b1435c8421f049250a320e550d5b31475a7960",
+      "stored": 60071,
+      "offset": 49127862
+    },
+    "dex/243/face.png": {
+      "bytes": 72179,
+      "path": "dex/243/face.png",
+      "sha256": "ccdf2ca6ed37b4af232769007ceb320867dfff5c681e68e79c99ae9dc36cedea",
+      "stored": 72179,
+      "offset": 49425687
+    },
+    "dex/244/face.png": {
+      "bytes": 71633,
+      "path": "dex/244/face.png",
+      "sha256": "a13ee7adba2e639893bbb8676db9408d816c95dd021938bccb239e6df3c84427",
+      "stored": 71633,
+      "offset": 49746566
+    },
+    "dex/245/face.png": {
+      "bytes": 70618,
+      "path": "dex/245/face.png",
+      "sha256": "001c8be76c84915e3da713ba119b846a5e19f5fd1890e4cfa76cac7479a6abd8",
+      "stored": 70618,
+      "offset": 50047651
+    },
+    "dex/246/face.png": {
+      "bytes": 49936,
+      "path": "dex/246/face.png",
+      "sha256": "f72a5155c318f1306a5c56b9f17fe6aba1fe451ebd215c4ff5928c55dfac0f1c",
+      "stored": 49936,
+      "offset": 50279629
+    },
+    "dex/247/face.png": {
+      "bytes": 65919,
+      "path": "dex/247/face.png",
+      "sha256": "76819d4d33bd59deeb5b94e5dee789260a81604f8fdc38cdcc3ba3256620f774",
+      "stored": 65919,
+      "offset": 50479261
+    },
+    "dex/248/face.png": {
+      "bytes": 81093,
+      "path": "dex/248/face.png",
+      "sha256": "99d55e87372269cf1b523e7e6fead9e8c760284f795358582b16ea8f34d83298",
+      "stored": 81093,
+      "offset": 50712682
+    },
+    "dex/249/face.png": {
+      "bytes": 37592,
+      "path": "dex/249/face.png",
+      "sha256": "9cae30417bc0b54c01347081e995790260aa5bc68a88ba9902b7131a64be903c",
+      "stored": 37592,
+      "offset": 50950295
+    },
+    "dex/25/face.png": {
+      "bytes": 73273,
+      "path": "dex/25/face.png",
+      "sha256": "66f2d62b6e139e9292ee3feac9506c29bc83a51c36319dcdcaa4e67fcdd77b1c",
+      "stored": 73273,
+      "offset": 51197490
+    },
+    "dex/250/face.png": {
+      "bytes": 54256,
+      "path": "dex/250/face.png",
+      "sha256": "5bef6a858882e7395ddb4916c64577efd09ad4ae188ee69d4de764595fb48c98",
+      "stored": 54256,
+      "offset": 51464242
+    },
+    "dex/251/face.png": {
+      "bytes": 50686,
+      "path": "dex/251/face.png",
+      "sha256": "5ca5b32e20404b4a2fc03332a216f4a70fa647d33578c40af1a020a7e0ddcc22",
+      "stored": 50686,
+      "offset": 51687786
+    },
+    "dex/26/face.png": {
+      "bytes": 71880,
+      "path": "dex/26/face.png",
+      "sha256": "d3b6e784b27aba7029425394ba454b70bcf1dcacdc47ae19ccf72c7c7b771064",
+      "stored": 71880,
+      "offset": 51926268
+    },
+    "dex/27/face.png": {
+      "bytes": 73498,
+      "path": "dex/27/face.png",
+      "sha256": "19ec1983a2035f46ddeb2de94f39f746949f77d24eb49bc156d67e94a05b7fdf",
+      "stored": 73498,
+      "offset": 52202523
+    },
+    "dex/277/face.png": {
+      "bytes": 56813,
+      "path": "dex/277/face.png",
+      "sha256": "5d475afecd475862cefde7c3cba10f9b9d844308f1c6b719b8b77a5b2befd06a",
+      "stored": 56813,
+      "offset": 52455231
+    },
+    "dex/278/face.png": {
+      "bytes": 58585,
+      "path": "dex/278/face.png",
+      "sha256": "aff95342fccb6cd320d33bbae0b3de7d52399781ea1bf8ab4693da3c8aa468bc",
+      "stored": 58585,
+      "offset": 52693261
+    },
+    "dex/279/face.png": {
+      "bytes": 70359,
+      "path": "dex/279/face.png",
+      "sha256": "5840a573d5f0117bd99217b553f2b6321c54eb60c6b973e0b7eff605c2dc6748",
+      "stored": 70359,
+      "offset": 52961269
+    },
+    "dex/28/face.png": {
+      "bytes": 61893,
+      "path": "dex/28/face.png",
+      "sha256": "db3da06bd9513015fde914a5e70038abda2c977a3dde190d0f5e77e85ae08b07",
+      "stored": 61893,
+      "offset": 53237129
+    },
+    "dex/280/face.png": {
+      "bytes": 46725,
+      "path": "dex/280/face.png",
+      "sha256": "3e5e75c915342ce8eb13f59a9fa167ff5a0d62a13ffd74247e2915bd950cf2be",
+      "stored": 46725,
+      "offset": 53471543
+    },
+    "dex/281/face.png": {
+      "bytes": 60452,
+      "path": "dex/281/face.png",
+      "sha256": "a437cdb20df8beff44c4cd46b32227ef5e8d7e817a6fec090b706f5f00ff8735",
+      "stored": 60452,
+      "offset": 53699311
+    },
+    "dex/282/face.png": {
+      "bytes": 51261,
+      "path": "dex/282/face.png",
+      "sha256": "5d7ef04cd8698c2ce824dd769d4cbd66f04d3cb61dd2b60a90584e60365342c3",
+      "stored": 51261,
+      "offset": 53939001
+    },
+    "dex/283/face.png": {
+      "bytes": 54954,
+      "path": "dex/283/face.png",
+      "sha256": "f47fc0c2cf967b2d67986d6bff124b03d340646f2aa488e62df4726fb568f76b",
+      "stored": 54954,
+      "offset": 54183919
+    },
+    "dex/284/face.png": {
+      "bytes": 66693,
+      "path": "dex/284/face.png",
+      "sha256": "05b6b322b6e840cd759c5ddfcd1f478312fb34b2afd85674fd8c0f528e238cf0",
+      "stored": 66693,
+      "offset": 54429519
+    },
+    "dex/285/face.png": {
+      "bytes": 50747,
+      "path": "dex/285/face.png",
+      "sha256": "45e64e098c8bf5aed53d9e8502e1da8a99c2c0781f5b2fbc0c676ae570360f96",
+      "stored": 50747,
+      "offset": 54657777
+    },
+    "dex/286/face.png": {
+      "bytes": 67468,
+      "path": "dex/286/face.png",
+      "sha256": "25ebdbb1be60c4d35b68f593b0f5103f97220593285ec72581a6d1bcb9e261c3",
+      "stored": 67468,
+      "offset": 54902557
+    },
+    "dex/287/face.png": {
+      "bytes": 61489,
+      "path": "dex/287/face.png",
+      "sha256": "f6eb9311497df99231e0e70dcb3c5d7c4bd9fd568b38344c3cd0af6cf8337045",
+      "stored": 61489,
+      "offset": 55171020
+    },
+    "dex/288/face.png": {
+      "bytes": 59728,
+      "path": "dex/288/face.png",
+      "sha256": "f361011f0194c5d0bb8ef97079359c2f4a8fd596d43f412fc234547b3f91e928",
+      "stored": 59728,
+      "offset": 55432437
+    },
+    "dex/289/face.png": {
+      "bytes": 79472,
+      "path": "dex/289/face.png",
+      "sha256": "b2d63f2fee3ce48512ac2767cfb1acd15a6c6add6790fa0ea2010e4beafaafc9",
+      "stored": 79472,
+      "offset": 55720936
+    },
+    "dex/29/face.png": {
+      "bytes": 65558,
+      "path": "dex/29/face.png",
+      "sha256": "35568e6b8fb803e9f0cae5442f1952da1e5d043da87edbc3f24a7e0b4ac51e51",
+      "stored": 65558,
+      "offset": 56009785
+    },
+    "dex/290/face.png": {
+      "bytes": 69730,
+      "path": "dex/290/face.png",
+      "sha256": "595e1b3d6e07f4ac9e1e20f4f46976f6bf7fcfabde8658d82487427b8f36c3d1",
+      "stored": 69730,
+      "offset": 56266801
+    },
+    "dex/291/face.png": {
+      "bytes": 48968,
+      "path": "dex/291/face.png",
+      "sha256": "ce3d363723db176c639296b6c66a4f46b7c5e5f2d74e2f07ac8f5d536bbe1adf",
+      "stored": 48968,
+      "offset": 56479670
+    },
+    "dex/292/face.png": {
+      "bytes": 70832,
+      "path": "dex/292/face.png",
+      "sha256": "3b49cd61ebd46cdd7e714aceded58710ad2ebb915cffa287ef27c3874e479971",
+      "stored": 70832,
+      "offset": 56768701
+    },
+    "dex/293/face.png": {
+      "bytes": 53325,
+      "path": "dex/293/face.png",
+      "sha256": "d9d239faf9187ddcd26492d7c05f74eaeb81a7d30d75ef44f095affe842fd34c",
+      "stored": 53325,
+      "offset": 57066014
+    },
+    "dex/294/face.png": {
+      "bytes": 64918,
+      "path": "dex/294/face.png",
+      "sha256": "7b2164f306a64866945b122de7c9aafa66a541d428f5c029473ead1638bbd9c0",
+      "stored": 64918,
+      "offset": 57367983
+    },
+    "dex/295/face.png": {
+      "bytes": 52641,
+      "path": "dex/295/face.png",
+      "sha256": "871b26f1e801e04b747559738d2af59b580ee02019aea160a4cf2f6b9ede3899",
+      "stored": 52641,
+      "offset": 57685473
+    },
+    "dex/296/face.png": {
+      "bytes": 58096,
+      "path": "dex/296/face.png",
+      "sha256": "0861924882e397a9ac26665742c662705bd441350d8052e1b4cea23bf89d6d65",
+      "stored": 58096,
+      "offset": 57908897
+    },
+    "dex/297/face.png": {
+      "bytes": 59227,
+      "path": "dex/297/face.png",
+      "sha256": "0f6189a454e8d41490eadb61dfe30205a78458755c4da55beb4c8a98195af8aa",
+      "stored": 59227,
+      "offset": 58144083
+    },
+    "dex/298/face.png": {
+      "bytes": 55806,
+      "path": "dex/298/face.png",
+      "sha256": "7d60a5073a9b02d2f3131132c1afb98a7080b8951a401fe08e0b63a42832ef99",
+      "stored": 55806,
+      "offset": 58371101
+    },
+    "dex/299/face.png": {
+      "bytes": 60893,
+      "path": "dex/299/face.png",
+      "sha256": "2971735682a85cd826e5263f649674d02d18fc2cea8b13a094df4927fee5a0f8",
+      "stored": 60893,
+      "offset": 58607447
+    },
+    "dex/3/face.png": {
+      "bytes": 57116,
+      "path": "dex/3/face.png",
+      "sha256": "923e00b5ee450f33682ccbb32898dac979c098b9639f9d2c158443941f6b3b89",
+      "stored": 57116,
+      "offset": 58863797
+    },
+    "dex/30/face.png": {
+      "bytes": 52188,
+      "path": "dex/30/face.png",
+      "sha256": "f80c79cc20ccba35bbd07a10767b8808be20c40cdc88ff973ea71eff046f892d",
+      "stored": 52188,
+      "offset": 59109725
+    },
+    "dex/300/face.png": {
+      "bytes": 58210,
+      "path": "dex/300/face.png",
+      "sha256": "5919f42164cbd27b55d2ec42c0a0d8b1ac50adddfe5c39176d8b90dcb788406e",
+      "stored": 58210,
+      "offset": 59359120
+    },
+    "dex/301/face.png": {
+      "bytes": 45520,
+      "path": "dex/301/face.png",
+      "sha256": "937273668435c67393611082f9de24363936238128376176a5d354228860be5d",
+      "stored": 45520,
+      "offset": 59582730
+    },
+    "dex/302/face.png": {
+      "bytes": 47663,
+      "path": "dex/302/face.png",
+      "sha256": "b0e41a7b538200a3cfa4fe924fbb7659b2d48e2ba0f19fd2487d812e414255fc",
+      "stored": 47663,
+      "offset": 59770372
+    },
+    "dex/303/face.png": {
+      "bytes": 54625,
+      "path": "dex/303/face.png",
+      "sha256": "9836120006c466f5532d651b5057cdae3931a07528da1c91ae81d622d19afd9c",
+      "stored": 54625,
+      "offset": 59962880
+    },
+    "dex/304/face.png": {
+      "bytes": 55871,
+      "path": "dex/304/face.png",
+      "sha256": "fe609f65dd602471183ef0d651e0798735c8799fa9f5c8209610030f6602b318",
+      "stored": 55871,
+      "offset": 60167876
+    },
+    "dex/305/face.png": {
+      "bytes": 37888,
+      "path": "dex/305/face.png",
+      "sha256": "d611fcbc8f7241c87bbc338a72f8762856cc0f17c803a32a5551a963230b56e2",
+      "stored": 37888,
+      "offset": 60376049
+    },
+    "dex/306/face.png": {
+      "bytes": 68848,
+      "path": "dex/306/face.png",
+      "sha256": "5ee59e74b86e400c926d5a9bdf93bd961ff300014f10b508b63058c6b2102312",
+      "stored": 68848,
+      "offset": 60586306
+    },
+    "dex/307/face.png": {
+      "bytes": 53689,
+      "path": "dex/307/face.png",
+      "sha256": "060b0f871326482d5b0bf2bc481eff3f7ffe353f648b8220f488ae822517a77a",
+      "stored": 53689,
+      "offset": 60808175
+    },
+    "dex/308/face.png": {
+      "bytes": 59468,
+      "path": "dex/308/face.png",
+      "sha256": "11889b7c3ccfe6b906108b8be483ee76b096bbedc5e93dbf0286fd1aa4a9dbcd",
+      "stored": 59468,
+      "offset": 61064511
+    },
+    "dex/309/face.png": {
+      "bytes": 26533,
+      "path": "dex/309/face.png",
+      "sha256": "a45119a6977db1ae4190a153bf5070f38d54157c8b845276c9e8f0bae1dd69d6",
+      "stored": 26533,
+      "offset": 61298108
+    },
+    "dex/31/face.png": {
+      "bytes": 61261,
+      "path": "dex/31/face.png",
+      "sha256": "0658af561a47ed7ef47092431c9309f8bc3b37097fd9f51c1830a9ce132990b1",
+      "stored": 61261,
+      "offset": 61518021
+    },
+    "dex/310/face.png": {
+      "bytes": 31572,
+      "path": "dex/310/face.png",
+      "sha256": "2d71e48bf0bb5d33356968e293a150496f53176f73f08d3e10480bf8d31e30d3",
+      "stored": 31572,
+      "offset": 61749346
+    },
+    "dex/311/face.png": {
+      "bytes": 28974,
+      "path": "dex/311/face.png",
+      "sha256": "2ce6630aa6da37364d1a753c3972233ca1234b19b6ecc1d30270103642a67d94",
+      "stored": 28974,
+      "offset": 61927815
+    },
+    "dex/312/face.png": {
+      "bytes": 71588,
+      "path": "dex/312/face.png",
+      "sha256": "a66374ce0db8db12c704c65f8f81d21cab3c86a8bdfffe007dd38b69cc3f4261",
+      "stored": 71588,
+      "offset": 62178931
+    },
+    "dex/313/face.png": {
+      "bytes": 48364,
+      "path": "dex/313/face.png",
+      "sha256": "52739931337e7bb02a47ffd5eaa6e246a4ef81a9e3a76c71a0b965a57161bf85",
+      "stored": 48364,
+      "offset": 62441675
+    },
+    "dex/314/face.png": {
+      "bytes": 38744,
+      "path": "dex/314/face.png",
+      "sha256": "1b375c9abba24c1aca370274b46bc206e0654774d4afea86e1b3435edb5b285e",
+      "stored": 38744,
+      "offset": 62617625
+    },
+    "dex/315/face.png": {
+      "bytes": 57418,
+      "path": "dex/315/face.png",
+      "sha256": "3953a82fda3f1979f69d7d70f4f7d2895a8bb24f8b9cbe00acbf474d5bc95b8a",
+      "stored": 57418,
+      "offset": 62810541
+    },
+    "dex/316/face.png": {
+      "bytes": 56955,
+      "path": "dex/316/face.png",
+      "sha256": "ba79f23d77f851bc5cf9d8be9b149a22ec8b00af832ca31cc82916d41d5cc46c",
+      "stored": 56955,
+      "offset": 63039477
+    },
+    "dex/317/face.png": {
+      "bytes": 73713,
+      "path": "dex/317/face.png",
+      "sha256": "0fcb99793d7cc348d79248594a6a8829ecff54655ff85b4b2b266cc2409da8bd",
+      "stored": 73713,
+      "offset": 63314875
+    },
+    "dex/318/face.png": {
+      "bytes": 52610,
+      "path": "dex/318/face.png",
+      "sha256": "e072cff844fe9fb3c730e84221ca5aa92d9630e37c613a8fdf3e118263f828ff",
+      "stored": 52610,
+      "offset": 63560494
+    },
+    "dex/319/face.png": {
+      "bytes": 62013,
+      "path": "dex/319/face.png",
+      "sha256": "f571727521f9d8c6bb5fd0fa19db764fbae019b09e6fc5c3b5554e5bd33f4d47",
+      "stored": 62013,
+      "offset": 63767082
+    },
+    "dex/32/face.png": {
+      "bytes": 56974,
+      "path": "dex/32/face.png",
+      "sha256": "8c3a97cbdcc8cb44940e14510e98b3ce989f47e2cc94a7baf7f46c4530619cd9",
+      "stored": 56974,
+      "offset": 63998805
+    },
+    "dex/320/face.png": {
+      "bytes": 61115,
+      "path": "dex/320/face.png",
+      "sha256": "dbe5ac1a26d891930413424dc825c2b24cd106a079ad6a939cd802746de21864",
+      "stored": 61115,
+      "offset": 64279317
+    },
+    "dex/321/face.png": {
+      "bytes": 77994,
+      "path": "dex/321/face.png",
+      "sha256": "e05ff1de71158378340221877a4c78e1f2d389430e044c2f9929a09a7255d476",
+      "stored": 77994,
+      "offset": 64580975
+    },
+    "dex/322/face.png": {
+      "bytes": 73890,
+      "path": "dex/322/face.png",
+      "sha256": "58663d49c50ba751f22ffd00b94022f5f1dbe1d04372a4f1340d0c15c5189bcc",
+      "stored": 73890,
+      "offset": 64850573
+    },
+    "dex/323/face.png": {
+      "bytes": 41497,
+      "path": "dex/323/face.png",
+      "sha256": "9a8fa26ce8472a56e578e936152b1edeecf6c789d533dee346e7d72904eeae18",
+      "stored": 41497,
+      "offset": 65061154
+    },
+    "dex/324/face.png": {
+      "bytes": 30233,
+      "path": "dex/324/face.png",
+      "sha256": "8bbefbdd34735dbe49040cd67f550e352d17cc0a25534b3d16e4574341ad2b0b",
+      "stored": 30233,
+      "offset": 65218624
+    },
+    "dex/325/face.png": {
+      "bytes": 59588,
+      "path": "dex/325/face.png",
+      "sha256": "0bbe59e11cddd24de8d75ad588cf156ac9c17c91030e47372a9702e57758bd4e",
+      "stored": 59588,
+      "offset": 65401950
+    },
+    "dex/326/face.png": {
+      "bytes": 42637,
+      "path": "dex/326/face.png",
+      "sha256": "671b791230319af3b5843ba729c097c21a8e1c4605ec6bdc09c492def8ae8dc9",
+      "stored": 42637,
+      "offset": 65606692
+    },
+    "dex/327/face.png": {
+      "bytes": 38287,
+      "path": "dex/327/face.png",
+      "sha256": "dd9967de52a8f2e2cdc115f19fdfe6639450d4ce0ee18c9f88b5be3779d4facf",
+      "stored": 38287,
+      "offset": 65800734
+    },
+    "dex/328/face.png": {
+      "bytes": 65589,
+      "path": "dex/328/face.png",
+      "sha256": "8b539515ae7efc81701ed29f4d50f357e1e2fe8ff42cbb43fdc03b60ba4fbcdf",
+      "stored": 65589,
+      "offset": 66030141
+    },
+    "dex/329/face.png": {
+      "bytes": 56899,
+      "path": "dex/329/face.png",
+      "sha256": "fd46477754529129106949fb15ddcfe7413deb72f250aaebb01d5ef65224d1b6",
+      "stored": 56899,
+      "offset": 66300981
+    },
+    "dex/33/face.png": {
+      "bytes": 52710,
+      "path": "dex/33/face.png",
+      "sha256": "7b6c024a0298e41f8d4485294a87810e48a4bc8024ad772d821d633f31238953",
+      "stored": 52710,
+      "offset": 66555993
+    },
+    "dex/330/face.png": {
+      "bytes": 64169,
+      "path": "dex/330/face.png",
+      "sha256": "34fdd4fcb06d2b1fa77066cc280195bca108517607c8fee92a8dd5cbf2a45333",
+      "stored": 64169,
+      "offset": 66792060
+    },
+    "dex/331/face.png": {
+      "bytes": 41361,
+      "path": "dex/331/face.png",
+      "sha256": "ab751a913aa447f65cb2c6f3cc64fa1fe3b66dfec4572d8a13dd8e66c278479c",
+      "stored": 41361,
+      "offset": 67011777
+    },
+    "dex/332/face.png": {
+      "bytes": 58794,
+      "path": "dex/332/face.png",
+      "sha256": "5e3e74ba5b80dd73b5b4b6027596620179250c97423431ab815fb33668863922",
+      "stored": 58794,
+      "offset": 67215038
+    },
+    "dex/333/face.png": {
+      "bytes": 37127,
+      "path": "dex/333/face.png",
+      "sha256": "329679fe7ce0d5a389bce2f4fe4b5d3172e271b2b09bd4b8bfa9373c23b9ac29",
+      "stored": 37127,
+      "offset": 67413139
+    },
+    "dex/334/face.png": {
+      "bytes": 35827,
+      "path": "dex/334/face.png",
+      "sha256": "ac919bee4104525d0cf9ddad194e65397cd42cf2983816346c74c8b94c77c217",
+      "stored": 35827,
+      "offset": 67599658
+    },
+    "dex/335/face.png": {
+      "bytes": 67206,
+      "path": "dex/335/face.png",
+      "sha256": "02787c0b889d146a628c0e3c3b526b189391f7e4050733b5927515d48586e3e7",
+      "stored": 67206,
+      "offset": 67833891
+    },
+    "dex/336/face.png": {
+      "bytes": 72497,
+      "path": "dex/336/face.png",
+      "sha256": "3789977c070d359f34f43522eca77bfe839dd4c8fa6f3933c5fcebf713e597b1",
+      "stored": 72497,
+      "offset": 68132260
+    },
+    "dex/337/face.png": {
+      "bytes": 68325,
+      "path": "dex/337/face.png",
+      "sha256": "27023a69a9dcfe0ad7235ae9783dfb7fccd35d6051bb6bf08c43d8c25aa96613",
+      "stored": 68325,
+      "offset": 68421102
+    },
+    "dex/338/face.png": {
+      "bytes": 61777,
+      "path": "dex/338/face.png",
+      "sha256": "901528b050b8e9f3c0fa31e56dfa849e36c30fd86472b0c5c4942da9aeaba615",
+      "stored": 61777,
+      "offset": 68684783
+    },
+    "dex/339/face.png": {
+      "bytes": 62181,
+      "path": "dex/339/face.png",
+      "sha256": "8cfdfcc0f56e9becb756e247781d3dcb541b528b86b3886248a6cc464fd5b84f",
+      "stored": 62181,
+      "offset": 68942032
+    },
+    "dex/34/face.png": {
+      "bytes": 53726,
+      "path": "dex/34/face.png",
+      "sha256": "968b57ddfa037dcf74dcb0cb470032268a5106b0e2761c53d54ba84bc3cf5f2c",
+      "stored": 53726,
+      "offset": 69193436
+    },
+    "dex/340/face.png": {
+      "bytes": 61403,
+      "path": "dex/340/face.png",
+      "sha256": "6f843e494ab909a8f237adc80f15f78620bae3f9f1fda33f9a81f24972d54d44",
+      "stored": 61403,
+      "offset": 69443512
+    },
+    "dex/341/face.png": {
+      "bytes": 46384,
+      "path": "dex/341/face.png",
+      "sha256": "34972f76ac67d9b6634163b48a900fdd93c99755523cccc5f7e3154973cf1b8f",
+      "stored": 46384,
+      "offset": 69670710
+    },
+    "dex/342/face.png": {
+      "bytes": 44672,
+      "path": "dex/342/face.png",
+      "sha256": "cecdc53c75f2d6dd6026d9de9a8dbf3f2d92c282debcadedc397884f27d41086",
+      "stored": 44672,
+      "offset": 69877858
+    },
+    "dex/343/face.png": {
+      "bytes": 48921,
+      "path": "dex/343/face.png",
+      "sha256": "e7f1c36d6d7dad8e16019d9dd5c01db86d46f490a315f5bd1fd9b66ae0db1dae",
+      "stored": 48921,
+      "offset": 70105388
+    },
+    "dex/344/face.png": {
+      "bytes": 62582,
+      "path": "dex/344/face.png",
+      "sha256": "1bb5ac64b99a05364cfdf82bc206f19a70d069d2654de02eae19b5cafcf3503f",
+      "stored": 62582,
+      "offset": 70331274
+    },
+    "dex/345/face.png": {
+      "bytes": 54461,
+      "path": "dex/345/face.png",
+      "sha256": "0a8e251a0c51e08b8aba6f3f7bf3c8292eccbc5a3468de6761728c79fa2ec807",
+      "stored": 54461,
+      "offset": 70544868
+    },
+    "dex/346/face.png": {
+      "bytes": 59900,
+      "path": "dex/346/face.png",
+      "sha256": "9226813312bed99e830d62aa90215368e48d09cbcb397a7924c4a6ccc2d8b953",
+      "stored": 59900,
+      "offset": 70753461
+    },
+    "dex/347/face.png": {
+      "bytes": 55652,
+      "path": "dex/347/face.png",
+      "sha256": "4ce019bc5b1075e3b94d5fd9122e9a9281e42346e96f23bb7268ad64ea5f5fc8",
+      "stored": 55652,
+      "offset": 70954717
+    },
+    "dex/348/face.png": {
+      "bytes": 59107,
+      "path": "dex/348/face.png",
+      "sha256": "bec6fc7705cda63874cc439dd23d616adc78d753fe3e4e75c4d36ffb270b92c1",
+      "stored": 59107,
+      "offset": 71211417
+    },
+    "dex/349/face.png": {
+      "bytes": 63452,
+      "path": "dex/349/face.png",
+      "sha256": "ade5c40e2d3c489c022a83df116305a8eae5ab11f2120a4d43c496803c256ba4",
+      "stored": 63452,
+      "offset": 71483296
+    },
+    "dex/35/face.png": {
+      "bytes": 66691,
+      "path": "dex/35/face.png",
+      "sha256": "4f54f4d75e41ad4b9e8acfd415164564e07abd1f8b735de01f9b17d0a8f4fcf0",
+      "stored": 66691,
+      "offset": 71731109
+    },
+    "dex/350/face.png": {
+      "bytes": 75416,
+      "path": "dex/350/face.png",
+      "sha256": "184b2261df2b6c800049c9b6bfd83c8888575782e8fc812533043a0af06dbea2",
+      "stored": 75416,
+      "offset": 72005982
+    },
+    "dex/351/face.png": {
+      "bytes": 75665,
+      "path": "dex/351/face.png",
+      "sha256": "0bdc858baa3da8b0301a00c64091cfabfa0883cbebc7e21afb739af8ba82a2b1",
+      "stored": 75665,
+      "offset": 72269015
+    },
+    "dex/352/face.png": {
+      "bytes": 55230,
+      "path": "dex/352/face.png",
+      "sha256": "c06dd23722b715a83b0cc5010764432f99bfb1dea7d91fa0a2422e6ff46531fe",
+      "stored": 55230,
+      "offset": 72500894
+    },
+    "dex/353/face.png": {
+      "bytes": 69382,
+      "path": "dex/353/face.png",
+      "sha256": "f8060c22903dd7036a7fc71a2ed995d546d7b863633b54e2609d5617ed8cbf8d",
+      "stored": 69382,
+      "offset": 72750534
+    },
+    "dex/354/face.png": {
+      "bytes": 73393,
+      "path": "dex/354/face.png",
+      "sha256": "d50030a18db1c1deaaacf296abeccb3490efbe40e8ef5684f2a83b54490154e5",
+      "stored": 73393,
+      "offset": 73039311
+    },
+    "dex/355/face.png": {
+      "bytes": 56704,
+      "path": "dex/355/face.png",
+      "sha256": "985f528ed0eee830ad0c8c4f2e3f717c370ab5b9468219291b944f4a4efca78f",
+      "stored": 56704,
+      "offset": 73288310
+    },
+    "dex/356/face.png": {
+      "bytes": 69241,
+      "path": "dex/356/face.png",
+      "sha256": "7e61c5827f00236a05c4e53b34dc621d542bdd4ec6a40313375bef80f8e54a87",
+      "stored": 69241,
+      "offset": 73531968
+    },
+    "dex/357/face.png": {
+      "bytes": 46354,
+      "path": "dex/357/face.png",
+      "sha256": "8d4d785500185e52657a21a8852e132219554d808d8cc30a424ec3169a0dd4ad",
+      "stored": 46354,
+      "offset": 73794209
+    },
+    "dex/358/face.png": {
+      "bytes": 43548,
+      "path": "dex/358/face.png",
+      "sha256": "2f78ad6eac0ef979262f9958a5fdb3e21bbb8b4c488f3b37bfbe0b61d26fe97b",
+      "stored": 43548,
+      "offset": 74016191
+    },
+    "dex/359/face.png": {
+      "bytes": 55913,
+      "path": "dex/359/face.png",
+      "sha256": "de7037c5b733f0dbe15dd226bfa5691c8db9eff810e2abe69cb328276ef6ea8f",
+      "stored": 55913,
+      "offset": 74235038
+    },
+    "dex/36/face.png": {
+      "bytes": 65383,
+      "path": "dex/36/face.png",
+      "sha256": "96d02c2ef4e01a77277d1a3d9a8d9c5d1af4a660700cd947ab6046f226494824",
+      "stored": 65383,
+      "offset": 74490148
+    },
+    "dex/360/face.png": {
+      "bytes": 57239,
+      "path": "dex/360/face.png",
+      "sha256": "ba59e2985ff82a8424d3ae05b61384217bb5fe104e7b356b9e00d4478cf5b4c4",
+      "stored": 57239,
+      "offset": 74732828
+    },
+    "dex/361/face.png": {
+      "bytes": 61943,
+      "path": "dex/361/face.png",
+      "sha256": "6ea982b303bc7d81755806b1537d6c823a218aa54e2b993ab77477a93b4d620a",
+      "stored": 61943,
+      "offset": 74946731
+    },
+    "dex/362/face.png": {
+      "bytes": 73931,
+      "path": "dex/362/face.png",
+      "sha256": "f34b2b68dbbf280c577037b0f45867f8eecc1803e89a0e7663d27c54452bb84c",
+      "stored": 73931,
+      "offset": 75188927
+    },
+    "dex/363/face.png": {
+      "bytes": 63384,
+      "path": "dex/363/face.png",
+      "sha256": "3fc5e13616ca36945a674d3e2fc843c02a9eb5d146c8cb860132ae9768107ceb",
+      "stored": 63384,
+      "offset": 75460954
+    },
+    "dex/364/face.png": {
+      "bytes": 60325,
+      "path": "dex/364/face.png",
+      "sha256": "41f71a802c3013a0573c2714b9ce85b2ebca5dae59dc1da039f375ed40b0f11e",
+      "stored": 60325,
+      "offset": 75716059
+    },
+    "dex/365/face.png": {
+      "bytes": 59000,
+      "path": "dex/365/face.png",
+      "sha256": "678efc6f644b0f7c1522d9304b7f3926d887e7246d1e210186b988452814982a",
+      "stored": 59000,
+      "offset": 75950738
+    },
+    "dex/366/face.png": {
+      "bytes": 64253,
+      "path": "dex/366/face.png",
+      "sha256": "950b7ab9b64e8e1ef60d750d77d020364bca13d36d09c1e0646c62151cf05e7f",
+      "stored": 64253,
+      "offset": 76194427
+    },
+    "dex/367/face.png": {
+      "bytes": 59712,
+      "path": "dex/367/face.png",
+      "sha256": "249633b2a211b9034de73859f98330f847fba0ebdbfb4c5abd9ccdb8b3389a47",
+      "stored": 59712,
+      "offset": 76429234
+    },
+    "dex/368/face.png": {
+      "bytes": 47471,
+      "path": "dex/368/face.png",
+      "sha256": "28c227b6a343939b8189e17909592e8ea47260cb6121582946f71ab7c980a38c",
+      "stored": 47471,
+      "offset": 76649422
+    },
+    "dex/369/face.png": {
+      "bytes": 46045,
+      "path": "dex/369/face.png",
+      "sha256": "f5b52878275083374a21dd6b4786f968d5c4be06e7b0b396ff315a34d8ae6463",
+      "stored": 46045,
+      "offset": 76879424
+    },
+    "dex/37/face.png": {
+      "bytes": 76119,
+      "path": "dex/37/face.png",
+      "sha256": "d141c0c9bb580aec54c68e1b02482aabfdfc003309720d73d4659acd33bc1e37",
+      "stored": 76119,
+      "offset": 77142127
+    },
+    "dex/370/face.png": {
+      "bytes": 73021,
+      "path": "dex/370/face.png",
+      "sha256": "75e348b98e2ec3a3a04aaa1dff22f2b8d22b5392f367ae850dac958d1b64ae7f",
+      "stored": 73021,
+      "offset": 77418734
+    },
+    "dex/371/face.png": {
+      "bytes": 81626,
+      "path": "dex/371/face.png",
+      "sha256": "5068162fb9b55a116990227c37aae2b5af7f831f78dadbc74a6c95294782606a",
+      "stored": 81626,
+      "offset": 77694531
+    },
+    "dex/372/face.png": {
+      "bytes": 71805,
+      "path": "dex/372/face.png",
+      "sha256": "94ac9c14ef59187c48e73edce339046b340b4eef80609c68b946602f31eae2e0",
+      "stored": 71805,
+      "offset": 77977666
+    },
+    "dex/373/face.png": {
+      "bytes": 56604,
+      "path": "dex/373/face.png",
+      "sha256": "f1e1a86a3027f2b7d6b5f4ef14c7f05a7d6d2b3013965cf86027d1c64c240a6e",
+      "stored": 56604,
+      "offset": 78225953
+    },
+    "dex/374/face.png": {
+      "bytes": 59133,
+      "path": "dex/374/face.png",
+      "sha256": "d2679ddf78c3a3ebcd6225fcc85efcf159a4b55a062ae3da1afa22c6d63ef39b",
+      "stored": 59133,
+      "offset": 78452658
+    },
+    "dex/375/face.png": {
+      "bytes": 41796,
+      "path": "dex/375/face.png",
+      "sha256": "8089d0010774e81f73e0ec5d185b0b23bc560cf12885c8cf32b539732a196247",
+      "stored": 41796,
+      "offset": 78669760
+    },
+    "dex/376/face.png": {
+      "bytes": 62643,
+      "path": "dex/376/face.png",
+      "sha256": "35092b90efdbbedf573fd41a111ac07a10f134b52dfafae03d45fdd84ab7013c",
+      "stored": 62643,
+      "offset": 78902937
+    },
+    "dex/377/face.png": {
+      "bytes": 65915,
+      "path": "dex/377/face.png",
+      "sha256": "53951ff9f0f9551e0f194f07ad9e710253d3a3dde2c0ae3f6d49cfef721ad3ed",
+      "stored": 65915,
+      "offset": 79147845
+    },
+    "dex/378/face.png": {
+      "bytes": 59153,
+      "path": "dex/378/face.png",
+      "sha256": "50885a13316952c3ad716353af847d89ebed4d813fb4f3be801d1682f2dfe975",
+      "stored": 59153,
+      "offset": 79372195
+    },
+    "dex/379/face.png": {
+      "bytes": 61107,
+      "path": "dex/379/face.png",
+      "sha256": "026c76982fd4fcd1759e5f12707624f3f6a67b3400b4f79d8812f814e47d79e0",
+      "stored": 61107,
+      "offset": 79618734
+    },
+    "dex/38/face.png": {
+      "bytes": 62545,
+      "path": "dex/38/face.png",
+      "sha256": "8ad7005503ef6afd0c7e0118d81b157c6932774f036f99bd3d7cb4073b48aab9",
+      "stored": 62545,
+      "offset": 79884075
+    },
+    "dex/380/face.png": {
+      "bytes": 59281,
+      "path": "dex/380/face.png",
+      "sha256": "cc310f00f4dabc02bf1c0d53d86f10acc3401d6a2d473498f394d3c12fcfce58",
+      "stored": 59281,
+      "offset": 80155755
+    },
+    "dex/381/face.png": {
+      "bytes": 77012,
+      "path": "dex/381/face.png",
+      "sha256": "24bf46e4906c2d3b5c905a59c6aea4d76c7aaf89c458b845c304ea0f464ca52a",
+      "stored": 77012,
+      "offset": 80460224
+    },
+    "dex/382/face.png": {
+      "bytes": 74654,
+      "path": "dex/382/face.png",
+      "sha256": "8fac9a908bada5559fa391e5b395186ee921673c0963cc3d32026e6cc2dee6b0",
+      "stored": 74654,
+      "offset": 80752704
+    },
+    "dex/383/face.png": {
+      "bytes": 68584,
+      "path": "dex/383/face.png",
+      "sha256": "87cb88fed3165a8dae501ece28abd1df71afdf223f409aff5d194c505efc7c41",
+      "stored": 68584,
+      "offset": 81022798
+    },
+    "dex/384/face.png": {
+      "bytes": 74112,
+      "path": "dex/384/face.png",
+      "sha256": "00680c7b181e8d1d341f2dfd0ebae87cd2579caf7aede0b121cf7971dbe15703",
+      "stored": 74112,
+      "offset": 81306042
+    },
+    "dex/385/face.png": {
+      "bytes": 51695,
+      "path": "dex/385/face.png",
+      "sha256": "112bdb7f5db524c61486eebca0c8d1f0eb73abac127dd4cc6a3b46a693512859",
+      "stored": 51695,
+      "offset": 82266029
+    },
+    "dex/386/face.png": {
+      "bytes": 57908,
+      "path": "dex/386/face.png",
+      "sha256": "c8c122b2520cbcf192b79d7d4faca4cc77fbc95009daaffd3085678f449508f7",
+      "stored": 57908,
+      "offset": 82486494
+    },
+    "dex/387/face.png": {
+      "bytes": 64354,
+      "path": "dex/387/face.png",
+      "sha256": "e73f86384bdb2455e1f0b095271e73a416e008f527863a2a094d9414e4217eea",
+      "stored": 64354,
+      "offset": 82747645
+    },
+    "dex/388/face.png": {
+      "bytes": 68150,
+      "path": "dex/388/face.png",
+      "sha256": "5374890b840b4a489c647aaa6716aef384a39e91a87d09bf4d4d6dbd48378c80",
+      "stored": 68150,
+      "offset": 83026708
+    },
+    "dex/389/face.png": {
+      "bytes": 51188,
+      "path": "dex/389/face.png",
+      "sha256": "270cc10be04397f1c890206738514bb40ead36558aeff36dba738af20d1a3a03",
+      "stored": 51188,
+      "offset": 83282482
+    },
+    "dex/39/face.png": {
+      "bytes": 72344,
+      "path": "dex/39/face.png",
+      "sha256": "f4ace98895276d096949052bfa85275bd939cba348617b8e362e5319b7883cc2",
+      "stored": 72344,
+      "offset": 83552834
+    },
+    "dex/390/face.png": {
+      "bytes": 42396,
+      "path": "dex/390/face.png",
+      "sha256": "128042dfcdaa192656f4a05de4f410ab60db31a765940f97b79c1d5821b81575",
+      "stored": 42396,
+      "offset": 83788691
+    },
+    "dex/391/face.png": {
+      "bytes": 59052,
+      "path": "dex/391/face.png",
+      "sha256": "85175e5b2aa608218a6ad72d197d43fe513a8443d00f42dac6e3deeb1ed6a834",
+      "stored": 59052,
+      "offset": 83990878
+    },
+    "dex/392/face.png": {
+      "bytes": 50834,
+      "path": "dex/392/face.png",
+      "sha256": "0fb71d22c0515e2469ce2c7228403ef10ab7d546ab48798ee0a5ed31554c9ebd",
+      "stored": 50834,
+      "offset": 84195509
+    },
+    "dex/393/face.png": {
+      "bytes": 50230,
+      "path": "dex/393/face.png",
+      "sha256": "02ebff8171607e54f17ccd4d167cf23e6b541bf7b195f5dfa8b478ad39657d74",
+      "stored": 50230,
+      "offset": 84380754
+    },
+    "dex/394/face.png": {
+      "bytes": 54099,
+      "path": "dex/394/face.png",
+      "sha256": "a96cedf5ad1258efb38a3d14e1ae176540fc7b4625009c457788391da6921c4d",
+      "stored": 54099,
+      "offset": 84570632
+    },
+    "dex/395/face.png": {
+      "bytes": 79854,
+      "path": "dex/395/face.png",
+      "sha256": "2be9f9246ad2439434f6210599e421ad33c9017cf4b84927147455d917e7f625",
+      "stored": 79854,
+      "offset": 84796790
+    },
+    "dex/396/face.png": {
+      "bytes": 85044,
+      "path": "dex/396/face.png",
+      "sha256": "d7bb6492d372b86afcf0e1f939439836f826e3f0fa0ac9dbeaaf3ead005fdc1d",
+      "stored": 85044,
+      "offset": 85059595
+    },
+    "dex/397/face.png": {
+      "bytes": 25968,
+      "path": "dex/397/face.png",
+      "sha256": "20b2feafffb41bc95b52ec7b7cf383b9c6964fab0a5600b8f65690f871da1eb6",
+      "stored": 25968,
+      "offset": 85275634
+    },
+    "dex/398/face.png": {
+      "bytes": 53390,
+      "path": "dex/398/face.png",
+      "sha256": "4a03a6061f929b910aa72577b613ef7f32fa4dd8f239bc5bc0ef62da92af6425",
+      "stored": 53390,
+      "offset": 85449358
+    },
+    "dex/399/face.png": {
+      "bytes": 51133,
+      "path": "dex/399/face.png",
+      "sha256": "3f2908fbb0a05a467d2ec3b8e479e7522d01b6a33c49daa03b08797095c5b9ab",
+      "stored": 51133,
+      "offset": 85638137
+    },
+    "dex/4/face.png": {
+      "bytes": 57376,
+      "path": "dex/4/face.png",
+      "sha256": "828fe2a62bea20164c6f3b30624c536a05a8885648373fb3c5ed1d9c30804ede",
+      "stored": 57376,
+      "offset": 85839490
+    },
+    "dex/40/face.png": {
+      "bytes": 69965,
+      "path": "dex/40/face.png",
+      "sha256": "f46d42c0e335124b177dbcb2b66bfc5dd05616993b950bc4a62200eed80073fe",
+      "stored": 69965,
+      "offset": 86088578
+    },
+    "dex/400/face.png": {
+      "bytes": 51754,
+      "path": "dex/400/face.png",
+      "sha256": "ee36914a7a75c0021fef1977fce7533182c798084c25b0f653b6c4f6894a7225",
+      "stored": 51754,
+      "offset": 86339788
+    },
+    "dex/401/face.png": {
+      "bytes": 70680,
+      "path": "dex/401/face.png",
+      "sha256": "65089a2c7424e2e7fca50043383332391930f6cb81e4a39687e14fd96db19600",
+      "stored": 70680,
+      "offset": 86625748
+    },
+    "dex/402/face.png": {
+      "bytes": 82801,
+      "path": "dex/402/face.png",
+      "sha256": "721bbebca43fbcb7202bd0bfe5123834bab19a9727d2f3ba2e82c3f1e88f4288",
+      "stored": 82801,
+      "offset": 86936469
+    },
+    "dex/403/face.png": {
+      "bytes": 81132,
+      "path": "dex/403/face.png",
+      "sha256": "32a9554dd69596f5c2592eeb3001b4db505509e41d682fc8ce1110f2ed9c9856",
+      "stored": 81132,
+      "offset": 87242409
+    },
+    "dex/404/face.png": {
+      "bytes": 50730,
+      "path": "dex/404/face.png",
+      "sha256": "d4f6ee202373d2452655805a7d182140de52b0cf0f0f7b77d49cabefbc8a6391",
+      "stored": 50730,
+      "offset": 87533472
+    },
+    "dex/405/face.png": {
+      "bytes": 69612,
+      "path": "dex/405/face.png",
+      "sha256": "1c4578b68d11b3d1e92585cfdcc2882d2d876ab59511896ed8d7762d5624582b",
+      "stored": 69612,
+      "offset": 87796147
+    },
+    "dex/406/face.png": {
+      "bytes": 64628,
+      "path": "dex/406/face.png",
+      "sha256": "08d206fb26c0f36ad332a2cbdaca28714eafaf357259dda8bff6513dd5477f18",
+      "stored": 64628,
+      "offset": 88083311
+    },
+    "dex/407/face.png": {
+      "bytes": 39951,
+      "path": "dex/407/face.png",
+      "sha256": "b8c67b06b5652c32e241cb72f14148fcc428d284b30d0548fe88e0e16a345754",
+      "stored": 39951,
+      "offset": 88317696
+    },
+    "dex/408/face.png": {
+      "bytes": 35455,
+      "path": "dex/408/face.png",
+      "sha256": "c3f6fcfbd599606909e851fed4fd98f3a89194e839e77a1dfbc638bfd46b5604",
+      "stored": 35455,
+      "offset": 88496350
+    },
+    "dex/409/face.png": {
+      "bytes": 59097,
+      "path": "dex/409/face.png",
+      "sha256": "d5b7760e75359af4c365d8df952fa707a9efb29f116ba510f65ffcff86661541",
+      "stored": 59097,
+      "offset": 88699322
+    },
+    "dex/41/face.png": {
+      "bytes": 54691,
+      "path": "dex/41/face.png",
+      "sha256": "811cb3c6fed821b8c43e4098cf0eab8e8fd5c02ba4a8ffc72dc1c3942156910f",
+      "stored": 54691,
+      "offset": 88935236
+    },
+    "dex/410/face.png": {
+      "bytes": 45020,
+      "path": "dex/410/face.png",
+      "sha256": "2f2de89fb3ed744b0d54a02ed6b91a339eede8b08039d669ab3f8419b73d079f",
+      "stored": 45020,
+      "offset": 89859981
+    },
+    "dex/411/face.png": {
+      "bytes": 46875,
+      "path": "dex/411/face.png",
+      "sha256": "21028135503f582d3ba91568983709e105ed5f2bf8882e5931fe394ea2221f1f",
+      "stored": 46875,
+      "offset": 90065277
+    },
+    "dex/42/face.png": {
+      "bytes": 41334,
+      "path": "dex/42/face.png",
+      "sha256": "fe924f8404973d426d87e797f94872f3142bd1e67610f1b36171b01973dbbc63",
+      "stored": 41334,
+      "offset": 90277652
+    },
+    "dex/43/face.png": {
+      "bytes": 47611,
+      "path": "dex/43/face.png",
+      "sha256": "22fabc2b02503fe3d1573ee12df58b73ccd01c59e01e495d69632bc44c2e7678",
+      "stored": 47611,
+      "offset": 90477642
+    },
+    "dex/44/face.png": {
+      "bytes": 71451,
+      "path": "dex/44/face.png",
+      "sha256": "86627712b6e8b259f6c4d573a78c23cb6abede8a6341fe0c57c2744c1c064f18",
+      "stored": 71451,
+      "offset": 90709326
+    },
+    "dex/45/face.png": {
+      "bytes": 74508,
+      "path": "dex/45/face.png",
+      "sha256": "e46fed4abe2a0a8a6e40646f799ead2d049ee885d5982f6e4d4ccb6fba3ec57d",
+      "stored": 74508,
+      "offset": 90996755
+    },
+    "dex/46/face.png": {
+      "bytes": 49555,
+      "path": "dex/46/face.png",
+      "sha256": "c40f80ca750e117dd864cca5282475eb3449062f8db81013b8bbb39c5d46de54",
+      "stored": 49555,
+      "offset": 91247367
+    },
+    "dex/47/face.png": {
+      "bytes": 54517,
+      "path": "dex/47/face.png",
+      "sha256": "a904bea56eb3d154aaf37717ccc354a30c797ba51b50a04950589227210ef6be",
+      "stored": 54517,
+      "offset": 91473678
+    },
+    "dex/48/face.png": {
+      "bytes": 57963,
+      "path": "dex/48/face.png",
+      "sha256": "f12d485486ee7a276612b0b5b52d5b84a2607c0197e8434612a3dac8d536815d",
+      "stored": 57963,
+      "offset": 91723938
+    },
+    "dex/49/face.png": {
+      "bytes": 62968,
+      "path": "dex/49/face.png",
+      "sha256": "b88ef9f574454357c5f71b3a3965fb4913fa3952780b624fd7597eac98abc58b",
+      "stored": 62968,
+      "offset": 92013742
+    },
+    "dex/5/face.png": {
+      "bytes": 48378,
+      "path": "dex/5/face.png",
+      "sha256": "b8ea98c6ab31719ef81765c3c0c2ffbb250cd14de07971bbcd60d84f0b08af52",
+      "stored": 48378,
+      "offset": 92272972
+    },
+    "dex/50/face.png": {
+      "bytes": 55334,
+      "path": "dex/50/face.png",
+      "sha256": "558466b67fb04bb9858ef2b10252a6cb15f7c406beb273ad85e8dcb41b15e10d",
+      "stored": 55334,
+      "offset": 92483563
+    },
+    "dex/51/face.png": {
+      "bytes": 50172,
+      "path": "dex/51/face.png",
+      "sha256": "a8428075f14fc0d368c4c9003a85af8d5c360b61362029321a967e9658b453ba",
+      "stored": 50172,
+      "offset": 92700563
+    },
+    "dex/52/face.png": {
+      "bytes": 66652,
+      "path": "dex/52/face.png",
+      "sha256": "f1a645ba01d59eab3bbea6ea79e95e79b47fef73a34c0b17df43f05e9b461445",
+      "stored": 66652,
+      "offset": 92938342
+    },
+    "dex/53/face.png": {
+      "bytes": 42945,
+      "path": "dex/53/face.png",
+      "sha256": "f05ee031eb0506f0e3d825f5fd592be592b88077af080971f58c467eee58af65",
+      "stored": 42945,
+      "offset": 93181619
+    },
+    "dex/54/face.png": {
+      "bytes": 51370,
+      "path": "dex/54/face.png",
+      "sha256": "d09a7fc8b24ce510cdd79e19702412b0979f8573816d648be35c1a950bd21208",
+      "stored": 51370,
+      "offset": 93394480
+    },
+    "dex/55/face.png": {
+      "bytes": 52406,
+      "path": "dex/55/face.png",
+      "sha256": "8b0253e66519b6b871f7f9d2f37f3bfa3d375a9364d70c335fdc23c4174a1b3c",
+      "stored": 52406,
+      "offset": 93600339
+    },
+    "dex/56/face.png": {
+      "bytes": 58931,
+      "path": "dex/56/face.png",
+      "sha256": "677183755232ef64f8a18fbe92d60e6cb83fef48db9192ceab5f0f54416ee1f1",
+      "stored": 58931,
+      "offset": 93824791
+    },
+    "dex/57/face.png": {
+      "bytes": 74992,
+      "path": "dex/57/face.png",
+      "sha256": "77f542e613cbc011eb36ee968da36d83958c2fbc93925ac2cb8605f3f1713735",
+      "stored": 74992,
+      "offset": 94085989
+    },
+    "dex/58/face.png": {
+      "bytes": 66088,
+      "path": "dex/58/face.png",
+      "sha256": "d081d8fb7571bb66dbcad8d8c6be9d08613c07b0c3af89f376d2c93ee30d29db",
+      "stored": 66088,
+      "offset": 94353685
+    },
+    "dex/59/face.png": {
+      "bytes": 64377,
+      "path": "dex/59/face.png",
+      "sha256": "1b5b9b10bdfb4d468865ce85446d28f87f4d0c1735cd6b080f9d919697171de9",
+      "stored": 64377,
+      "offset": 94612204
+    },
+    "dex/6/face.png": {
+      "bytes": 45654,
+      "path": "dex/6/face.png",
+      "sha256": "ce76a0b943094bc051b3cd770f53f2cb07514ffac22a4158223946fc77af8045",
+      "stored": 45654,
+      "offset": 94847676
+    },
+    "dex/60/face.png": {
+      "bytes": 45047,
+      "path": "dex/60/face.png",
+      "sha256": "d3455d9567137b8d7d68c0afff4b9f65d689f080732df7190010caf2d11fe5b2",
+      "stored": 45047,
+      "offset": 95044683
+    },
+    "dex/61/face.png": {
+      "bytes": 60038,
+      "path": "dex/61/face.png",
+      "sha256": "8bc3c5404c519db2522fe8ed1781cea2cf83bdf8fc5f311a4838b22b5753e9b3",
+      "stored": 60038,
+      "offset": 95253741
+    },
+    "dex/62/face.png": {
+      "bytes": 55805,
+      "path": "dex/62/face.png",
+      "sha256": "92ffdc0dd3a86df6540398039468929e0594e04b027e1b28cfa5198fbc39d803",
+      "stored": 55805,
+      "offset": 95477706
+    },
+    "dex/63/face.png": {
+      "bytes": 73117,
+      "path": "dex/63/face.png",
+      "sha256": "a98e0a021511435ed9668292e8b294f59829bd00beca82e228bce75e97c22690",
+      "stored": 73117,
+      "offset": 95719208
+    },
+    "dex/64/face.png": {
+      "bytes": 50855,
+      "path": "dex/64/face.png",
+      "sha256": "6cddb6c8b414172a61d774ef968e873001100b6fd9b01e11a75ffa83d6224f64",
+      "stored": 50855,
+      "offset": 95969910
+    },
+    "dex/65/face.png": {
+      "bytes": 70999,
+      "path": "dex/65/face.png",
+      "sha256": "01dae1e792d7831244067238bcb45f55e51fe93ff5f6962547fc23f1f8bf5300",
+      "stored": 70999,
+      "offset": 96223074
+    },
+    "dex/66/face.png": {
+      "bytes": 52616,
+      "path": "dex/66/face.png",
+      "sha256": "7338218c51f89a93f19f484232a06e7d8d08e72599258cb6f1f325c91b0bec53",
+      "stored": 52616,
+      "offset": 96476064
+    },
+    "dex/67/face.png": {
+      "bytes": 80763,
+      "path": "dex/67/face.png",
+      "sha256": "ab03fcdec58c01e0d13bc0207d11f4490a4f06784877c63938cfa9625fa7b51b",
+      "stored": 80763,
+      "offset": 96755765
+    },
+    "dex/68/face.png": {
+      "bytes": 65776,
+      "path": "dex/68/face.png",
+      "sha256": "13fe870ed35b9fd82fd03310fab8702de95211a63f2d18e174004e270c475e27",
+      "stored": 65776,
+      "offset": 97049786
+    },
+    "dex/69/face.png": {
+      "bytes": 52128,
+      "path": "dex/69/face.png",
+      "sha256": "c81e3b0dbaa8769eac03bb3dfd2c262817fb97261eacf518e035b40911cd4de5",
+      "stored": 52128,
+      "offset": 97277628
+    },
+    "dex/7/face.png": {
+      "bytes": 51532,
+      "path": "dex/7/face.png",
+      "sha256": "1083e9137b77523f6a23c8f8a82df6c93ef69a66f5d2441856d77b5d6bcb1991",
+      "stored": 51532,
+      "offset": 97483679
+    },
+    "dex/70/face.png": {
+      "bytes": 43995,
+      "path": "dex/70/face.png",
+      "sha256": "7699a34e36ba038af7424944116a06e2221c249f01051bd8d39b825034e7e33b",
+      "stored": 43995,
+      "offset": 97679445
+    },
+    "dex/71/face.png": {
+      "bytes": 58695,
+      "path": "dex/71/face.png",
+      "sha256": "f0342fbbd25296794849f103b1f7497d7a4368d45406fed5b05f7ab5c7631c2b",
+      "stored": 58695,
+      "offset": 97887453
+    },
+    "dex/72/face.png": {
+      "bytes": 51858,
+      "path": "dex/72/face.png",
+      "sha256": "5ba187c42d64d93dc274cb3ecb1c705478baf336b890dfbac981f98976ab2b00",
+      "stored": 51858,
+      "offset": 98110190
+    },
+    "dex/73/face.png": {
+      "bytes": 78231,
+      "path": "dex/73/face.png",
+      "sha256": "afed2d34f39c32093168cf82d2f14c906aa38c6d1e0deb4b20e4841dbdb837f6",
+      "stored": 78231,
+      "offset": 98384271
+    },
+    "dex/74/face.png": {
+      "bytes": 42417,
+      "path": "dex/74/face.png",
+      "sha256": "f1ee1ef0caf2ef4a64d708487def76db74aedbb245c302b2e6981d6c2a0cb681",
+      "stored": 42417,
+      "offset": 98644223
+    },
+    "dex/75/face.png": {
+      "bytes": 53101,
+      "path": "dex/75/face.png",
+      "sha256": "c97b478af4a1eb4b60a264197e80e903e835cbd3879935fffd582e5914e118c2",
+      "stored": 53101,
+      "offset": 98836188
+    },
+    "dex/76/face.png": {
+      "bytes": 47555,
+      "path": "dex/76/face.png",
+      "sha256": "b3b7de555175475de2f9168a7c27a3887836b701161fc76efbe6b817404b95ab",
+      "stored": 47555,
+      "offset": 99035017
+    },
+    "dex/77/face.png": {
+      "bytes": 54943,
+      "path": "dex/77/face.png",
+      "sha256": "3540c9f24cbed495516f15cd490998984d003fc56e498bfd474d6c7adae87ad8",
+      "stored": 54943,
+      "offset": 99261648
+    },
+    "dex/78/face.png": {
+      "bytes": 52528,
+      "path": "dex/78/face.png",
+      "sha256": "75fa7ef18bbaaae3401a01290d9d2489a0ec0b987b6cf0cdfe0eeaf1a11f1d34",
+      "stored": 52528,
+      "offset": 99526865
+    },
+    "dex/79/face.png": {
+      "bytes": 52945,
+      "path": "dex/79/face.png",
+      "sha256": "5aea7ebe8cbbd75c8371bf322f78a0fce0b4c576b1b5da05eef37ec25b3475a0",
+      "stored": 52945,
+      "offset": 99765810
+    },
+    "dex/8/face.png": {
+      "bytes": 43840,
+      "path": "dex/8/face.png",
+      "sha256": "e4b3c780922cabd797a68d335766a57843404a5608ce68276d335af234165e9d",
+      "stored": 43840,
+      "offset": 99974992
+    },
+    "dex/80/face.png": {
+      "bytes": 53925,
+      "path": "dex/80/face.png",
+      "sha256": "738dbd895b0b886fd600a134f4f670960c47016b907c4ed6a69c7bac9d684580",
+      "stored": 53925,
+      "offset": 100190824
+    },
+    "dex/81/face.png": {
+      "bytes": 67638,
+      "path": "dex/81/face.png",
+      "sha256": "37902abd09c59753b4238494372acbfe7d2397b4c64b96112894ecd9cda653c3",
+      "stored": 67638,
+      "offset": 100405614
+    },
+    "dex/82/face.png": {
+      "bytes": 63124,
+      "path": "dex/82/face.png",
+      "sha256": "b51eceefdc34402978c77df9cf6ec250d9f4e9a3c24b9b93e95e0a303e391d71",
+      "stored": 63124,
+      "offset": 100629808
+    },
+    "dex/83/face.png": {
+      "bytes": 61315,
+      "path": "dex/83/face.png",
+      "sha256": "e641aca6ec1ec3cbe96f704fc8796efc1a325fad8293d62e0db2b9f773d009fe",
+      "stored": 61315,
+      "offset": 100864301
+    },
+    "dex/84/face.png": {
+      "bytes": 41231,
+      "path": "dex/84/face.png",
+      "sha256": "46a796fa21a286da66c9c5fbd5c03046579ac063756f174d57a35b9ea65e11a8",
+      "stored": 41231,
+      "offset": 101071224
+    },
+    "dex/85/face.png": {
+      "bytes": 38647,
+      "path": "dex/85/face.png",
+      "sha256": "dad4f70a077bc99fc3ec14c8c9394be858f81d96605ade92a97f679ac459ed79",
+      "stored": 38647,
+      "offset": 101255000
+    },
+    "dex/86/face.png": {
+      "bytes": 46513,
+      "path": "dex/86/face.png",
+      "sha256": "6b48c50f5c01666f561f77cd0d3f4360e203d6e551d2e0bf5ba2dea2cd0d9b5f",
+      "stored": 46513,
+      "offset": 101456493
+    },
+    "dex/87/face.png": {
+      "bytes": 32726,
+      "path": "dex/87/face.png",
+      "sha256": "c557ce14aadd651a1a93db60d86cb66a5fe3acebeb4ee6773c0f9f1088acfa3c",
+      "stored": 32726,
+      "offset": 101644976
+    },
+    "dex/88/face.png": {
+      "bytes": 38018,
+      "path": "dex/88/face.png",
+      "sha256": "a942f33c62c1c71d8d2f346cd33f199959499b1f470faa3fa2128a50f5b9367f",
+      "stored": 38018,
+      "offset": 101810127
+    },
+    "dex/89/face.png": {
+      "bytes": 60860,
+      "path": "dex/89/face.png",
+      "sha256": "7f5076e80d5d5941210d45198180b94ffbfda1891bbf5ae8de7335122bf76ce2",
+      "stored": 60860,
+      "offset": 102022126
+    },
+    "dex/9/face.png": {
+      "bytes": 40877,
+      "path": "dex/9/face.png",
+      "sha256": "cc70494a3acf7f5e01236b48c66547a7f0e0e4fa90083794d7ccf7318dfca6b6",
+      "stored": 40877,
+      "offset": 102258613
+    },
+    "dex/90/face.png": {
+      "bytes": 83452,
+      "path": "dex/90/face.png",
+      "sha256": "89b3a87555f6a663d227b43560e7293bfc167ad5e8117fad06fafacc119e009f",
+      "stored": 83452,
+      "offset": 102508726
+    },
+    "dex/91/face.png": {
+      "bytes": 70872,
+      "path": "dex/91/face.png",
+      "sha256": "75ce353738337f6a1089700dc8407d7b87c61bc6c65770ec0f094450281014cc",
+      "stored": 70872,
+      "offset": 102781949
+    },
+    "dex/92/face.png": {
+      "bytes": 41400,
+      "path": "dex/92/face.png",
+      "sha256": "4cdd11f76aaef622cae6ebf48c7ed01eef6a0b31588c8495ede154359c6203ef",
+      "stored": 41400,
+      "offset": 102996824
+    },
+    "dex/93/face.png": {
+      "bytes": 57366,
+      "path": "dex/93/face.png",
+      "sha256": "49e642f37de82c74ec83b71b5885db4e966aebad3086ba24a7bad9466a6b9dd7",
+      "stored": 57366,
+      "offset": 103178287
+    },
+    "dex/94/face.png": {
+      "bytes": 48882,
+      "path": "dex/94/face.png",
+      "sha256": "6ad9e4b8201a9f86bbaef22b51924559ea2c67751eaafd22732d63a38da93f34",
+      "stored": 48882,
+      "offset": 103381913
+    },
+    "dex/95/face.png": {
+      "bytes": 56641,
+      "path": "dex/95/face.png",
+      "sha256": "f6312fcbcdce5d03a841d4cb6a685520d99dcb84b636328b0a6aa329046df04d",
+      "stored": 56641,
+      "offset": 103665567
+    },
+    "dex/96/face.png": {
+      "bytes": 72449,
+      "path": "dex/96/face.png",
+      "sha256": "e63c39238b89881220d06b4fed6bb992343becb887a44c504eb427886080d0ab",
+      "stored": 72449,
+      "offset": 103981604
+    },
+    "dex/97/face.png": {
+      "bytes": 52037,
+      "path": "dex/97/face.png",
+      "sha256": "56b625438a80d04ecbfad1016cae9175427540925bae3feeeef22ea88f128724",
+      "stored": 52037,
+      "offset": 104238788
+    },
+    "dex/98/face.png": {
+      "bytes": 32566,
+      "path": "dex/98/face.png",
+      "sha256": "9181c85990af43c2a0c63087fb8d1cd26dcb2e768da85ad688f7acbd8cef9640",
+      "stored": 32566,
+      "offset": 104441211
+    },
+    "dex/99/face.png": {
+      "bytes": 38513,
+      "path": "dex/99/face.png",
+      "sha256": "60b5e03198376bb1113621a5381f984e5e0db497da246da76025b5911d593d04",
+      "stored": 38513,
+      "offset": 104613980
+    },
+    "rescue/face277.png": {
+      "bytes": 56813,
+      "path": "rescue/face277.png",
+      "sha256": "5d475afecd475862cefde7c3cba10f9b9d844308f1c6b719b8b77a5b2befd06a",
+      "stored": 56813,
+      "offset": 685918047
+    },
+    "rescue/face280.png": {
+      "bytes": 46725,
+      "path": "rescue/face280.png",
+      "sha256": "3e5e75c915342ce8eb13f59a9fa167ff5a0d62a13ffd74247e2915bd950cf2be",
+      "stored": 46725,
+      "offset": 685974860
+    },
+    "rescue/face283.png": {
+      "bytes": 54954,
+      "path": "rescue/face283.png",
+      "sha256": "f47fc0c2cf967b2d67986d6bff124b03d340646f2aa488e62df4726fb568f76b",
+      "stored": 54954,
+      "offset": 686021585
+    },
+    "rescue/face288.png": {
+      "bytes": 59728,
+      "path": "rescue/face288.png",
+      "sha256": "f361011f0194c5d0bb8ef97079359c2f4a8fd596d43f412fc234547b3f91e928",
+      "stored": 59728,
+      "offset": 686076539
     }
   },
   "parts": [
