@@ -310,3 +310,31 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 .screen-frame:has(.native-summary:not([hidden])){touch-action:auto}
 .native-start-visual{position:absolute;inset:0;pointer-events:none}
 .search-stroke[data-start-row=true][data-selected=true] .search-stroke-art{animation:none}
+/* BagPromptLayout / BagRecipientRow / BagPromptView from the original BagHUD.swift. */
+.field-menu-hud.native-bag-prompt{pointer-events:auto;background:linear-gradient(150deg,rgb(6% 27% 31%),rgb(2.6% 5% 9.4%))}
+.native-prompt-title,.native-prompt-icon,.native-prompt-units,.native-prompt-words,.native-prompt-adjust,.native-prompt-advance,.native-recipient,.native-recipient-face,.native-recipient-name,.native-recipient-condition,.native-recipient-hp,.native-recipient-track,.native-recipient-recovery,.native-recipient-fill{position:absolute;margin:0}
+.native-prompt-title,.native-recipient-name{display:flex;align-items:center;font:900 italic 28px/1 "Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui;white-space:nowrap;overflow:hidden;color:rgb(100% 97.8% 90.5%)}
+.native-prompt-icon{object-fit:contain;image-rendering:pixelated}
+.native-prompt-units{display:flex;align-items:center;justify-content:flex-end;color:rgb(100% 80.6% 28%);font:800 21px/1 ui-monospace,monospace}
+.native-prompt-words{display:flex;align-items:center;justify-content:center;white-space:pre-line;text-align:center;font-weight:600;color:rgb(100% 97.8% 90.5%);line-height:1.3}
+.native-prompt-words[data-message=true]{justify-content:flex-start;text-align:left}
+.native-prompt-adjust{border:0!important;background:rgb(100% 97.8% 90.5% / 10%)!important;box-shadow:none!important;border-radius:11px;color:rgb(100% 80.6% 28%);font:800 18px/1 ui-monospace,monospace}
+.native-recipient,.native-prompt-advance{background:transparent!important;border:0!important;box-shadow:none!important;padding:0;transform:none!important;border-radius:0;opacity:1!important}
+.native-recipient-name{font-size:23px}
+.native-recipient-condition,.native-recipient-hp{display:flex;align-items:center;justify-content:flex-end;font:800 13px/1 system-ui;color:rgb(100% 80.6% 28%)}
+.native-recipient-hp{font:700 14px/1 ui-monospace,monospace;color:rgb(100% 97.8% 90.5%)}
+.native-recipient-face img,.native-recipient-face canvas{width:100%;height:100%;object-fit:contain}
+.native-recipient-track{background:rgb(2.6% 5% 9.4%);border-radius:3px}.native-recipient-fill,.native-recipient-recovery{border-radius:2px}.native-recipient-recovery{background:rgb(100% 80.6% 28% / 48%)}
+.native-prompt-advance .search-glyph{position:absolute;left:calc(50% - 11px);bottom:8px;top:auto;width:22px;height:22px;color:rgb(100% 80.6% 28%)}
+.native-prompt-advance[data-waiting=true] .search-glyph{animation:native-prompt-wait .57s infinite alternate}
+@keyframes native-prompt-wait{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.native-prompt-advance[data-waiting=true] .search-glyph{animation:none}}
+/* SavePrompt.swift native SaveLayout and SaveInk. */
+.field-menu-hud.native-save-prompt{pointer-events:none}
+.native-save-plate,.native-save-speech{position:absolute;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0;transform:none!important;opacity:1!important;filter:drop-shadow(0 4px 5px rgb(0 0 0 / 34%))}
+.native-save-ink{width:100%;height:100%;display:block;pointer-events:none}
+.native-save-speech:not(:disabled),.native-save-prompt .search-stroke{pointer-events:auto}
+.native-save-mark{position:absolute!important;left:auto!important;right:22px!important;top:calc(50% - 11px)!important;width:21px!important;height:22px!important;font-size:22px;line-height:22px;color:rgb(100% 81.2% 28.6%)}
+.native-save-mark[data-mode=writing]{animation:native-save-turn 1.1s linear infinite}.native-save-mark[data-waiting=true]:not([data-mode=writing]):not([data-mode=saved]){animation:native-save-wait .48s ease-in-out infinite alternate}
+@keyframes native-save-turn{to{transform:rotate(360deg)}}@keyframes native-save-wait{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.native-save-mark{animation:none!important}}

@@ -3,6 +3,10 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require(
  const {observeFieldMenu,MenuChoice,menuKey}=await import('../dist/emerald-field-menus.mjs');
  const {GbaObservation,GBA_STATE_MAGIC,GBA_STATE_SIZE}=await import('../dist/gba-observation.mjs');
  const {EMERALD_SHA1}=await import('../dist/emerald-observer.mjs');
+ const {saveFrames,saveTypeset}=await import('../dist/emerald-record-hud.mjs');
+ const desktop=saveFrames(900,480),compact=saveFrames(630,270);assert.equal(desktop.record.w,538);assert.equal(desktop.record.h,144);assert.equal(desktop.speech.h,130);assert.equal(desktop.choices[0].x,385);assert.ok(compact.record.y+compact.record.h<compact.speech.y);assert.ok(compact.choices[1].x+compact.choices[1].w<=630);
+ const measure=(t,n)=>t.length*n*.5,layout=saveTypeset('Would you like to save the game?',538,130,measure);assert.deepEqual(layout.lines,['Would you like to save the game?']);assert.equal(layout.size,22);const hard=saveTypeset('First line\nSecond line',300,100,measure);assert.deepEqual(hard.lines,['First line ','Second line']);console.log('PASS original SaveLayout and printer typesetting');
+
  const state=Buffer.alloc(GBA_STATE_SIZE),rom=Buffer.alloc(0x600000);
  rom.write('BPEE',0xac);state.write('BPEE',0x1c);state.writeUInt32LE(GBA_STATE_MAGIC);state.writeUInt32LE(0x1f1c08fb,8);
  const offset=a=>a>=0x08000000?[rom,a-0x08000000]:a>=0x06000000?[state,0x1000+a-0x06000000]:a>=0x05000000?[state,0x800+a-0x05000000]:a>=0x04000000?[state,0x400+a-0x04000000]:a>=0x03000000?[state,0x19000+a-0x03000000]:[state,0x21000+a-0x02000000],w=(a,v)=>{let[b,o]=offset(a);b.writeUInt32LE(v>>>0,o)},h=(a,v)=>{let[b,o]=offset(a);b.writeUInt16LE(v,o)},b=(a,v)=>{let[buf,o]=offset(a);buf[o]=v},str=(a,s)=>{for(let i=0;i<s.length;i++)b(a+i,s[i]===' '?0:s[i]==='?'?172:s[i]>='a'&&s[i]<='z'?s.charCodeAt(i)-97+213:s.charCodeAt(i)-65+187);b(a+s.length,255)},get=()=>observeFieldMenu(new GbaObservation(state,rom),EMERALD_SHA1);

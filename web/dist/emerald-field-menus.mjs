@@ -129,14 +129,14 @@ export function observeBagPrompt(r){
  const cb=r.word(CALLBACK),fn=r.word(TASK),pocket=r.byte(BAG+9),item=r.half(BAG+40),entry=ITEM+44*item;
  if(r.word(BAG+4)!==0x08086195||r.byte(BAG+8)!==0||pocket>=5||item<1||item>=377||r.half(entry+14)!==item||r.byte(entry+26)!==pocket+1||!r.byte(TASK+4))return null;
  const name=menuText(r,entry,14);if(!name)return null;
- const base={kind:'bag-prompt',frame:r.frame,pocket,item,name,ready:!(r.byte(0x02037fdb)&128),neutral:!r.half(0x030022ec),actions:[],members:[],cursor:-1,choice:-1,quantity:0,stock:0,message:''},window=r.word(0x02020004+12*6);
+ const base={kind:'bag-prompt',frame:r.frame,pocket,item,name,icon:marketItemIcon(r,item),ready:!(r.byte(0x02037fdb)&128),neutral:!r.half(0x030022ec),actions:[],members:[],cursor:-1,choice:-1,quantity:0,stock:0,message:''},window=r.word(0x02020004+12*6);
  if(cb===0x081b01b1){
   // Native field medicine/give route, not the generic party screen.
   const mode=r.byte(PARTY+15),giving=mode===5,medicine=r.word(entry+28)===0x080fdea1;
   if(r.word(PARTY+4)!==0x081b6255||r.byte(PARTY+12)!==0||(!giving&&(mode!==3||!medicine))||(giving&&(pocket===4||r.half(PARTY+16)!==item)))return null;
   const ptr=r.word(PARTY),count=r.byte(0x020244e9),cursor=r.byte(PARTY+13),list=r.word(PARTY+24);
   if(!RAM(ptr,24)||r.word(ptr)!==0x081b1371||window!==0x1c0f0102||count<1||count>6||(cursor>=count&&!(cursor===7&&fn===0x081b1371))||!RAM(list,16*6))return null;
-  const members=[];for(let i=0;i<count;i++){const m=partyRecord(r,0x020244ec+100*i),id=r.byte(list+16*i+9),sprite=0x02020630+68*id;if(!m||id>=64||!(r.byte(sprite+62)&1))return null;members.push({...m,index:i,icon:iconPixels(r,sprite)})}
+  const members=[];for(let i=0;i<count;i++){const m=partyRecord(r,0x020244ec+100*i),id=r.byte(list+16*i+9),sprite=0x02020630+68*id;if(!m||id>=64||!(r.byte(sprite+62)&1))return null;const iconID=livePartyIconID(r,sprite);if(!iconID||!!m.egg!==(iconID===412))return null;members.push({...m,index:i,iconID,icon:iconPixels(r,sprite)})}
   Object.assign(base,{members,cursor,giving});
   if([0x081b1371,0x081b82d5].includes(fn)){
    const pos=BAG+12+2*pocket,index=r.half(pos)+r.half(pos+10),row=bagSlot(r,pocket,index);if(row?.id!==item)return null;

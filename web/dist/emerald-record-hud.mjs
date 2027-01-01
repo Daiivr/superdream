@@ -1,5 +1,6 @@
 // TrainerCardHUD.swift / PrintedArt.swift / SavePrompt.swift.
 // Source-derived print geometry and brush panels. PolyForm Noncommercial 1.0.0.
+import {nativeStartRow,glyph} from './emerald-dex-search-hud.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
 const N='http://www.w3.org/2000/svg',ns=(t,a={})=>{let e=document.createElementNS(N,t);for(let [k,v] of Object.entries(a))e.setAttribute(k,String(v));return e};
 const el=(t,c='',v)=>{let e=document.createElement(t);if(c)e.className=c;if(v!==undefined)e.textContent=v;return e};
@@ -53,13 +54,49 @@ export function poseTrainerCard(root,s){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,h=reduced?0:s.fold/77,t=h*h*(3-2*h),entry=reduced?0:(1-s.light/31)**2,wave=Math.sin(s.frame%360/360*Math.PI*2);
  mount.style.transform='perspective(1000px) translateY('+((s.closing?24:32)*entry-13*t)+'px) scale('+(1-.12*t-.08*entry)+') rotateX('+((s.back?-1:1)*t*90-entry*12)+'deg) rotateY('+((reduced?0:.036*wave*(1-t))-.08*entry)*180/Math.PI+'deg)';mount.style.opacity=String(.62+.38*s.light/31)
 }
-export function drawSavePrompt(root,s,choose,button){
- root.classList.add('save-prompt-menu');
- const r=s.record,panel=el('div','field-save-layout'),plate=el('div','save-record'),heading=el('div','save-record-heading');heading.append(el('strong','',r.title),el('span','',r.location));plate.append(heading);
- const results=el('div','save-record-fields');let f=[[r.player,r.name],[r.badgeLabel,r.badges],...(r.owned>=0?[[r.dex,r.owned]]:[]),[r.time,format(r.hours,r.minutes)]];
- for(const [k,v] of f){let item=el('div','save-record-value');item.append(el('small','',k),el('strong','',v));results.append(item)}plate.append(results);panel.append(plate);
- const lower=el('div','save-record-lower');
- if(s.prompt!=='closing'&&(s.message||s.prompt==='writing')){let speech=el('button','save-speech');speech.type='button';speech.disabled=!s.waiting;speech.dataset.caution=['warning','overwrite','error'].includes(s.prompt);speech.onclick=()=>choose({type:'advance'});let text=el('span','save-speech-text');const full=s.message||'';text.append(el('span','save-speech-visible',full.slice(0,s.revealed)),el('span','save-speech-unrevealed',full.slice(s.revealed)));speech.append(text);
- if(s.prompt==='writing'||s.prompt==='saved'||s.waiting||speech.dataset.caution==='true')speech.append(el('span','save-mark',s.prompt==='writing'?'↻':s.prompt==='saved'?'✓':s.waiting?'▼':'!'));speech.dataset.mode=s.prompt;lower.append(speech)}
- const buttons=el('div','record-buttons save-buttons');if(s.choice>=0)for(let i=0;i<2;i++)buttons.append(button(r.choices[i],i===0?'save':'return',s.choice===i,()=>choose({type:'answer',index:i}),!s.ready));lower.append(buttons);panel.append(lower);root.append(panel)
+// SavePrompt.swift: SaveLayout and SaveInk, drawn at native logical points.
+const rect=(x,y,w,h)=>({x,y,w,h}),min=Math.min,max=Math.max;
+const put=(e,q)=>Object.assign(e.style,{left:q.x+'px',top:q.y+'px',width:q.w+'px',height:q.h+'px'});
+export function saveFrames(W,H){
+ const w=min(538,W-12),h=H-8,x=(W-w)/2,top=4,row=min(63,max(44,h*.195)),card=min(144,max(76,(h-row-10)*.53)),lines=min(130,h-card-row-10,max(88,w*.27,h*.23)),gap=h-card-lines-row-4,pad=min(21,gap*.14),bottom=top+h-pad,bw=min(164,(w-8)/2);
+ return{record:rect(x,top+pad,w,card),speech:rect(x,bottom-row-4-lines,w,lines),choices:[rect(x+w-2*bw-6,bottom-row,bw,row),rect(x+w-bw,bottom-row,bw,row)]}
+}
+let saveSerial=0;const cream='#fff8e6',gold='#ffcf49';
+function makeSaveInk(w,h,record,caution){
+ const p=ns('svg',{viewBox:`0 0 ${w} ${h}`,class:'native-save-ink','aria-hidden':'true'}),defs=ns('defs'),edge=min(18,w*.045),path=`M${edge} 9 Q${.4*w} 3 ${w-2} 2 L${w-9} ${h*.34} ${w-5} ${h*.3} ${w-edge-1} ${h-9} Q${w*.36} ${h-10} 3 ${h-4} L9 ${h*.62} 5 ${h*.68} Z`,id=++saveSerial;
+ p.append(defs);
+ const stroke=(x,y,l,rise,depth,color,opacity=1)=>p.append(ns('path',{d:`M${x} ${y} Q${x+l*.41} ${y-rise*.7-depth} ${x+l} ${y-rise} L${x+l*.17} ${y+depth*.46-rise*.2} Z`,fill:color,opacity}));
+ const wash=(d,from,to)=>{const g=ns('linearGradient',{id:'save-wash-'+(++saveSerial),x1:0,y1:0,x2:'.5',y2:1});g.append(ns('stop',{offset:0,'stop-color':from}),ns('stop',{offset:1,'stop-color':to}));defs.append(g);p.append(ns('path',{d,fill:'url(#'+g.id+')'}))};
+ wash(path,caution?'#692335':record?'#10565b':'#103843','#081122');
+ if(record){const clip=ns('clipPath',{id:'save-clip-'+id});clip.append(ns('path',{d:path}));defs.append(clip);const clipGroup=ns('g',{'clip-path':'url(#save-clip-'+id+')'}),g=ns('g',{transform:`translate(${w*.83} ${h*.56}) rotate(${-.34*180/Math.PI})`,stroke:'#8effda','stroke-opacity':.09,'stroke-width':h*.103,fill:'none'}),R=h*.68;
+ for(const a of [0,Math.PI]){g.append(ns('path',{d:`M${Math.cos(a)*R*.34} 0 L${Math.cos(a)*R} 0 M${Math.cos(a+.16)*R} ${Math.sin(a+.16)*R} A${R} ${R} 0 0 1 ${Math.cos(a+Math.PI-.16)*R} ${Math.sin(a+Math.PI-.16)*R}`}))}g.append(ns('circle',{cx:0,cy:0,r:R*.25}));clipGroup.append(g);p.append(clipGroup)}
+ const accent=caution?'#ff513c':gold;for(let i=0;i<4;i++)stroke(3+i*11,h-4-i*1.3,w-30-1.3*i*11,5,3.2,'#081122');stroke(1,h-2,w*.72,6,2.4,accent);stroke(w*.32,h-4,w*.61,4,1,accent,.76);stroke(w*.48,6,w*.52,5,2,record?'#61e4cb':accent,.86);if(caution){stroke(8,h-12,13,h-45,4,accent);stroke(9,h-15,13,h-45,2,gold)}
+ return{p,stroke,wash}
+}
+function saveText(p,txt,x,y,w,size,color,face='heavy',center=true){
+ const text=String(txt),font=face==='heavy'?'900 italic':'700',family=face==='body'?'Avenir Next,system-ui':'Avenir Next Condensed,Arial Narrow,system-ui',ctx=document.createElement('canvas').getContext('2d');ctx.font=font+' '+size+'px '+family;
+ const t=ns('text',{x:center?x+w/2:x,y,fill:color,'font-family':family,'font-size':size,'font-weight':face==='heavy'?900:700,'font-style':face==='heavy'?'italic':'normal','text-anchor':center?'middle':'start','dominant-baseline':'middle'});t.textContent=text;if(center&&ctx.measureText(text).width>w){t.setAttribute('textLength',max(1,w));t.setAttribute('lengthAdjust','spacingAndGlyphs')}p.append(t)
+}
+function saveRecordArt(w,h,record){
+ const {p,stroke,wash}=makeSaveInk(w,h,true,false),tab=min(w*.27,112),cut=h*.435;
+ wash(`M10 6 L${tab+9} 1 ${tab+1} ${cut*.5} ${tab+4} ${cut*.43} ${tab-6} ${cut-1} 2 ${cut+4} Z`,'#f33532','#c70c31');
+ stroke(0,cut+6,tab,6,3.6,gold);stroke(tab+6,cut+1,w-tab-27,4,1.5,cream,.4);
+ const size=min(32,cut*.66);saveText(p,record.title,14,cut*.55,tab-26,size,cream);saveText(p,record.location,tab+12,cut*.54,w-tab-35,size*.94,cream);
+ const items=[[record.player,record.name],[record.badgeLabel,record.badges],...(record.owned>=0?[[record.dex,record.owned]]:[]),[record.time,format(record.hours,record.minutes)]],first=(w-42)*(items.length===4?.34:.42),cell=(w-42-first)/(items.length-1);
+ items.forEach(([key,value],i)=>{const x=i===0?21:21+first+(i-1)*cell,width=i===0?first:cell;if(i!==0)stroke(x-3,h-16,6,h*.31,1.3,cream,.29);saveText(p,key,x+4,h*.594,width-8,min(16,h*.14),gold,'label');saveText(p,value,x+4,h*.792,width-8,min(28,h*.24),cream)});return p
+}
+export function saveTypeset(message,w,h,measure){
+ const lines=message.split('\n'),width=max(1,w-min(30,w*.078)-49),height=max(1,h-23),target=22,longest=max(0,...lines.map(t=>measure(t,target))),fit=min(target,target*width/max(1,longest),height/(1.3*lines.length));
+ if(fit<17){const text=lines.join(' ');for(let count=2;count<=4;count++){const size=min(target,height/(1.3*count));if(size<=fit)break;let offset=0,rows=[];while(offset<text.length&&rows.length<count){let end=offset+1;while(end<=text.length&&measure(text.slice(offset,end),size)<=width)end++;end=min(text.length,end-1);if(end<=offset)break;if(end<text.length){let space=text.lastIndexOf(' ',end-1);if(space>=offset)end=space+1}rows.push(text.slice(offset,end));offset=end}if(offset===text.length)return{lines:rows,size}}}
+ return{lines:lines.map((r,i)=>r+(i===lines.length-1?'':' ')),size:fit}
+}
+function saveSpeechArt(w,h,s){
+ const caution=['warning','overwrite','error'].includes(s.prompt),{p}=makeSaveInk(w,h,false,caution),ctx=document.createElement('canvas').getContext('2d'),{lines,size}=saveTypeset(s.message,w,h,(text,n)=>{ctx.font='700 '+n+'px Avenir Next, system-ui';return ctx.measureText(text).width});let left=s.revealed;
+ for(let i=0;i<lines.length&&left>0;i++){const row=lines[i],t=row.slice(0,left);left-=row.length;const y=h*.49+size*1.3*(i-(lines.length-1)*.5);saveText(p,t,min(30,w*.078),y,w,size,i===0&&(s.prompt==='writing'||caution&&row.endsWith('!'))?gold:cream,'body',false)}return p
+}
+export function drawSavePrompt(root,s,choose){
+ root.classList.add('native-save-prompt');
+ const f=saveFrames(root.clientWidth,root.clientHeight),plate=el('div','native-save-plate');put(plate,f.record);plate.append(saveRecordArt(f.record.w,f.record.h,s.record));plate.setAttribute('role','img');plate.setAttribute('aria-label',[s.record.title,s.record.location,s.record.name].join('. '));root.append(plate);
+ if(s.prompt!=='closing'&&(s.message||s.prompt==='writing')){const speech=el('button','native-save-speech');speech.type='button';speech.disabled=!s.waiting;speech.setAttribute('aria-label',s.message);speech.onclick=()=>choose({type:'advance'});put(speech,f.speech);speech.append(saveSpeechArt(f.speech.w,f.speech.h,s));let mark=s.prompt==='writing'?'again':s.prompt==='saved'?'check':s.waiting?'down':['warning','overwrite','error'].includes(s.prompt)?'warning':null;if(mark){let icon=mark==='warning'?el('span','native-save-warning','⚠'):glyph(mark);icon.classList.add('native-save-mark');icon.dataset.mode=s.prompt;icon.dataset.waiting=String(s.waiting);icon.style.color=s.prompt==='saved'?'#74f1bc':gold;speech.append(icon)}root.append(speech)}
+ if(s.choice>=0)for(let i=0;i<2;i++){const b=nativeStartRow(s.record.choices[i],()=>choose({type:'answer',index:i}),{icon:i===0?'check':'x',selected:s.choice===i,disabled:!s.ready});root.append(b);b.layout(f.choices[i])}
 }
