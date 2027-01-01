@@ -3,6 +3,8 @@
 // Native brush geometry, sizes, color hierarchy and command captions; system
 // font substitution and browser layout replace UIKit, without changing the ROM.
 import {RescueBoard} from './emerald-rescue-board.mjs';
+import {captureTime} from './emerald-capture.mjs';
+import {smooth} from './emerald-rescue-motion.mjs';
 import {rescueOptions} from './emerald-rescue.mjs';
 let signature='',page='',healthHistory=new Map(),board=new RescueBoard(),lastFrame=null;
 export function resetRescueHud(root){signature='';page='';healthHistory.clear();board.reset();lastFrame=null;root.hidden=true;root.replaceChildren()}
@@ -45,12 +47,12 @@ function command(o,s,onChoice){
  b.addEventListener('click',()=>onChoice(o.target));return b
 }
 export function drawRescueHud(root,s,onChoice,onClassic=null,positions=null){
- const beat=s.performance?.beat,release=s.performance?.releaseFrame,shot=!!beat&&s.mode===3,sending=s.mode===3&&release<149&&release>0,awaiting=s.general&&(s.waiting||s.choices||s.mode>=4),intro=s.general&&release===0&&!s.caption.includes('appeared'),transient=s.general&&s.mode===3&&release!==0&&(s.caption===s.ally?.name.toUpperCase()||/^(Go!|TYPE|What will)/.test(s.caption)),hide=!!s.departing||(s.general?!awaiting&&(shot||sending||intro||transient||s.striking||s.mode===3&&!s.caption):shot||sending);
- const options=rescueOptions(s),next=[s.mode,hide,shot?beat.move:'',sending].join(':'),key=JSON.stringify([next,s.cursor,s.starter,s.caption,s.ally?.hp,s.foe?.hp,s.ally?.level,s.foe?.level,s.ally?.experience,s.ally?.status,s.foe?.status,s.ally?.moves,options]);root.hidden=false;
- if(key===signature){anchor(root,positions,s);const banner=root.querySelector('.rescue-banner');if(banner&&shot)banner.style.opacity=String(1-Math.min(1,Math.max(0,(beat.age-85)/27)));return}
+ const cap=s.performance?.capture,ct=cap?captureTime(cap):null,throwing=cap?.phase==='ball',used=throwing&&ct.t<46&&s.caption.endsWith('!')?s.caption.indexOf(' used '):-1,bannerRelease=used>0?{who:s.caption.slice(0,used),item:s.caption.slice(used+6,-1),opacity:1-smooth(ct.t,22,46)}:null,beat=s.performance?.beat,release=s.performance?.releaseFrame,shot=!!beat&&s.mode===3,sending=s.mode===3&&release<149&&release>0,awaiting=s.general&&(s.waiting||s.choices||s.mode>=4),intro=s.general&&release===0&&!s.caption.includes('appeared'),transient=s.general&&s.mode===3&&release!==0&&(s.caption===s.ally?.name.toUpperCase()||/^(Go!|TYPE|What will)/.test(s.caption)),hide=!!s.departing||(s.general?!awaiting&&(throwing||shot||sending||intro||transient||s.striking||s.mode===3&&!s.caption):shot||sending);
+ const options=rescueOptions(s),next=[s.mode,hide,shot?beat.move:'',sending,!!cap,!!bannerRelease].join(':'),key=JSON.stringify([next,s.cursor,s.starter,s.caption,s.ally?.hp,s.foe?.hp,s.ally?.level,s.foe?.level,s.ally?.experience,s.ally?.status,s.foe?.status,s.ally?.moves,options]);root.hidden=false;
+ if(key===signature){anchor(root,positions,s);const banner=root.querySelector('.rescue-banner');if(banner&&shot)banner.style.opacity=String(1-Math.min(1,Math.max(0,(beat.age-85)/27)));if(banner&&bannerRelease)banner.style.opacity=String(bannerRelease.opacity);return}
  const entering=page!==next;page=next;signature=key;root.replaceChildren();root.dataset.mode=s.mode;
- if(s.mode>=3&&!(release<149)){const top=node('div','rescue-top');for(const [mon,key] of [[s.ally,'ally'],[s.foe,'foe']]){const card=health(mon,key,s.frame);top.append(card)}root.append(top)}
- if(hide){if(shot||sending){const banner=node('div','rescue-banner');banner.append(shape(),node('small',beat?.side<0?'enemy':'ally',sending?'GO!':(beat.side>0?s.ally.name:s.foe.name).toUpperCase()),node('strong','',sending?s.ally.name.toUpperCase():beat.move.toUpperCase()));if(shot)banner.style.opacity=String(1-Math.min(1,Math.max(0,(beat.age-85)/27)));root.append(banner)}anchor(root,positions,s);return}
+ if(s.mode>=3&&!cap&&!(release<149)){const top=node('div','rescue-top');for(const [mon,key] of [[s.ally,'ally'],[s.foe,'foe']]){const card=health(mon,key,s.frame);top.append(card)}root.append(top)}
+ if(hide){if(bannerRelease){const banner=node('div','rescue-banner');banner.append(shape(),node('small','ally',bannerRelease.who.toUpperCase()),node('strong','',bannerRelease.item.toUpperCase()));banner.style.opacity=String(bannerRelease.opacity);root.append(banner)}else if(shot||sending){const banner=node('div','rescue-banner');banner.append(shape(),node('small',beat?.side<0?'enemy':'ally',sending?'GO!':(beat.side>0?s.ally.name:s.foe.name).toUpperCase()),node('strong','',sending?s.ally.name.toUpperCase():beat.move.toUpperCase()));if(shot)banner.style.opacity=String(1-Math.min(1,Math.max(0,(beat.age-85)/27)));root.append(banner)}anchor(root,positions,s);return}
  const panel=node('div','rescue-command');panel.dataset.enter=String(entering);
  const title=s.mode===1?'Choose a partner':s.mode===2?'Choose '+s.selected.name.charAt(0)+s.selected.name.slice(1).toLowerCase()+'?':s.mode===4?(s.general&&s.caption?s.caption:'What will '+s.ally.name+' do?'):s.mode===5?'Choose a move':s.general?s.caption:s.caption.length<4?'A wild Zigzagoon':s.caption;
  const topbar=node('div','rescue-command-title');

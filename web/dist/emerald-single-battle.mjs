@@ -4,6 +4,7 @@
 // Copyright 2026 Anshu Chimala/contributors; PolyForm Noncommercial 1.0.0.
 import{smooth,clamp}from './emerald-rescue-motion.mjs';
 import{STARTERS}from './emerald-rescue.mjs';
+import{NativeCaptureClock}from './emerald-capture.mjs';
 const supported=new Set([277,280,283,286,288,290]),moves={1:'pound',10:'scratch',33:'tackle',43:'leer',45:'growl'},lengths={pound:39,scratch:38,tackle:47};
 const status=move=>move==='growl'||move==='leer';
 const shiny=m=>((m.personality>>>16)^(m.personality&65535)^(m.trainerID>>>16)^(m.trainerID&65535))<8;
@@ -29,15 +30,24 @@ const known=m=>m.moves.slice(0,m.moves.findIndex(x=>!x.id)<0?m.moves.length:m.mo
 const publicMon=(m,hp,ally)=>({id:m.id,name:(ally&&m.nickname.trim()&&m.nickname!==m.name?m.nickname:m.name).trim(),level:m.level,hp,maxHP:m.maxHP,status:m.status,gender:/[♂♀]$/.test(ally&&m.nickname?m.nickname:m.name)?0:(m.marks?.gender??0),experience:ally?(m.marks?.progress??0):null,moves:known(m).map(x=>({id:x.id,name:x.name,pp:x.pp,maxPP:x.maxPP}))});
 function newBeat(move,side,raw,missed=false){return{move,side,status:status(move),age:0,contact:null,knockout:false,scriptMove:raw,tempo:1,missed,pace:null}}
 export class SingleMeadowPerformance{
- constructor(){this.reset()}
- reset(){this.last=null;this.active=false;this.block=false;this.playerOpening=false;this.releaseFrame=0;this.entrance=0;this.beat=null;this.recovery=null;this.clock=null;this.bars=[null,null];this.landed=null;this.doomed=null;this.caption='';this.lastVisual=null}
+ constructor(){this.captureClock=new NativeCaptureClock();this.reset()}
+ reset(){this.captureClock.reset();this.last=null;this.active=false;this.block=false;this.playerOpening=false;this.releaseFrame=0;this.entrance=0;this.beat=null;this.recovery=null;this.clock=null;this.bars=[null,null];this.landed=null;this.doomed=null;this.caption='';this.lastVisual=null}
  // A reader discontinuity can be a bag/party handoff. Re-enter on a valid
  // ordinary frame; never invent an actor, a hit, or a sprite in that gap.
  observe(f){
   if(!supportsSingleMeadow(f)){this.reset();return null}if(this.last&&f.frame===this.last.frame)return this.lastVisual;
   const a=f.battlers[0].mon,b=f.battlers[1].mon,now=[a,b],ident=(p,q)=>p.id===q.id&&p.personality===q.personality&&p.trainerID===q.trainerID,prior=this.last,consecutive=prior&&f.frame===prior.frame+1,same=prior&&now.every((m,i)=>ident(m,prior.battlers[i].mon)),dt=consecutive?1:Math.min(12,Math.max(1,f.frame-(prior?.frame??f.frame-1))),mode=f.menu===1?4:f.menu===2?5:3;
   if(!same||!prior||f.frame<prior.frame||f.frame-prior.frame>12){this.reset();this.playerOpening=f.battlers[0].command===7||f.battlers[0].command===16&&f.battlers[0].stringID===0;this.releaseFrame=this.playerOpening?0:149}
-  const unsupported=!!(f.menu===2&&f.cursor>=known(a).length||f.reorder||f.battlers.some(x=>x.command===13||x.command===6||x.command===5)||f.outcome&&!([1,2,4].includes(f.outcome)));
+  const captureValid=this.captureClock.sample(f),capture=this.captureClock.state,capturing=captureValid&&capture?.kind===4&&!capture.returning;
+  // Only the ordinary plain Poké Ball branch is ported. A restored throw
+  // without the observed release edge, a different ball, or registration
+  // portrait remains cartridge video, not a guessed result.
+  if(capturing){
+   this.last=f;this.active=true;this.block=false;this.beat=this.recovery=this.clock=null;this.landed=this.doomed=null;this.entrance+=dt;this.releaseFrame=149;this.caption=f.text.replace(/\n/g,' ').trim();
+   const {target,...publicCapture}=capture;
+   return this.lastVisual={phase:'rescue',general:true,mode:3,frame:f.frame,starter:Math.max(0,STARTERS.indexOf(a.id)),cursor:f.menu===4?f.cursor:-1,ready:true,neutral:f.neutral,caption:this.caption,waiting:f.waiting,choices:f.menu===4,striking:false,ally:publicMon(a,a.hp,true),foe:publicMon(b,b.hp,false),performance:{beat:null,hit:null,entrance:this.entrance,releaseFrame:149,release:1,playerOpening:false,general:true,capture:publicCapture},origin:f.origin}
+  }
+  const unsupported=!!(!captureValid||capture||f.menu===2&&f.cursor>=known(a).length||f.reorder||f.battlers.some(x=>x.command===13||x.command===6||x.command===5)||f.outcome&&!([1,2,4].includes(f.outcome)));
   if(unsupported){this.block=true;this.last=f;this.lastVisual=null;return null}
   if(this.block&&mode>=4){this.block=false;this.beat=null;this.recovery=null;this.clock=null}
   const cue=strikeCue(f),caption=f.text.replace(/\n/g,' ').trim(),move=moves[cue.move];

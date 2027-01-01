@@ -11,7 +11,7 @@ const palette=a=>a.map(v=>'vec3('+v.map(n=>Number.isInteger(n)?n.toFixed(1):n).j
 // MeadowFrame uses four V4.zero contact slots. Three.Vector4() defaults w to 1,
 // making an unused zero-radius contact cover the entire map.
 export function nativeContacts(){return Array.from({length:4},()=>new T.Vector4(0,0,0,0))}
-export function resetNativeContacts(contacts,actors){for(const v of contacts)v.set(0,0,0,0);for(let i=0;i<Math.min(3,actors.length);i++){const a=actors[i],r=(a.id===288?.57:a.id===400?.47:.35)*a.scale;if(r>0)contacts[i].set(a.x,a.z,1/(r*r),.71/(1+4*Math.max(0,a.lift||0)))}return contacts}
+export function resetNativeContacts(contacts,actors){for(const v of contacts)v.set(0,0,0,0);for(let i=0;i<Math.min(3,actors.length);i++){const a=actors[i];if(a.captureShadow){contacts[i].set(a.x,a.z,...a.captureShadow);continue}const r=(a.id===288?.57:a.id===400?.47:.35)*a.scale;if(r>0)contacts[i].set(a.x,a.z,1/(r*r),.71/(1+4*Math.max(0,a.lift||0)))}return contacts}
 
 export function metalFieldProjection(aspect,scale){
  const t=1/(.38*scale);

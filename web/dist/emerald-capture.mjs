@@ -64,7 +64,7 @@ export function captureBall(s,height,grip,tick){
  const pop=smooth(e,0,5),sparkle=Math.sin(pi*smooth(lockAge,36,53));let scale=1.13*(hand?(.7+.3*smooth(t,2,14)):smooth(t,2,7))*(1-smooth(e,6,15));
  let open=lid+pop,flash=.38*lid+.65*shut+.24*sparkle+.81*pop,rotation=yaw+2.7*toss;
  if(pitch&&swing<=30){position=pitch.hand; if(t<=2){scale=.79;open=0;flash=0;angle=0;rotation=-.83}}
- return {trainer:pitch?.trainer,phase:pitch?.phase,ball:{x:position[0],y:position[1],z:position[2],scale,tilt:angle-1.7*toss,flash,open,kind:s.kind,yaw:rotation}}
+ return {trainer:pitch?.trainer,phase:pitch?.phase,hand,ball:{x:position[0],y:position[1],z:position[2],scale,tilt:angle-1.7*toss,flash,open,kind:s.kind,yaw:rotation}}
 }
 export function captureFoe(s,p,height,hand=null){
  const {t,breakAge:e,pull}=captureTime(s);if(t>=78&&e<=0)return null;
@@ -76,4 +76,22 @@ export function captureFoe(s,p,height,hand=null){
   out.y+=.068*flinch+(high[1]-.035)*pull;out.scale*=1-pull;out.tilt-=.15*watch+.22*flinch;out.yaw+=.13*watch+1.12*pull;out.flash=.48*flinch+smooth(t,46,62);
  }
  return out
+}
+
+// Capture.compose and MoveCamera's throw-wide insert, ordinary dry terrain.
+// Called before lane composition; the separate throw insert follows the
+// lane's placed stand and mark exactly once.
+const glide=(x,a,b)=>{const t=clamp((x-a)/(b-a));return t*t*t*(t*(6*t-15)+10)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+export function captureCompose(s,aspect,height,lens){
+ const {elapsed,t,breakAge:e,lockAge}=captureTime(s),aim=s.phase==='ready'?smooth(elapsed,0,38):1,flight=smooth(t,2,42),rise=Math.sin(pi*flight),close=smooth(t,28,68),drop=smooth(t,82,113),low=smooth(t,110,190),pressure=smooth(t,150,200),hit=Math.sin(pi*smooth(t,37,51)),widen=smooth(e,-12,15),settle=smooth(lockAge,66,138),star=smooth(lockAge,22,47),base=Math.max(1.22,1.09*height),halfHeight=Math.max(base,1.45,2.01/aspect),near=Math.max(base,1.04/aspect),macro=Math.max(.48,.53/aspect)*(1-.20*pressure),framing=macro+Math.max(.24,.19/aspect)*star+.20*settle,apex=Math.max(.97,height+.17);
+ let focus=mix([9.65,.94,15.25],add(mark,[-.05,.68*height,.12]),flight);focus[1]+=.58*rise+.14*close;
+ focus=mix(focus,add(rest,[0,.24*apex,0]),drop);focus=mix(focus,add(rest,[0,.032+.135*star,0]),low);focus=mix(focus,add(mark,[0,.57*height+.12,0]),widen);
+ const pan=aim*(1-smooth(e,18,52)),orbit=glide(t,45,77),angle=-.12+.24*flight-.53*orbit+.22*star,pitch=.32+.17*close-.23*low+.10*settle,zoom=lerp(lerp(lerp(halfHeight,near,close),framing,low),near,widen),[theta,slope,roll,size]=lens.values;
+ return {...lens,center:mix(lens.center,focus,pan),values:[lerp(theta,angle,pan),lerp(slope,pitch,pan),roll+pan*(.056*rise-.026*hit),lerp(size,zoom*(1-.045*hit),pan)]}
+}
+export function captureThrowWide(s,aspect,height,lens,place){
+ const {swing}=captureTime(s);if(swing==null||swing>=96)return lens;
+ const follow=glide(swing,18,84),weight=glide(swing,0,22)*(1-glide(swing,64,96)),stand=place([6.86,0,16.42]),target=place(mark),goal=add(mix(stand,target,.24+.76*follow),[0,1.05+.48*height*follow,0]),wide=Math.max(1.88,3.05/aspect,.94*height),[theta,slope,roll,size]=lens.values;
+ return {...lens,center:mix(lens.center,goal,weight),values:[lerp(theta,.16,weight),lerp(slope,.20,weight),roll*(1-weight),lerp(size,wide,weight)]}
 }

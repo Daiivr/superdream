@@ -33,16 +33,20 @@ export class RescueOptics{
  this.picture=target(true);this.half=target();this.far=target();
  this.u={image:{value:this.picture.texture},depthMap:{value:this.picture.depthTexture},back:{value:new T.Matrix4()},axis:{value:new T.Vector4()},band:{value:new T.Vector4()},halfImage:{value:this.half.texture},farImage:{value:this.far.texture},apertureRadius:{value:0},focusOn:{value:0},crests:{value:Array.from({length:3},()=>new T.Vector4())},ripple:{value:new T.Vector4()}};
  const make=fragmentShader=>new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:vertex,fragmentShader:'precision highp float;precision highp int;\n'+fragmentShader,uniforms:this.u,depthTest:false,depthWrite:false,blending:T.NoBlending});
- this.materials=[make(halfFrag),make(apertureFrag),make(compositeFrag)];this.reach=null
+ this.materials=[make(halfFrag),make(apertureFrag),make(compositeFrag)];this.sky=new T.RawShaderMaterial({glslVersion:T.GLSL3,vertexShader:vertex,fragmentShader:'precision highp float;uniform vec3 skyColor;out vec4 color;void main(){color=vec4(skyColor,0.);}',uniforms:{skyColor:{value:new T.Color().setRGB(.52,.78,1)}},depthTest:false,depthWrite:false,blending:T.NoBlending});this.reach=null
  }
  reset(){this.reach=null}
  draw(scene,camera,subjects,ink,quiet=false){const r=this.renderer,s=r.getDrawingBufferSize(new T.Vector2()),w=Math.max(2,s.x),h=Math.max(2,s.y),hw=Math.ceil(w/2),hh=Math.ceil(h/2);this.picture.setSize(w,h);this.half.setSize(hw,hh);this.far.setSize(hw,hh);
- const bg=scene.background,oldColor=r.getClearColor(new T.Color()).clone(),oldAlpha=r.getClearAlpha();scene.background=null;r.setClearColor(bg||oldColor,0);r.setRenderTarget(this.picture);r.clear();r.render(scene,camera);scene.background=bg;r.setClearColor(oldColor,oldAlpha);
+ // Native Renderer clears the outdoor scene to (.52,.78,1,0). Three's
+ // premultiplied transparent clear can zero the sky RGB, causing black
+ // holes between leaves on close-up capture shots. Write the exact native
+ // clear in the color target without touching the creature matte or depth.
+ const bg=scene.background,oldColor=r.getClearColor(new T.Color()).clone(),oldAlpha=r.getClearAlpha(),oldClear=r.autoClear;scene.background=null;r.setClearColor(bg||oldColor,0);r.setRenderTarget(this.picture);r.clear();this.sky.uniforms.skyColor.value.copy(bg||oldColor);this.mesh.material=this.sky;r.autoClear=false;r.render(this.scene,this.camera);r.render(scene,camera);r.autoClear=oldClear;scene.background=bg;r.setClearColor(oldColor,oldAlpha);
  const f=quiet?null:nativeFocus(camera,subjects,h,this.reach),u=this.u;u.focusOn.value=f?1:0;
  const pass=(i,t)=>{this.mesh.material=this.materials[i];r.setRenderTarget(t);r.render(this.scene,this.camera)};
  if(f){this.reach=f.reach;u.back.value.copy(f.back);u.axis.value.copy(f.axis);u.band.value.copy(f.range);u.apertureRadius.value=f.radius*hh/h;pass(0,this.half);pass(1,this.far)}
  u.ripple.value.set(0,0,w/h,0);for(const c of u.crests.value)c.set(0,0,0,0);if(!quiet&&ink?.direction){const clip=new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),d=ink.direction,e=clip.elements,dir=new T.Vector2(e[0]*d.x+e[8]*d.z,e[1]*d.x+e[9]*d.z);dir.x*=w/h;dir.normalize();u.ripple.value.set(dir.x,dir.y,w/h,1);for(let i=0;i<3;i++){const f=ink.fronts[i];if(!f)continue;const q=new T.Vector4(...f.point.toArray(),1).applyMatrix4(clip);if(q.w>0)u.crests.value[i].set(.5+.5*q.x/q.w,.5+.5*q.y/q.w,.5*2.58/q.w,f.power)}}
  pass(2,null)
  }
- dispose(){this.picture.dispose();this.half.dispose();this.far.dispose();this.mesh.geometry.dispose();this.materials.forEach(m=>m.dispose())}
+ dispose(){this.picture.dispose();this.half.dispose();this.far.dispose();this.mesh.geometry.dispose();this.materials.forEach(m=>m.dispose());this.sky.dispose()}
 }

@@ -5,7 +5,7 @@
 // native bind skin, partial idle tracks and actual-health response.
 import * as T from './vendor/three/three.module.min.js';
 import {readBodyPart,measureBody,nativeMeasureEye,bodyForm,bodyPerch,bodyShape,skinContact} from './emerald-rescue-body.mjs';
-import {RescueInkMotion,RescueInkRenderer,RescueTurf} from './emerald-rescue-ink.mjs';
+import {RescueInkMotion,RescueInkRenderer,RescueTurf,captureInk} from './emerald-rescue-ink.mjs';
 import {RescueLaneTimeline,placeRescuePose,rescueStageLens,nativeRescueLens,followRescueLens,rescueCameraFromLens,rescueHome} from './emerald-rescue-camera.mjs';
 import {RescueLighting,rescueGroundBatches} from './emerald-rescue-shading.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
@@ -18,6 +18,7 @@ import {validateRig,decodeSkin,idleRig} from './emerald-skin.mjs';
 import {RescuePerformance,battlePose,stagedBattlePose,neutralPose,departurePose,trainerThrow} from './emerald-rescue-motion.mjs';
 import {appearancePalette,appearanceEyes} from './emerald-appearance-motion.mjs';
 import {modelKey} from './emerald-viewer-art.mjs';
+import {captureBall,captureFoe} from './emerald-capture.mjs';
 import {STARTERS,FOE} from './emerald-rescue.mjs';
 const SOURCE='rescue/scene.bin',LENS=2.58,V=(...p)=>new T.Vector3(...p),Q=(a)=>new T.Quaternion().setFromEuler(new T.Euler(...a,'YXZ'));
 const smooth=(v,a,b)=>{let u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u)};
@@ -106,7 +107,7 @@ export class RescueStage{
   if(meta.bytes!==this.catalog.entries[path+'scene.bin']?.bytes||pack.geometry!==this.catalog.entries[path+'scene.bin']?.sha256||meta.textures!==detail.atlases.length+1||!meta.chunks?.length||meta.chunks.some(c=>c.actor!==pack.actor||c.tex<0||c.tex>=meta.textures)||detail.atlases.some((a,i)=>a.file!=='t'+(i+1)+'.png'||!this.catalog.entries[path+a.file]?.bytes))throw Error('Invalid original appearance');
   await checkedAsset(this.source,this.catalog,path+"scene.bin");const rig=meta.rigs?.[String(pack.actor)];if(rig?.length!==pack.joints)throw Error('Appearance rig mismatch');validateRig(rig);
   const parts=await Promise.all(meta.chunks.map(c=>this.part(validateChunk(c,meta.bytes),rig,{path,detail,meta})));if(this.dead)return;
-  const model=new RigModel(rig,parts);model.appearance=true;model.body=measureBody(parts.map(p=>p.bodyPart));if(!model.body)throw Error('Missing original appearance body');model.form=bodyForm(model.body);model.front=model.body.front;model.back=model.body.back;model.half=model.body.half;model.height=model.body.fullHeight;model.group.visible=false;this.scene.add(model.group);this.models.set(id,model);
+  const model=new RigModel(rig,parts);model.appearance=true;const h=pack.bounds?.[1]?.[1];model.captureHeight=h>=.05&&h<=2.66?h:1.12;model.body=measureBody(parts.map(p=>p.bodyPart));if(!model.body)throw Error('Missing original appearance body');model.form=bodyForm(model.body);model.front=model.body.front;model.back=model.body.back;model.half=model.body.half;model.height=model.body.fullHeight;model.group.visible=false;this.scene.add(model.group);this.models.set(id,model);
  }
  measureStrike(s){
   const b=s.performance?.beat;if(s.mode<3||!b){this.strike=null;return null}const key=[s.ally.id,s.foe.id,b.move,b.side].join('/');if(this.strike?.key===key)return this.strike;
@@ -140,8 +141,9 @@ export class RescueStage{
   if(!s.performance&&!s.departing)s=this.performance.observe(s)||s;
   if(this.firstFrame===null||s.frame<this.firstFrame)this.firstFrame=s.frame;
   const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;const edge=this.measureStrike(s);const forms=s.mode>=3?[this.models.get(s.ally.id).form,this.models.get(s.foe.id).form]:null;
-  if(s.performance&&forms){const vis=s.performance,stage=this.lane.update(elapsed,vis.beat,vis.hit,vis.release??1,forms,vis.entrance??149,edge,!!s.general);s={...s,performance:{...vis,strike:edge,stage}}}else if(s.mode<3)this.lane.reset();this.layout(s,dt||1);
+  if(s.performance&&forms){const vis=s.performance,captureHeight=this.models.get(s.foe.id)?.captureHeight??({277:1.38,280:1.14,283:1.21,288:1.02}[s.foe.id]||1.12),stage=this.lane.update(elapsed,vis.beat,vis.hit,vis.release??1,forms,vis.entrance??149,edge,!!s.general);s={...s,performance:{...vis,strike:edge,stage,captureHeight}}}else if(s.mode<3)this.lane.reset();this.layout(s,dt||1);
   for(const model of this.models.values())model.group.visible=false;
+  let cast=null;
   if(s.mode<3){
    for(let i=0;i<3;i++){const desired=i===s.starter?1:0;this.weights[i]+=(desired-this.weights[i])*(1-Math.pow(.83,dt))}
    for(let pose of starterPoses(this.weights,elapsed*.065)){if(s.departing)pose=departurePose(pose,s.departure);const m=this.models.get(pose.species);m.group.visible=pose.scale>.003;applyPose(m.group,pose);m.idle(pose.species,t,1,null,{starter:s.starter,inBattle:false,hero:false,ally:0});m.flash(pose.flash)}
@@ -149,27 +151,31 @@ export class RescueStage{
    for(const [id,pose] of [[8,{x:9.04,z:13.55,scale:1.25,yaw:.41}],[400,{x:10.59,z:13.51,yaw:-.2}]]){const m=this.models.get(id);m.group.visible=true;applyPose(m.group,pose)}
    if(s.departing)this.poseTrainer(s,elapsed,0,s.departure);
   }else{
-   const vis=s.performance||{release:1,releaseFrame:149},beat=vis.beat,hit=vis.hit,fronts=[this.models.get(s.ally.id)?.front??.6,this.models.get(s.foe.id)?.front??.6];
+   const vis=s.performance||{release:1,releaseFrame:149},beat=vis.beat,hit=vis.hit,cap=vis.capture,fronts=[this.models.get(s.ally.id)?.front??.6,this.models.get(s.foe.id)?.front??.6];
+   if(cap)cast=captureBall(cap,vis.captureHeight,this.meta.grip,elapsed);
    for(const [side,mon] of [[1,s.ally],[-1,s.foe]]){
-    const m=this.models.get(mon.id);if(!m)continue;const {pose:fallback,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149,vis.strike??null),pose=vis.stage?.actual[side>0?0:1]||fallback;
+    const m=this.models.get(mon.id);if(!m)continue;const {pose:fallback,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149,vis.strike??null),original=vis.stage?.actual[side>0?0:1]||fallback,raw=vis.stage?.raw[1],captured=side<0&&cap?captureFoe(cap,raw||fallback,vis.captureHeight,cast?.hand):null,pose=side<0&&cap?(captured?placeRescuePose(captured,vis.stage):null):original;
     const falling=beat?.knockout&&beat.side!==side||hit?.knockout&&hit.side!==side;
-    if(mon.hp===0&&!falling||pose.scale<.003)continue;
+    if(!pose||mon.hp===0&&!falling||pose.scale<.003)continue;
     m.group.visible=true;applyPose(m.group,pose);m.idle(mon.id,t,side,action,{inBattle:true,ally:s.ally.id,beat,pose,throwTime:Math.max(0,vis.releaseFrame-40),sending:vis.releaseFrame>0&&vis.releaseFrame<149,foeThrow:null,foeSpecies:s.foe.id});m.flash(pose.flash)
    }
-   if(vis.releaseFrame<149&&(!s.general||vis.playerOpening))this.poseTrainer(s,elapsed,vis.releaseFrame,0,vis.stage);
+   if(cast?.trainer){const trainer=this.models.get(410);trainer.group.visible=true;applyPose(trainer.group,placeRescuePose(cast.trainer,vis.stage));for(const mesh of trainer.group.children){const g=mesh.geometry,{nativeFrames,nativeNormals}=g.userData;if(!nativeFrames)continue;sampleNativePose(nativeFrames,cast.phase,g.attributes.position.array);sampleNativePose(nativeNormals,cast.phase,g.attributes.normal.array);g.attributes.position.needsUpdate=true;g.attributes.normal.needsUpdate=true;mesh.frustumCulled=false}}
+   if(cast?.ball){const ball=this.models.get(401);ball.group.visible=cast.ball.scale>.003;applyPose(ball.group,placeRescuePose(cast.ball,vis.stage));ball.group.userData.authoredPose=cast.ball;}
+   if(!cap&&vis.releaseFrame<149&&(!s.general||vis.playerOpening))this.poseTrainer(s,elapsed,vis.releaseFrame,0,vis.stage);
   }
   const vis=s.performance,beat=vis?.beat;
   const quiet=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,ballPose=i=>{const m=this.models.get(401+i);return m?.group.visible?(s.mode>=3?m.group.userData.authoredPose:m.group.userData.nativePose):null};
   const stage=vis?.stage||(forms?rescueStageLens(beat,vis?.hit,vis?.release??1,forms,vis?.entrance??149,vis?.strike):null);
   let ink;if(!quiet&&s.departing)ink=this.ink.recall(s.departure,s.starter,[0,1,2].map(ballPose));
   else if(!quiet&&s.mode>=3&&vis?.releaseFrame>0&&vis.releaseFrame<149)ink=this.ink.summon(Math.max(0,vis.releaseFrame-40),elapsed,ballPose(s.starter),this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(stage?.shift[stage.side>0?1:0]||0)),stage);
+  else if(vis?.capture&&!quiet){this.ink.reset();ink=captureInk(vis.capture,cast,vis.captureHeight,this.camera.position.clone(),stage);}
   else if(s.mode>=3&&beat&&!quiet){
    const a=this.models.get(beat.side>0?s.ally.id:s.foe.id),species=beat.side>0?s.ally.id:s.foe.id,eye=this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(beat.side>0?stage.shift[1]:stage.shift[0]));
    ink=this.ink.draw(beat,stage.raw[beat.side>0?0:1],stage.raw[beat.side>0?1:0],eye,{tick:elapsed,body:a.body,palette:a.palette,species,stage});
   }else {this.ink.reset();ink={vertices:[],impact:null,fronts:[]}}
   if(s.mode>=3&&!quiet)ink.tracks=this.turf.update(elapsed,[s.ally,s.foe].map((mon,i)=>{const m=this.models.get(mon.id);return{id:mon.id,pose:m?.group.visible?(stage?.raw[i]||m.group.userData.nativePose):null}})).map(t=>{if(!stage||t[3]<=0)return t;const p=placeRescuePose({x:t[0],z:t[1]},stage);return[p.x,p.z,t[2],t[3]]});else this.turf.reset();
   this.inkRenderer.update(ink);this.lighting.impact(ink,beat,elapsed*.065);
-  const actors=[];for(const id of [277,280,283,286,288,290,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}this.lighting.draw(this.scene,this.camera,actors,ink,quiet);return true
+  const actors=[];for(const id of [277,280,283,286,288,290,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}if(cast?.ball){const p=this.models.get(401).group.userData.nativePose;if(this.models.get(401).group.visible){const altitude=Math.max(0,p.y-(.115*1.13+.003-.012)),width=.14*p.scale+.09*altitude;actors.unshift({id:401,x:p.x,z:p.z,captureShadow:[1/Math.max(.001,width*width),.77/(1+7*altitude)],scale:p.scale})}}this.lighting.draw(this.scene,this.camera,actors,ink,quiet);return true
  }
  anchors(s){
   if(s.mode<3)return null;const marks={};this.camera.updateMatrixWorld(true);
