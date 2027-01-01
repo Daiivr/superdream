@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "a01b7baf5163abe5e8b50ec8f2ad0d9e25be9184f50e1d57455ac547982a1beb",
+      "sha256": "84a8869e0cf4ad4ae4df513e2405e91953bfc507a477f562703a03510ccd9d29",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5869,7 +5869,7 @@
     },
     "web/dist/storage.mjs": {
       "license": "MIT",
-      "sha256": "266c053b883b4f1af4f2b5b917929c119f2d8cba2913dd61d12d71d496e58b9b",
+      "sha256": "e9c4ae179e6a5c827d26338e4b1544e11e2e019a9707f799090bbb340539b4f9",
       "source": "web/dist/storage.mjs"
     },
     "web/dist/style.css": {
@@ -5996,6 +5996,11 @@
       "license": "MIT",
       "sha256": "48341b55f912d6bb5bec8814e2fba8b871736d30c8a86c5b5dc2e058666b1657",
       "source": "Web regression tests for original Horizon layout and handoff"
+    },
+    "web/tests/local-storage.test.cjs": {
+      "license": "MIT",
+      "source": "web/tests/local-storage.test.cjs",
+      "sha256": "6185996ef68112914865162182e73db945fc91c256f7908e31804f39c4091667"
     },
     "web/tests/market.test.cjs": {
       "license": "MIT",
