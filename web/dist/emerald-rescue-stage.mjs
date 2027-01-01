@@ -5,8 +5,8 @@
 // native bind skin, partial idle tracks and actual-health response.
 import * as T from './vendor/three/three.module.min.js';
 import {readBodyPart,measureBody,nativeMeasureEye,bodyForm,bodyPerch,bodyShape,skinContact} from './emerald-rescue-body.mjs';
-import {RescueInkMotion,RescueInkRenderer} from './emerald-rescue-ink.mjs';
-import {rescueStageLens,nativeRescueLens,followRescueLens,rescueCameraFromLens,rescueHome} from './emerald-rescue-camera.mjs';
+import {RescueInkMotion,RescueInkRenderer,RescueTurf} from './emerald-rescue-ink.mjs';
+import {RescueLaneTimeline,placeRescuePose,rescueStageLens,nativeRescueLens,followRescueLens,rescueCameraFromLens,rescueHome} from './emerald-rescue-camera.mjs';
 import {RescueLighting,rescueGroundBatches} from './emerald-rescue-shading.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
 import {validateChunk,decodeNativeChunk,sampleNativePose} from './emerald-mesh.mjs';
@@ -19,7 +19,7 @@ import {RescuePerformance,battlePose,stagedBattlePose,neutralPose,departurePose,
 import {STARTERS,FOE} from './emerald-rescue.mjs';
 const SOURCE='rescue/scene.bin',LENS=2.58,V=(...p)=>new T.Vector3(...p),Q=(a)=>new T.Quaternion().setFromEuler(new T.Euler(...a,'YXZ'));
 const smooth=(v,a,b)=>{let u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u)};
-function applyPose(group,pose){group.position.set(pose.x,(pose.y||0)+.012,pose.z);group.rotation.set(pose.tilt||0,pose.yaw||0,0,'YXZ');group.scale.setScalar(pose.scale??1);group.userData.nativePose=pose;group.traverse(mesh=>{if(!mesh.isMesh||!mesh.material.uniforms?.flash)return;const u=mesh.material.uniforms;u.lift.value=pose.y||0;u.scale.value=pose.scale??1;u.flash.value=pose.flash||0})}
+function applyPose(group,pose){group.position.set(pose.x,(pose.y||0)+.012,pose.z);group.rotation.set(pose.tilt||0,pose.yaw||0,0,'YXZ');group.scale.setScalar(pose.scale??1);group.userData.nativePose=pose;group.traverse(mesh=>{if(!mesh.isMesh||!mesh.material.uniforms?.flash)return;const u=mesh.material.uniforms;u.lift.value=pose.y||0;u.scale.value=pose.scale??1;u.flash.value=pose.flash||0;u.action.value=pose.open||pose.pitch||0})}
 export function starterPoses(weights,t){
  return STARTERS.map((id,i)=>{const hop=Math.max(0,Math.sin(t*.57+i));return{species:id,x:10+(i-1)*1.61,z:14.7+.62*weights[i],y:weights[i]*hop**3*.09,yaw:(1-i)*.33+.12*Math.sin(t*.5),scale:.78+.46*weights[i]}});
 }
@@ -51,7 +51,7 @@ export class RescueStage{
   this.field=field;this.canvas=canvas;this.source=source;this.catalog=catalog;this.renderer=field.renderer;this.software=field.software;
   this.scene=new T.Scene();this.scene.background=new T.Color().setRGB(.52,.78,1);this.lighting=new RescueLighting(this.renderer,field);
   this.camera=new T.PerspectiveCamera(42,1,.1,100);this.ground=new T.Group();this.scene.add(this.ground);
-  this.ink=new RescueInkMotion();this.inkRenderer=new RescueInkRenderer();this.scene.add(this.inkRenderer.mesh);this.models=new Map();this.parts=new Map();this.weights=[0,1,0];this.ready=false;this.dead=false;this.firstFrame=null;this.lastHP=null;this.hit={ally:-1000,foe:-1000};this.lastDraw=0;this.performance=new RescuePerformance();this.lastCamera=null;this.strike=null;
+  this.ink=new RescueInkMotion();this.turf=new RescueTurf();this.lane=new RescueLaneTimeline();this.inkRenderer=new RescueInkRenderer();this.scene.add(this.inkRenderer.mesh,this.inkRenderer.depthMesh);this.models=new Map();this.parts=new Map();this.weights=[0,1,0];this.ready=false;this.dead=false;this.firstFrame=null;this.lastHP=null;this.hit={ally:-1000,foe:-1000};this.lastDraw=0;this.performance=new RescuePerformance();this.lastCamera=null;this.strike=null;
  }
  async part(c,rig=null){
   const key=[c.vertex,c.start,c.count,c.tex,c.skin??''].join(':');
@@ -109,17 +109,18 @@ export class RescueStage{
   const cam=rescueCameraFromLens(lens,aspect);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.center);this.camera.updateMatrixWorld(true);this.camera.projectionMatrix.copy(cam.projection);this.camera.projectionMatrixInverse.copy(cam.projection).invert();
 
  }
- poseTrainer(s,elapsed,releaseFrame,departure){
+ poseTrainer(s,elapsed,releaseFrame,departure,stage=null){
   const cast=trainerThrow(this.meta.grip,s.starter,elapsed,releaseFrame,departure),trainer=this.models.get(410);
-  trainer.group.visible=true;applyPose(trainer.group,cast.trainer);
+  trainer.group.visible=true;applyPose(trainer.group,placeRescuePose(cast.trainer,stage));
   for(const mesh of trainer.group.children){const g=mesh.geometry,{nativeFrames,nativeNormals}=g.userData;if(!nativeFrames)continue;sampleNativePose(nativeFrames,cast.phase,g.attributes.position.array);sampleNativePose(nativeNormals,cast.phase,g.attributes.normal.array);g.attributes.position.needsUpdate=true;g.attributes.normal.needsUpdate=true;mesh.frustumCulled=false}
-  if(cast.ball){const ball=this.models.get(401+s.starter);ball.group.visible=cast.ball.scale>.003;applyPose(ball.group,cast.ball)}
+  if(cast.ball){const ball=this.models.get(401+s.starter);ball.group.visible=cast.ball.scale>.003;applyPose(ball.group,placeRescuePose(cast.ball,stage));ball.group.userData.authoredPose=cast.ball}
  }
  draw(s){
   if(!this.ready||s?.phase!=='rescue')return false;
   if(!s.performance&&!s.departing)s=this.performance.observe(s)||s;
   if(this.firstFrame===null||s.frame<this.firstFrame)this.firstFrame=s.frame;
-  const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;const edge=this.measureStrike(s);if(s.performance)s={...s,performance:{...s.performance,strike:edge}};this.layout(s,dt||1);
+  const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;const edge=this.measureStrike(s);const forms=s.mode>=3?[this.models.get(s.ally.id).form,this.models.get(s.foe.id).form]:null;
+  if(s.performance&&forms){const vis=s.performance,stage=this.lane.update(elapsed,vis.beat,vis.hit,vis.release??1,forms,vis.entrance??149,edge);s={...s,performance:{...vis,strike:edge,stage}}}else if(s.mode<3)this.lane.reset();this.layout(s,dt||1);
   for(const model of this.models.values())model.group.visible=false;
   if(s.mode<3){
    for(let i=0;i<3;i++){const desired=i===s.starter?1:0;this.weights[i]+=(desired-this.weights[i])*(1-Math.pow(.83,dt))}
@@ -130,30 +131,35 @@ export class RescueStage{
   }else{
    const vis=s.performance||{release:1,releaseFrame:149},beat=vis.beat,hit=vis.hit,fronts=[this.models.get(s.ally.id)?.front??.6,this.models.get(s.foe.id)?.front??.6];
    for(const [side,mon] of [[1,s.ally],[-1,s.foe]]){
-    const m=this.models.get(mon.id);if(!m)continue;const {pose,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149,vis.strike??null);
+    const m=this.models.get(mon.id);if(!m)continue;const {pose:fallback,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149,vis.strike??null),pose=vis.stage?.actual[side>0?0:1]||fallback;
     const falling=beat?.knockout&&beat.side!==side||hit?.knockout&&hit.side!==side;
     if(mon.hp===0&&!falling||pose.scale<.003)continue;
     m.group.visible=true;applyPose(m.group,pose);m.idle(mon.id,t,side,action,{inBattle:true,ally:s.ally.id,beat,pose,throwTime:Math.max(0,vis.releaseFrame-40),sending:vis.releaseFrame>0&&vis.releaseFrame<149,foeThrow:null,foeSpecies:s.foe.id});m.flash(pose.flash)
    }
-   if(vis.releaseFrame<149)this.poseTrainer(s,elapsed,vis.releaseFrame,0);
+   if(vis.releaseFrame<149)this.poseTrainer(s,elapsed,vis.releaseFrame,0,vis.stage);
   }
   const vis=s.performance,beat=vis?.beat;
-  let ink;if(s.mode>=3&&beat&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
-   const a=this.models.get(beat.side>0?s.ally.id:s.foe.id),species=beat.side>0?s.ally.id:s.foe.id,forms=[this.models.get(s.ally.id).form,this.models.get(s.foe.id).form],stage=rescueStageLens(beat,vis.hit,vis.release??1,forms,vis.entrance??149,vis.strike),eye=this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(beat.side>0?stage.shift[1]:stage.shift[0]));
+  const quiet=!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches,ballPose=i=>{const m=this.models.get(401+i);return m?.group.visible?(s.mode>=3?m.group.userData.authoredPose:m.group.userData.nativePose):null};
+  const stage=vis?.stage||(forms?rescueStageLens(beat,vis?.hit,vis?.release??1,forms,vis?.entrance??149,vis?.strike):null);
+  let ink;if(!quiet&&s.departing)ink=this.ink.recall(s.departure,s.starter,[0,1,2].map(ballPose));
+  else if(!quiet&&s.mode>=3&&vis?.releaseFrame>0&&vis.releaseFrame<149)ink=this.ink.summon(Math.max(0,vis.releaseFrame-40),elapsed,ballPose(s.starter),this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(stage?.shift[stage.side>0?1:0]||0)),stage);
+  else if(s.mode>=3&&beat&&!quiet){
+   const a=this.models.get(beat.side>0?s.ally.id:s.foe.id),species=beat.side>0?s.ally.id:s.foe.id,eye=this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(beat.side>0?stage.shift[1]:stage.shift[0]));
    ink=this.ink.draw(beat,stage.raw[beat.side>0?0:1],stage.raw[beat.side>0?1:0],eye,{tick:elapsed,body:a.body,palette:a.palette,species,stage});
   }else {this.ink.reset();ink={vertices:[],impact:null,fronts:[]}}
-  this.inkRenderer.update(ink);this.lighting.impact(ink,beat);
-  const actors=[];for(const id of [277,280,283,288,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}this.lighting.draw(this.scene,this.camera,actors);return true
+  if(s.mode>=3&&!quiet)ink.tracks=this.turf.update(elapsed,[s.ally,s.foe].map((mon,i)=>{const m=this.models.get(mon.id);return{id:mon.id,pose:m?.group.visible?(stage?.raw[i]||m.group.userData.nativePose):null}})).map(t=>{if(!stage||t[3]<=0)return t;const p=placeRescuePose({x:t[0],z:t[1]},stage);return[p.x,p.z,t[2],t[3]]});else this.turf.reset();
+  this.inkRenderer.update(ink);this.lighting.impact(ink,beat,elapsed*.065);
+  const actors=[];for(const id of [277,280,283,288,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}this.lighting.draw(this.scene,this.camera,actors,ink,quiet);return true
  }
  anchors(s){
   if(s.mode<3)return null;const marks={};this.camera.updateMatrixWorld(true);
   const clip=this.camera.projectionMatrix.clone().multiply(this.camera.matrixWorldInverse),project=p=>{const q=new T.Vector4(p.x,p.y,p.z,1).applyMatrix4(clip);return q.w>.05?{x:.5+.5*q.x/q.w,y:.5-.5*q.y/q.w}:null};
   for(const [side,mon,key] of [[1,s.ally,"ally"],[-1,s.foe,"foe"]]){
-   const m=this.models.get(mon.id);if(!m?.body)continue;const home=rescueHome(m.body.front,s.performance?.entrance??149),post=[10-.8*side*(1.3+home),15+.6*side*(1.3+home)],perch=bodyPerch(m.body,post,[.8*side,-.6*side],project);if(!perch)continue;
+   const m=this.models.get(mon.id);if(!m?.body)continue;const home=this.lane.live?Math.abs(this.lane.home[side>0?0:1]):rescueHome(m.body.front,s.performance?.entrance??149),post=[10-.8*side*(1.3+home),15+.6*side*(1.3+home)],perch=bodyPerch(m.body,post,[.8*side,-.6*side],project);if(!perch)continue;
    const p=m.group.userData.nativePose,away=p?Math.abs((p.x-post[0])*.8-(p.z-post[1])*.6)>.5:false;marks[key]={...perch,away};
   }
   return marks;
  }
- exit(){this.firstFrame=null;this.lastFrame=null;this.lastCamera=null;this.strike=null;this.ink.reset();this.performance.reset()}
+ exit(){this.firstFrame=null;this.lastFrame=null;this.lastCamera=null;this.strike=null;this.ink.reset();this.turf.reset();this.lane.reset();this.lighting.optics.reset();this.performance.reset()}
  dispose(){this.dead=true;for(const part of this.parts.values())part.then(p=>{p.geometry?.dispose();p.batches?.forEach(g=>g.dispose());p.material.dispose();p.shadow.dispose()}).catch(()=>{});for(const m of this.models.values())m.skeleton?.dispose();const birch=this.models.get(8);birch?.group.traverse(o=>{if(o.isMesh){o.material.dispose();o.userData.nativeShadow?.dispose()}});this.lighting.dispose();this.inkRenderer.dispose();this.models.clear()}
 }

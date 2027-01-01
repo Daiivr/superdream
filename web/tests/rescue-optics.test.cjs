@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+(async()=>{const T=await import('../dist/vendor/three/three.module.min.js'),{nativeFocus,nativeDefocus}=await import('../dist/emerald-rescue-optics.mjs'),{RescueInkMotion,RescueTurf}=await import('../dist/emerald-rescue-ink.mjs'),{trainerThrow}=await import('../dist/emerald-rescue-motion.mjs');
+ const camera=new T.PerspectiveCamera(42,1.875,.1,100);camera.position.set(9,3,20);camera.lookAt(10,.6,15);camera.updateMatrixWorld(true);
+ const focus=nativeFocus(camera,[{x:9,z:15},{x:11,z:14}],480);assert.ok(focus.radius>0);const sample=(x,y,z)=>{const p=new T.Vector3(x,y,z).project(camera);return nativeDefocus(focus,p.x*.5+.5,p.y*.5+.5,p.z*.5+.5)};assert.equal(sample(9,.5,15),0);assert.ok(sample(10,.5,1)>.99);assert.equal(nativeFocus(camera,[],480),null);
+ const ink=new RescueInkMotion(),balls=[0,1,2].map(i=>({x:10+(i-1)*1.61,y:.19,z:16.33})),eye=camera.position;
+ assert.equal(ink.recall(0,1,balls).vertices.length,0);assert.ok(ink.recall(15,1,balls).vertices.length>1200);assert.ok(ink.recall(55,1,balls).vertices.length>0);
+ for(let t=31;t<=100;t++){const g=ink.summon(t,t,{x:8.96,y:.73,z:15.78},eye);assert.ok(g.vertices.every(v=>v.p.toArray().every(Number.isFinite)));if(t===54){assert.ok(g.vertices.length>1000);assert.equal(g.impact.age,1);assert.deepEqual(g.impact.tint,[.19,.79,1,1])}}assert.equal(ink.path.length,8);
+ const turf=new RescueTurf(),actors=[{id:280,pose:{x:9,z:15,y:0}},{id:288,pose:{x:11,z:14,y:.3}}];for(let t=0;t<=15;t++)turf.update(t,actors);
+ const tracks=turf.update(15,actors);assert.equal(tracks.length,8);assert.deepEqual(tracks[0],[9,15,1,.29]);assert.equal(tracks[4][2],0);assert.equal(tracks[3][2],1-15/21);actors[0].pose={x:9.2,z:15,y:0};assert.ok(turf.update(16,actors)[0][3]>.45);turf.reset();assert.deepEqual(turf.update(17,actors)[1],[0,0,0,0]);
+ const {RescueLaneTimeline}=await import('../dist/emerald-rescue-camera.mjs'),forms=[{front:.6,back:.6,half:.5,height:1},{front:.8,back:.6,half:.5,height:1}],lane=new RescueLaneTimeline();
+ let stage=lane.update(0,null,null,1,forms,1,null);assert.deepEqual(stage.home,[0,0]);stage=lane.update(1,null,null,1,forms,2,null);assert.deepEqual(stage.home,[-.028,.028]);assert.deepEqual(stage.shift,[-.028,.028]);
+ for(let t=2;t<160;t++)stage=lane.update(t,{age:t,move:'scratch',side:1,status:false,contact:null},null,1,forms,t+1,null);
+ const old=stage.shift[0];stage=lane.update(160,null,null,1,forms,161,null);assert.ok(Math.abs(stage.shift[0]-old)<=.170001);assert.notEqual(stage.shift[0],stage.home[0]);lane.reset();assert.equal(lane.tick,-1);
+ const grip=Array.from({length:7},()=>[0,1,0]);assert.equal(trainerThrow(grip,1,0,94).ball.open,1);assert.ok(trainerThrow(grip,1,0,68).trainer.pitch>0);
+ console.log('PASS original recall, summon, ball hinge, trainer pitch, grounded eight-sample traces, focal band and far-depth optics');
+})().catch(e=>{console.error(e);process.exit(1)});

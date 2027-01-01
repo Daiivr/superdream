@@ -5494,7 +5494,7 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "8ddd1dc42739f62a3bb332bab9222f223e4e87e7269b4cc0bd7c7635a5aca68a",
+      "sha256": "32cb31d54179638f4654dc95829074f9cb21649961aca32747228fb1b57a5c47",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
@@ -5639,7 +5639,7 @@
     },
     "web/dist/emerald-rescue-camera.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "930cd6e213fa998085c815c9d2f369bc68997165f142e6131e759df87fde4c37",
+      "sha256": "7b4d6592683ea85e1817b2ab023cfd865a352f864e46aa3469a6cf991e997f3f",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; Field.metal; MoveCamera.swift; BattleStage.swift; ios/Rendering/Meadow/Meadow.metal"
     },
     "web/dist/emerald-rescue-eyes.mjs": {
@@ -5654,13 +5654,18 @@
     },
     "web/dist/emerald-rescue-ink.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "d97526d4ccac3cb6e5a08256c511f26fff30ae659489f0d40df7af723abfd537",
+      "sha256": "fa6f66ce767cfd3d753433ee96a2e748dfe834f2e457165a68eb0f181b1a386f",
       "source": "web/dist/emerald-rescue-ink.mjs"
     },
     "web/dist/emerald-rescue-motion.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "7ca59e546e340ba7dbf5a0b01758cd66fd8dd3da6bb557404b62d7a2fdae7769",
+      "sha256": "c47bdf6d8e1525ebce0ceb940f50c9b481a0c0bc5a20ed33dc0e55b41793135f",
       "source": "ios/Packages/Emerald/Sources"
+    },
+    "web/dist/emerald-rescue-optics.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "923dd1c9b7ffaba17be425845375359c97f7202142d68313921af6abd5ab2241",
+      "source": "web/dist/emerald-rescue-optics.mjs"
     },
     "web/dist/emerald-rescue-rig.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5669,12 +5674,12 @@
     },
     "web/dist/emerald-rescue-shading.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "01a49dada15abfefe9531b2750746c511bc8a7ad88414a4b5b1a058c161233bf",
+      "sha256": "088930e751a839d0d158bc3f2c7c5280f79a64f92a3d71e5c71db020fc455c95",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; Field.metal; MoveCamera.swift; BattleStage.swift; ios/Rendering/Meadow/Meadow.metal"
     },
     "web/dist/emerald-rescue-stage.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "c951b09f32ea8416642514da1f4fefb450aa24ff690d6b3da2634cae3a3d05be",
+      "sha256": "b5f868a8d3294d0d77591a0ea37a1e7feb0a7543eebbf7260197c5bdac6bd06d",
       "source": "ios/Packages/Emerald/Sources"
     },
     "web/dist/emerald-rescue.mjs": {
@@ -5779,7 +5784,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "f1b0db5eff821d726c00f3efa8929ea0dc42b3784b7426da61ed071ea5cc4a90",
+      "sha256": "404154b91388d4385e62b7cff5c15750a3b7504a9deef030e6ec490dc10103ed",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -5936,6 +5941,11 @@
       "license": "MIT",
       "sha256": "630548322261c5cffee08317755b64d8cc6cc8ae8b51a7598cfe16e7da37f52e",
       "source": "web/tests/rescue-native-rig.test.cjs"
+    },
+    "web/tests/rescue-optics.test.cjs": {
+      "license": "MIT",
+      "sha256": "4d9d61668a4f13468ae6ee3cfced0776dca4cf9194fcbb3787b2c672e66beffc",
+      "source": "web/tests/rescue-optics.test.cjs"
     },
     "web/tests/rescue.test.cjs": {
       "license": "MIT",

@@ -63,6 +63,26 @@ function sweep(g,path,view,age){if(path.length<3)return;const curve=[],widths=[]
 export class RescueInkMotion{
  constructor(){this.reset()}
  reset(){this.path=[];this.contact=null;this.key=null}
+ recall(departure,starter,balls){
+  this.reset();const g=new InkGeometry(),t=departure;
+  for(let i=0;i<3;i++){const p=balls[i];if(!p)continue;const center=V(p.x,p.y,p.z),u=smooth(t,1,35);
+   if(u>0&&u<1){const start=V(p.x,.62,i===starter?15.32:14.70),dir=norm(start.clone().sub(center)),point=mix(start,center,u);g.spiral(point,dir,u,.50*(1-u)+.11,.42,C(1,.14,.22,1.18),2);const width=V(.128*sin(pi*u),0,0);g.strip([point,mix(point,center,.46),center],[V(),width,scaled(width,.19)],C(1,.12,.21,1),1)}
+   if(i===starter){const strength=sin(pi*smooth(t,25,98));if(strength>0)for(let j=0;j<11;j++){const time=(t+j*3.6)*.094,dir=V(cos(time),sin(time),sin(j*4)),p=add(center,dir,strength*(.19+.17*Math.abs(cos(j)))),w=V(0,.014*strength,0);g.strip([add(p,dir,-.08),add(p,dir,.02)],[w,w],C(1,.58,.18,strength),2)}}
+  }return g
+ }
+ summon(t,tick,ball,eye,stage){
+  if(this.key!=='summon'){this.reset();this.key='summon'}const g=new InkGeometry(),origin=V(8.96,.73,15.78),view=norm(eye.clone().sub(origin)),right=norm(cross(up,view)),vertical=cross(view,right);
+  if(t>=31&&ball){if(this.path.at(-1)?.tick!==tick)this.path.push({tick,point:V(ball.x,ball.y,ball.z)});this.path=this.path.filter(v=>tick>=v.tick&&tick-v.tick<=7);const curve=this.path.map(v=>v.point),width=curve.map((_,i)=>scaled(vertical,.042*i/curve.length));g.strip(curve,width,C(.38,.82,1,.78),1)}
+  if(t<=50)return placeInk(g,stage);
+  const age=t-50,glow=smooth(age,0,4)*(1-smooth(age,5,16)),lift=smooth(age,0,28);
+  g.spiral(origin,up,lift,.16+.77*lift,.91,C(.12,.73,1,1.18),3);
+  if(age>=3)g.illuminate(origin,age-3,V(0,-1,0),.8,C(.19,.79,1,1));
+  for(let i=0;i<24;i++){const angle=i*2.39996,axis=sum(scaled(vertical,sin(angle)),scaled(right,cos(angle))),side=cross(axis,view),span=.43+.57*Math.abs(sin(i*6.78)),v=add(origin,view,.08);
+   if(glow>0)g.strip([v,add(v,axis,.1),add(v,axis,glow*span)],[scaled(side,.084),scaled(side,.05),V()],C(.26,.88,1,glow),1);
+   const u=smooth(age,2+i*.24,22+i*.35),spark=sum(v,scaled(axis,u*span*1.56),scaled(vertical,.35*u*u),scaled(view,.3*cos(i))),radius=sin(pi*u)*.044;
+   for(const dir of [vertical,right]){const w=scaled(cross(view,dir),radius*.22);g.strip([add(spark,dir,-radius*2),spark,add(spark,dir,radius*2)],[V(),w,V()],C(.65,1,1,1),1)}
+  }return placeInk(g,stage)
+ }
  draw(raw,actor,victim,eye,{tick,body,palette,species,stage}={}){
   const g=new InkGeometry(),b=rescueRigBeat(raw);if(!b||!actor||!victim||b.missed){this.reset();return g}
   const key=[b.side,b.move].join('/');if(key!==this.key){this.reset();this.key=key}
@@ -96,11 +116,21 @@ export class RescueInkMotion{
   const direction=norm(add(axis,up,-(pound?.64:.08)));g.illuminate(center,h,direction,power,pound?C(1,.38,.045):C(1,.61,.16));burst(g,center,direction,view,h,power);return placeInk(g,stage)
  }
 }
+// BattleInk.displace: four history samples per fighter, in rendered tile space.
+export class RescueTurf{
+ constructor(){this.reset()}
+ reset(){this.traces=new Map()}
+ update(tick,actors){const tracks=[];for(const a of actors){if(!a.pose){tracks.push(...Array.from({length:4},()=>[0,0,0,0]));continue}const p=a.pose,history=(this.traces.get(a.id)||[]).filter(v=>tick>=v.tick&&tick-v.tick<=20);
+  if(history.at(-1)?.tick!==tick)history.push({tick,x:p.x,z:p.z,y:p.y||0});this.traces.set(a.id,history);
+  for(let i=0;i<4;i++){const offset=i*5,sample=history.findLast(h=>tick-h.tick>=offset);if(!sample){tracks.push([0,0,0,0]);continue}const prior=history.findLast(h=>h.tick<sample.tick)||sample,drop=Math.max(0,prior.y-sample.y),strength=(1-smooth(sample.y,.01,.24))*(1-offset/21),size=a.id===288?.44:.29,spread=size+Math.min(.38,drop*3+Math.hypot(sample.x-prior.x,sample.z-prior.z)*.85);tracks.push([sample.x,sample.z,strength,spread])}}
+  return tracks
+ }
+}
 const vert=`attribute vec4 pigment,brush;varying vec4 inkColor,inkBrush;void main(){inkColor=pigment;inkBrush=brush;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const frag=`varying vec4 inkColor,inkBrush;out vec4 fragColor;void main(){vec4 c=inkColor,b=inkBrush;if(b.z<.5){fragColor=vec4(c.rgb*c.a,c.a);return;}float u=b.x,v=b.y;vec3 hue=c.rgb,emission;if(b.z<1.5){float d=v-.23,edge=exp2(-d*d*88.),bed=exp2(-v*v*4.),end=smoothstep(0.,.28,u)*(1.-smoothstep(.88,1.,u));emission=(vec3(.91,1.,.94)*edge*.86+hue*bed*.48)*end;}else{vec2 dist=vec2((u-.79)*5.,v);float core=exp2(-dot(dist,dist)*6.),streak=exp2(-v*v*24.)*smoothstep(0.,.71,u)*(1.-smoothstep(.77,1.,u)),halo=exp2(-dot(dist,dist)*1.35);emission=vec3(1.,1.,.83)*core+hue*(streak*1.62+halo*.82);}fragColor=vec4(emission*c.a,0.);}`;
 export class RescueInkRenderer{
- constructor(){this.geometry=new T.BufferGeometry();this.material=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexShader:vert,fragmentShader:frag,transparent:true,depthWrite:false,depthTest:true,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendEquation:T.AddEquation});this.mesh=new T.Mesh(this.geometry,this.material);this.mesh.frustumCulled=false;this.mesh.renderOrder=20;this.mesh.userData.nativeShadow=this.material;this.mesh.userData.noCast=true;this.mesh.visible=false;this.capacity=0}
- update(g){const n=g.vertices.length;this.mesh.visible=n>0;if(!n)return;if(n>this.capacity){this.capacity=2**Math.ceil(Math.log2(n));for(const [key,size] of [['position',3],['pigment',4],['brush',4]])this.geometry.setAttribute(key,new T.BufferAttribute(new Float32Array(this.capacity*size),size).setUsage(T.DynamicDrawUsage))}
+ constructor(){this.geometry=new T.BufferGeometry();this.material=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexShader:vert,fragmentShader:frag,transparent:true,depthWrite:false,depthTest:true,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendEquation:T.AddEquation});this.mesh=new T.Mesh(this.geometry,this.material);this.mesh.frustumCulled=false;this.mesh.renderOrder=20;this.mesh.userData.nativeShadow=this.material;this.mesh.userData.noCast=true;this.mesh.visible=false;this.depthMaterial=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexShader:vert,fragmentShader:frag.replace('fragColor=vec4(c.rgb*c.a,c.a);return;','if(max(c.a,max(max(c.r,c.g),c.b)*c.a)<.12)discard;fragColor=vec4(0.);return;').replace('fragColor=vec4(emission*c.a,0.);','vec3 lit=emission*c.a;if(max(max(lit.r,lit.g),lit.b)<.12)discard;fragColor=vec4(0.);'),transparent:true,depthWrite:true,depthTest:true,colorWrite:false,side:T.DoubleSide});this.depthMesh=new T.Mesh(this.geometry,this.depthMaterial);this.depthMesh.frustumCulled=false;this.depthMesh.renderOrder=21;this.depthMesh.visible=false;this.depthMesh.userData.nativeShadow=this.depthMaterial;this.depthMesh.userData.noCast=true;this.capacity=0}
+ update(g){const n=g.vertices.length;this.mesh.visible=this.depthMesh.visible=n>0;if(!n)return;if(n>this.capacity){this.capacity=2**Math.ceil(Math.log2(n));for(const [key,size] of [['position',3],['pigment',4],['brush',4]])this.geometry.setAttribute(key,new T.BufferAttribute(new Float32Array(this.capacity*size),size).setUsage(T.DynamicDrawUsage))}
  const p=this.geometry.attributes.position,c=this.geometry.attributes.pigment,b=this.geometry.attributes.brush;for(let i=0;i<n;i++){const v=g.vertices[i];p.setXYZ(i,v.p.x,v.p.y,v.p.z);c.setXYZW(i,...v.c);b.setXYZW(i,...v.brush)}for(const a of [p,c,b])a.needsUpdate=true;this.geometry.setDrawRange(0,n)}
- dispose(){this.geometry.dispose();this.material.dispose()}
+ dispose(){this.geometry.dispose();this.material.dispose();this.depthMaterial.dispose()}
 }

@@ -42,8 +42,8 @@ export class RescuePerformance{
    this.releaseFrame=s.mode>=4||s.ally.hp<s.ally.maxHP||s.foe.hp<s.foe.maxHP||(!this.confirmed&&!/^Wild .*appeared/i.test(s.caption)&&!/^Go!/i.test(s.caption))?149:0;
   }
   this.confirmed=null;this.departure=0;this.entrance+=Math.max(dt,1);
-  if(this.beat){this.beat.age+=dt;if(this.beat.age>=(this.beat.status?211:264)||s.mode>=4)this.beat=null}
-  if(this.recovery){this.recovery.contact+=dt;if(this.recovery.contact>=(this.recovery.knockout?90:38))this.recovery=null}
+  if(this.beat){if(!(this.recovery&&this.beat.age===0))this.beat.age+=dt;if(this.beat.age>=(this.beat.status?211:264)||s.mode>=4)this.beat=null}
+  if(this.recovery){this.recovery.contact+=dt;if(this.recovery.contact-((this.recovery.move==='tackle'&&this.recovery.side<0)?5:this.recovery.move==='pound'?4:0)>=(this.recovery.knockout?90:38))this.recovery=null}
   if(this.hit){this.hit.age+=dt;if(this.hit.age>90)this.hit=null}
   // A contact is released only on a decrease in the ROM's actual combatant HP.
   if(same){const struck=s.foe.hp<prior.foe.hp?1:s.ally.hp<prior.ally.hp?-1:0;
@@ -112,13 +112,14 @@ export function departurePose(p,age){const absorb=smooth(age,6,31);return{...p,z
 export function trainerThrow(grip,starter,elapsed,releaseFrame,departure=0){
  const t=Math.max(0,releaseFrame-40),waiting=.42*(1+Math.sin(elapsed*.046))*(1-smooth(t,0,12));
  const phase=waiting+Math.min(12,t<18?t/6:t<30?3+(t-18)/4:6+(t-30)/4),drive=envelope(t,14,32,36,58);
- const base={x:7.24,z:15.52,yaw:1.32,scale:1},index=Math.min(5,Math.floor(phase)),u=clamp(phase-index);
+ const base={x:7.24,z:15.52,yaw:1.32,scale:1,pitch:drive},index=Math.min(5,Math.floor(phase)),u=clamp(phase-index);
  if(!Array.isArray(grip)||grip.length<7)return{trainer:base,phase};
  const local=grip[index].map((n,i)=>n+(grip[index+1][i]-n)*u),hip=.13*drive*smooth(local[1],.13,1.34),angle=base.yaw;
  const hand=[base.x+local[0]*Math.cos(angle)+(local[2]+hip)*Math.sin(angle),base.z+(local[2]+hip)*Math.cos(angle)-local[0]*Math.sin(angle)];
  const travel=clamp((t-30)/22),pickup=departure?smooth(departure,30,106):1,from=10+(starter-1)*1.61,height=local[1]-drive*.045*(1-travel)+(.78-local[1])*travel+4*travel*(1-travel)*.52;
  const pos=[hand[0]+(8.96-hand[0])*travel,hand[1]+(15.78-hand[1])*travel];
- const ball={x:from+(pos[0]-from)*pickup,z:16.33+(pos[1]-16.33)*pickup,y:.19+(height-.19)*pickup+.72*Math.sin(pi*pickup),scale:(1.62-.83*pickup)*(1-smooth(t,54,61)),tilt:-.39*(1-pickup)+travel*6.28,yaw:pickup*6.42+travel*6.28};
+ const glow=Math.sin(pi*smooth(departure,4,32)),open=smooth(t,47,54)+.9*glow;
+ const ball={open,flash:Math.max(glow,open),x:from+(pos[0]-from)*pickup,z:16.33+(pos[1]-16.33)*pickup,y:.19+(height-.19)*pickup+.72*Math.sin(pi*pickup),scale:(1.62-.83*pickup)*(1-smooth(t,54,61)),tilt:-.39*(1-pickup)+travel*6.28,yaw:pickup*6.42+travel*6.28};
  return{trainer:base,phase,ball:t<61?ball:null};
 }
 
