@@ -5494,12 +5494,12 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "26985e5f4443656168919d65a7e3ac7a5d3efce31d851cc79f2aced973b41631",
+      "sha256": "e67b0211cddca97fcea82d45f981114a90bf7fb5174b62db234f1f2da7b0d61b",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
       "license": "MIT",
-      "sha256": "722110d52339fd8f2043a7b85c94acadcc57fa54469a69ecfdc05e7f2e659867",
+      "sha256": "bb7aeedc96dd45c85393008a7fee1eefd06effdc513cd912bcec2c716e9a8be7",
       "source": "web/RENDER_ASSETS.md"
     },
     "web/dist/app.mjs": {
@@ -5559,12 +5559,12 @@
     },
     "web/dist/emerald-field-shading.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "477257d6e8292f8c358ce53108423fdb0613e8cd848461f6643e14cea251585e",
+      "sha256": "16b9102f9383778f62306d38887a3bfc90b5bb7ffc510579feb4c8d9fd065234",
       "source": "ios/Packages/Emerald/Sources/Field.metal; Renderer.swift; ios/Rendering/Meadow/Meadow.h; Meadow.metal; NatureSurface.metal"
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "bcad0ddc261d01fa6898434b044fe6714ebec7aa50e2adff0f5f15249fce3b07",
+      "sha256": "9e96550eed1c87483e01c3c205a904d057cca2326ada6a81fe712722938d519f",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5574,13 +5574,18 @@
     },
     "web/dist/emerald-grove-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "c1a8b4ee2d02732bd482f44c07082beea3057cf122201b77b2cedb7b0b795013",
+      "sha256": "b477e905025ee176a74a37e4725adc1383026b675f27a1bb1ffb39bc784331a2",
       "source": "ios/Packages/Emerald/Sources/Grove.metal; Grove.swift; GroveLook.h"
     },
     "web/dist/emerald-grove.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "de0cdf60d2ea478f5a358ec2a0d1918e59a95bb885589a4bd307d5c91e885f5a",
       "source": "ios/Packages/Emerald/Sources/Grove.swift; Grove.metal; Renderer.swift"
+    },
+    "web/dist/emerald-horizon.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "dc26d8d89c95c87004cb9c9bb9900fe53b9fd6ec9b70c631cb6cecb34a5e3936",
+      "source": "ios/Packages/Emerald/Sources/Horizon.swift; Region.swift; Renderer.swift"
     },
     "web/dist/emerald-mesh.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5614,7 +5619,7 @@
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "18d10a56ae4c8b106eddbab5617283d66c3d99f09306ca3a9f1033bbb961a245",
+      "sha256": "da8d7727336b5edcb8733b1be1e8e419865935e192d9550f14d6504183d84f75",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift and EmeraldProfile.swift"
     },
     "web/dist/emerald-rescue-hud.mjs": {
@@ -5679,7 +5684,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "74c434e9b66c01b66fb9528c2141c4fe7eb798f5ae4ed2d353a0a9d1aaf2f193",
+      "sha256": "6a08597cf85f5e23115bc2fba0c6defbf9fb2dd3dce2f10cb7bc2cfd151426f6",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5729,7 +5734,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "551cbffc0802894e0945412ed315481072dc0639696d64cb8da99dc637d24347",
+      "sha256": "e801cafe9151b0ffc8f5adc4e31326f1f81a5c1c0da9a2f842e439f182d54418",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -5841,6 +5846,11 @@
       "license": "MIT",
       "sha256": "58703bc2bbade2e2904db2ef626e26b9469def37ffa9156dbab56cfe35174298",
       "source": "Original browser native packet and draw budget tests"
+    },
+    "web/tests/horizon.test.cjs": {
+      "license": "MIT",
+      "sha256": "48341b55f912d6bb5bec8814e2fba8b871736d30c8a86c5b5dc2e058666b1657",
+      "source": "Web regression tests for original Horizon layout and handoff"
     },
     "web/tests/native-menu-layout.test.cjs": {
       "license": "MIT",

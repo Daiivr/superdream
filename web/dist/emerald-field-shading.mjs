@@ -48,7 +48,7 @@ const fragment=`
 ${windCloudGLSL}
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
 uniform sampler2D paint,bake;uniform sampler2DShadow shadow;uniform mat4 sunMatrix;
-uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture,actor,regionDraw,regional,clock;
+uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture,actor,regionDraw,regional,clock,horizonVeil,screenHeight;
 #define grovePose NATIVE_GROVE_POSE
 #define kind NATIVE_KIND
 uniform vec4 contacts[4];uniform bool shadowPass;
@@ -108,6 +108,7 @@ void main(){
  vec3 p=vWorld,n=normalize(vNormal);vec4 texelColor=hasTexture>0.?texture(paint,vUV):vec4(1.);
  if(shadowPass){if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5)discard;if(kind==2.&&texelColor.a<.45)discard;gl_FragColor=vec4(0.);return;}
  if((kind==2.||kind==8.)&&texelColor.a<.45)discard;
+ if(actor==0.&&regionDraw==1.&&horizonVeil!=0.){float grain=fract(52.9829189*fract(dot(floor(vec2(gl_FragCoord.x,screenHeight-gl_FragCoord.y)),vec2(.06711056,.00583715))));if((grain<abs(horizonVeil))==(horizonVeil>0.))discard;}
  if(kind==2.)texelColor.rgb=min(texelColor.rgb/max(texelColor.a,.2),vec3(1.));
  if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5-1.5*fwidth(p.z))discard;
  if(actor==0.&&(regionDraw!=1.?vTree>.5:(kind==2.||kind==5.))){if(p.y>(regionDraw==1.?.5:1.2)&&canopyGap(p,cameraPosition))discard;if(distance(cameraPosition,p)<3.4)discard;}
@@ -129,13 +130,13 @@ void main(){
   if(kind==5.)c=vPigment*.72;c=litSurface(c,p,n,sun,person);
   if(kind==11.)c=mix(c*(.84+.24*n.y+.13*n.x)+vec3(.045,.063,.008)*smoothstep(.5,.8,n.y),vec3(.42,.69,.79),.04+.29*smoothstep(4.,12.,15.-p.z));
  }
- c=grade(c);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
+ float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);c=mix(c,vec3(.40,.66,.95),wash);c=grade(c);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }
 `;
 export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1)},vertexShader:vertex,fragmentShader:fragment,
- uniforms:{...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},shadowPass:{value:false}}});
+ uniforms:{...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){

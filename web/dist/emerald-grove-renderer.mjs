@@ -10,8 +10,9 @@ import {grassDraw,crownDraw,crownDetail,groveBudget} from './emerald-grove.mjs';
 const f=n=>Number.isInteger(n)?n.toFixed(1):String(n),v3=a=>'vec3('+a.map(f).join(',')+')',palette=a=>Array.isArray(a[0])?a.map(v3).join(','):v3(a);
 const common=`
 ${windSampleGLSL}
-uniform vec2 hero,offset;uniform vec3 viewEye;uniform float detailShare,time;uniform mat4 sunMatrix;uniform sampler2DShadow shadow;
+uniform float horizonVeil,screenHeight;uniform vec2 hero,offset;uniform vec3 viewEye;uniform float detailShare,time;uniform mat4 sunMatrix;uniform sampler2DShadow shadow;
 const vec3 key=vec3(.8300,.5124,.2203);
+bool veiled(vec2 pixel){if(horizonVeil==0.)return false;float grain=fract(52.9829189*fract(dot(floor(vec2(pixel.x,screenHeight-pixel.y)),vec2(.06711056,.00583715))));return (grain<abs(horizonVeil))==(horizonVeil>0.);}
 float sat(float a){return clamp(a,0.,1.);}
 float noiseValue(vec2 p){vec2 i=floor(p),u=p-i;u=u*u*(3.-2.*u);vec4 h=fract(sin(vec4(dot(i,vec2(12.7,31.1)),dot(i+vec2(1,0),vec2(12.7,31.1)),dot(i+vec2(0,1),vec2(12.7,31.1)),dot(i+1.,vec2(12.7,31.1))))*4375.5);return mix(mix(h.x,h.y,u.x),mix(h.z,h.w,u.x),u.y);}
 float rimNoise(vec2 p){vec2 i=floor(p),u=p-i;u=u*u*(3.-2.*u);vec4 h=fract(sin(vec4(0,1,57,58)+i.x+57.*i.y)*43758.55);return mix(mix(h.x,h.y,u.x),mix(h.z,h.w,u.x),u.y);}
@@ -63,9 +64,10 @@ void main(){
  #endif
 }
 `;
-const plain=`varying vec3 ink;out vec4 fragColor;#define gl_FragColor fragColor
+const plain=`uniform float horizonVeil,screenHeight;varying vec3 ink;out vec4 fragColor;#define gl_FragColor fragColor
 void main(){gl_FragColor=vec4(ink,1.);
 #ifndef CAST
+if(horizonVeil!=0.){float grain=fract(52.9829189*fract(dot(floor(vec2(gl_FragCoord.x,screenHeight-gl_FragCoord.y)),vec2(.06711056,.00583715))));if((grain<abs(horizonVeil))==(horizonVeil>0.))discard;}
 #include <colorspace_fragment>
 #endif
 }`.replace(';#define',';\n#define');
@@ -127,6 +129,7 @@ void main(){
 #ifdef CAST
 gl_FragColor=vec4(0.);return;
 #else
+if(veiled(gl_FragCoord.xy))discard;
 if(kind>-.5&&kind<-.2&&open>.05+.20*crownLuck(rest)+.10*(rimNoise((rest.xz+rest.y*vec2(.7,.4))*7.)-.5))discard;
 if(kind<-.5&&open>.18+.22*rimNoise(rest.xz*3.+rest.y)&&rest.y>1.35+.3*own)discard;
 vec3 n=normalize(norm);float face=smoothstep(-.10,1.06,dot(n,key))*1.12,lit=face*mix(.10,1.,smoothstep(.2,.8,sun));vec3 color;
@@ -142,7 +145,7 @@ function geom(n,index){const g=new T.InstancedBufferGeometry();g.setAttribute('p
 export class GroveScene{
  constructor(plants,map,lighting){
   this.plants=plants;this.map=map;this.root=new T.Group();this.root.visible=false;this.grass=[];this.trees=[];this.share=1;this.castShare=1;
-  this.uniforms={airAt:lighting.airAt,airSky:lighting.airSky,cloudBase:lighting.cloudBase,cloudGrid:lighting.cloudGrid,windLow:lighting.windLow,windCrown:lighting.windCrown,windTrod:lighting.windTrod,hero:lighting.hero,offset:{value:new T.Vector2()},viewEye:{value:new T.Vector3()},detailShare:{value:1},time:lighting.clock,sunMatrix:lighting.sunMatrix,shadow:lighting.shadow};
+  this.uniforms={horizonVeil:{value:0},screenHeight:lighting.screenHeight,airAt:lighting.airAt,airSky:lighting.airSky,cloudBase:lighting.cloudBase,cloudGrid:lighting.cloudGrid,windLow:lighting.windLow,windCrown:lighting.windCrown,windTrod:lighting.windTrod,hero:lighting.hero,offset:{value:new T.Vector2()},viewEye:{value:new T.Vector3()},detailShare:{value:1},time:lighting.clock,sunMatrix:lighting.sunMatrix,shadow:lighting.shadow};
   const mat=makeMat(grassVertex,plain,this.uniforms),shadow=makeMat(grassVertex,plain,this.uniforms,true);this.materials=[mat,shadow];
   const packs=plants.blades.map(a=>{const b=[new Float32Array(a.length/3),new Float32Array(a.length/3),new Float32Array(a.length/3)];for(let i=0;i<a.length/12;i++)for(let j=0;j<3;j++)b[j].set(a.subarray(i*12+j*4,i*12+j*4+4),i*4);return b.map(x=>baseAttribute(x,4))});
   for(const cell of map.cells){const g=geom(0,plants.bladeIndices[0]);g.setAttribute('position',baseAttribute(new Float32Array(plants.strokes*7*3),3));for(let j=0;j<3;j++)g.setAttribute(['bladeA','bladeB','bladeC'][j],packs[cell.kind][j]);for(const [key,size]of [['at',4],['form',4],['tone',4],['more',4],['hang',2]])g.setAttribute(key==='at'?'tuftAt':key,attribute(map.tufts[key].subarray(cell.first*size,(cell.first+cell.count)*size),size));g.instanceCount=cell.count;
@@ -184,6 +187,7 @@ vec3 stones(vec2 c,bool gravel){return gravel?vec3(noiseValue(c*5.3+1.5),noiseVa
 vec3 stroke(vec2 k){return fract(sin(vec3(dot(k,vec2(12.7,31.1)),dot(k,vec2(26.9,18.3)),dot(k,vec2(41.3,7.7))))*4375.5);}
 float flecks(vec2 w,vec2 lean){vec2 q=w*3.6+lean*2.6+.25*vec2(noiseValue(w*.6+time*.35),noiseValue(w*.6-time*.31));return smoothstep(.56,.80,.62*noiseValue(q)+.38*noiseValue(q*1.9+4.))*smoothstep(.30,.62,noiseValue(w*.8+20.));}
 void main(){
+ if(veiled(gl_FragCoord.xy))discard;
  if(cut>0.&&world.z<offset.y-.5-1.5*fwidth(world.z))discard;
  vec2 uv=(world.xz-offset-rect.xy)/rect.zw;vec4 q4=texture(field0,uv),q5=texture(field1,uv);float foot=texture(field2,uv).x,road=q4.x*2.-1.,cover=q5.x,tall=q4.z,dry=q4.w,underTree=q4.y;
  vec3 n=normalize(norm);vec2 w=world.xz;float fleck=underTree>0.?underTree*flecks(w,windAt(w).crown):0.,shade=windCloud(w),d=road,grass;
