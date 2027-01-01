@@ -20,7 +20,7 @@ import {appearancePalette,appearanceEyes} from './emerald-appearance-motion.mjs'
 import {modelKey} from './emerald-viewer-art.mjs';
 import {nativeWalkWeights} from './emerald-field-shading.mjs';
 import {trainerFoeBall,trainerFinishAlly,trainerFinishSpeaker,TRAINER_SPEAKERS} from './emerald-trainer-battle.mjs';
-import {captureBall,captureFoe} from './emerald-capture.mjs';
+import {captureBall,captureFoe,capturePortraitLens} from './emerald-capture.mjs';
 import {STARTERS,FOE} from './emerald-rescue.mjs';
 import {battleSlots} from './emerald-single-battle.mjs';
 const SOURCE='rescue/scene.bin',LENS=2.58,V=(...p)=>new T.Vector3(...p),Q=(a)=>new T.Quaternion().setFromEuler(new T.Euler(...a,'YXZ'));
@@ -161,7 +161,7 @@ export class RescueStage{
   // the camera inside the original foreground canopy. Keep the authentic
   // fighter motion and mesh and use the source calm shot for this interval.
   const shot=state.performance?.beat,lateFaint=state.general&&shot?.knockout&&(shot.contact??0)>=21;
-  let lens=nativeRescueLens(state.mode,aspect,state.performance,state.departure||0,forms,quiet||lateFaint);if(state.mode>=3&&!quiet&&this.lastCamera)lens=followRescueLens(this.lastCamera,lens,state.frame,aspect);
+  let lens=nativeRescueLens(state.mode,aspect,state.performance,state.departure||0,forms,quiet||lateFaint);if(state.performance?.capture?.returning){const m=this.fighter(state,-1),pose=state.performance.stage?.actual[1]??neutralPose(-1);lens=capturePortraitLens(pose,m.body,m.captureHeight,aspect)}else if(state.mode>=3&&!quiet&&this.lastCamera)lens=followRescueLens(this.lastCamera,lens,state.frame,aspect);
   this.lastCamera=state.mode>=3&&!quiet?{...lens,tick:state.frame,aspect}:null;
   const cam=rescueCameraFromLens(lens,aspect);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.center);this.camera.updateMatrixWorld(true);this.camera.projectionMatrix.copy(cam.projection);this.camera.projectionMatrixInverse.copy(cam.projection).invert();
 
@@ -189,7 +189,7 @@ export class RescueStage{
   }else{
    const vis=s.performance||{release:1,releaseFrame:149},beat=vis.beat,hit=vis.hit,cap=vis.capture,fronts=[this.fighter(s,1)?.front??.6,this.fighter(s,-1)?.front??.6];
    if(cap)cast=captureBall(cap,vis.captureHeight,this.meta.grip,elapsed);
-   for(const [side,mon] of [[1,s.ally],[-1,s.foe]]){
+   for(const [side,mon] of [[1,s.ally],[-1,s.foe]]){if(cap?.returning&&side>0)continue;
     const m=this.fighter(s,side);if(!m)continue;const {pose:fallback,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149,vis.strike??null),original=vis.stage?.actual[side>0?0:1]||fallback,raw=vis.stage?.raw[1],captured=side<0&&cap?captureFoe(cap,raw||fallback,vis.captureHeight,cast?.hand):null,poseBase=side<0&&cap?(captured?placeRescuePose(captured,vis.stage):null):original;let pose=poseBase;
     if(side>0&&pose&&vis.finish)pose=trainerFinishAlly(vis.finish,pose,this.models.has("speaker:"+vis.finish.speaker));
     if(side<0&&pose&&vis.foeThrow!=null){const release=smooth(vis.foeThrow,32,57);if(release<1)pose={...pose,scale:release*(2-release),flash:1-release,y:pose.y+.62*Math.sin(release*Math.PI)}}
@@ -209,7 +209,7 @@ export class RescueStage{
   let ink;if(!quiet&&s.departing)ink=this.ink.recall(s.departure,s.starter,[0,1,2].map(ballPose));
   else if(!quiet&&s.mode>=3&&vis?.releaseFrame>0&&vis.releaseFrame<149)ink=this.ink.summon(Math.max(0,vis.releaseFrame-(vis.trainerOpening?63:40)),elapsed,ballPose(s.starter),this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(stage?.shift[stage.side>0?1:0]||0)),stage);
   else if(vis?.foeThrow!=null&&vis.foeThrow>=0&&vis.foeThrow<=70&&!quiet)ink=this.ink.summon(vis.foeThrow+20,elapsed,ballPose((s.starter+1)%3),this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(stage?.shift[1]||0)),stage,true);
-  else if(vis?.capture&&!quiet){this.ink.reset();ink=captureInk(vis.capture,cast,vis.captureHeight,this.camera.position.clone(),stage);}
+  else if(vis?.capture&&!vis.capture.returning&&!quiet){this.ink.reset();ink=captureInk(vis.capture,cast,vis.captureHeight,this.camera.position.clone(),stage);}
   else if(s.mode>=3&&beat&&!quiet){
    const a=this.fighter(s,beat.side),species=beat.side>0?s.ally.id:s.foe.id,eye=this.camera.position.clone().addScaledVector(V(.8,0,-.6),-(beat.side>0?stage.shift[1]:stage.shift[0]));
    ink=this.ink.draw(beat,stage.raw[beat.side>0?0:1],stage.raw[beat.side>0?1:0],eye,{tick:elapsed,body:a.body,palette:a.palette,species,stage});

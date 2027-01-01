@@ -42,7 +42,7 @@ export class SingleMeadowPerformance{
   const a=f.battlers[0].mon,b=f.battlers[1].mon,now=[a,b],ident=(p,q)=>p.id===q.id&&p.personality===q.personality&&p.trainerID===q.trainerID,prior=this.last,consecutive=prior&&f.frame===prior.frame+1,same=prior&&now.every((m,i)=>ident(m,prior.battlers[i].mon)&&f.battlers[i].slot===prior.battlers[i].slot),dt=consecutive?1:Math.min(12,Math.max(1,f.frame-(prior?.frame??f.frame-1))),mode=f.menu===1?4:f.menu===2?5:3;
   const refilled=prior&&f.trainer&&!f.outcome&&prior.flags===f.flags&&prior.origin===f.origin&&prior.opponent?.id===f.opponent?.id&&f.frame>prior.frame&&f.frame-prior.frame<=12&&b.hp>0&&prior.battlers[1].mon.hp===0&&f.battlers[1].slot!==prior.battlers[1].slot;
   if(refilled){this.foeThrow=-1;this.beat=this.recovery=this.clock=null;this.landed=this.doomed=null;this.bars=[null,null]}else if(!same||!prior||f.frame<prior.frame||f.frame-prior.frame>12){this.reset();this.playerOpening=f.battlers[0].command===7||!f.trainer&&f.battlers[0].command===16&&f.battlers[0].stringID===0;this.trainerOpening=f.trainer&&this.playerOpening;this.foeThrow=this.trainerOpening?-1:null;this.releaseFrame=this.playerOpening?0:149}
-  const captureValid=this.captureClock.sample(f),capture=this.captureClock.state,capturing=captureValid&&capture?.kind===4&&!capture.returning;
+  const captureValid=this.captureClock.sample(f),capture=this.captureClock.state,capturing=captureValid&&(capture?.kind===4||capture?.returning);
   // Only the ordinary plain Poké Ball branch is ported. A restored throw
   // without the observed release edge, a different ball, or registration
   // portrait remains cartridge video, not a guessed result.

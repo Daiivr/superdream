@@ -67,7 +67,7 @@ export function captureBall(s,height,grip,tick){
  return {trainer:pitch?.trainer,phase:pitch?.phase,hand,ball:{x:position[0],y:position[1],z:position[2],scale,tilt:angle-1.7*toss,flash,open,kind:s.kind,yaw:rotation}}
 }
 export function captureFoe(s,p,height,hand=null){
- const {t,breakAge:e,pull}=captureTime(s);if(t>=78&&e<=0)return null;
+ if(s.returning)return {...p};const {t,breakAge:e,pull}=captureTime(s);if(t>=78&&e<=0)return null;
  const out={...p};
  if(e>0){const grow=smooth(e,0,18),air=Math.max(0,1-(e-14)**2/196),land=Math.sin(pi*smooth(e,25,39)),settle=1-smooth(e,18,49);
   out.x+=(rest[0]-mark[0])*(1-grow)+.8*.19*air;out.z+=(rest[2]-mark[2])*(1-grow)-.6*.19*air;out.scale*=grow;out.y+=rest[1]*(1-grow)+.37*air;out.tilt+=.28*land-.24*air;out.yaw+=.47*settle-.63*air;out.flash=1-smooth(e,7,22);
@@ -95,3 +95,6 @@ export function captureThrowWide(s,aspect,height,lens,place){
  const follow=glide(swing,18,84),weight=glide(swing,0,22)*(1-glide(swing,64,96)),stand=place([6.86,0,16.42]),target=place(mark),goal=add(mix(stand,target,.24+.76*follow),[0,1.05+.48*height*follow,0]),wide=Math.max(1.88,3.05/aspect,.94*height),[theta,slope,roll,size]=lens.values;
  return {...lens,center:mix(lens.center,goal,weight),values:[lerp(theta,.16,weight),lerp(slope,.20,weight),roll*(1-weight),lerp(size,wide,weight)]}
 }
+
+// CaptureReturn.swift: use the live resting body and pose, no previous-ball tracking.
+export function capturePortraitLens(pose,body,standingHeight,aspect){const h=Math.max(body.top.y,standingHeight??0);return{center:[pose.x,pose.y+.52*h,pose.z],values:[pose.yaw,.19,0,Math.max(.78*h,(body.half+.12)/aspect)+Math.max(body.front,body.back)/2.58]}}

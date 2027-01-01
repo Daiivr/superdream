@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "324122cfaa73e64c6ed42c620f94954616eec237a20ed420b9135d7a9802c635",
+      "sha256": "14d80c3935a57cdfb4d4ae530accb1a8b6e6d4b2d98b4c2e9dcbfddd4b3e884a",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5539,13 +5539,23 @@
     },
     "web/dist/emerald-capture.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "659f3853f47d30d7eb79260a42d80e623909876982da02ee593e63b357966b9e",
+      "sha256": "f6e94a564f3ba9142f4c6ebf5817468945fbe14ee8e65a43486310b685d89bb4",
       "source": "web/dist/emerald-capture.mjs"
     },
     "web/dist/emerald-dex-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "2f3f358179ecae9c84c4fb65c030a74aeee3a7a0c68063aae82b281a01813aad",
       "source": "ios/Packages/Emerald/Sources/IndexBook.swift; DexViewer.swift"
+    },
+    "web/dist/emerald-dex-registration-hud.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "5ab407a96a0adde4b83909ff08d7dcab2c55dd05a60a58a2a3dbfd6cd3c934e4",
+      "source": "ios/Packages/Emerald/Sources/DexEntry.swift; ios/Packages/Emerald/Sources/DexEntry.c; ios/Packages/Emerald/Sources/Opening.c"
+    },
+    "web/dist/emerald-dex-registration.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "f67ac8d169ea0831d3f9ae6d27ba05ec14b51a98701d99ca1c7338c3519b2c58",
+      "source": "ios/Packages/Emerald/Sources/DexEntry.swift; ios/Packages/Emerald/Sources/DexEntry.c; ios/Packages/Emerald/Sources/Opening.c"
     },
     "web/dist/emerald-dex-search-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5704,7 +5714,7 @@
     },
     "web/dist/emerald-rescue-stage.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "41394cb83a3560f156453d5f73e13c6f2796fb5ca95d3eaf6f47834e12e930fb",
+      "sha256": "8d9c2d6279646354b24fa4811d6deabec1ea7cdf529af4bc5630e5bb280c86b6",
       "source": "ios/Packages/Emerald/Sources"
     },
     "web/dist/emerald-rescue.mjs": {
@@ -5714,7 +5724,7 @@
     },
     "web/dist/emerald-single-battle.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "f7bfd6a6dfb01cc25efd3bf8ff9d1684b7ef19bb8de0f89652fc153390607640",
+      "sha256": "13d2328a5ddc3a07773fcf57456fd41bbd1d6bc4bb5d811e8b081b5631291b32",
       "source": "web/dist/emerald-single-battle.mjs; ios/Packages/Emerald/Sources/Duel.swift"
     },
     "web/dist/emerald-size-models.json": {
@@ -5769,7 +5779,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "c94b4430eb0028093202fc1d3226a33afaf028311f2dae66e11c0d2229e49563",
+      "sha256": "1c73b3687eca1cb88d05f47c798e2ed88045b0576c6b4b9666acc0936b7297ae",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5834,7 +5844,7 @@
     },
     "web/dist/style.css": {
       "license": "MIT AND PolyForm-Noncommercial-1.0.0",
-      "sha256": "5d90bc36f07544a28fe571cc9ff8a76703a49918fc8c8e587f905d27b75a10ab",
+      "sha256": "57964ba6ddf415a5ebad3ff17e26812c760e4ee5bc5e668b56a4439c045e759d",
       "source": "web/dist/style.css; ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift; ios/Packages/Emerald/Sources/StartHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/PartyHUD.swift; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/TrainerCardHUD.swift; ios/Packages/Emerald/Sources/SavePrompt.swift; ios/Packages/Emerald/Sources/IndexBook.swift; DexViewer.swift; ios/Packages/Emerald/Sources/DexSearch.swift"
     },
     "web/scripts/decode-grove.mjs": {
@@ -5899,7 +5909,7 @@
     },
     "web/tests/capture-clock.test.cjs": {
       "license": "MIT",
-      "sha256": "f907a4614993a182f5e309296c0fbd92c11431aff78370c70afa83f23f0ff951",
+      "sha256": "c436db7b586670f7a9c56b3f5662433e4ff7aa60eb0ebfb3da292a47c6fc327e",
       "source": "web/tests/capture-clock.test.cjs"
     },
     "web/tests/core.test.cjs": {
@@ -5966,6 +5976,11 @@
       "license": "MIT",
       "sha256": "4bdd073e9e3a3c302d105874b51c13bc60c73bdf47ba2e760024070c9bf67b2c",
       "source": "Original web-port tests"
+    },
+    "web/tests/registration.test.cjs": {
+      "license": "MIT",
+      "sha256": "38c2d6e8cd353215780a9a68d379fbf06fa14d869ad0765335bc94ce9b7e4a26",
+      "source": "web/tests/registration.test.cjs"
     },
     "web/tests/rescue-body.test.cjs": {
       "license": "MIT",
