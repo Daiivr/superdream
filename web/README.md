@@ -43,3 +43,9 @@ Ported initial rescue transition callbacks, the 13-pose player trainer throw wit
 ## Preview 0.6: original field menus
 
 Ported the ordinary Start menu, standard five-pocket Bag list and item actions, and ordinary Party roster/member actions from the native Start.c, Bag.c, Party.c and UIKit HUD sources. Exact cartridge data includes progress-dependent rows, encrypted inventory quantities, live OBJ icons, item descriptions, and checksum-validated party names and HP. Browser controls use normal D-pad/A/B inputs. Actual private cartridge tests passed with a Potion withdrawn through the game and a starter obtained in the original rescue. Separate browser replay verified the original-style layouts; unsupported item prompts, summary pages, settings, special menus and device QA remain Classic or pending. Run `node tests/field-menus.test.cjs`.
+
+## Preview 0.7: native Pokémon Summary and item-use prompts
+
+Ported the ordinary field-party Summary reader, four tabs and moves navigation from the original Emerald package, including live cartridge stats, trainer information, ability, PP and contest data, and the native cartridge portrait. Ported the ordinary field Bag recipient, message, quantity and confirmation controls; input always goes through the emulator and unsupported contexts remain in Classic mode. Private tests verified real move reordering, Potion healing from 18 to 20 HP with stock consumed, no-effect refusal and cancelling a toss. The browser layout is responsive; physical-device testing and specialized menu variants are still pending.
+
+Run `node tests/summary-prompts.test.cjs` for input guards. Optional private fixture environment variables are documented in that file; no test ROMs or save states are distributed.

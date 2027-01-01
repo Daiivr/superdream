@@ -1,6 +1,7 @@
 // Native UIKit StartHUD.swift, BagHUD.swift and PartyHUD.swift visual
 // adaptation. Original Superdream copyright 2026 Anshu Chimala/contributors,
 // PolyForm Noncommercial 1.0.0. Browser equivalents for UIKit fonts/icons.
+import {SUMMARY_TABS,CONTEST_TYPES} from './emerald-summary.mjs';
 import {POCKETS} from './emerald-field-menus.mjs';
 let signature='',previousKind=null;
 const ns='http://www.w3.org/2000/svg',svg=(tag)=>document.createElementNS(ns,tag);
@@ -51,10 +52,47 @@ function party(root,s,onChoice){
  if(s.actions.length){const shade=el('div','field-action-veil'),sheet=el('div','field-action-sheet');sheet.append(el('h3','',s.members[s.selected]?.name||''));
  for(const a of s.actions)sheet.append(row(a.name,({SUMMARY:'card',ITEM:'bag',CANCEL:'return',SWITCH:'compass'})[a.name.toUpperCase()]||'slider',a.index===s.cursor,()=>onChoice({type:'action',index:a.index}),!s.ready));shade.append(sheet);root.append(shade)}
 }
+// PartySummaryHUD.swift: native header, gold tab streak, profile data,
+// six stat bars, move cards and original cartridge portrait.
+function summary(root,s,onChoice){
+ root.classList.add('summary-menu');const p=s.profile,panel=el('div','field-summary-panel'),head=el('div','field-summary-header');
+ const portrait=icon(s.portrait);portrait.classList.add('summary-portrait');
+ const identity=el('div','summary-identity');identity.append(el('h2','',p.name+(p.gender===2?' ♀':p.gender===1?' ♂':'')),el('p','','№'+String(p.dex).padStart(3,'0')+'  ·  Lv '+p.level+'  ·  '+p.hp+' / '+p.maxHP+' HP'));
+ const arrows=el('div','summary-arrows');if(s.slot>0){const b=el('button','field-menu-close','‹');b.setAttribute('aria-label','Previous Pokémon');b.onclick=()=>onChoice({type:'member',index:s.slot-1});b.disabled=!s.ready;arrows.append(b)}if(s.slot+1<s.count){const b=el('button','field-menu-close','›');b.setAttribute('aria-label','Next Pokémon');b.onclick=()=>onChoice({type:'member',index:s.slot+1});b.disabled=!s.ready;arrows.append(b)}const back=close(onChoice);back.disabled=!s.ready;arrows.append(back);
+ head.append(portrait,identity,arrows);panel.append(head);
+ const tabs=el('div','summary-tabs');for(let i=0;i<4;i++){const b=el('button','summary-tab',SUMMARY_TABS[i].toUpperCase());b.setAttribute('aria-pressed',String(i===s.tab));b.disabled=!s.ready;b.onclick=()=>onChoice({type:'tab',index:i});tabs.append(b)}panel.append(tabs);
+ const body=el('div','summary-body');body.dataset.tab=s.tab;let details=[],message='';
+ if(s.tab===0){details=[['Species',p.speciesName],['Type',p.type1===p.type2?p.type1:p.type1+' / '+p.type2],['OT',p.trainer+'   '+String(p.trainerID).padStart(5,'0')],['Nature',p.nature],['Met at Lv '+p.metLevel,p.place],['Ability',p.ability]];message=p.effect}
+ else if(s.tab===1){details=[['HP',p.hp+' / '+p.maxHP],['Attack',p.attack],['Defense',p.defense],['Sp. Atk',p.specialAttack],['Sp. Def',p.specialDefense],['Speed',p.speed],['Exp. Points',p.experience],['Next Lv.',p.toNext]];message='Item    '+(p.item||'NONE')}
+ if(details.length){const grid=el('div','summary-stats');const stats=[p.maxHP,p.attack,p.defense,p.specialAttack,p.specialDefense,p.speed],maximum=Math.max(1,...stats);
+ for(let i=0;i<details.length;i++){const [k,v]=details[i],r=el('div','summary-stat-row');r.append(el('span','summary-stat-key',k),el('strong','summary-stat-value',v));if(s.tab===1&&i<6){const bar=el('i','summary-stat-bar');bar.style.width='calc((100% - 20px)*'+(stats[i]/maximum)+')';r.append(bar)}grid.append(r)}body.append(grid)}
+ if(s.tab>=2){const moves=el('div','summary-moves');for(const m of s.moves){const b=el('button','summary-move');b.setAttribute('aria-pressed',String(s.cursor===m.index));b.dataset.held=String(s.origin===m.index);b.disabled=!s.ready;b.append(el('strong','',m.name),el('span','summary-type',s.tab===3?CONTEST_TYPES[m.category]:m.type),el('span','summary-pp',m.pp+' / '+m.maxPP+' PP'));b.onclick=()=>onChoice({type:s.origin>=0?'place':'inspect',index:m.index});moves.append(b)}body.append(moves);
+ if(s.origin>=0&&s.moves[s.origin])message='Switch '+s.moves[s.origin].name+' with which move?';
+ else if(s.moves[s.cursor]){const m=s.moves[s.cursor];message=s.tab===2?'Power  '+(m.power<=1?'—':m.power)+'   ·   Accuracy  '+(m.accuracy===0?'—':m.accuracy)+'\n'+m.description:'Appeal  '+m.appeal+'   ·   Jam  '+m.jam+'\n'+m.effect}
+ else if(s.cursor===4)message='CANCEL';
+ }
+ if(message){const foot=el('div','summary-info');foot.append(el('p','',message));if(s.tab>=2&&s.origin<0&&s.cursor>=0&&s.cursor<s.moves.length&&s.moves.length>1){const b=row('Switch','slider',false,()=>onChoice({type:'startSwap'}),!s.ready);foot.append(b)}body.append(foot)}
+ panel.append(body);root.append(panel)
+}
+// BagPromptView: a separate, cartridge-owned prompt, with explicit Apply,
+// Review or Yes/No buttons. No direct inventory changes on the web side.
+function bagPrompt(root,s,onChoice){
+ root.classList.add('bag-prompt-menu');const panel=el('div','field-bag-prompt'),head=el('div','bag-prompt-header');head.append(icon(s.icon),el('h2','',s.name));
+ if(s.prompt==='amount')head.append(el('span','bag-prompt-units','×'+s.quantity+' / '+s.stock));panel.append(head);
+ if(s.message)panel.append(el('p','bag-prompt-message',s.message));
+ if(s.members.length){const team=el('div','bag-prompt-team');for(const m of s.members){if(s.prompt!=='target'&&m.index!==s.cursor)continue;const b=el('button','bag-prompt-card');b.setAttribute('aria-pressed',String(m.index===s.cursor));b.disabled=!s.ready||s.prompt!=='target';b.append(icon(m.icon));const meta=el('div','bag-prompt-member');meta.append(el('strong','',m.name));if(!m.egg){meta.append(el('small','',m.condition||'Lv '+m.level));const track=el('div','field-party-hp'),fill=el('span','');fill.style.width=m.hp/m.maxHP*100+'%';fill.style.background='#64f8b9';if(m.targetHP>m.hp){const pending=el('span','bag-heal-span');pending.style.width=m.targetHP/m.maxHP*100+'%';track.append(pending)}track.append(fill);meta.append(track,el('small','',m.hp+' / '+m.maxHP+' HP'))}b.append(meta);b.onclick=()=>onChoice({type:'member',index:m.index});team.append(b)}panel.append(team)}
+ if(s.prompt==='amount'){const steps=el('div','bag-prompt-steps');for(const d of [-10,-1,1,10]){const b=el('button','',d>0?'+'+d:'−'+Math.abs(d));b.disabled=!s.ready;b.onclick=()=>onChoice({type:'adjust',delta:d});steps.append(b)}panel.append(steps)}
+ const buttons=el('div','bag-prompt-buttons');
+ if(s.prompt==='target'){buttons.append(row('Cancel','return',s.cursor===7,()=>onChoice({type:'back'}),!s.ready));if(s.cursor<s.members.length)buttons.append(row(s.giving?'Give':'Use','save',true,()=>onChoice({type:'apply',index:s.cursor}),!s.ready))}
+ else if(s.prompt==='amount'){buttons.append(row('Cancel','return',false,()=>onChoice({type:'back'}),!s.ready),row('OK','save',true,()=>onChoice({type:'review'}),!s.ready))}
+ else if(['toss-confirm','swap-confirm'].includes(s.prompt)){buttons.append(row('Yes','save',s.choice===0,()=>onChoice({type:'answer',index:0}),!s.ready),row('No','return',s.choice===1,()=>onChoice({type:'answer',index:1}),!s.ready))}
+ else if(['message','toss-result'].includes(s.prompt)){const b=el('button','bag-prompt-continue',s.waiting?'Continue  ↓':'Speed up text  ›');b.disabled=!s.ready;b.onclick=()=>onChoice({type:'advance'});buttons.append(b)}
+ panel.append(buttons);root.append(panel)
+}
 export function resetFieldMenuHud(root){signature='';previousKind=null;root.hidden=true;root.replaceChildren();root.className='field-menu-hud'}
 export function drawFieldMenuHud(root,s,onChoice){
  if(!s)return resetFieldMenuHud(root);
- const key=JSON.stringify([s.kind,s.cursor,s.selected,s.rows,s.members?.map(m=>[m.species,m.name,m.hp,m.maxHP,m.level,m.condition,m.heldName,!!m.icon]),s.pocket,s.first,s.actions,s.detail,!!s.icon,s.ready,root.clientWidth,root.clientHeight]);
- root.hidden=false;if(key===signature)return;signature=key;const first=previousKind!==s.kind;previousKind=s.kind;root.className='field-menu-hud';root.replaceChildren();
- if(s.kind==='start')start(root,s,onChoice);else if(s.kind==='bag')bag(root,s,onChoice);else if(s.kind==='party')party(root,s,onChoice);root.dataset.enter=String(first)
+ const key=JSON.stringify([s.kind,s.cursor,s.selected,s.rows,s.members?.map(m=>[m.species,m.name,m.hp,m.maxHP,m.level,m.condition,m.heldName,!!m.icon]),s.pocket,s.first,s.actions,s.detail,!!s.icon,s.ready,s.tab,s.slot,s.origin,s.profile,s.moves,s.prompt,s.choice,s.quantity,s.stock,s.message,s.waiting,s.members?.map(m=>m.targetHP),root.clientWidth,root.clientHeight]);
+ root.hidden=false;if(key===signature)return;const oldBody=root.querySelector('.summary-body'),oldScroll=oldBody?.scrollTop||0,oldTab=oldBody?.dataset.tab;signature=key;const first=previousKind!==s.kind;previousKind=s.kind;root.className='field-menu-hud';root.replaceChildren();
+ if(s.kind==='start')start(root,s,onChoice);else if(s.kind==='bag')bag(root,s,onChoice);else if(s.kind==='party')party(root,s,onChoice);else if(s.kind==='summary'){summary(root,s,onChoice);const body=root.querySelector('.summary-body');if(oldTab===String(s.tab))body.scrollTop=oldScroll;if(s.cursor>=0&&body.querySelector('.summary-info'))body.scrollTop=Math.max(body.scrollTop,body.scrollHeight-body.clientHeight)}else if(s.kind==='bag-prompt')bagPrompt(root,s,onChoice);root.dataset.enter=String(first)
 }

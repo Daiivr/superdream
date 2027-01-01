@@ -2,6 +2,7 @@
 // Bag.c, BagText.h, BagIcon.h, BagMenu.swift, Party.c, PartyName.h,
 // PartyRoster.h and PartyMenu.swift. Copyright 2026 Anshu Chimala and
 // contributors; PolyForm Noncommercial 1.0.0. No game memory writes.
+import {observeSummary,summaryKey,summaryDone} from './emerald-summary.mjs';
 import {EMERALD_SHA1} from './emerald-observer.mjs';
 export const START_ACTIONS=['Pokédex','Pokémon','Bag','PokéNav','Trainer','Save','Option','Exit'];
 export const POCKETS=['Items','Poké Balls','TMs & HMs','Berries','Key Items'];
@@ -10,9 +11,9 @@ const RAM=(p,n=1)=>Number.isInteger(p)&&p>=0x02000000&&p<=0x02040000-n;
 const ROM=(p,n=1)=>p>=0x08000000&&p<=0x09000000-n;
 const TASK=0x03005e00,CALLBACK=0x030022c4,BAG=0x0203ce54,POCKET=0x02039dd8,ITEM=0x085839a0,PARTY=0x0203cec4;
 const chars={0:' ',0xfe:' ',0x77:' ',0x1b:'é',0x2d:'&',0x2e:'+',0x35:'=',0x36:';',0x53:'PK',0x54:'MN',0x5b:'%',0x5c:'(',0x5d:')',0xab:'!',0xac:'?',0xad:'.',0xae:'-',0xb0:'…',0xb1:'“',0xb2:'”',0xb3:'‘',0xb4:'’',0xb5:'♂',0xb6:'♀',0xb8:',',0xba:'/',0xf0:':'};
-export function menuText(r,p,max,{trainer=false}={}){
+export function menuText(r,p,max,{trainer=false,stop=255}={}){
  if(!r.valid(p,max))return null;let out='';
- for(let i=0;i<max;i++){const b=r.byte(p+i);if(b===255)return out.trim()||null;
+ for(let i=0;i<max;i++){const b=r.byte(p+i);if(b===stop)return out.trim()||null;
   if(b>=187&&b<=212)out+=String.fromCharCode(65+b-187);else if(b>=213&&b<=238)out+=String.fromCharCode(97+b-213);else if(b>=161&&b<=170)out+=String.fromCharCode(48+b-161);
   else if(Object.hasOwn(chars,b))out+=chars[b];else if(b===0xf9&&i+1<max&&r.byte(p+i+1)===8){out+='№';i++}else if(b===0xfc&&i+2<max&&r.byte(p+i+1)===0x11){out+=' ';i+=2}
   else if(b===0x55&&i+4<max&&[1,2,3,4].every(j=>r.byte(p+i+j)===0x55+j)){out+='POKéBLOCK';i+=4}else return null;
@@ -98,12 +99,79 @@ export function observeParty(r){
  }
  return{kind:'party',frame:r.frame,count,cursor,selected,members,actions,ready:!(r.byte(0x02037fdb)&128),neutral:!r.half(0x030022ec)}
 }
+// Ordinary field Bag item prompts, native Bag.c print cursor and recipient
+// rules. Other game routes retain the Classic cartridge display.
+function printedMessage(r,start=0x02021fc4){
+ const printer=0x020201b0+36*6,end=r.word(printer),active=r.byte(printer+27),step=r.byte(printer+28);
+ if(r.byte(printer+4)!==6||r.byte(printer+5)!==1||active>1||step>6||end<start||end>start+256)return null;
+ let out='',line=0;
+ for(let p=start;p<end;){let ch=r.byte(p++);if(ch===255){if(active||p!==end)return null;break}
+  if(ch===0xfc){if(p===end)return null;const code=r.byte(p++);if(code===9)continue;if(code!==8||p===end)return null;p++;continue}
+  if(ch===0xfb||ch===0xfa){if(p===end&&[2,3,4].includes(step))continue;if(ch===0xfb){line=0;out='';continue}if(!line)return null;out=out.slice(line);ch=0xfe}
+  if(ch>=187&&ch<=212)out+=String.fromCharCode(65+ch-187);else if(ch>=213&&ch<=238)out+=String.fromCharCode(97+ch-213);else if(ch>=161&&ch<=170)out+=String.fromCharCode(48+ch-161);else if(Object.hasOwn(chars,ch))out+=chars[ch];else return null;
+  if(ch===0xfe)line=out.length;
+ }
+ return{message:out,waiting:step>=1&&step<=3,ready:!!active&&(step===0||step>=1&&step<=3)}
+}
+export function observeBagPrompt(r){
+ const cb=r.word(CALLBACK),fn=r.word(TASK),pocket=r.byte(BAG+9),item=r.half(BAG+40),entry=ITEM+44*item;
+ if(r.word(BAG+4)!==0x08086195||r.byte(BAG+8)!==0||pocket>=5||item<1||item>=377||r.half(entry+14)!==item||r.byte(entry+26)!==pocket+1||!r.byte(TASK+4))return null;
+ const name=menuText(r,entry,14);if(!name)return null;
+ const base={kind:'bag-prompt',frame:r.frame,pocket,item,name,ready:!(r.byte(0x02037fdb)&128),neutral:!r.half(0x030022ec),actions:[],members:[],cursor:-1,choice:-1,quantity:0,stock:0,message:''},window=r.word(0x02020004+12*6);
+ if(cb===0x081b01b1){
+  // Native field medicine/give route, not the generic party screen.
+  const mode=r.byte(PARTY+15),giving=mode===5,medicine=r.word(entry+28)===0x080fdea1;
+  if(r.word(PARTY+4)!==0x081b6255||r.byte(PARTY+12)!==0||(!giving&&(mode!==3||!medicine))||(giving&&(pocket===4||r.half(PARTY+16)!==item)))return null;
+  const ptr=r.word(PARTY),count=r.byte(0x020244e9),cursor=r.byte(PARTY+13),list=r.word(PARTY+24);
+  if(!RAM(ptr,24)||r.word(ptr)!==0x081b1371||window!==0x1c0f0102||count<1||count>6||(cursor>=count&&!(cursor===7&&fn===0x081b1371))||!RAM(list,16*6))return null;
+  const members=[];for(let i=0;i<count;i++){const m=partyRecord(r,0x020244ec+100*i),id=r.byte(list+16*i+9),sprite=0x02020630+68*id;if(!m||id>=64||!(r.byte(sprite+62)&1))return null;members.push({...m,index:i,icon:iconPixels(r,sprite)})}
+  Object.assign(base,{members,cursor,giving});
+  if([0x081b1371,0x081b82d5].includes(fn)){
+   const pos=BAG+12+2*pocket,index=r.half(pos)+r.half(pos+10),row=bagSlot(r,pocket,index);if(row?.id!==item)return null;
+  }
+  if(fn===0x081b1371){const message=menuText(r,0x02021fc4,48);return message?{...base,prompt:'target',message}:null}
+  if(giving&&fn===0x081b82d5){const choice=r.byte(0x0203cd92),print=printedMessage(r);if(choice<2&&r.byte(0x0203cd94)===1&&r.byte(0x0203cd95)===8&&print?.message&&!r.byte(0x020201b0+36*6+27))return{...base,prompt:'swap-confirm',choice,message:print.message};return null}
+  if(!giving&&[0x081b1e61,0x081b672d].includes(fn)){
+   const hp=r.half(TASK+8),target=r.half(TASK+10);if(r.word(TASK+36)!==0x081b672d||hp>target||target>members[cursor]?.maxHP)return null;
+   members[cursor]={...members[cursor],hp,targetHP:target};return{...base,prompt:'restore',ready:false}
+  }
+  if((giving&&[0x081b8105,0x081b82a1].includes(fn))||(!giving&&fn===0x081b6795)){
+   const end=r.word(0x020201b0+36*6),start=fn===0x081b6795&&end>=0x085e96f6&&end<=0x085e96f6+28?0x085e96f6:0x02021fc4,print=printedMessage(r,start);
+   return print?{...base,prompt:'message',message:print.message,waiting:print.waiting,ready:base.ready&&print.ready}:null
+  }
+  return null
+ }
+ if(cb!==0x081aad5d)return null;
+ if(fn===0x08121f3d&&r.half(TASK+28)===6&&r.word(0x0300117c)===0x081abbbd&&window===0x1b0f0201&&r.byte(0x0203a140)===6){
+  const print=printedMessage(r);return print?{...base,prompt:'message',message:print.message,waiting:print.waiting,ready:base.ready&&print.ready}:null;
+ }
+ if(![0x081ad045,0x08121fdd,0x081ad151].includes(fn)||pocket===2||pocket===4)return null;
+ if(fn===0x08121fdd&&(r.word(0x0203a138)!==0x081ad0cd||r.word(0x0203a13c)!==0x081ad011))return null;
+ const cursor=r.half(TASK+10),stock=r.half(TASK+12),quantity=r.half(TASK+24),listId=r.half(TASK+8),list=TASK+40*listId;
+ if(quantity<1||quantity>stock||stock>(pocket===3?999:99)||listId>=16||!r.byte(list+4)||r.word(list)!==0x081ae459)return null;
+ const d=list+8;if(cursor!==r.half(d+24)+r.half(d+26)||cursor+1>=r.half(d+12)||bagSlot(r,pocket,cursor)?.id!==item)return null;
+ Object.assign(base,{cursor,stock,quantity});
+ if(fn===0x081ad045){const prefix=menuText(r,0x085e8ee0,24,{stop:0xfd}),suffix=menuText(r,0x085e8ef4,5);return window===0x05111801&&stock>=2&&prefix&&suffix?{...base,prompt:'amount',message:prefix+' '+name+suffix}:null}
+ const message=menuText(r,0x02021fc4,96);if(!message)return null;
+ if(fn===0x08121fdd){const choice=r.byte(0x0203cd92);return window===0x050f1801&&r.byte(0x0203cd94)===1&&r.byte(0x0203cd95)===6&&choice<2?{...base,prompt:'toss-confirm',choice,message}:null}
+ return{...base,prompt:'toss-result',waiting:true,message}
+}
+function promptKey(s,t){
+ if(!s.ready||!s.neutral)return 0;
+ if(t.type==='back'&&['target','amount','toss-confirm','swap-confirm'].includes(s.prompt))return 2;
+ if(t.type==='member'&&s.prompt==='target'&&t.index>=0&&t.index<s.members.length)return t.index===s.cursor?0:s.cursor===7?64:t.index<s.cursor?64:128;
+ if(t.type==='apply'&&s.prompt==='target')return t.index===s.cursor&&s.cursor<s.members.length?1:0;
+ if(t.type==='answer'&&['toss-confirm','swap-confirm'].includes(s.prompt)&&[0,1].includes(t.index))return t.index===s.choice?1:t.index<s.choice?64:128;
+ if(t.type==='adjust'&&s.prompt==='amount')return ({'-10':32,'10':16,'1':64,'-1':128})[t.delta]||0;
+ if(t.type==='review'&&s.prompt==='amount'||t.type==='advance'&&['message','toss-result'].includes(s.prompt))return 1;
+ return 0
+}
 export function observeFieldMenu(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
- return observeStart(r)||observeBag(r)||observeParty(r)
+ return observeStart(r)||observeSummary(r,menuText,iconPixels)||observeBagPrompt(r)||observeBag(r)||observeParty(r)
 }
 export function menuKey(s,target){
- if(!s?.ready||!s.neutral||s.transition)return 0;if(target.type==='back')return 2;
+ if(!s?.ready||!s.neutral||s.transition)return 0;if(s.kind==='summary')return summaryKey(s,target);if(s.kind==='bag-prompt')return promptKey(s,target);if(target.type==='back')return 2;
  if(target.type==='pocket'&&s.kind==='bag'&&!s.actions.length){const delta=(target.index+5-s.pocket)%5;return delta===0?0:delta<=2?16:32}
  const goal=target.index;if(!Number.isInteger(goal)||goal<0)return 0;
  if(target.type==='action'&&s.actions?.length){if(goal>=s.actions.length||s.actions[goal].id===14)return 0;const cursor=s.kind==='bag'?s.selected:s.cursor;if(goal===cursor)return 1;
@@ -119,13 +187,14 @@ export function menuKey(s,target){
 export class MenuChoice{
  constructor(){this.clear()}
  clear(){this.target=null;this.cooldown=0;this.last=null}
- request(s,target,tick){if(!s?.ready)return;this.target={...target,kind:s.kind,actions:!!s.actions?.length,expires:tick+180};this.last=null;this.cooldown=0}
- step(s,tick,manual=0){if(manual){this.clear();return manual}const target=this.target;if(!s||!target||target.kind!==s.kind||target.actions!==!!s.actions?.length||tick>=target.expires){this.clear();return 0}
+ request(s,target,tick){if(!s?.ready)return;this.target={...target,kind:s.kind,prompt:s.prompt,actions:!!s.actions?.length,expires:tick+180};this.last=null;this.cooldown=0}
+ step(s,tick,manual=0){if(manual){this.clear();return manual}const target=this.target;if(!s||!target||target.kind!==s.kind||target.prompt!==s.prompt||target.actions!==!!s.actions?.length||tick>=target.expires){this.clear();return 0}
   if(this.cooldown){this.cooldown--;return 0}
   if(s.transition)return 0;
+  if(s.kind==='summary'&&summaryDone(s,target)||s.kind==='bag-prompt'&&target.type==='member'&&s.cursor===target.index){this.clear();return 0}
   if(target.type==='pocket'&&s.pocket===target.index||target.focus&&s.cursor===target.index){this.clear();return 0}
   const key=menuKey(s,target);if(!key)return 0;
-  const sig=[s.cursor,s.selected,s.pocket].join(':');if(this.last?.sig===sig&&tick-this.last.tick<7)return 0;
-  this.last={sig,tick};this.cooldown=2;if(key===1||key===2)this.target=null;return key
+  const sig=[s.cursor,s.selected,s.pocket,s.tab,s.slot,s.origin,s.choice,s.quantity,s.prompt].join(':');if(this.last?.sig===sig&&tick-this.last.tick<7)return 0;
+  this.last={sig,tick};this.cooldown=2;if(s.kind==='summary'){if(target.type==='back'||target.type==='startSwap'||target.type==='place'&&key===1)this.target=null}else if(key===1||key===2||s.kind==='bag-prompt'&&target.type==='adjust')this.target=null;return key
  }
 }
