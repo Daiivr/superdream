@@ -57,7 +57,7 @@ export function fieldActors(state,map){
  // PropCatalog.swift removes the original live sprite and replaces it with
  // the matching save-template mesh, not a generic actor or a stale berry.
  const props=(state.props||[]).filter(p=>ids.has(p.id));
- cast=cast.filter(a=>a.id===255||![59,60,82,86].includes(a.graphic)||((a.mapId??state.id)===state.id&&!ids.has(a.id)));
+ cast=cast.filter(a=>a.id===255||((a.mapId??state.id)===state.id?!ids.has(a.id):![59,60,61,62,82,86].includes(a.graphic)));
  const pose=(p,id,asset,x=p.x,z=p.z,lift=0,yaw=0,scale=1)=>({...p,id,mapId:state.id,px:x,pz:z,facing:1,progress:1,action:0,asset:'props/'+asset,lift,yaw,scale});
  for(const p of props){
   if(p.graphic===59||p.graphic===82||p.graphic===86){cast.push(pose(p,p.id,{59:'item',82:'sapling',86:'smash'}[p.graphic]));continue}

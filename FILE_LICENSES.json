@@ -5594,7 +5594,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "2b07e0cb89a8300e125125cbafeb786b1eea226be385c3fd3df3dc0ed642a76d",
+      "sha256": "c109df5b7650623796a12edc295d40546d5f1dbee0816c57fd468262f3b0a1d9",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5654,12 +5654,12 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "9be2cb691b58c5fd70650bfcdf35abb72d2f3eabf1fdefe7ccebe062d8cd5436",
+      "sha256": "473176b5e4d26a10d8c19b03b6e0ca49d0575f0bae4d8f8b7aac4b6155849cc9",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "3d9b10009a6ace60d40927b2e40e3f937a4600ebc5f4cdd11da5d8a3b43a073d",
+      "sha256": "bb0304535d53351c131a0f98dede3d79f3a71fb1750285f5502cc2da5b1126ac",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift and EmeraldProfile.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
@@ -5779,7 +5779,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "1c73b3687eca1cb88d05f47c798e2ed88045b0576c6b4b9666acc0936b7297ae",
+      "sha256": "b4f5154d63d3367f100b577b552a43042875122b978a38b80d495fe22234f864",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -5971,6 +5971,11 @@
       "license": "MIT",
       "sha256": "57be451c11f38b2f9e645e0e7cfc2d8587ab80712aa82ebb0e191e4ea435c1e9",
       "source": "Original web-port tests"
+    },
+    "web/tests/petalburg-regions.test.cjs": {
+      "license": "MIT",
+      "sha256": "53a764bdb1c7a162d7639f83844797c3c1391fc639307ac369f6d231ddcdcb2b",
+      "source": "web/tests/petalburg-regions.test.cjs"
     },
     "web/tests/record-menus.test.cjs": {
       "license": "MIT",

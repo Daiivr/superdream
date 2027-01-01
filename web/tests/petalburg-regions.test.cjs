@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+(async()=>{
+ const c=require('../dist/emerald-graphics-catalog.json'),{supportedField,planPlacements,fieldActors,actorAsset}=await import('../dist/emerald-regions.mjs'),{nativeGroveName}=await import('../dist/emerald-grove.mjs');
+ const ids=[0,0x1300,2,0x0102,0x0202,0x0302,0x0402,8,0x0108,0x0208,0x0308,0x0408,0x0508,0x0608];
+ for(const id of ids){const a=c.areas[id];assert.ok(a&&a.id===id);assert.ok(c.entries[a.metadata]&&c.entries[a.mesh]);assert.ok(supportedField({id,width:a.width,height:a.height,phase:'field',player:{graphic:0}},c));if(!a.indoor)assert.ok(c.derived['grove/'+nativeGroveName(id)+'.raw.bin'])}
+ assert.equal(nativeGroveName(0),'0.0');assert.deepEqual(planPlacements({id:0,links:[{id:0x1100,x:30,z:10}]},c).map(x=>x.id),[0,0x1100]);assert.deepEqual(planPlacements({id:0x1100,links:[{id:0,x:-30,z:-10}]},c).map(x=>x.id),[0x1100,0]);
+ const map={id:0x1100,propIDs:[7],berryBranches:[]},state={id:map.id,player:{id:255,graphic:0},actors:[{id:7,graphic:62,mapId:map.id},{id:7,graphic:26,mapId:0}],props:[{id:7,graphic:60,x:24,z:2,berry:7,stage:5,yieldCount:2,watered:false}]};
+ const cast=fieldActors(state,map);assert.equal(cast.filter(a=>a.id===7&&a.mapId===map.id).length,1);assert.equal(cast.find(a=>a.id===7&&a.mapId===map.id).asset,'props/plot-5');assert.equal(cast.find(a=>a.id===7&&a.mapId===0).graphic,26);assert.ok(actorAsset(cast.find(a=>a.id===7&&a.mapId===0),map,c));
+ const unsupported=actorAsset({id:3,mapId:0x1300,graphic:240},{id:0x1300,actors:{},graphics:{}},c);assert.equal(unsupported,null);
+ console.log('PASS native region registration, zero map ID and neighbor placement, stage-shifted berry event and unsupported-actor fallback');
+})().catch(e=>{console.error(e);process.exit(1)});
