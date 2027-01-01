@@ -4,11 +4,11 @@
 // Copyright 2026 Anshu Chimala/contributors; PolyForm Noncommercial 1.0.0.
 import{smooth,clamp}from './emerald-rescue-motion.mjs';
 import{STARTERS}from './emerald-rescue.mjs';
-const supported=new Set([277,280,283,288]),moves={1:'pound',10:'scratch',33:'tackle',43:'leer',45:'growl'},lengths={pound:39,scratch:38,tackle:47};
+const supported=new Set([277,280,283,286,288,290]),moves={1:'pound',10:'scratch',33:'tackle',43:'leer',45:'growl'},lengths={pound:39,scratch:38,tackle:47};
 const status=move=>move==='growl'||move==='leer';
 const shiny=m=>((m.personality>>>16)^(m.personality&65535)^(m.trainerID>>>16)^(m.trainerID&65535))<8;
 export function supportsSingleMeadow(f){
- if(!f||f.flags!==4||![0x1000,0x1200].includes(f.origin)||f.trainer||f.count!==2||f.battlers.some(b=>b.absent||!supported.has(b.mon.id)||shiny(b.mon))||f.battlers[0].mon.id===f.battlers[1].mon.id)return false;
+ if(!f||f.flags!==4||![0x1000,0x1200].includes(f.origin)||f.trainer||f.count!==2||f.battlers.some(b=>b.absent||!supported.has(b.mon.id)||shiny(b.mon))||[286,290].includes(f.battlers[0].mon.id)||f.battlers[0].mon.id===f.battlers[1].mon.id)return false;
  return true
 }
 export function strikeCue(f){const fighters=f.battlers,shown=fighters.map(b=>b.shownHP<0?null:b.shownHP),cue={move:0,side:0,shown};if(f.attacker<0||f.attacker>1||f.move<=0)return cue;

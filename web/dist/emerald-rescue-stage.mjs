@@ -16,6 +16,8 @@ import {rescuePalette} from './emerald-rescue-rig.mjs';
 import {torchicPalette,bindPalette} from './emerald-torchic-rig.mjs';
 import {validateRig,decodeSkin,idleRig} from './emerald-skin.mjs';
 import {RescuePerformance,battlePose,stagedBattlePose,neutralPose,departurePose,trainerThrow} from './emerald-rescue-motion.mjs';
+import {appearancePalette,appearanceEyes} from './emerald-appearance-motion.mjs';
+import {modelKey} from './emerald-viewer-art.mjs';
 import {STARTERS,FOE} from './emerald-rescue.mjs';
 const SOURCE='rescue/scene.bin',LENS=2.58,V=(...p)=>new T.Vector3(...p),Q=(a)=>new T.Quaternion().setFromEuler(new T.Euler(...a,'YXZ'));
 const smooth=(v,a,b)=>{let u=Math.min(1,Math.max(0,(v-a)/(b-a)));return u*u*(3-2*u)};
@@ -33,7 +35,8 @@ class RigModel{
  }
  flash(value){for(const m of this.meshes)m.material.uniforms.flash.value=Math.max(0,Math.min(1,value||0))}
  idle(species,time,side,action,event={}){
-  const tick=Math.round(time*60),eyes=rescueEyes(species,{tick,...event});for(const m of this.meshes)if(m.userData.nativeEye)m.material.uniforms.eyeUV.value.set(...eyes);
+  const tick=Math.round(time*60),eyes=this.appearance?appearanceEyes(species,tick,side,event.beat):rescueEyes(species,{tick,...event});for(const m of this.meshes)if(m.userData.nativeEye)m.material.uniforms.eyeUV.value.set(...eyes);
+  if(this.appearance){this.palette=appearancePalette(this.joints,{tick,side,beat:event.beat});bindPalette(this.joints,this.bones,this.palette);return}
   if(species===283){this.palette=mudkipPalette(this.joints,{tick,...event});bindPalette(this.joints,this.bones,this.palette);return}
   if(species===277||species===288){this.palette=rescuePalette(this.joints,species,{tick,...event});bindPalette(this.joints,this.bones,this.palette);return}
   if(species===280){this.palette=torchicPalette(this.joints,{tick,hero:side===1,...event});bindPalette(this.joints,this.bones,this.palette);return}
@@ -53,26 +56,28 @@ export class RescueStage{
   this.camera=new T.PerspectiveCamera(42,1,.1,100);this.ground=new T.Group();this.scene.add(this.ground);
   this.ink=new RescueInkMotion();this.turf=new RescueTurf();this.lane=new RescueLaneTimeline();this.inkRenderer=new RescueInkRenderer();this.scene.add(this.inkRenderer.mesh,this.inkRenderer.depthMesh);this.models=new Map();this.parts=new Map();this.weights=[0,1,0];this.ready=false;this.dead=false;this.firstFrame=null;this.lastHP=null;this.hit={ally:-1000,foe:-1000};this.lastDraw=0;this.performance=new RescuePerformance();this.lastCamera=null;this.strike=null;
  }
- async part(c,rig=null){
-  const key=[c.vertex,c.start,c.count,c.tex,c.skin??''].join(':');
+ async part(c,rig=null,pack=null){
+  const path=pack?.path??'rescue/',source=path+'scene.bin',bytes=pack?.meta.bytes??this.meta.bytes;
+  const key=[path,c.vertex,c.start,c.count,c.tex,c.skin??''].join(':');
   if(!this.parts.has(key))this.parts.set(key,(async()=>{
    const animate=c.actor===410&&c.poses>1;
-   const [v,i]=await Promise.all([this.source.read(SOURCE,c.vertex,c.vertex+c.stride*(animate?c.poses:1)),this.source.read(SOURCE,c.start,c.start+c.count*4)]);
-   const texture=c.tex?await this.field.texture('rescue/t'+c.tex+'.png',c.material===2):null;if(texture&&c.actor>=256&&c.actor<400&&texture.wrapS!==T.RepeatWrapping){texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.needsUpdate=true}
+   const [v,i]=await Promise.all([this.source.read(source,c.vertex,c.vertex+c.stride*(animate?c.poses:1)),this.source.read(source,c.start,c.start+c.count*4)]);
+   const texture=c.tex?await this.field.texture(path+'t'+c.tex+'.png',c.material===2):null;if(texture&&c.actor>=256&&c.actor<400&&texture.wrapS!==T.RepeatWrapping){texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.needsUpdate=true}
    const {material,shadow}=this.lighting.material(c,texture);
    if(c.actor===0)return {batches:rescueGroundBatches(c,v,i),material,shadow,noCast:[1,6,7,10].includes(c.material)};
    const a=decodeNativeChunk(c,v,i,{animate});
    const g=new T.BufferGeometry();for(const [name,values,n] of [['position',a.positions,3],['normal',a.normals,3],['color',a.colors,3],['uv',a.uv,2],['tree',a.tree,1]])g.setAttribute(name,new T.BufferAttribute(values,n));g.setIndex(new T.BufferAttribute(a.indices,1));
    if(animate){g.userData.nativeFrames=[a.positions.slice(),...a.poses];g.userData.nativeNormals=[a.normals.slice(),...a.poseNormals];g.attributes.position.setUsage(T.DynamicDrawUsage);g.attributes.normal.setUsage(T.DynamicDrawUsage);}
+   const eye=pack?pack.detail.atlases[c.tex-1]?.materials?.includes('eyes')===true:isRescueEye(c.actor,c.tex);
    let bodyPart=null;
    if(rig){
-    if(!Number.isSafeInteger(c.skin)||c.skin<0||c.skin+c.stride/20*8>this.meta.bytes)throw Error('Invalid native model skin');
-    const b=await this.source.read(SOURCE,c.skin,c.skin+c.stride/20*8),skin=decodeSkin(b,a.sourceIndices,c.stride/20,rig.length);
+    if(!Number.isSafeInteger(c.skin)||c.skin<0||c.skin+c.stride/20*8>bytes)throw Error('Invalid native model skin');
+    const b=await this.source.read(source,c.skin,c.skin+c.stride/20*8),skin=decodeSkin(b,a.sourceIndices,c.stride/20,rig.length);
     g.setAttribute('skinIndex',new T.BufferAttribute(skin.indices,4));g.setAttribute('skinWeight',new T.BufferAttribute(skin.weights,4));
-    bodyPart=readBodyPart(v,b,nativeMeasureEye(c.actor,c.tex));
+    bodyPart=readBodyPart(v,b,pack?eye:nativeMeasureEye(c.actor,c.tex));
    }
    g.computeBoundingSphere();g.computeBoundingBox();
-   return{geometry:g,material,shadow,bodyPart,eye:isRescueEye(c.actor,c.tex)};
+   return{geometry:g,material,shadow,bodyPart,eye};
   })().catch(e=>{this.parts.delete(key);throw e}));
   return this.parts.get(key)
  }
@@ -91,7 +96,17 @@ export class RescueStage{
   }
   const birch=await this.field.getModel({kind:'human',key:'humans/64',scale:1.25}),group=new T.Group();
   for(const part of birch.parts){const c=part.chunk,{material,shadow}=this.lighting.material({...c,actor:8},c.tex?await this.field.texture('humans/64/t'+c.tex+'.png'):null),m=new T.Mesh(part.g,material);m.userData.nativeShadow=shadow;group.add(m);}group.visible=false;this.scene.add(group);this.models.set(8,{group});
-  if(this.dead)throw Error('Stage closed');this.ready=true
+  if(this.dead)throw Error('Stage closed');this.ready=true;this.appearanceTask=Promise.all([286,290].map(id=>this.loadAppearance(id).catch(()=>null)));
+ }
+ async loadAppearance(id){
+  const read=async name=>JSON.parse(new TextDecoder().decode(await checkedAsset(this.source,this.catalog,name))),index=await read('dex/manifest.json');
+  const pack=modelKey(index,{species:id,national:index.internalToNational[id],comparison:{personality:0}});if(!pack||pack.source!=='appearance-v4/'+id)throw Error('No matching original appearance');
+  const path='dex/'+pack.key+'/',[detail,meta]=await Promise.all([read(path+'manifest.json'),read(path+'scene.json')]);
+  for(const k of ['key','species','national','form','shiny','actor','heightDm','geometry','joints','source','baseGeometry'])if(detail[k]!==pack[k])throw Error('Appearance mismatch');
+  if(meta.bytes!==this.catalog.entries[path+'scene.bin']?.bytes||pack.geometry!==this.catalog.entries[path+'scene.bin']?.sha256||meta.textures!==detail.atlases.length+1||!meta.chunks?.length||meta.chunks.some(c=>c.actor!==pack.actor||c.tex<0||c.tex>=meta.textures)||detail.atlases.some((a,i)=>a.file!=='t'+(i+1)+'.png'||!this.catalog.entries[path+a.file]?.bytes))throw Error('Invalid original appearance');
+  await checkedAsset(this.source,this.catalog,path+"scene.bin");const rig=meta.rigs?.[String(pack.actor)];if(rig?.length!==pack.joints)throw Error('Appearance rig mismatch');validateRig(rig);
+  const parts=await Promise.all(meta.chunks.map(c=>this.part(validateChunk(c,meta.bytes),rig,{path,detail,meta})));if(this.dead)return;
+  const model=new RigModel(rig,parts);model.appearance=true;model.body=measureBody(parts.map(p=>p.bodyPart));if(!model.body)throw Error('Missing original appearance body');model.form=bodyForm(model.body);model.front=model.body.front;model.back=model.body.back;model.half=model.body.half;model.height=model.body.fullHeight;model.group.visible=false;this.scene.add(model.group);this.models.set(id,model);
  }
  measureStrike(s){
   const b=s.performance?.beat;if(s.mode<3||!b){this.strike=null;return null}const key=[s.ally.id,s.foe.id,b.move,b.side].join('/');if(this.strike?.key===key)return this.strike;
@@ -121,7 +136,7 @@ export class RescueStage{
   if(cast.ball){const ball=this.models.get(401+s.starter);ball.group.visible=cast.ball.scale>.003;applyPose(ball.group,placeRescuePose(cast.ball,stage));ball.group.userData.authoredPose=cast.ball}
  }
  draw(s){
-  if(!this.ready||s?.phase!=='rescue')return false;
+  if(!this.ready||s?.phase!=='rescue'||s.mode>=3&&(!this.models.has(s.ally.id)||!this.models.has(s.foe.id)))return false;
   if(!s.performance&&!s.departing)s=this.performance.observe(s)||s;
   if(this.firstFrame===null||s.frame<this.firstFrame)this.firstFrame=s.frame;
   const elapsed=Math.max(0,s.frame-this.firstFrame),t=elapsed/60,dt=Math.min(12,Math.max(0,s.frame-(this.lastFrame??s.frame-1)));this.lastFrame=s.frame;const edge=this.measureStrike(s);const forms=s.mode>=3?[this.models.get(s.ally.id).form,this.models.get(s.foe.id).form]:null;
@@ -154,7 +169,7 @@ export class RescueStage{
   }else {this.ink.reset();ink={vertices:[],impact:null,fronts:[]}}
   if(s.mode>=3&&!quiet)ink.tracks=this.turf.update(elapsed,[s.ally,s.foe].map((mon,i)=>{const m=this.models.get(mon.id);return{id:mon.id,pose:m?.group.visible?(stage?.raw[i]||m.group.userData.nativePose):null}})).map(t=>{if(!stage||t[3]<=0)return t;const p=placeRescuePose({x:t[0],z:t[1]},stage);return[p.x,p.z,t[2],t[3]]});else this.turf.reset();
   this.inkRenderer.update(ink);this.lighting.impact(ink,beat,elapsed*.065);
-  const actors=[];for(const id of [277,280,283,288,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}this.lighting.draw(this.scene,this.camera,actors,ink,quiet);return true
+  const actors=[];for(const id of [277,280,283,286,288,290,410,400]){const m=this.models.get(id),p=m?.group.userData.nativePose;if(m?.group.visible&&p&&p.scale!==0)actors.push({id,x:p.x,z:p.z,lift:p.y||0,scale:p.scale??1})}this.lighting.draw(this.scene,this.camera,actors,ink,quiet);return true
  }
  anchors(s){
   if(s.mode<3)return null;const marks={};this.camera.updateMatrixWorld(true);

@@ -80,17 +80,27 @@ function windowCaption(r,f){if(f.menu===1){f.text=label(r,A.display,64);return f
   const g=glyph(ch);if(g===null)return false;text+=g;if(text.length>=512)return false
  }if(ended===active)return false;f.text=text;f.textOffset=end-A.display;f.printerStep=step;f.printing=active;f.waiting=active&&[1,2,3].includes(step);let n=0;while(n<limit&&r.byte(A.display+n)!==255)n++;if(speech&&n===limit)return false;f.textLength=n;return true
 }
+// CaptureReturn.h: the registration portrait must be both the matching
+// cartridge capture identity and the hardware OAM sprite, not the script alone.
+export function captureReturn(r,f){
+ if(f.count!==2||f.flags!==4)return false;
+ const exiting=f.outcome===7&&[0x0803de41,0x0803df71].includes(f.mainFunction);
+ if(!exiting&&(f.script<0x082dbda5||f.script>0x082dbdc9))return false;
+ const task=0x03005e00,sprite=0x02020630,oam=0x07000000,m=f.battlers[1].mon;
+ if(r.word(task)!==0x080c012d||r.byte(task+4)||r.half(task+10)!==m.national||r.word(task+32)!==m.trainerID||r.word(task+36)!==m.personality||r.half(0x04000000)!==0xb940||r.word(oam)!==0xc0580030||r.half(oam+4))return false;
+ return exiting&&f.mainFunction===0x0803df71||r.word(sprite+28)===0x080c01cd&&(r.byte(sprite+62)&5)===1&&r.word(sprite+32)===0x00500078
+}
 export function observeSingleBattle(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb||r.word(A.callback)!==0x08038421||r.byte(0x080000bc)!==0)return null;
  const flags=r.word(A.flags);if(![4,12].includes(flags)||r.byte(A.count)!==2)return null;
  const executing=r.word(A.execution);if((executing|r.byte(A.absent))>>>2)return null;const outcome=r.byte(A.outcome);if(outcome>10)return null;
- const save=r.word(A.save),f={phase:'single-battle',frame:r.frame,neutral:!(r.half(0x030022ec)&255),flags,trainer:flags===12,origin:ram(save,6)&&!(save&3)?r.half(save+4):-1,terrain:r.byte(A.flags+4),count:2,mainFunction:r.word(A.main),executing,outcome,script:0,opcode:-1,menu:0,owner:-1,cursor:-1,moveSlot:-1,printerOwner:-1,text:'',textOffset:0,textLength:0,printing:false,waiting:false,opponent:null,parties:[],battlers:[]};
+ const save=r.word(A.save),f={phase:'single-battle',frame:r.frame,neutral:!(r.half(0x030022ec)&255),flags,trainer:flags===12,origin:ram(save,6)&&!(save&3)?r.half(save+4):-1,terrain:r.byte(A.flags+4),item:r.half(0x02024208),count:2,mainFunction:r.word(A.main),executing,outcome,script:0,opcode:-1,menu:0,owner:-1,cursor:-1,moveSlot:-1,printerOwner:-1,text:'',textOffset:0,textLength:0,printing:false,waiting:false,opponent:null,parties:[],battlers:[]};
  if(!script(r,f))return null;if(f.trainer){f.opponent=trainer(r,r.half(A.trainer));if(!f.opponent)return null}
  for(let side=0;side<2;side++){const count=side?(f.opponent?.partySize??1):r.byte(A.playerCount),slots=party(r,side?A.enemy:A.player,count);if(!slots)return null;f.parties.push({count,slots,conditions:r.half(A.conditions+2*side)})}
  for(let i=0;i<2;i++){const b=battler(r,f,i);if(!b||!controller(r,f,b,i))return null;f.battlers.push(b)}
  f.attacker=r.byte(A.attacker);if(f.attacker>=2)f.attacker=-1;f.target=r.byte(A.target);if(f.target>=2)f.target=-1;f.move=r.half(A.move);f.chosenMove=r.half(A.move+2);f.resultFlags=r.byte(A.result);f.criticalMultiplier=r.byte(A.critical);f.hitMarker=r.word(A.hitMarker);f.damage=r.word(A.damage)|0;
  if(f.printerOwner>=0&&f.battlers[f.printerOwner].stringID===4&&(f.move<1||f.move>354||f.attacker<0))return null;
- return windowCaption(r,f)?f:null
+ f.captureReturn=captureReturn(r,f);return windowCaption(r,f)?f:null
 }
 // Native battleEvents uses consecutive verified frames, not inferred outcomes.
 export function singleBattleEvents(before,now){if(!before||!now||now.frame!==before.frame+1||now.flags!==before.flags||now.opponent?.id!==before.opponent?.id)return[];const out=[],add=(kind,actor,target,value,previous)=>out.push({kind,actor,target,value,previous});

@@ -9,7 +9,7 @@ import zlib from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import {decodeGrove} from './decode-grove.mjs';
 const catalog=JSON.parse(await fs.readFile(new URL('../dist/emerald-graphics-catalog.json',import.meta.url)));
-Object.assign(catalog.entries,JSON.parse(await fs.readFile(new URL('../dist/emerald-size-models.json',import.meta.url))));
+Object.assign(catalog.entries,JSON.parse(await fs.readFile(new URL('../dist/emerald-size-models.json',import.meta.url))),JSON.parse(await fs.readFile(new URL('../dist/emerald-appearance-assets.json',import.meta.url))));
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 export function expandFrames(b,expected){
  let result=Buffer.alloc(expected),pos=0,out=0;
