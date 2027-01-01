@@ -4,8 +4,14 @@
 // Original Superdream copyright 2026 Anshu Chimala/contributors.
 // PolyForm Noncommercial 1.0.0. Specialized Grove, Wind, water, post and battle passes remain separate.
 import * as T from './vendor/three/three.module.min.js';
+import {windCloudGLSL} from './emerald-wind.mjs';
 import {GROVE_LOOK} from './emerald-grove-look.mjs';
 const palette=a=>a.map(v=>'vec3('+v.map(n=>Number.isInteger(n)?n.toFixed(1):n).join(',')+')').join(',');
+
+// MeadowFrame uses four V4.zero contact slots. Three.Vector4() defaults w to 1,
+// making an unused zero-radius contact cover the entire map.
+export function nativeContacts(){return Array.from({length:4},()=>new T.Vector4(0,0,0,0))}
+export function resetNativeContacts(contacts,actors){for(const v of contacts)v.set(0,0,0,0);for(let i=0;i<Math.min(3,actors.length);i++){const a=actors[i],r=(a.id===288?.57:a.id===400?.47:.35)*a.scale;if(r>0)contacts[i].set(a.x,a.z,1/(r*r),.71/(1+4*Math.max(0,a.lift||0)))}return contacts}
 
 export function metalFieldProjection(aspect,scale){
  const t=1/(.38*scale);
@@ -39,6 +45,7 @@ void main(){
  gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
 }`;
 const fragment=`
+${windCloudGLSL}
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
 uniform sampler2D paint,bake;uniform sampler2DShadow shadow;uniform mat4 sunMatrix;
 uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture,actor,regionDraw,regional,clock;
@@ -105,7 +112,7 @@ void main(){
  if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5-1.5*fwidth(p.z))discard;
  if(actor==0.&&(regionDraw!=1.?vTree>.5:(kind==2.||kind==5.))){if(p.y>(regionDraw==1.?.5:1.2)&&canopyGap(p,cameraPosition))discard;if(distance(cameraPosition,p)<3.4)discard;}
  vec3 c=vPigment*texelColor.rgb,raw=c;bool person=kind==8.;
- float sun=sunlight(p,person),skyLight=1.36;
+ float sun=sunlight(p,person)*windCloud(p.xz),skyLight=1.36;
  vec2 town=(p.xz+.5)/20.;if(actor==0.&&regionDraw==2.)town-=regionOffset/20.;
  vec3 light=(regional>0.||actor==0.&&regionDraw==1.)?vec3(.86,.91,0):texture(bake,town).rgb;
  float fade=smoothstep(0.,.19,length(max(abs(town-.5)-.5,0.)));light=mix(light,vec3(.87,.81,.01),fade);

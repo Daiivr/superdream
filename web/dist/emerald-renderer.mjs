@@ -3,8 +3,9 @@
 import * as T from './vendor/three/three.module.min.js';
 import {validateChunk,decodeNativeChunk} from './emerald-mesh.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
-import {fieldMaterial,fieldShadowMaterial,metalFieldProjection,nativeSunProjection,nativeWalkWeights} from './emerald-field-shading.mjs';
+import {fieldMaterial,fieldShadowMaterial,metalFieldProjection,nativeSunProjection,nativeWalkWeights,nativeContacts,resetNativeContacts} from './emerald-field-shading.mjs';
 import {loadGrove,replacesGrass,nativeWoodIndices,groveBudget} from './emerald-grove.mjs';
+import {WindField} from './emerald-wind.mjs';
 import {GroveScene,groveSoilMaterial} from './emerald-grove-renderer.mjs';
 import {TOWN,normalizeMap,planPlacements,fieldCamera,supportedField,actorAsset,fieldActors,actorKey} from './emerald-regions.mjs';
 const angle=face=>face===2?Math.PI:face===3?-Math.PI/2:face===4?Math.PI/2:0;
@@ -20,7 +21,7 @@ export class EmeraldRenderer {
   this.renderer.setPixelRatio(this.software?.60:Math.min(1.25,devicePixelRatio||1));this.renderer.outputColorSpace=T.SRGBColorSpace;
   this.scene=new T.Scene();this.scene.background=new T.Color(0x99c7b2);this.scene.add(new T.HemisphereLight(0xfff0c4,0x7094a1,1.5));const legacySun=new T.DirectionalLight(0xffedbb,2.0);legacySun.position.set(32.4,20,8.6);this.scene.add(legacySun);
   const size=this.software?768:1600;this.sunTarget=new T.WebGLRenderTarget(size,size,{depthBuffer:true,stencilBuffer:false});this.sunTarget.depthTexture=new T.DepthTexture(size,size,T.UnsignedShortType);this.sunTarget.depthTexture.compareFunction=T.LessEqualCompare;this.sunTarget.depthTexture.minFilter=this.sunTarget.depthTexture.magFilter=T.LinearFilter;
-  this.fieldUniforms={sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},contacts:{value:Array.from({length:4},()=>new T.Vector4())}};this.fieldMaterials=new Map();this.shadowDirty=true;this.groveShare=1;this.groveCastShare=1;this.groveBudgetKey=null;
+  this.wind=new WindField(this.renderer);this.fieldUniforms={...this.wind.uniforms,sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},contacts:{value:nativeContacts()}};this.fieldMaterials=new Map();this.shadowDirty=true;this.groveShare=1;this.groveCastShare=1;this.groveBudgetKey=null;
   this.camera=new T.PerspectiveCamera(42,1,.1,250);
   this.frustum=new T.Frustum();this.matrix=new T.Matrix4();
   this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
@@ -205,7 +206,8 @@ export class EmeraldRenderer {
   return true;
  }
  renderField(s){
-  const u=this.fieldUniforms,regional=s.id!==TOWN;u.hero.value.set(s.player.px,s.player.pz);const groves=this.placements.map(l=>({l,m:this.maps.get(l.id)})).filter(x=>x.m?.grove);for(const {l,m} of groves){m.grove.scene.root.visible=true;m.grove.scene.uniforms.offset.value.set(l.x,l.z);if(m.grove.soilMaterial)m.grove.soilMaterial.uniforms.cut.value=m.meta.id===TOWN&&s.id!==TOWN?1:0;}u.contacts.value[0].set(s.player.px,s.player.pz,1/(.35*.84)**2,.71);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
+  const u=this.fieldUniforms,regional=s.id!==TOWN;u.hero.value.set(s.player.px,s.player.pz);const groves=this.placements.map(l=>({l,m:this.maps.get(l.id)})).filter(x=>x.m?.grove);for(const {l,m} of groves){m.grove.scene.root.visible=true;m.grove.scene.uniforms.offset.value.set(l.x,l.z);if(m.grove.soilMaterial)m.grove.soilMaterial.uniforms.cut.value=m.meta.id===TOWN&&s.id!==TOWN?1:0;}const actor=this.people.get("player");resetNativeContacts(u.contacts.value,[{id:255,x:s.player.px,z:s.player.pz,scale:actor?.scale||.84,lift:Math.max(0,(actor?.group.position.y||.012)-.012)}]);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
+  if(groves.length){const hero=[s.player.px,s.player.pz],people=fieldActors(s,this.current.meta).filter(a=>a.id!==255&&(this.people.get(actorKey(a,this.currentId))?.scale||0)>.2).map(a=>[a.px,a.pz]).sort((a,b)=>Math.hypot(a[0]-hero[0],a[1]-hero[1])-Math.hypot(b[0]-hero[0],b[1]-hero[1])).slice(0,3);if(this.wind.step(u.clock.value,s.id,hero,[hero,...people],globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false))this.shadowDirty=true;}else this.wind.indoor();
   const sunKey=regional?[Math.round(s.player.px),Math.round(s.player.pz),s.id].join(':'):'town';
   if(this.sunKey!==sunKey){this.sunKey=sunKey;this.sun=nativeSunProjection(s.player.px,s.player.pz,regional);u.sunMatrix.value.copy(this.sun.matrix);u.sunSpan.value.set(...this.sun.span);this.shadowDirty=true}
   if(this.shadowDirty){
@@ -226,6 +228,6 @@ export class EmeraldRenderer {
   for(const model of this.models.values())model.then(m=>{for(const g of m.pool.values())g.then(g=>g.dispose()).catch(()=>{})}).catch(()=>{});
   for(const m of this.materials.values())m.then(m=>m.dispose()).catch(()=>{});
   for(const t of this.textures.values())t.then(t=>t.dispose()).catch(()=>{});
-  for(const v of this.fieldMaterials.values())v.then(({material,shadow})=>{material.dispose();shadow.dispose()}).catch(()=>{});this.sunTarget.dispose();this.bake?.dispose();this.spans.clear();this.renderer.dispose()
+  for(const v of this.fieldMaterials.values())v.then(({material,shadow})=>{material.dispose();shadow.dispose()}).catch(()=>{});this.wind.dispose();this.sunTarget.dispose();this.bake?.dispose();this.spans.clear();this.renderer.dispose()
  }
 }

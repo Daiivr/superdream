@@ -1,13 +1,15 @@
 // Direct GLSL translation of the plant vertex/paint paths and per-plant LOD
 // from Grove.metal, Grove.swift and GroveLook.h. Uses real native plant packets.
 // Copyright 2026 Anshu Chimala/contributors; PolyForm Noncommercial 1.0.0.
-// The current calm atmospheric frame is deliberate: Wind.swift's dynamic
-// wind field, painted soil, animated motes and Horizon are separate passes.
+// Wind.texel spring motion and cloud lattice shared with native field lighting.
+// Animated motes and Horizon remain separate passes.
 import * as T from './vendor/three/three.module.min.js';
+import {windSampleGLSL} from './emerald-wind.mjs';
 import {GROVE_LOOK as L} from './emerald-grove-look.mjs';
 import {grassDraw,crownDraw,crownDetail,groveBudget} from './emerald-grove.mjs';
 const f=n=>Number.isInteger(n)?n.toFixed(1):String(n),v3=a=>'vec3('+a.map(f).join(',')+')',palette=a=>Array.isArray(a[0])?a.map(v3).join(','):v3(a);
 const common=`
+${windSampleGLSL}
 uniform vec2 hero,offset;uniform vec3 viewEye;uniform float detailShare,time;uniform mat4 sunMatrix;uniform sampler2DShadow shadow;
 const vec3 key=vec3(.8300,.5124,.2203);
 float sat(float a){return clamp(a,0.,1.);}
@@ -25,16 +27,17 @@ vec3 climate(vec3 c,float k){return c*mix(${v3(L.LOOK_COOL[0])},${v3(L.LOOK_WARM
 vec3 shaded(vec3 c,float s,float under,float foot){float k=max(under*(1.-s)*.85,foot*mix(1.,.80,s));return c*mix(vec3(1),vec3(.42,.56,.70),k);}
 float broad(float L,float s){return ${f(L.LOOK_BROAD0)}+${f(L.LOOK_BROAD1)}*L+s*(${f(L.LOOK_BROAD2)}+${f(L.LOOK_BROAD3)}*L);}
 float keep(float q){return detailShare*mix(mix(1.,.55,smoothstep(13.,24.,q)),.24,smoothstep(24.,38.,q));}
-float groveFlecks(vec2 w){vec2 q=w*3.6+.25*vec2(noiseValue(w*.6+time*.35),noiseValue(w*.6-time*.31));return smoothstep(.56,.80,.62*noiseValue(q)+.38*noiseValue(q*1.9+4.))*smoothstep(.30,.62,noiseValue(w*.8+20.));}
+float groveFlecks(vec2 w,vec2 lean){vec2 q=w*3.6+lean*2.6+.25*vec2(noiseValue(w*.6+time*.35),noiseValue(w*.6-time*.31));return smoothstep(.56,.80,.62*noiseValue(q)+.38*noiseValue(q*1.9+4.))*smoothstep(.30,.62,noiseValue(w*.8+20.));}
 float crownKeep(float q){return clamp(detailShare*mix(mix(mix(1.,.62,smoothstep(8.,15.,q)),.20,smoothstep(16.,27.,q)),.07,smoothstep(27.,42.,q)),.03,1.);}
 `;
 const grassVertex=`
 ${common}
 attribute vec4 bladeA,bladeB,bladeC,tuftAt,form,tone,more;attribute vec2 hang;varying vec3 ink;
-vec3 tuftPoint(vec4 a,vec4 b,vec4 c,vec4 g, out vec3 dome,out float rel){
+vec3 tuftPoint(vec4 a,vec4 b,vec4 c,vec4 g,Lean w, out vec3 dome,out float rel){
  float t=a.z,H=g.w*b.x,R=form.x,cy=cos(form.y),sy=sin(form.y);vec2 root=vec2(a.x*cy-a.y*sy,a.x*sy+a.y*cy),outward=vec2(c.x*cy-c.y*sy,c.x*sy+c.y*cy);
  float id=b.w*37.+tone.w*91.;
- vec2 lean=vec2(.80,-.42)*form.w*.80+.15*t*.05*vec2(noiseValue(vec2(id,time*3.1))-.5,noiseValue(vec2(id+40.,time*2.7))-.5);
+ float reach=smoothstep(.12,.62,g.w),give=mix(.55,1.25,reach),blow=length(w.low);
+ vec2 lean=vec2(.80,-.42)*form.w*.80+mix(w.low,w.late,reach)*give*(.78+.44*fract(id*3.7))+(1.-.85*airSky.y)*t*(.05+.34*blow)*vec2(noiseValue(vec2(id,time*3.1))-.5,noiseValue(vec2(id+40.,time*2.7))-.5);
  vec2 go=outward*b.z+lean;float bend=t*t;
  vec3 p=vec3(g.x+root.x*R+go.x*H*bend,g.y+H*(t-.22*bend*dot(go,go)),g.z+root.y*R+go.y*H*bend);
  p.xz+=hang*H*(.55*t+.10*bend);p.y-=length(hang)*H*(.95*bend-.10*t);
@@ -42,21 +45,21 @@ vec3 tuftPoint(vec4 a,vec4 b,vec4 c,vec4 g, out vec3 dome,out float rel){
  p.xz+=u/max(r,.08)*near*min(.34,up*.95);p.y=g.y+up*(1.-.62*near);dome=normalize(vec3(root.x*1.3+outward.x*.30,.55,root.y*1.3+outward.y*.30));rel=sat(t*b.x);return p;
 }
 void main(){
- vec4 a=bladeA,b=bladeB,c=bladeC,g=tuftAt;g.xz+=offset;vec3 dome;float rel;
+ vec4 a=bladeA,b=bladeB,c=bladeC,g=tuftAt;g.xz+=offset;vec3 dome;float rel;Lean lean=windAt(g.xz);
  #ifdef CAST
- vec3 p=tuftPoint(a,b,c,g,dome,rel);float w=b.y*form.x*(1.-smoothstep(.45,1.,a.z))*2.6;p+=normalize(cross(key,vec3(0,1,0)))*a.w*w;gl_Position=sunMatrix*vec4(p,1.);ink=vec3(0.);return;
+ vec3 p=tuftPoint(a,b,c,g,lean,dome,rel);float w=b.y*form.x*(1.-smoothstep(.45,1.,a.z))*2.6;p+=normalize(cross(key,vec3(0,1,0)))*a.w*w;gl_Position=sunMatrix*vec4(p,1.);ink=vec3(0.);return;
  #else
  float low=g.w<.105?.62:1.,full=keep(distance(viewEye,g.xyz))*low,stay=full>.995?1.:sat((full-c.w)*7.);if(stay==0.){gl_Position=vec4(2,2,2,1);ink=vec3(0);return;}
  b.x*=mix(.3,1.,stay);b.y*=stay*pow(full/low,-.5);
- vec3 p=tuftPoint(a,b,c,g,dome,rel);vec4 next=a;next.z=min(1.,a.z+.12);if(a.z>.88)next.z=a.z-.12;
- vec3 d;float r2;vec3 q=tuftPoint(next,b,c,g,d,r2),along=normalize(a.z>.88?p-q:q-p),side=normalize(cross(along,normalize(viewEye-p)));
+ vec3 p=tuftPoint(a,b,c,g,lean,dome,rel);vec4 next=a;next.z=min(1.,a.z+.12);if(a.z>.88)next.z=a.z-.12;
+ vec3 d;float r2;vec3 q=tuftPoint(next,b,c,g,lean,d,r2),along=normalize(a.z>.88?p-q:q-p),side=normalize(cross(along,normalize(viewEye-p)));
  float T0=a.z,w=b.y*form.x*mix(.70,1.,smoothstep(0.,.35,T0))*mix(.36,1.,smoothstep(.10,.42,g.w))*(1.-smoothstep(.45,1.,T0));vec3 at=p+side*a.w*w;
  gl_Position=projectionMatrix*viewMatrix*vec4(at,1.);
  float A=${f(L.LOOK_ACCENT)},tall=form.z,over=sunAt(vec3(p.x,g.y+g.w*1.25+.16,p.z),3.,.0012),own=sunAt(p+key*(.05+.14*rel),2.4,.0012),s=over*mix(1.,own,.55*A),L0=sat(tone.z+dot(more.xy,clamp(p.xz-g.xz,-.4,.4))),face=smoothstep(-.20,.85,dot(dome,key)),up=smoothstep(0.,.75,rel),body=smoothstep(.05,.32,g.w),t=broad(L0,s);
- over=max(over,.8*(more.w>0.?more.w*groveFlecks(g.xz):0.));s=over*mix(1.,own,.55*A);t=broad(L0,s);
+ over=max(over,.8*(more.w>0.?more.w*groveFlecks(g.xz,lean.crown):0.));s=over*mix(1.,own,.55*A)*windCloud(g.xz);t=broad(L0,s);
  t+=A*((.40*(up-.62))*mix(.45,1.,body)+.26*(face-.5)*s+.26*tone.x+.12*tone.w);
  t+=A*.42*s*smoothstep(.60,1.05,rel)*smoothstep(.35,1.,T0)*smoothstep(.30,.80,L0)*body+c.z*(.6+2.*A);
- t+=.06*(up-.5);t=mix(t,.46+.80*(t-.52),tall);vec3 col=climate(mix(grassTone(t),tallTone(t),tall),tone.y*(1.-.7*tall));ink=shaded(col,over,more.w,more.z);
+ t+=.06*(up-.5);t=mix(t,.46+.80*(t-.52),tall);t-=.12*sat(lean.trod);float turned=smoothstep(.26,.80,dot(mix(lean.low,lean.late,smoothstep(.12,.62,g.w)),windWay))*(1.-sat(lean.trod*2.))*mix(.45,1.,body);t+=turned*(${f(L.LOOK_BAND0)}+${f(L.LOOK_BAND1)}*up*smoothstep(.2,.9,T0))*(.40+.60*s);vec3 col=climate(mix(grassTone(t),tallTone(t),tall),tone.y*(1.-.7*tall));col=mix(col,vec3(dot(col,vec3(.25,.65,.10)))*vec3(1.05,1.12,.46),${f(L.LOOK_PALE)}*turned*up);ink=shaded(col,over,more.w,more.z);
  #endif
 }
 `;
@@ -97,14 +100,17 @@ void main(){
  #endif
  )*.92;}
  vec3 p=center+o*size;
- // Native sway with zero wind texture, calm=1; only the residual source term.
- float h=smoothstep(.1,4.2,p.y),still=.15;vec2 lean=still*(t<-.5?.3:1.)*.015*h*(vec2(noiseValue(p.xz*.5+time*.45),noiseValue(p.xz*.5+9.-time*.41))-.5)*style.y;
+ // Original Grove.metal sway: fast low springs, slow crowns and flutter.
+ Lean w=windAt(p.xz);vec2 low=w.low,crown=w.crown;float up=smoothstep(.45,1.7,p.y),h=smoothstep(.1,4.2,p.y),still=1.-.85*airSky.y;bool wood=t<-.5;
+ vec2 lean=wood?crown*.46*h*h:mix(low*.16*smoothstep(.05,.8,p.y),crown*.46*h,up);float g=length(mix(low,crown,.5*up));
+ lean*=.70+.60*noiseValue(p.xz*.75+p.y*.6);lean+=still*(wood?.3:1.)*(.015+.07*g)*h*(vec2(noiseValue(p.xz*.5+time*.45),noiseValue(p.xz*.5+9.-time*.41))-.5);lean*=style.y;
  vec3 world=p+vec3(lean.x,-.30*length(lean)*h,lean.y);
+ if(!wood){float id=fract(sin(dot(leafNormal,vec3(127.1,311.7,74.7)))*4375.5)*97.;world+=still*t*(.012+.11*g*g+.025*g)*(vec3(noiseValue(vec2(id,time*4.3)),noiseValue(vec2(id+31.,time*4.9)),noiseValue(vec2(id+63.,time*3.9)))-.5)*1.6;}
  #ifdef CAST
  gl_Position=sunMatrix*vec4(world,1.);
  #else
  gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
- rest=p;norm=normalize(leafNormal);ao=leafDetail.x;kind=row==1?-.25:t;tone=leafDetail.w;thin=t<-.5?0.:leafDetail.z;own=fract(sin(dot(floor(r.xz-offset+.5),vec2(12.99,78.23)))*437.5);open=openCrowns>0.?crownOpen(p):0.;paintIndex=style.x;sun=sunAt(world+norm*.12+key*.10,4.,.0014);
+ rest=p;norm=normalize(leafNormal);ao=leafDetail.x;kind=row==1?-.25:t;tone=leafDetail.w;thin=t<-.5?0.:leafDetail.z;own=fract(sin(dot(floor(r.xz-offset+.5),vec2(12.99,78.23)))*437.5);open=openCrowns>0.?crownOpen(p):0.;paintIndex=style.x;sun=sunAt(world+norm*.12+key*.10,4.,.0014)*windCloud(world.xz);
  #endif
 }
 `;
@@ -136,7 +142,7 @@ function geom(n,index){const g=new T.InstancedBufferGeometry();g.setAttribute('p
 export class GroveScene{
  constructor(plants,map,lighting){
   this.plants=plants;this.map=map;this.root=new T.Group();this.root.visible=false;this.grass=[];this.trees=[];this.share=1;this.castShare=1;
-  this.uniforms={hero:lighting.hero,offset:{value:new T.Vector2()},viewEye:{value:new T.Vector3()},detailShare:{value:1},time:lighting.clock,sunMatrix:lighting.sunMatrix,shadow:lighting.shadow};
+  this.uniforms={airAt:lighting.airAt,airSky:lighting.airSky,cloudBase:lighting.cloudBase,cloudGrid:lighting.cloudGrid,windLow:lighting.windLow,windCrown:lighting.windCrown,windTrod:lighting.windTrod,hero:lighting.hero,offset:{value:new T.Vector2()},viewEye:{value:new T.Vector3()},detailShare:{value:1},time:lighting.clock,sunMatrix:lighting.sunMatrix,shadow:lighting.shadow};
   const mat=makeMat(grassVertex,plain,this.uniforms),shadow=makeMat(grassVertex,plain,this.uniforms,true);this.materials=[mat,shadow];
   const packs=plants.blades.map(a=>{const b=[new Float32Array(a.length/3),new Float32Array(a.length/3),new Float32Array(a.length/3)];for(let i=0;i<a.length/12;i++)for(let j=0;j<3;j++)b[j].set(a.subarray(i*12+j*4,i*12+j*4+4),i*4);return b.map(x=>baseAttribute(x,4))});
   for(const cell of map.cells){const g=geom(0,plants.bladeIndices[0]);g.setAttribute('position',baseAttribute(new Float32Array(plants.strokes*7*3),3));for(let j=0;j<3;j++)g.setAttribute(['bladeA','bladeB','bladeC'][j],packs[cell.kind][j]);for(const [key,size]of [['at',4],['form',4],['tone',4],['more',4],['hang',2]])g.setAttribute(key==='at'?'tuftAt':key,attribute(map.tufts[key].subarray(cell.first*size,(cell.first+cell.count)*size),size));g.instanceCount=cell.count;
@@ -176,15 +182,15 @@ float ss(float a,float b,float t){float q=sat((t-a)/(b-a));return q*q*(3.-2.*q);
 vec3 roadTone(float t){return ramp(t,vec3(.120,.082,.065),vec3(.205,.128,.066),vec3(.355,.212,.084),vec3(.590,.328,.092),vec3(.810,.425,.104),vec3(.890,.560,.190));}
 vec3 stones(vec2 c,bool gravel){return gravel?vec3(noiseValue(c*5.3+1.5),noiseValue(c*2.9+6.5),noiseValue(c*4.1+8.5)):vec3(noiseValue(c*7.3+.5),noiseValue(c*3.1+9.5),noiseValue(c*5.7+2.5));}
 vec3 stroke(vec2 k){return fract(sin(vec3(dot(k,vec2(12.7,31.1)),dot(k,vec2(26.9,18.3)),dot(k,vec2(41.3,7.7))))*4375.5);}
-float flecks(vec2 w){vec2 q=w*3.6+.25*vec2(noiseValue(w*.6+time*.35),noiseValue(w*.6-time*.31));return smoothstep(.56,.80,.62*noiseValue(q)+.38*noiseValue(q*1.9+4.))*smoothstep(.30,.62,noiseValue(w*.8+20.));}
+float flecks(vec2 w,vec2 lean){vec2 q=w*3.6+lean*2.6+.25*vec2(noiseValue(w*.6+time*.35),noiseValue(w*.6-time*.31));return smoothstep(.56,.80,.62*noiseValue(q)+.38*noiseValue(q*1.9+4.))*smoothstep(.30,.62,noiseValue(w*.8+20.));}
 void main(){
  if(cut>0.&&world.z<offset.y-.5-1.5*fwidth(world.z))discard;
  vec2 uv=(world.xz-offset-rect.xy)/rect.zw;vec4 q4=texture(field0,uv),q5=texture(field1,uv);float foot=texture(field2,uv).x,road=q4.x*2.-1.,cover=q5.x,tall=q4.z,dry=q4.w,underTree=q4.y;
- vec3 n=normalize(norm);vec2 w=world.xz;float fleck=underTree>0.?underTree*flecks(w):0.,d=road,grass;
+ vec3 n=normalize(norm);vec2 w=world.xz;float fleck=underTree>0.?underTree*flecks(w,windAt(w).crown):0.,shade=windCloud(w),d=road,grass;
  if(d>.24)grass=1.;else if(d<-.45)grass=0.;else{d=road+.16*(noiseValue(w*2.6)-.5)+.10*(noiseValue(w*vec2(9,6)+7.)-.5);grass=smoothstep(-.03,.05,d+.10*(noiseValue(w*vec2(17,12))-.5));}
- float s=0.;if(grass<1.||underTree>0.||foot>0.||n.y<.80){vec3 lift=world+n*.02;s=max((sunAt(lift,4.,.0006)+sunAt(lift+vec3(.05,0,.04),9.,.0009)+sunAt(lift-vec3(.05,0,.04),9.,.0009))/3.,${f(L.LOOK_FLECK)}*fleck);}
+ float s=0.;if(grass<1.||underTree>0.||foot>0.||n.y<.80){vec3 lift=world+n*.02;s=max((sunAt(lift,4.,.0006)+sunAt(lift+vec3(.05,0,.04),9.,.0009)+sunAt(lift-vec3(.05,0,.04),9.,.0009))/3.,${f(L.LOOK_FLECK)}*fleck)*shade;}
  float slope=mix(.97,sat(dot(n,key)*1.9),.40),edge=fwidth(w.x)*2.6,fe=fwidth(w.x)*2.3;vec3 green=vec3(0),earth=vec3(0);
- if(grass>0.){float s2=max(sunAt(vec3(world.x,world.y+.55,world.z),3.,.0012),${f(L.LOOK_FLECK)}*fleck),L0=dry;
+ if(grass>0.){float s2=max(sunAt(vec3(world.x,world.y+.55,world.z),3.,.0012),${f(L.LOOK_FLECK)}*fleck)*shade,L0=dry;
  vec2 crosswind=vec2(w.x*.86-w.y*.51,w.x*.51+w.y*.86);float t=broad(L0,s2)-.10-.10*${f(L.LOOK_ACCENT)}+.05*(noiseValue(vec2(crosswind.x*4.,crosswind.y*17.))-.5);green=climate(mix(grassTone(t),tallTone(t),tall),cover);}
  if(grass<1.){
  float worn=ss(-.16,-.62,road+.22*(noiseValue(w*vec2(.9,1.2)+3.)-.5));float r=.37+.47*s*slope+.07*worn+.09*(noiseValue(w*vec2(.8,1.3)+3.)-.5)+.05*(noiseValue(w*vec2(2.6,4.1)+17.)-.5)*(1.-.5*worn);
