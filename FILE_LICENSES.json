@@ -5494,7 +5494,7 @@
     },
     "web/README.md": {
       "license": "MIT",
-      "sha256": "2c5073830add2de42ddee2962fd6fa083595426d6ce33bfb9c3c0c6ad3071c70",
+      "sha256": "e42fb1af2249d4ff33b9639ee3a3c7305827f6c76f49a5810bb460f7fa4da52e",
       "source": "web/README.md"
     },
     "web/RENDER_ASSETS.md": {
@@ -5521,6 +5521,11 @@
       "license": "MIT",
       "sha256": "89a30557f9c4e7d0ba9f62ea662469d4663be9885cc3013d862f50ba0ec9da95",
       "source": "web/dist/emerald-assets.mjs"
+    },
+    "web/dist/emerald-battle-reader.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "056ccff668b57cde069d998da1e0776c4cba74f435ff8f40a8f587260c851770",
+      "source": "web/dist/emerald-battle-reader.mjs"
     },
     "web/dist/emerald-dex-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5851,6 +5856,11 @@
       "license": "MIT",
       "sha256": "980985d7c3bd02b04ac479c1d0a39e5ec450644f783c13590299568e317cfaaf",
       "source": "Browser regression tests for native BagHUD.swift geometry and input"
+    },
+    "web/tests/battle-reader.test.cjs": {
+      "license": "MIT",
+      "sha256": "c7c442fcbbd1dfe780196587b4526ee86aeef6ec3a12822d322ee19a8b38c243",
+      "source": "web/tests/battle-reader.test.cjs"
     },
     "web/tests/core.test.cjs": {
       "license": "MIT",
