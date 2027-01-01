@@ -33,6 +33,15 @@ export function decodeNativeChunk(c,vertices,indexBytes,{step=1,animate=false,cr
   uv[k*2]=d.getInt16(at+6,true)/1024;uv[k*2+1]=d.getInt16(at+8,true)/1024;
   for(let j=0;j<3;j++)color[k*3+j]=(d.getUint8(at+14+j)/160)**2;
  }
- const poses=[];if(animate)for(let pose=1;pose<c.poses;pose++){const arr=new Float32Array(p.length);for(let k=0;k<source.length;k++)readPosition(arr,k,pose*c.stride+source[k]*20);poses.push(arr);}
- return {positions:p,normals:no,colors:color,uv,indices:new Uint32Array(indices),poses,sourceIndices:new Uint32Array(source)};
+ const poses=[],poseNormals=[];if(animate)for(let pose=1;pose<c.poses;pose++){const arr=new Float32Array(p.length),normal=new Float32Array(p.length);for(let k=0;k<source.length;k++){const base=pose*c.stride+source[k]*20;readPosition(arr,k,base);readNormal(normal,k,base)}poses.push(arr);poseNormals.push(normal);}
+ return {positions:p,normals:no,colors:color,uv,indices:new Uint32Array(indices),poses,poseNormals,sourceIndices:new Uint32Array(source)};
+}
+
+// Renderer.swift uses adjacent packed native frames; use the identical linear
+// sample on CPU for the rescue trainer, avoiding large GPU morph textures.
+export function sampleNativePose(frames,phase,target){
+ if(!frames.length||!Number.isFinite(phase)||frames.some(f=>f.length!==target.length))throw Error('Invalid native animation sample');
+ const sample=Math.min(frames.length-1,Math.max(0,phase)),i=Math.floor(sample),j=Math.min(frames.length-1,i+1),t=sample-i,a=frames[i],b=frames[j];
+ for(let k=0;k<target.length;k++)target[k]=a[k]+(b[k]-a[k])*t;
+ return target
 }

@@ -4,6 +4,7 @@
 // menus, party choices and damage remain entirely owned by the real cartridge.
 import {EMERALD_SHA1} from './emerald-observer.mjs';
 export const STARTERS=[277,280,283],FOE=288;
+const transitCallbacks=new Set([0x080b1159,0x080b11a9,0x08036761,0x08036fad]);
 const PICKER=0x081341e1,BATTLE=0x08038421,READY=0x0813425d;
 const selectionTasks=new Set([READY,0x08134641,0x08134669,0x08134341,0x08134391,0x081344ad,0x081341fd]);
 const glyphs={0:' ',0x1b:'É',0x2d:'&',0x2e:'+',0x35:'=',0x36:';',0x51:'¿',0x52:'¡',0x53:'PK',0x54:'MN',0x5b:'%',0x5c:'(',0x5d:')',0xab:'!',0xac:'?',0xad:'.',0xae:'-',0xaf:'·',0xb0:'…',0xb1:'“',0xb2:'”',0xb3:'‘',0xb4:'’',0xb5:'♂',0xb6:'♀',0xb8:',',0xb9:'×',0xba:'/',0xf0:':',0xfe:'\n'};
@@ -32,6 +33,7 @@ export function observeRescue(r,digest){
   const cursor=mode===1?starter:r.byte(0x0203cd92);if(cursor<0||cursor>=(mode===1?3:2))return null;
   return{phase:'rescue',mode,frame:r.frame,starter,cursor,ready:task===READY,choices,selected:choices[starter],caption:''};
  }
+ if(transitCallbacks.has(cb))return {phase:"rescue-transition",frame:r.frame};
  if(cb!==BATTLE||r.word(0x02022fec)!==0x14||r.half(0x020240dc)!==FOE||!STARTERS.includes(r.half(0x02024084)))return null;
  const ally=combatant(r,0x02024084),foe=combatant(r,0x020240dc);if(!ally||!foe)return null;
  const ctrl=r.word(0x03005d60),mode=ctrl===0x08057589?4:ctrl===0x08057bfd?5:3;
@@ -39,6 +41,7 @@ export function observeRescue(r,digest){
  return {phase:'rescue',mode,frame:r.frame,starter:STARTERS.indexOf(ally.id),cursor,ready:true,ally,foe,caption:caption(r)};
 }
 export function rescueOptions(s){
+ if(s?.departing)return [];
  switch(s?.mode){
  case 1:return s.choices.map(x=>({label:x.name,target:s.choices.indexOf(x)}));
  case 2:return [{label:'Yes',target:0},{label:'No',target:1}];
@@ -50,7 +53,7 @@ export function rescueOptions(s){
 }
 // Send a directional/A/B key mask only when the actual ROM cursor requires it.
 export function choiceKey(s,target){
- if(!s||s.phase!=='rescue')return 0;
+ if(!s||s.phase!=='rescue'||s.departing)return 0;
  if(target===-2)return 2;
  if(s.mode===1&&!s.ready)return 0;
  if(target===-1)return s.mode===3?1:0;
@@ -66,10 +69,10 @@ export function choiceKey(s,target){
 export class RescueChoice{
  constructor(){this.clear()}
  clear(){this.intent=null;this.cooldown=0;this.sent=null}
- request(state,target,tick){if(!state||state.phase!=='rescue')return;this.intent={mode:state.mode,target,expires:tick+(state.mode===1?90:32)};this.sent=null;this.cooldown=0}
+ request(state,target,tick){if(!state||state.phase!=='rescue'||state.departing)return;this.intent={mode:state.mode,target,expires:tick+(state.mode===1?90:32)};this.sent=null;this.cooldown=0}
  step(state,tick,manual=0){
   if(manual){this.clear();return manual}
-  if(!this.intent||!state||state.mode!==this.intent.mode||tick>=this.intent.expires){this.clear();return 0}
+  if(!this.intent||!state||state.departing||state.mode!==this.intent.mode||tick>=this.intent.expires){this.clear();return 0}
   if(this.cooldown){this.cooldown--;return 0}
   if(state.mode===1&&!state.ready&&this.sent?.key===1){this.clear();return 0}
   const key=choiceKey(state,this.intent.target);if(!key)return 0;

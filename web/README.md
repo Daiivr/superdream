@@ -35,3 +35,7 @@ See [RENDER_ASSETS.md](RENDER_ASSETS.md) for opt-in graphics installation, local
 ## Preview 0.4: first rescue sequence
 
 Original Route 101 starter and rescue stage with native mesh/skin data, read-only cartridge state, cursor-directed input, actual names, health and move PP. Private cartridge testing verified starter choice and Scratch damage; separate browser replay rendered the original stage, starter models and combatants. Partial idle animation and observed HP response are implemented, not complete attack choreography. Enhanced fallback preserves the real cartridge. Full live-browser integration and general battle support remain open. Run `node tests/rescue.test.cjs` for deterministic checks.
+
+## Preview 0.5: native rescue choreography and menus
+
+Ported initial rescue transition callbacks, the 13-pose player trainer throw with native hand grip sockets, first-move root trajectories, a subset of species joint gestures, camera movement and HP-confirmed contact. Original UIKit EncounterHUD and BattleStagePlate brush paths, color hierarchy, action-menu hierarchy and health plates now render as browser controls. Native fonts/effects and complete rig solve still differ; other menus are not ported. Run `node tests/rescue-motion.test.cjs` for deterministic transition, timing, damage-gate, lane-closing and mesh interpolation checks. Separate browser fixtures verified original mesh rendering and menu frames; fresh integrated private-ROM play and physical devices remain unverified.
