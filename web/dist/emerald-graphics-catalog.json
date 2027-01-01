@@ -3617,6 +3617,41 @@
       "sha256": "c2fc43d5a74da22eb79cf19d344090927a0e25bc792b75713eb79789302b7bc0",
       "stored": 1949824,
       "offset": 736674455
+    },
+    "grove/0.10.bin": {
+      "bytes": 678021,
+      "path": "grove/0.10.bin",
+      "sha256": "4548a48c5929b799204616a3c046622219c1d78f0a1f6d70079ca7f643ae9ee5",
+      "stored": 678021,
+      "offset": 133579269
+    },
+    "grove/0.16.bin": {
+      "bytes": 848356,
+      "path": "grove/0.16.bin",
+      "sha256": "96efcd46e977e74ba5b1d9f1a3fbd2afc30436770fc538faa467969051ffa173",
+      "stored": 848356,
+      "offset": 136781614
+    },
+    "grove/maps.json": {
+      "bytes": 292,
+      "path": "grove/maps.json",
+      "sha256": "a8db5831b40306d759ad5e9f2bb53bae1bb35a8b49a783efc8298dab3c6994b7",
+      "stored": 292,
+      "offset": 198692299
+    },
+    "grove/plants.bin": {
+      "bytes": 3051810,
+      "path": "grove/plants.bin",
+      "sha256": "23f61857ab47e52d68e12cf99740470e690b0456dea6ee057fc0b50e4249248d",
+      "stored": 3051810,
+      "offset": 198692591
+    },
+    "grove/town.bin": {
+      "bytes": 887819,
+      "path": "grove/town.bin",
+      "sha256": "79f843ddfa35d457a2742660cdf5eb49b956630e9a495df710222e2753277eab",
+      "stored": 887819,
+      "offset": 201744401
     }
   },
   "parts": [
@@ -3816,5 +3851,35 @@
       283,
       288
     ]
+  },
+  "derived": {
+    "grove/town.raw.bin": {
+      "path": "grove/town.raw.bin",
+      "bytes": 2284172,
+      "sha256": "341703fef196fac29600bffb7ebd2b8282ef694c2bcc2bedc5a52fcf388c94c4",
+      "source": "grove/town.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.16.raw.bin": {
+      "path": "grove/0.16.raw.bin",
+      "bytes": 2372439,
+      "sha256": "e844b28489b9eb06d604e20c36984ebe99f77c2a76e00223093956be5bf323e7",
+      "source": "grove/0.16.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.10.raw.bin": {
+      "path": "grove/0.10.raw.bin",
+      "bytes": 2284094,
+      "sha256": "8c03a943161096e3d977e9aef82f0f1b7cbea5781dcacc04c5a2595112d62631",
+      "source": "grove/0.10.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/plants.raw.bin": {
+      "path": "grove/plants.raw.bin",
+      "bytes": 5944428,
+      "sha256": "dbc8c5a3abba6c10fbe7eb56d1633a9131b90ccb996fae1e434abd82f2cf706e",
+      "source": "grove/plants.bin",
+      "format": "native-lzfse-raw"
+    }
   }
 }

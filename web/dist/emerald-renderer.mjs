@@ -4,6 +4,8 @@ import * as T from './vendor/three/three.module.min.js';
 import {validateChunk,decodeNativeChunk} from './emerald-mesh.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
 import {fieldMaterial,fieldShadowMaterial,metalFieldProjection,nativeSunProjection,nativeWalkWeights} from './emerald-field-shading.mjs';
+import {loadGrove,replacesGrass,nativeWoodIndices,groveBudget} from './emerald-grove.mjs';
+import {GroveScene,groveSoilMaterial} from './emerald-grove-renderer.mjs';
 import {TOWN,normalizeMap,planPlacements,fieldCamera,supportedField,actorAsset,fieldActors,actorKey} from './emerald-regions.mjs';
 const angle=face=>face===2?Math.PI:face===3?-Math.PI/2:face===4?Math.PI/2:0;
 const nextTick=()=>new Promise(r=>setTimeout(r,0));
@@ -18,7 +20,7 @@ export class EmeraldRenderer {
   this.renderer.setPixelRatio(this.software?.60:Math.min(1.25,devicePixelRatio||1));this.renderer.outputColorSpace=T.SRGBColorSpace;
   this.scene=new T.Scene();this.scene.background=new T.Color(0x99c7b2);this.scene.add(new T.HemisphereLight(0xfff0c4,0x7094a1,1.5));const legacySun=new T.DirectionalLight(0xffedbb,2.0);legacySun.position.set(32.4,20,8.6);this.scene.add(legacySun);
   const size=this.software?768:1600;this.sunTarget=new T.WebGLRenderTarget(size,size,{depthBuffer:true,stencilBuffer:false});this.sunTarget.depthTexture=new T.DepthTexture(size,size,T.UnsignedShortType);this.sunTarget.depthTexture.compareFunction=T.LessEqualCompare;this.sunTarget.depthTexture.minFilter=this.sunTarget.depthTexture.magFilter=T.LinearFilter;
-  this.fieldUniforms={sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},contacts:{value:Array.from({length:4},()=>new T.Vector4())}};this.fieldMaterials=new Map();this.shadowDirty=true;
+  this.fieldUniforms={sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},contacts:{value:Array.from({length:4},()=>new T.Vector4())}};this.fieldMaterials=new Map();this.shadowDirty=true;this.groveShare=1;this.groveCastShare=1;this.groveBudgetKey=null;
   this.camera=new T.PerspectiveCamera(42,1,.1,250);
   this.frustum=new T.Frustum();this.matrix=new T.Matrix4();
   this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
@@ -53,33 +55,37 @@ export class EmeraldRenderer {
   if(!this.materials.has(key))this.materials.set(key,(async()=>new T.MeshLambertMaterial({vertexColors:true,map:await this.texture(c.texture),side:T.DoubleSide,alphaTest:c.texture&&c.actor===0?.35:0}))().catch(e=>{this.materials.delete(key);throw e}));
   return this.materials.get(key);
  }
- async geometry(c,pool,animate=false,native=false){
+ async geometry(c,pool,animate=false,native=false,grove=null){
   const step=!native&&this.software&&c.actor===0?([3,5,6,7].includes(c.material)?5:c.material===2?2:1):1;
-  const key=[c.source,c.vertex,c.start,c.count,c.stride,c.poses,step,animate].join(':');
+  const key=[c.source,c.vertex,c.start,c.count,c.stride,c.poses,step,animate,!!grove].join(':');
   if(!pool.has(key))pool.set(key,(async()=>{
    const end=c.vertex+c.stride*(animate?c.poses:1),spanKey=[c.source,c.vertex,end].join(':');let span=this.spans.get(spanKey);
    if(!span){span=this.source.read(c.source,c.vertex,end);this.spans.set(spanKey,span)}
-   const [vertices,indexBytes]=await Promise.all([span,this.source.read(c.source,c.start,c.start+c.count*4)]);
+   let [vertices,indexBytes]=await Promise.all([span,this.source.read(c.source,c.start,c.start+c.count*4)]);if(grove&&c.actor===0){if(c.region&&replacesGrass(c,vertices,indexBytes))return null;if(!c.region&&[3,5].includes(c.material)&&!grove.ground.has(c.i)){indexBytes=nativeWoodIndices(c,vertices,indexBytes,c.material===5&&!grove.stones.has(c.i));if(!indexBytes.length)return null;c={...c,count:indexBytes.length/4}}}
    const a=decodeNativeChunk(c,vertices,indexBytes,{step,animate});
    if(this.dead)throw Error('Graphics session closed');
    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(a.positions,3));g.setAttribute('normal',new T.BufferAttribute(a.normals,3));g.setAttribute('color',new T.BufferAttribute(a.colors,3));g.setAttribute('uv',new T.BufferAttribute(a.uv,2));g.setAttribute('tree',new T.BufferAttribute(a.tree,1));g.setIndex(new T.BufferAttribute(a.indices,1));if(a.poses.length){g.morphAttributes.position=a.poses.map(p=>new T.BufferAttribute(p,3));g.morphAttributes.normal=a.poseNormals.map(p=>new T.BufferAttribute(p,3))}g.computeBoundingSphere();return g;
   })().catch(e=>{pool.delete(key);throw e}));
   return pool.get(key);
  }
- async nativeMaterial(c){
-  const key=[c.material,c.texture||'none',c.actor||0,!!c.region].join(':');
-  if(!this.fieldMaterials.has(key))this.fieldMaterials.set(key,(async()=>{const m=fieldMaterial(c,await this.texture(c.texture,c.material===2),this.fieldUniforms,this.bake);return {material:m,shadow:fieldShadowMaterial(m)}})().catch(e=>{this.fieldMaterials.delete(key);throw e}));
+ async nativeMaterial(c,grovePose=0){
+  const key=[c.material,c.texture||'none',c.actor||0,!!c.region,grovePose].join(':');
+  if(!this.fieldMaterials.has(key))this.fieldMaterials.set(key,(async()=>{const m=fieldMaterial(c,await this.texture(c.texture,c.material===2),this.fieldUniforms,this.bake,grovePose);return {material:m,shadow:fieldShadowMaterial(m)}})().catch(e=>{this.fieldMaterials.delete(key);throw e}));
   return this.fieldMaterials.get(key)
  }
  setupNativeMesh(mesh,parts,c,map=null){
   mesh.userData.shadow=parts.shadow;mesh.userData.field=parts.material;mesh.userData.chunk=c;
-  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);material.uniformsNeedUpdate=true}};
+  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);if(material.uniforms.grovePose){const g=map?.grove?.map;material.uniforms.grovePose.value=!g?0:c.region?4:g.stones.has(c.i)?3:c.material===5||g.leafy.has(c.i)?2:1}material.uniformsNeedUpdate=true}};
   return mesh
  }
+ async prepareGrove(m){
+  if(!this.bake||m.meta.indoor||m.grove||m.groveChecked)return !!m.grove;
+  try{const data=await loadGrove(this.source,this.catalog,m.meta.id,this.grovePlants);if(!data)return false;this.grovePlants=data.plants;const g=new GroveScene(data.plants,data.map,this.fieldUniforms);m.grove={...data,scene:g};this.scene.add(g.root);return true}catch(e){this.groveError=e.message;return false}finally{m.groveChecked=true}
+ }
  async loadTerrain(m,c){
-  const native=!!this.bake&&m.meta.indoor,[g,parts]=await Promise.all([this.geometry(c,m.geometries,false,native),native?this.nativeMaterial(c):this.material(c).then(material=>({material,shadow:null}))]);
-  if(this.dead||m.disposed)return;
-  const mesh=this.setupNativeMesh(new T.Mesh(g,parts.material),parts,c,m);mesh.visible=false;this.shadowDirty=true;
+  const native=!!this.bake&&(m.meta.indoor||m.grove);let [g,parts]=await Promise.all([this.geometry(c,m.geometries,false,native,m.grove?.map),native?this.nativeMaterial(c,!m.grove?0:c.region?4:m.grove.map.stones.has(c.i)?3:c.material===5||m.grove.map.leafy.has(c.i)?2:1):this.material(c).then(material=>({material,shadow:null}))]);
+  if(this.dead||m.disposed)return;if(!g){m.meshes.set(c.i,null);return}
+  const painted=m.grove&&(c.region?c.material===1&&m.grove.map.soil:m.grove.map.ground.has(c.i));if(painted){m.grove.soilMaterial??=groveSoilMaterial(m.grove.scene,this.fieldUniforms,m.meta.id===TOWN&&this.currentId!==TOWN);parts={material:m.grove.soilMaterial,shadow:parts.shadow};}const mesh=this.setupNativeMesh(new T.Mesh(g,parts.material),parts,c,m);mesh.visible=false;this.shadowDirty=true;
   if(c.region){mesh.position.set(c.x,c.y+.012,c.z);mesh.rotation.y=c.yaw;mesh.scale.setScalar(c.scale)}
   m.root.add(mesh);m.meshes.set(c.i,mesh);
  }
@@ -132,9 +138,10 @@ export class EmeraldRenderer {
   this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse))
  }
  visible(c,s,l){
-  if(c.actor!==0)return false;
+  if(c.actor!==0)return false;const m=this.maps.get(l.id);if(m?.grove&&(c.region?[2,5].includes(c.material):m.grove.map.gone.has(c.i)))return false;
   const x=s.player.px,z=s.player.pz,rad=this.nativeField?Infinity:this.software?10:14;
   if(c.right+l.x<x-rad||c.left+l.x>x+rad||c.far+l.z<z-rad||c.near+l.z>z+rad)return false;
+  if(this.nativeField&&!c.region&&m?.grove)return !this.frustum.planes.some(p=>p.normal.x*((p.normal.x<0?c.left:c.right)+l.x)+p.normal.z*((p.normal.z<0?c.near:c.far)+l.z)+p.normal.y*(p.normal.y<0?-.2:c.top)+p.constant<-.32);
   if(this.nativeField&&c.region)return !this.frustum.planes.some(p=>p.normal.x*(c.x+l.x)+p.normal.z*(c.z+l.z)+p.constant+(Math.abs(p.normal.x)+Math.abs(p.normal.z))*c.radius+Math.max(-p.normal.y,p.normal.y*(c.top+(c.y||0)))<0);
   return this.frustum.intersectsBox(new T.Box3(new T.Vector3(c.left+l.x-1.4,-2,c.near+l.z-1.4),new T.Vector3(c.right+l.x+1.4,Math.max(2,c.top+(c.y||0)+2),c.far+l.z+1.4)))
  }
@@ -153,15 +160,15 @@ export class EmeraldRenderer {
  }
  trim(){
   const retain=new Set(this.placements.map(l=>l.id));const old=[...this.maps.entries()].filter(([id])=>!retain.has(id)).sort((a,b)=>a[1].stamp-b[1].stamp);
-  while(this.maps.size>4&&old.length){const [id,m]=old.shift();m.disposed=true;this.scene.remove(m.root);for(const g of m.geometries.values())g.then(g=>g.dispose()).catch(()=>{});this.maps.delete(id)}
+  while(this.maps.size>4&&old.length){const [id,m]=old.shift();m.disposed=true;this.scene.remove(m.root);if(m.grove){this.scene.remove(m.grove.scene.root);m.grove.scene.dispose();if(m.grove.soilMaterial){m.grove.soilMaterial.userData.groveFields.forEach(t=>t.dispose());m.grove.soilMaterial.dispose()}}for(const g of m.geometries.values())g.then(g=>g?.dispose()).catch(()=>{});this.maps.delete(id)}
  }
  async prepare(s){
   if(!this.supports(s))throw Error('Map is not supported');
   const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
   for(const a of this.people.values())this.scene.remove(a.group);this.people.clear();
   const current=await this.getMap(s.id);if(epoch!==this.epoch||this.dead)return false;
-  this.currentId=s.id;this.current=current;this.nativeField=!!this.bake&&current.meta.indoor;this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(0,0,0);else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
-  for(const m of this.maps.values())m.root.visible=false;current.root.position.set(0,0,0);current.root.visible=true;current.stamp=++this.clock;
+  this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove);this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
+  for(const m of this.maps.values()){m.root.visible=false;if(m.grove)m.grove.scene.root.visible=false;}current.root.position.set(0,0,0);current.root.visible=true;current.stamp=++this.clock;
   // Current map models and visible terrain must arrive before enabling 3D.
   await Promise.all([this.populate(s,epoch,{currentOnly:true}),this.ensureActors(s,current.meta,epoch)]);
   if(epoch!==this.epoch||this.dead)return false;this.active=current.meshes.size>0&&this.actorReady(s);this.trim();
@@ -169,7 +176,7 @@ export class EmeraldRenderer {
   // playable and Classic fallback remains available at an unsupported exit.
   const adjacent=this.placements.filter(l=>l.id!==s.id);
   this.busy=true;Promise.allSettled(adjacent.map(async l=>{
-   const m=await this.getMap(l.id);if(this.dead||epoch!==this.epoch)return;m.root.position.set(l.x,0,l.z);m.root.visible=true;m.stamp=++this.clock;
+   const m=await this.getMap(l.id);if(this.nativeField&&!m.meta.indoor)await this.prepareGrove(m);if(this.dead||epoch!==this.epoch)return;m.root.position.set(l.x,0,l.z);m.root.visible=true;m.stamp=++this.clock;
   })).then(()=>{if(epoch!==this.epoch||this.dead)return;return this.populate(s,epoch).catch(()=>{})}).finally(()=>{if(epoch===this.epoch){this.busy=false;this.trim()}});
   return this.active;
  }
@@ -198,18 +205,24 @@ export class EmeraldRenderer {
   return true;
  }
  renderField(s){
-  const u=this.fieldUniforms,regional=s.id!==TOWN;u.hero.value.set(s.player.px,s.player.pz);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
+  const u=this.fieldUniforms,regional=s.id!==TOWN;u.hero.value.set(s.player.px,s.player.pz);const groves=this.placements.map(l=>({l,m:this.maps.get(l.id)})).filter(x=>x.m?.grove);for(const {l,m} of groves){m.grove.scene.root.visible=true;m.grove.scene.uniforms.offset.value.set(l.x,l.z);if(m.grove.soilMaterial)m.grove.soilMaterial.uniforms.cut.value=m.meta.id===TOWN&&s.id!==TOWN?1:0;}u.contacts.value[0].set(s.player.px,s.player.pz,1/(.35*.84)**2,.71);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
   const sunKey=regional?[Math.round(s.player.px),Math.round(s.player.pz),s.id].join(':'):'town';
   if(this.sunKey!==sunKey){this.sunKey=sunKey;this.sun=nativeSunProjection(s.player.px,s.player.pz,regional);u.sunMatrix.value.copy(this.sun.matrix);u.sunSpan.value.set(...this.sun.span);this.shadowDirty=true}
   if(this.shadowDirty){
-   const swapped=[];this.scene.traverse(mesh=>{if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
+   const shadowPlanes=new T.Frustum().setFromProjectionMatrix(this.sun.matrix).planes;this.budgetGroves(groves,s,shadowPlanes,true);const swapped=[];this.scene.traverse(mesh=>{if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
    this.renderer.setRenderTarget(this.sunTarget);this.renderer.clear();this.renderer.render(this.scene,this.sun.camera);this.renderer.setRenderTarget(null);for(const [mesh,material,visible]of swapped){mesh.material=material;mesh.visible=visible}this.shadowDirty=false;
   }
-  this.renderer.render(this.scene,this.camera)
+  this.budgetGroves(groves,s,this.frustum.planes,false);this.renderer.render(this.scene,this.camera)
+ }
+ budgetGroves(groves,s,planes,casting){
+  if(!groves.length)return 0;
+  const key=groves.map(({m})=>m.meta.id).join(',')+(casting?':cast':':view'),prop=casting?'groveCastKey':'groveBudgetKey',share=casting?'groveCastShare':'groveShare',budget=casting?280000:950000,initial=this[prop]!==key;this[prop]=key;
+  const steps=initial?8:1;let count=0;for(let i=0;i<steps;i++){count=0;for(const {l,m} of groves){const g=m.grove.scene;g.share=this.groveShare;g.castShare=this.groveCastShare;count+=g.update(this.camera,[s.player.px,s.player.pz],[l.x,l.z],planes,casting)}this[share]=groveBudget(this[share],count,budget)}
+  return count
  }
  dispose(){
   this.dead=true;this.epoch++;
-  for(const m of this.maps.values())for(const g of m.geometries.values())g.then(x=>x.dispose()).catch(()=>{});
+  for(const m of this.maps.values()){m.grove?.scene.dispose();if(m.grove?.soilMaterial){m.grove.soilMaterial.userData.groveFields.forEach(t=>t.dispose());m.grove.soilMaterial.dispose()}for(const g of m.geometries.values())g.then(x=>x?.dispose()).catch(()=>{});}
   for(const model of this.models.values())model.then(m=>{for(const g of m.pool.values())g.then(g=>g.dispose()).catch(()=>{})}).catch(()=>{});
   for(const m of this.materials.values())m.then(m=>m.dispose()).catch(()=>{});
   for(const t of this.textures.values())t.then(t=>t.dispose()).catch(()=>{});

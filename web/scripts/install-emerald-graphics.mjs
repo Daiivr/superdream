@@ -7,6 +7,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import {fileURLToPath} from 'node:url';
+import {decodeGrove} from './decode-grove.mjs';
 const catalog=JSON.parse(await fs.readFile(new URL('../dist/emerald-graphics-catalog.json',import.meta.url)));
 Object.assign(catalog.entries,JSON.parse(await fs.readFile(new URL('../dist/emerald-size-models.json',import.meta.url))));
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -50,6 +51,7 @@ async function main(){
   if(!/^(?:[A-Za-z0-9][A-Za-z0-9._-]*\/)*[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)||name.includes('..'))throw Error('Unsafe installed path');
   const file=path.join(stage,name);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,decoded,{flag:'wx'});
  }
+ await decodeGrove(stage,catalog,tmp);
  await fs.writeFile(path.join(stage,'rights.json'),JSON.stringify(catalog.rights,null,2)+'\n');
  // Refuse overwrites of any existing destination.
  try{await fs.lstat(dest);throw Error('Destination exists; choose a new generation directory')}catch(err){if(err.code!=='ENOENT')throw err}

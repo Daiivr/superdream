@@ -5,7 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 const catalog=JSON.parse(await fs.readFile(new URL('../dist/emerald-graphics-catalog.json',import.meta.url)));
-Object.assign(catalog.entries,JSON.parse(await fs.readFile(new URL('../dist/emerald-size-models.json',import.meta.url))));
+Object.assign(catalog.entries,catalog.derived||{},JSON.parse(await fs.readFile(new URL('../dist/emerald-size-models.json',import.meta.url))));
 export function graphicsHandler({root,authorize}){
  if(!root||typeof authorize!=='function')throw Error('Explicit root and authorization callback are required');
  const base=path.resolve(root),prefix='/graphics/emerald-v2/';

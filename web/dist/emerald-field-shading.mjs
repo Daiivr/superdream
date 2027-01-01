@@ -4,6 +4,8 @@
 // Original Superdream copyright 2026 Anshu Chimala/contributors.
 // PolyForm Noncommercial 1.0.0. Specialized Grove, Wind, water, post and battle passes remain separate.
 import * as T from './vendor/three/three.module.min.js';
+import {GROVE_LOOK} from './emerald-grove-look.mjs';
+const palette=a=>a.map(v=>'vec3('+v.map(n=>Number.isInteger(n)?n.toFixed(1):n).join(',')+')').join(',');
 
 export function metalFieldProjection(aspect,scale){
  const t=1/(.38*scale);
@@ -22,12 +24,15 @@ const vertex=`
 #include <common>
 #include <morphtarget_pars_vertex>
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
-attribute float tree;
+attribute float tree;uniform float actor,regionDraw;
+#define grovePose NATIVE_GROVE_POSE
+#define kind NATIVE_KIND
 void main(){
  #include <beginnormal_vertex>
  #include <morphnormal_vertex>
  #include <begin_vertex>
  #include <morphtarget_vertex>
+ if(actor==0.&&regionDraw!=1.&&grovePose>=1.&&tree==1.)transformed=vec3(0,-900,0);if(actor==0.&&regionDraw!=1.&&grovePose==2.&&kind==5.&&color.g>4.*color.r)transformed=vec3(0,-900,0);
  vWorld=(modelMatrix*vec4(transformed,1.)).xyz;
  vNormal=normalize(mat3(modelMatrix)*objectNormal);
  vPigment=color;vUV=uv;vTree=tree;
@@ -36,7 +41,9 @@ void main(){
 const fragment=`
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
 uniform sampler2D paint,bake;uniform sampler2DShadow shadow;uniform mat4 sunMatrix;
-uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,kind,hasTexture,actor,regionDraw,regional,clock;
+uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture,actor,regionDraw,regional,clock;
+#define grovePose NATIVE_GROVE_POSE
+#define kind NATIVE_KIND
 uniform vec4 contacts[4];uniform bool shadowPass;
 out vec4 fragColor;
 #define gl_FragColor fragColor
@@ -76,6 +83,20 @@ vec3 litSurface(vec3 c,vec3 p,vec3 n,float sun,bool person){
  if(kind==2.||kind==5.)shaded=mix(shaded,c,.39);else shaded+=rim*lit*vec3(.25,.145,.074);
  return shaded;
 }
+
+float reverseSmooth(float a,float b,float p){float t=sat((p-a)/(b-a));return t*t*(3.-2.*t);}
+const vec3 nativeLeafRamp[6]=vec3[6](${palette(GROVE_LOOK.LOOK_LEAF)});
+const vec3 nativeGrassRamp[6]=vec3[6](${palette(GROVE_LOOK.LOOK_GRASS)});
+vec3 leafPaint(vec3 raw,vec3 lit,vec3 n,float sun,bool leaf){
+ float green=leaf?smoothstep(.80,1.05,raw.g/max(raw.r,.004)):smoothstep(1.04,1.30,raw.g/max(max(raw.r,raw.b),.004));
+ float t=-.05+sqrt(sat(dot(raw,vec3(.25,.65,.10))))+sun*(.10+.20*smoothstep(-.1,1.,dot(n,vec3(.83,.512,.22))))-(leaf?0.:.14);
+ float q=clamp(t,0.,.84)*5.;int i=int(q);return mix(lit,mix(nativeLeafRamp[i],nativeLeafRamp[i+1],q-float(i)),leaf?green:green*.6);
+}
+bool looseRock(vec3 c){return all(lessThan(abs(c-vec3(.186,.232,.197)),vec3(.006)))||all(lessThan(abs(c-vec3(.256,.276,.214)),vec3(.006)))||all(lessThan(abs(c-vec3(.170,.226,.181)),vec3(.006)));}
+vec3 rockHash(vec2 u,out float gap){vec2 at=floor(u);vec3 own=vec3(0);float best=9.,next=9.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 e=at+vec2(float(x),float(y));vec3 h=fract(sin(vec3(dot(e,vec2(12.7,31.1)),dot(e,vec2(26.9,18.3)),dot(e,vec2(41.3,7.7))))*4375.5);float r=distance(e+.15+.7*h.xy,u);if(r<best){next=best;best=r;own=h;}else next=min(next,r);}gap=next-best;return own;}
+vec3 rockShade(vec3 c,vec3 p,vec3 n,float sun){float gap;vec3 own=rockHash(vec2(p.x+p.y*.45,p.z-p.y*.62)*vec2(2.9,3.7),gap);vec3 m=normalize(n+1.35*(own-.5));float lit=smoothstep(.04,.16,dot(n,vec3(.83,.512,.22))*sun),w=fwidth(p.x)*2.+.002,sky=sat(.14+.74*dot(m,vec3(-.38,.86,.34)));vec3 form=mix(vec3(.30,.37,.33),vec3(1.22,1.20,1.08),sky)*(1.+.30*(own.z-.5))*(1.-.13*reverseSmooth(.04+w,.04-w,gap));form*=mix(vec3(1),vec3(.80,1.06,.55),.75*smoothstep(.45,.75,own.y)*smoothstep(.25,.80,n.y));return c*mix(form,vec3(1.+.16*(own.x-.5)),lit);}
+vec3 rockPaint(vec3 p,vec3 n,float sun){vec2 q=vec2(p.x+p.y*.45,p.z-p.y*.62);float gap,unused;vec3 a=rockHash(q*vec2(2.7,3.3),gap),b=rockHash(q*vec2(9,15),unused),m=normalize(n+.62*(a-.5));float lit=sat(dot(m,vec3(.83,.512,.22)))*sun,moss=n.y+.30*(b.x-.5)+.22*(a.z-.5),w=fwidth(p.x)*1.5+.002;vec3 stone=mix(vec3(.105,.10,.135),vec3(.56,.48,.38),sat(.14+.80*lit+.12*m.y+.06*(a.x-.5)));stone*=1.-.30*reverseSmooth(.035+w,.035-w,gap);float t=clamp(.10+.12*n.y+.38*sat(dot(n,vec3(.83,.512,.22)))*sun+.26*(b.y-.5),0.,.99)*5.;int i=int(t);return mix(stone*(1.-.4*smoothstep(.50,.62,moss)),mix(nativeGrassRamp[i],nativeGrassRamp[i+1],t-float(i)),step(.62,moss));}
+
 void main(){
  vec3 p=vWorld,n=normalize(vNormal);vec4 texelColor=hasTexture>0.?texture(paint,vUV):vec4(1.);
  if(shadowPass){if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5)discard;if(kind==2.&&texelColor.a<.45)discard;gl_FragColor=vec4(0.);return;}
@@ -83,7 +104,7 @@ void main(){
  if(kind==2.)texelColor.rgb=min(texelColor.rgb/max(texelColor.a,.2),vec3(1.));
  if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5-1.5*fwidth(p.z))discard;
  if(actor==0.&&(regionDraw!=1.?vTree>.5:(kind==2.||kind==5.))){if(p.y>(regionDraw==1.?.5:1.2)&&canopyGap(p,cameraPosition))discard;if(distance(cameraPosition,p)<3.4)discard;}
- vec3 c=vPigment*texelColor.rgb;bool person=kind==8.;
+ vec3 c=vPigment*texelColor.rgb,raw=c;bool person=kind==8.;
  float sun=sunlight(p,person),skyLight=1.36;
  vec2 town=(p.xz+.5)/20.;if(actor==0.&&regionDraw==2.)town-=regionOffset/20.;
  vec3 light=(regional>0.||actor==0.&&regionDraw==1.)?vec3(.86,.91,0):texture(bake,town).rgb;
@@ -101,18 +122,20 @@ void main(){
   if(kind==5.)c=vPigment*.72;c=litSurface(c,p,n,sun,person);
   if(kind==11.)c=mix(c*(.84+.24*n.y+.13*n.x)+vec3(.045,.063,.008)*smoothstep(.5,.8,n.y),vec3(.42,.69,.79),.04+.29*smoothstep(4.,12.,15.-p.z));
  }
- gl_FragColor=vec4(grade(c),1.);
+ c=grade(c);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }
 `;
-export function fieldMaterial(c,paint,uniforms,bake){
- const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,vertexShader:vertex,fragmentShader:fragment,
- uniforms:{...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},shadowPass:{value:false}}});
+export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
+ const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1)},vertexShader:vertex,fragmentShader:fragment,
+ uniforms:{...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},shadowPass:{value:false}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){
- const fragment=`varying vec3 vWorld;varying vec2 vUV;uniform sampler2D paint;uniform float hasTexture,kind,actor,regionDraw;uniform vec2 regionOffset;out vec4 fragColor;void main(){if(actor==0.&&regionDraw==2.&&vWorld.z<regionOffset.y-.5)discard;if(kind==2.&&hasTexture>0.&&texture(paint,vUV).a<.45)discard;fragColor=vec4(0.);}`;
- const keys=['paint','hasTexture','kind','actor','regionDraw','regionOffset'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
+ const fragment=`varying vec3 vWorld;varying vec2 vUV;uniform sampler2D paint;uniform float hasTexture,actor,regionDraw;
+#define kind NATIVE_KIND
+uniform vec2 regionOffset;out vec4 fragColor;void main(){if(actor==0.&&regionDraw==2.&&vWorld.z<regionOffset.y-.5)discard;if(kind==2.&&hasTexture>0.&&texture(paint,vUV).a<.45)discard;fragColor=vec4(0.);}`;
+ const keys=['paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
 }
 // Exact native walking phase indices (Renderer.swift): rest first,
 // blend into nearest cyclic pose until the walk reaches full weight.

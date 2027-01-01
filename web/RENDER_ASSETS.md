@@ -16,9 +16,10 @@ Use the persistent disk mount you already have (for example `/var/data`):
   regions/
   humans/
   props/
+  grove/
 ```
 
-The optional combined selection indexes 557,175,926 bytes (~557 MB, 1,758 artwork and metadata files); the new model index includes 1,243 entries for on-demand size silhouettes. The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
+The optional combined selection indexes 575,527,357 bytes (~576 MB, 1,767 artwork and metadata files); the new model index includes 1,243 entries for on-demand size silhouettes. The upstream compact complete pack is 768,329,487 bytes; its full expanded inventory is 4,083,051,013 bytes. Reserve about 6 GB for a future full install including staging. Do not commit the art or put it into a static build directory.
 
 Render persistent disks exist only at **runtime**, not during build or pre-deploy. Install from a runtime shell after deployment. The disk is only accessible to the service to which it is attached; it prevents scaling that service to multiple instances or zero-downtime deploys. [Official Render documentation](https://render.com/docs/disks).
 
@@ -58,3 +59,5 @@ Pokédex portrait selection: 386 main dex faces and four rescue fallback entries
 Size silhouettes fetch the root model manifest, selected species identity/scene metadata and geometry only, without textures. The additional index is dist/emerald-size-models.json; existing graphics installations retain the native measured-height fallback until upgraded to a new installation.
 
 Preview 0.11.4 adds the upstream verified sun.bin and source-translated common indoor Field/Meadow lighting with native room geometry and shadow projection. An older installed selection can still run the previous renderer; reinstall into a new directory to use the updated indoor renderer. The outdoor Grove/Horizon vegetation and shading passes remain a separate fidelity task.
+
+Preview 0.11.5 includes the original Grove packets for Littleroot, Route 101 and Oldale, plus four deterministically decoded files. The installer verifies the source packet and the decoded file SHA-256, and compiles the official Apple BSD-3-Clause LZFSE decoder from the pinned source archive (tar, make and a C compiler are required). You can instead set PRISM_LZFSE_DECODER to an existing compatible LZFSE command-line decoder. [Official decoder source and license](https://github.com/lzfse/lzfse/tree/e634ca58b4821d9f3d560cdc6df5dec02ffc93fd). The browser fetches only the map packet and shared plants it needs; it never decompresses the entire release. The website and repository contain no graphics bytes; do not commit the installed directory. The current port renders the verified original vegetation and soil in a calm frame; dynamic wind, native horizon and mobile GPU QA remain pending.
