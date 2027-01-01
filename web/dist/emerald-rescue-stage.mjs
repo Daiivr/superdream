@@ -8,6 +8,8 @@ import {measureRescueBody,nativeRescueLens,followRescueLens,rescueCameraFromLens
 import {RescueLighting,rescueGroundBatches} from './emerald-rescue-shading.mjs';
 import {checkedAsset} from './emerald-assets.mjs';
 import {validateChunk,decodeNativeChunk,sampleNativePose} from './emerald-mesh.mjs';
+import {mudkipPalette} from './emerald-mudkip-rig.mjs';
+import {isRescueEye,rescueEyes} from './emerald-rescue-eyes.mjs';
 import {rescuePalette} from './emerald-rescue-rig.mjs';
 import {torchicPalette,bindPalette} from './emerald-torchic-rig.mjs';
 import {validateRig,decodeSkin,idleRig} from './emerald-skin.mjs';
@@ -24,11 +26,13 @@ class RigModel{
  constructor(joints,parts){
   validateRig(joints);this.joints=joints;this.group=new T.Group();this.bones=joints.map(j=>{const b=new T.Bone();b.name=j.name;return b});
   for(let i=0;i<joints.length;i++){const j=joints[i],parent=j.parent>=0?joints[j.parent]:null;this.bones[i].position.copy(V(...j.pivot).sub(parent?V(...parent.pivot):V(0,0,0)));(j.parent>=0?this.bones[j.parent]:this.group).add(this.bones[i])}
-  const meshes=parts.map(p=>{const m=new T.SkinnedMesh(p.geometry,p.material);m.userData.nativeShadow=p.shadow;m.frustumCulled=false;this.group.add(m);return m});this.group.updateMatrixWorld(true);
+  const meshes=parts.map(p=>{const m=new T.SkinnedMesh(p.geometry,p.material);m.userData.nativeShadow=p.shadow;m.userData.nativeEye=p.eye;m.frustumCulled=false;this.group.add(m);return m});this.group.updateMatrixWorld(true);
   this.meshes=meshes;this.skeleton=new T.Skeleton(this.bones);this.skeleton.calculateInverses();for(const mesh of meshes)mesh.bind(this.skeleton,new T.Matrix4());
  }
  flash(value){for(const m of this.meshes)m.material.uniforms.flash.value=Math.max(0,Math.min(1,value||0))}
  idle(species,time,side,action,event={}){
+  const tick=Math.round(time*60),eyes=rescueEyes(species,{tick,...event});for(const m of this.meshes)if(m.userData.nativeEye)m.material.uniforms.eyeUV.value.set(...eyes);
+  if(species===283){bindPalette(this.joints,this.bones,mudkipPalette(this.joints,{tick,...event}));return}
   if(species===277||species===288){bindPalette(this.joints,this.bones,rescuePalette(this.joints,species,{tick:Math.round(time*60),...event}));return}
   if(species===280){bindPalette(this.joints,this.bones,torchicPalette(this.joints,{tick:Math.round(time*60),hero:side===1,...event}));return}
   const m=idleRig(species,time,side,action),world=[];
@@ -64,7 +68,7 @@ export class RescueStage{
     g.setAttribute('skinIndex',new T.BufferAttribute(skin.indices,4));g.setAttribute('skinWeight',new T.BufferAttribute(skin.weights,4));
    }
    g.computeBoundingSphere();g.computeBoundingBox();
-   return{geometry:g,material,shadow};
+   return{geometry:g,material,shadow,eye:isRescueEye(c.actor,c.tex)};
   })().catch(e=>{this.parts.delete(key);throw e}));
   return this.parts.get(key)
  }
@@ -119,7 +123,7 @@ export class RescueStage{
     const m=this.models.get(mon.id);if(!m)continue;const {pose,action}=stagedBattlePose(side,beat,hit,vis.release,fronts,vis.entrance??149);
     const falling=beat?.knockout&&beat.side!==side||hit?.knockout&&hit.side!==side;
     if(mon.hp===0&&!falling||pose.scale<.003)continue;
-    m.group.visible=true;applyPose(m.group,pose);m.idle(mon.id,t,side,action,{inBattle:true,ally:s.ally.id,beat,pose,throwTime:Math.max(0,vis.releaseFrame-40),foeThrow:vis.entrance,foeSpecies:s.foe.id});m.flash(pose.flash)
+    m.group.visible=true;applyPose(m.group,pose);m.idle(mon.id,t,side,action,{inBattle:true,ally:s.ally.id,beat,pose,throwTime:Math.max(0,vis.releaseFrame-40),sending:vis.releaseFrame>0&&vis.releaseFrame<149,foeThrow:null,foeSpecies:s.foe.id});m.flash(pose.flash)
    }
    if(vis.releaseFrame<149)this.poseTrainer(s,elapsed,vis.releaseFrame,0);
   }

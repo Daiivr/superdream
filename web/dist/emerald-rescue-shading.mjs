@@ -21,14 +21,14 @@ export function rescueGroundBatches(c,vertices,indexBytes,cell=6){
 const vertex=`
 #include <common>
 #include <skinning_pars_vertex>
-attribute float tree;varying vec3 world,norm,pigment;varying vec2 tex;varying float marker;
+uniform vec2 eyeUV;attribute float tree;varying vec3 world,norm,pigment;varying vec2 tex;varying float marker;
 void main(){
  #include <beginnormal_vertex>
  #include <skinbase_vertex>
  #include <skinnormal_vertex>
  #include <begin_vertex>
  #include <skinning_vertex>
- world=(modelMatrix*vec4(transformed,1.)).xyz;norm=normalize(mat3(modelMatrix)*objectNormal);pigment=color;tex=uv;marker=tree;
+ world=(modelMatrix*vec4(transformed,1.)).xyz;norm=normalize(mat3(modelMatrix)*objectNormal);pigment=color;tex=uv+eyeUV;marker=tree;
  gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
 }`;
 const fragment=`
@@ -70,7 +70,7 @@ export class RescueLighting{
   this.uniforms={shadow:{value:this.target.depthTexture},shadowResolution:{value:size},sunMatrix:{value:this.sun.matrix},sunSpan:{value:new T.Vector2(...this.sun.span)},hero:{value:new T.Vector2(10,15)},contacts:{value:nativeContacts()},probes:{value:null}}
  }
  async init(source,catalog){this.probes=await rescueProbes(source,catalog);this.uniforms.probes.value=this.probes;}
- material(c,paint){const uniforms={...this.uniforms,paint:{value:paint||null},hasTexture:{value:paint?1:0},actor:{value:c.actor},kind:{value:c.material},lift:{value:0},scale:{value:1},flash:{value:0}};const params={glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,vertexShader:vertex,uniforms};return{material:new T.ShaderMaterial({...params,fragmentShader:fragment}),shadow:new T.ShaderMaterial({...params,fragmentShader:shadowFragment})}}
+ material(c,paint){const uniforms={...this.uniforms,paint:{value:paint||null},hasTexture:{value:paint?1:0},actor:{value:c.actor},kind:{value:c.material},lift:{value:0},scale:{value:1},flash:{value:0},eyeUV:{value:new T.Vector2()}};const params={glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,vertexShader:vertex,uniforms};return{material:new T.ShaderMaterial({...params,fragmentShader:fragment}),shadow:new T.ShaderMaterial({...params,fragmentShader:shadowFragment})}}
  pose(mesh,pose){const u=mesh.material.uniforms;if(!u)return;u.lift.value=pose.y||0;u.scale.value=pose.scale??1;u.flash.value=pose.flash||0}
  draw(scene,camera,actors){
   resetNativeContacts(this.uniforms.contacts.value,actors);const renderer=this.renderer,background=scene.background,clear=renderer.autoClear;scene.background=null;
