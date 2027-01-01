@@ -1,0 +1,7 @@
+// Render the MIT-licensed Sunseed cartridge through mGBA; make a self-contained PNG.
+const fs=require('node:fs'),zlib=require('node:zlib'),path=require('node:path');
+const root=path.resolve(__dirname,'../dist');
+const create=require(root+'/vendor/mgba/mgba.js');
+function crc32(buf){let c=0xffffffff;for(const b of buf){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
+function chunk(type,data){const body=Buffer.concat([Buffer.from(type),data]),n=Buffer.alloc(4),crc=Buffer.alloc(4);n.writeUInt32BE(data.length);crc.writeUInt32BE(crc32(body));return Buffer.concat([n,body,crc])}
+(async()=>{const {Emulator}=await import('../dist/core.mjs');const core=await Emulator.create(create,{wasmBinary:fs.readFileSync(root+'/vendor/mgba/mgba.wasm')});core.boot(new Uint8Array(fs.readFileSync(root+'/samples/sunseed.gba')),0);for(let n=0;n<12;n++)core.step();const {pixels,width,height}=core.frame(),rows=Buffer.alloc((width*4+1)*height),header=Buffer.alloc(13);header.writeUInt32BE(width);header.writeUInt32BE(height,4);header[8]=8;header[9]=6;for(let y=0;y<height;y++)rows.set(pixels.subarray(y*width*4,(y+1)*width*4),y*(width*4+1)+1);fs.writeFileSync(root+'/samples/cover.png',Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',zlib.deflateSync(rows)),chunk('IEND',Buffer.alloc(0))]));core.close()})().catch(e=>{console.error(e);process.exit(1)});
