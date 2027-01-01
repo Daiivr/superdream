@@ -381,3 +381,19 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 .market-row-icon{image-rendering:pixelated;object-fit:contain;max-width:none;max-height:none}.market-ticket-title{color:#060e1b;font-size:24px}.market-ticket-bag{color:#0c4552;font-size:14px}.market-ticket-units{color:#0c4552;font-size:16px;justify-content:flex-end}.market-ticket-cost{color:#060e1b;font-size:25px;justify-content:flex-end}.market-ticket-bag,.market-ticket-units,.market-ticket-cost,.market-amount{font-variant-numeric:tabular-nums}
 .market-adjust{border:0!important;border-radius:999px;background:#0c4552!important;box-shadow:none!important;font:900 16px/1 system-ui;color:#fff9e6;padding:3px 0;pointer-events:auto}.market-amount{justify-content:center;color:#ffcf4d;font-size:16px}
 @media(prefers-reduced-motion:reduce){.market-wait{animation:none}.market-row:active:not(:disabled){transform:none!important}}
+
+/* SellMenu.swift SaleInk and native punched-tag / pocket geometry. */
+.sell-hud{background:linear-gradient(#104752,#070d1a);pointer-events:auto}
+.sell-hud .market-title{font-size:25px}.sell-hud .market-wallet{font-size:19px}
+.sell-hud .market-back .search-glyph{position:relative;width:18px;height:18px;margin:auto}
+.sell-tab{position:absolute;display:grid;place-items:center;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;transform:none!important;pointer-events:auto;padding:0}
+.sell-tab .search-glyph{position:relative;width:19px;height:19px;inset:auto}
+.sell-hud .market-row:after{display:none}
+.sell-row .market-row-count{font-size:14px}.sell-row .market-row-price{font-size:16px}
+.sell-return-icon .search-glyph{position:relative;width:100%;height:100%}
+.sell-detail{font-weight:600;white-space:normal;line-height:1.15}
+.sell-tag-rate,.sell-tag-total{justify-content:center;color:#104752;font-variant-numeric:tabular-nums;font-size:15px}
+.sell-tag-total{font-size:26px;color:#070d1a}
+.sell-adjust{position:absolute;background:#104752!important;color:#fff9e6!important;border:0!important;border-radius:12px;box-shadow:none!important;font:900 17px/1 system-ui;pointer-events:auto;padding:0;transform:none!important}
+.sell-hud .market-wait .search-glyph{position:relative;width:16px;height:16px}
+.sell-tab .search-glyph,.sell-hud .market-back .search-glyph,.sell-return-icon .search-glyph,.sell-hud .market-wait .search-glyph{color:inherit}

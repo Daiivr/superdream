@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict');
+(async()=>{
+ const {observeSell,sellText,SellChoice,sellLayout}=await import('../dist/emerald-sell.mjs');
+ const mem=new Map(),s=(p,v,n=1)=>{for(let i=0;i<n;i++)mem.set(p+i,v>>>(8*i)&255)},g=(p,n)=>Array.from({length:n},(_,i)=>(mem.get(p+i)||0)*2**(i*8)).reduce((a,b)=>a+b,0),r={byte:p=>g(p,1),half:p=>g(p,2),word:p=>g(p,4),crc32:0x1f1c08fb,frame:37,advanced:true};
+ const bag=0x0203ce54,save=0x02010000,player=0x02011000,mask=0x12345678,task=0x03005e00,prod=0x085839a0,pocket=0x02039dd8,base=0x02014000,info=0x02015000,names=0x02016000,list=0x02017000,lt=task+40,d=lt+8;
+ s(0x030022c4,0x081aad5d,4);s(bag+4,0x080dfc49,4);s(bag+8,3);s(0x03000f2c,1);s(task+4,1);s(bag,info,4);s(0x03005d8c,save,4);s(0x03005d90,player,4);s(player+0xac,mask,4);s(save+0x490,2400^mask,4);
+ s(task,0x081abd29,4);s(task+8,1,2);s(lt,0x081ae459,4);s(lt+4,1);s(pocket,base,4);s(pocket+4,30);s(base,1,2);s(base+2,2^(mask&65535),2);s(prod+44+14,1,2);s(prod+44+16,300,2);s(prod+44+26,1);
+ s(bag+32,list,4);s(bag+36,names,4);s(d,list,4);s(d+4,0x081ab451,4);s(d+8,0x081ab521,4);s(d+12,2,2);s(d+14,2,2);s(list,names,4);s(list+8,names+24,4);s(list+12,0xfffffffe,4);
+ let m=observeSell(r);assert.equal(m.mode,'browse');assert.equal(m.money,2400);assert.deepEqual(m.rows.map(x=>[x.id,x.owned,x.price]),[[1,2,150],[0,0,0]]);
+ s(bag+8,0);assert.equal(observeSell(r),null);s(bag+8,3);assert.equal(observeSell(r,false),null);s(list+12,1,4);assert.equal(observeSell(r),null);s(list+12,0xfffffffe,4);
+ s(task,0x081ad795,4);s(bag+40,1,2);s(task+12,2,2);s(task+24,2,2);s(task+28,6,2);s(0x0300117c,0x081ad731,4);let pr=0x020201b0+6*36,t=0x02021fc4;s(pr,t+1,4);s(pr+4,6);s(pr+5,1);s(t,255);
+ s(0x085e962f,187);s(0x085e9630,255);
+ m=observeSell(r);assert.equal(m.mode,'quantity');assert.equal(m.total,300);assert.equal(m.quantity,2);s(task+24,3,2);assert.equal(observeSell(r),null);
+ s(task+24,2,2);s(task,0x081ad9c1,4);s(0x0300117c,0x081ad8c9,4);s(0x085e9677,187);s(0x085e9678,255);s(save+0x490,2700^mask,4);s(base,0,2);s(d+12,1,2);
+ m=observeSell(r);assert.equal(m.mode,'receipt');assert.equal(m.item.id,1);assert.equal(m.item.owned,2);assert.equal(m.money,2700);assert.equal(m.total,300);
+ assert.equal(sellText(r,0x085e9677,64),'A');
+ const choice=new SellChoice(),browse={mode:'browse',ready:true,neutral:true,pocket:0,rows:[{},{}],cursor:0,waiting:false};
+ choice.request(browse,{type:'pocket',index:4});assert.equal(choice.step(browse,0),32);assert.equal(choice.step({...browse,transition:'changing',ready:false},0),0);assert.equal(choice.step({...browse,pocket:4},0),0);
+ choice.step(browse,0);choice.request(browse,{type:'row',index:1});assert.equal(choice.step(browse,0),128);assert.equal(choice.step({...browse,cursor:1},0),0);assert.equal(choice.step({...browse,cursor:1},0),1);assert.equal(choice.step({...browse,mode:'printing'},0),0);
+ const large=sellLayout({x:0,y:0,width:900,height:480});assert.equal(large.header.width,672);assert.equal(large.sideBySide,false);assert.equal(large.ticket.width,516);
+ const small=sellLayout({x:0,y:0,width:630,height:270},true);assert.equal(small.sideBySide,true);assert.equal(small.list.width,614*.60);assert.equal(small.adjust.length,4);assert.equal(small.answers.length,2);assert.ok(small.ticket.height>0);
+ console.log('PASS native Sell task, encrypted stacks, quantity guard, receipt compaction, exact pocket navigation and responsive layout');
+})().catch(e=>{console.error(e);process.exit(1)});
