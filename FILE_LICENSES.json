@@ -5684,7 +5684,7 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "f8bd0d5212bea93a3949439e706ea734a83e7120e1b3db75b3c56eb0de02ca09",
+      "sha256": "969d0b1462096107246ed2a24f551b95b2c60430d331d424812d1c63e945916d",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/HumanCatalog.swift; SpeciesAppearance.swift; EmeraldProfile.swift"
     },
     "web/dist/emerald-renderer.mjs": {
@@ -6245,7 +6245,7 @@
     "web/tests/ash-field.test.cjs": {
       "license": "MIT",
       "source": "web/tests/ash-field.test.cjs",
-      "sha256": "71b8f0a257b810528888cdc2b05fcc9f2bb227a8ecb7394871aef631a86c8121"
+      "sha256": "66636a5cfa126cda4d0b91384f063c7a291e9e6c28f952950218e18e9f46a29a"
     }
   },
   "inventory": {
