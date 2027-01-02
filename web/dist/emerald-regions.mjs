@@ -99,7 +99,7 @@ export function actorAsset(actor,map,catalog){
  const g=actor.graphic;
  // HumanCatalog.fieldModel, SpeciesAppearance.Pack.pairScale and FieldScale.person.
  // Only exact verified catalog bounds and mounted geometry may be used.
- const species=catalog.fieldSpecies?.[g];if(species&&((g===203&&map.id===5&&actor.id===4)||(g===220&&map.id===7424&&actor.id===13))&&!Object.hasOwn(catalog.entries,'humans/'+g+'/scene.json')){const b=species.bounds,key='dex/'+species.species;if(!Array.isArray(b)||b.length!==2||b.some(v=>v.length!==3||!v.every(Number.isFinite))||!catalog.entries[key+'/scene.json']||!catalog.entries[key+'/scene.bin'])return null;const d=Math.max(b[1][0]-b[0][0],b[1][2]-b[0][2]);return {kind:'prop',key,scale:.84*(g<200&&g!==187&&g!==188?.38:.7)*Math.min(1,1.63/Math.max(.1,d),1.56/Math.max(.1,b[1][1]))}}
+ const species=catalog.fieldSpecies?.[g];if(species&&((g===203&&map.id===5&&actor.id===4)||(g===220&&(map.id===7424&&actor.id===13||map.id===3096&&map.graphics?.[String(actor.id)]===g)))&&!Object.hasOwn(catalog.entries,'humans/'+g+'/scene.json')){const b=species.bounds,key='dex/'+species.species;if(!Array.isArray(b)||b.length!==2||b.some(v=>v.length!==3||!v.every(Number.isFinite))||!catalog.entries[key+'/scene.json']||!catalog.entries[key+'/scene.bin'])return null;const d=Math.max(b[1][0]-b[0][0],b[1][2]-b[0][2]);return {kind:'prop',key,scale:.84*(g<200&&g!==187&&g!==188?.38:.7)*Math.min(1,1.63/Math.max(.1,d),1.56/Math.max(.1,b[1][1]))}}
  let id=Object.hasOwn(catalog.entries,`humans/${g}/scene.json`)?g:rival[g];
  if(id!==undefined&&Object.hasOwn(catalog.entries,`humans/${id}/scene.json`))return {kind:'human',key:'humans/'+id,scale:.84};
  // Native town has authored local slots, including its delivery truck.

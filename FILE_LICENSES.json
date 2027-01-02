@@ -5609,7 +5609,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "ced67e7a13a21ad72994ef98ab20b354381080e14b782f13dcb7df445e93ce72",
+      "sha256": "43f84f65fccc2c11f58c83e5a878b6bf6c7849a6c05964e3f0d54aa83a7f4965",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5689,12 +5689,12 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "7b455192526b09d41d067a8e916806c17f50fb7eae84c07a1a7e37049c313de2",
+      "sha256": "b03b1b976f109f70346a84838fa7dcee73d9c1a333de919152bc52eb02051fb7",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/HumanCatalog.swift; SpeciesAppearance.swift; EmeraldProfile.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "99937617a6748999e95b08c7fe117a6c254b3c66a6c17ef71b6b59fb2bdd37a0",
+      "sha256": "3d573370ff37470d1dad649cf13ad1a6ce8d3642e7778382ace4f84200017aab",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
@@ -6271,6 +6271,11 @@
       "license": "MIT",
       "source": "web/tests/terrain-waterfall.test.cjs",
       "sha256": "a0b1f38b3ff1b549a7a60c116402b4b12a34a4c2d11a4c5d520e0fea1da4bc5d"
+    },
+    "web/tests/volcano-regions.test.cjs": {
+      "license": "MIT",
+      "source": "web/tests/volcano-regions.test.cjs",
+      "sha256": "eb43c0a43af7bdcc47de568225c75a928aaa4335843557b1ec9b61ac3ce50945"
     }
   },
   "inventory": {
