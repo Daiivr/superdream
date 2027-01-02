@@ -1,3 +1,4 @@
+import {FALL_HEIGHT_GLSL,FALL_LIGHT_GLSL} from './emerald-waterfall.mjs';
 import {DOJO_ATTENUATE_GLSL} from './emerald-dojo-light.mjs';
 // Direct GLSL translation of common field material paths, daylight and grade:
 // ios/Packages/Emerald/Sources/Field.metal and Renderer.swift,
@@ -32,7 +33,8 @@ const vertex=`
 #include <common>
 #include <morphtarget_pars_vertex>
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
-attribute float tree;uniform float actor,regionDraw;
+attribute float tree;uniform float actor,regionDraw;uniform vec4 falls[2];
+${FALL_HEIGHT_GLSL}
 #ifdef NATIVE_ASH
 attribute vec2 ashBlade;uniform vec4 ashCoat;uniform vec2 ashAction;
 #endif
@@ -51,6 +53,7 @@ void main(){
  float row=ashBlade.y,flex=row<2.?0.:row<4.?.36:1.;float wave=sin(dot(vWorld.xz,vec2(1.8,.71))+17.*ashCoat.z),flutter=sin(dot(vWorld.xz,vec2(4.5,-2.3))+39.*ashCoat.z);vWorld.xz+=vec2(.061*wave+.017*flutter,-.023*wave)*flex*ashCoat.w;
  uint bits=uint(ashCoat.x)|(uint(ashCoat.y)<<15u);if((bits&(1u<<uint(ashBlade.x)))!=0u){float t=ashBlade.x==ashAction.x?ashAction.y:1.;float release=smoothstep(0.,1.,t*1.55-.52*(1.-flex));vec3 rgb=sqrt(max(color,vec3(0.)))*160.;vec3 leaf=row<2.?vec3(16.,44.,32.):row<4.?vec3(36.,87.,46.):vec3(92.,130.,55.);leaf*=.69+.39*rgb.g/(row<4.?84.:140.);vec3 shade=floor(mix(rgb,leaf,release))/160.;vPigment=shade*shade;vWorld.y*=1.-flex*(.085*release+.24*sin(3.14159265*t));}
 #endif
+ if(actor==0.&&regionDraw==1.)for(int i=0;i<2;i++){float h=fallHeight(vWorld.xz,falls[i]);if(h>0.){vec2 grad=vec2(fallHeight(vWorld.xz+vec2(.025,0.),falls[i]),fallHeight(vWorld.xz+vec2(0.,.025),falls[i]));vNormal.xz-=(grad-h)*(40.*vNormal.y);vWorld.y+=h;}}
  gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
 }`;
 const fragment=`
@@ -60,7 +63,9 @@ uniform sampler2D paint,bake;uniform sampler2DShadow shadow;uniform mat4 sunMatr
 uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture,actor,regionDraw,regional,clock,horizonVeil,screenHeight,fieldFlash;
 #define grovePose NATIVE_GROVE_POSE
 #define kind NATIVE_KIND
-uniform vec4 contacts[4];uniform bool shadowPass;
+uniform vec4 contacts[4],falls[2],fallFlow;uniform bool shadowPass;
+${FALL_HEIGHT_GLSL}
+${FALL_LIGHT_GLSL}
 out vec4 fragColor;
 #define gl_FragColor fragColor
 float sat(float x){return clamp(x,0.,1.);}
@@ -143,25 +148,25 @@ void main(){
   if(kind==11.)c=mix(c*(.84+.24*n.y+.13*n.x)+vec3(.045,.063,.008)*smoothstep(.5,.8,n.y),vec3(.42,.69,.79),.04+.29*smoothstep(4.,12.,15.-p.z));
  }
  if(kind==8.&&actor>255.&&actor<400.)c=mix(c,vec3(1.,.84,.58),fieldFlash*.68);
- float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);c=mix(c,vec3(.40,.66,.95),wash);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
+ float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);c=mix(c,vec3(.40,.66,.95),wash);for(int i=0;i<2;i++)if(falls[i].y>0.)c=fallLight(c,p,n,falls[i],fallFlow,actor!=0.,sun);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }
 `;
 export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  const coast=[44,45,46,48,49].includes(c.material)&&c.actor===0;
- const seaBranch=`if(actor==0.){vec3 c=kind>=48.?mapWater(kind==49.,p,n,vPigment,vUV,vTree/255.,mapWake(p.xz),cameraPosition,clock,waterHome,windCloud(p.xz),paint):coastSurface(kind,p,n,vPigment,vUV,vTree,cameraPosition,clock,paint);c=grade(c);float away=distance(p.xz,hero);if(kind>=48.)c=mix(c,vec3(.40,.66,.95),.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away));c=dojoAttenuate(c,p,n);gl_FragColor=vec4(c,1.);
+ const seaBranch=`if(actor==0.){vec3 c=kind>=48.?mapWater(kind==49.,p,n,vPigment,vUV,vTree/255.,mapWake(p.xz),cameraPosition,clock,waterHome,windCloud(p.xz),paint):coastSurface(kind,p,n,vPigment,vUV,vTree,cameraPosition,clock,paint);for(int i=0;i<2;i++)if(falls[i].y>0.)c=fallLight(c,p,n,falls[i],fallFlow,false,1.);c=grade(c);float away=distance(p.xz,hero);if(kind>=48.)c=mix(c,vec3(.40,.66,.95),.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away));c=dojoAttenuate(c,p,n);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  return;}`;
  const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
  const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1),...(c.ashTag===1130?{NATIVE_ASH:1}:{})},vertexShader:vertex,fragmentShader:shader,
- uniforms:{dojoLamp:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},fieldFlash:{value:0},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
+ uniforms:{dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},fieldFlash:{value:0},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){
  const fragment=`varying vec3 vWorld;varying vec2 vUV;uniform sampler2D paint;uniform float hasTexture,actor,regionDraw;
 #define kind NATIVE_KIND
 uniform vec2 regionOffset;out vec4 fragColor;void main(){if(actor==0.&&regionDraw==2.&&vWorld.z<regionOffset.y-.5)discard;if(kind==2.&&hasTexture>0.&&texture(paint,vUV).a<.45)discard;fragColor=vec4(0.);}`;
- const keys=['paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
+ const keys=['paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction','falls'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
 }
 // Exact native walking phase indices (Renderer.swift): rest first,
 // blend into nearest cyclic pose until the walk reaches full weight.

@@ -179,7 +179,7 @@ const max=Math.max,min=Math.min;
 const soilVertex=`varying vec3 world,norm;void main(){world=(modelMatrix*vec4(position,1.)).xyz;norm=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`;
 const soilFragment=`
 ${common}
-varying vec3 world,norm;uniform sampler2D field0,field1,field2;uniform vec4 rect;uniform float cut;uniform vec4 contacts[4];out vec4 fragColor;
+varying vec3 world,norm;uniform sampler2D field0,field1,field2;uniform vec4 rect;uniform float cut;uniform vec4 contacts[4];uniform vec4 seam;uniform vec2 seamExtent;uniform float seamWeight;out vec4 fragColor;
 #define gl_FragColor fragColor
 float ss(float a,float b,float t){float q=sat((t-a)/(b-a));return q*q*(3.-2.*q);}
 vec3 roadTone(float t){return ramp(t,vec3(.120,.082,.065),vec3(.205,.128,.066),vec3(.355,.212,.084),vec3(.590,.328,.092),vec3(.810,.425,.104),vec3(.890,.560,.190));}
@@ -208,13 +208,13 @@ void main(){
  earth=mix(roadTone(r-.10*under)*mix(vec3(1),vec3(.96,.99,1.10),level),roadTone(r+.05+.10*(in2.x-in2.y)*s)*vec3(.93,.97,1.06),body);earth*=q5.yzw*(255./128.);
  }
  vec3 c=shaded(mix(earth,green,grass),s,underTree,foot);float bare=ss(.80,.62,n.y),lit=sat(dot(n,key)*1.3)*s;if(bare>0.)c=mix(c,roadTone(.22+.42*lit+.10*(noiseValue(vec2(w.x*3.1+w.y*2.,world.y*9.))-.5)+.10*n.y),bare);
- float hide=0.;for(int i=0;i<4;i++){vec2 e=w-contacts[i].xy;hide=max(hide,contacts[i].w*exp(-dot(e,e)*contacts[i].z));}c*=1.-.75*hide*vec3(1,.93,.80);gl_FragColor=vec4(c,1.);
+ float hide=0.;for(int i=0;i<4;i++){vec2 e=w-contacts[i].xy;hide=max(hide,contacts[i].w*exp(-dot(e,e)*contacts[i].z));}c*=1.-.75*hide*vec3(1,.93,.80);float alpha=1.;if(seamWeight>0.){float along=seam.x<.5?world.x:world.z,crossAt=seam.x<.5?world.z:world.x,inside=(along-seam.y)*seam.z;if(inside<-.15||inside>seam.w||crossAt<seamExtent.x||crossAt>seamExtent.y)discard;alpha=seamWeight*(1.-smoothstep(0.,seam.w,max(0.,inside)));if(alpha<.001)discard;}gl_FragColor=vec4(c,alpha);
  #include <colorspace_fragment>
 }
 `;
-export function groveSoilMaterial(grove,lighting,cut=false){
+export function groveSoilMaterial(grove,lighting,cut=false,edge=false){
  const map=grove.map,fields=map.fields.map(bytes=>{const t=new T.DataTexture(bytes,map.w,map.h,T.RGBAFormat);t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t});
- const uniforms={...grove.uniforms,contacts:lighting.contacts,rect:{value:new T.Vector4(...map.rect)},cut:{value:cut?1:0}};
+ const uniforms={...grove.uniforms,contacts:lighting.contacts,rect:{value:new T.Vector4(...map.rect)},cut:{value:cut?1:0},seam:{value:new T.Vector4()},seamExtent:{value:new T.Vector2()},seamWeight:{value:0}};
  fields.forEach((t,i)=>uniforms['field'+i]={value:t});
- const mat=makeMat(soilVertex,soilFragment,uniforms);mat.userData.groveFields=fields;return mat
+ const mat=makeMat(soilVertex,soilFragment,uniforms);if(edge){mat.transparent=true;mat.depthWrite=false;mat.polygonOffset=true;mat.polygonOffsetFactor=-1;mat.polygonOffsetUnits=-1;}mat.userData.groveFields=fields;return mat
 }

@@ -1,3 +1,5 @@
+import {terrainSeam,terrainSeamTouches} from './emerald-terrain-seam.mjs';
+import {waterfallLevel,waterfallEase,waterfallCurtain} from './emerald-waterfall.mjs';
 import {AshField} from './emerald-ash-field.mjs';
 import {ASH_MAP} from './emerald-ash-reader.mjs';
 // Portions adapted from Superdream Emerald Renderer.swift, Region.swift and EmeraldProfile.swift.
@@ -30,11 +32,11 @@ export class EmeraldRenderer {
   this.renderer.setPixelRatio(this.software?.60:Math.min(1.25,devicePixelRatio||1));this.renderer.outputColorSpace=T.SRGBColorSpace;
   this.scene=new T.Scene();this.scene.background=new T.Color(0x99c7b2);this.scene.add(new T.HemisphereLight(0xfff0c4,0x7094a1,1.5));const legacySun=new T.DirectionalLight(0xffedbb,2.0);legacySun.position.set(32.4,20,8.6);this.scene.add(legacySun);
   const size=this.software?768:1600;this.sunTarget=new T.WebGLRenderTarget(size,size,{depthBuffer:true,stencilBuffer:false});this.sunTarget.depthTexture=new T.DepthTexture(size,size,T.UnsignedShortType);this.sunTarget.depthTexture.compareFunction=T.LessEqualCompare;this.sunTarget.depthTexture.minFilter=this.sunTarget.depthTexture.magFilter=T.LinearFilter;
-  this.wind=new WindField(this.renderer);this.fieldUniforms={...this.wind.uniforms,dojoLamp:{value:new T.Vector4()},sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},screenHeight:{value:1},contacts:{value:nativeContacts()}};this.fieldMaterials=new Map();this.shadowDirty=true;this.groveShare=1;this.groveCastShare=1;this.groveBudgetKey=null;
+  this.wind=new WindField(this.renderer);this.fieldUniforms={...this.wind.uniforms,falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},dojoLamp:{value:new T.Vector4()},sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},screenHeight:{value:1},contacts:{value:nativeContacts()}};this.fieldMaterials=new Map();this.shadowDirty=true;this.groveShare=1;this.groveCastShare=1;this.groveBudgetKey=null;
   this.camera=new T.PerspectiveCamera(42,1,.1,250);
   this.frustum=new T.Frustum();this.matrix=new T.Matrix4();
-  this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
-  this.ash=new AshField();this.ashInk=new RescueInkRenderer();this.scene.add(this.ashInk.mesh);this.ferry=new Ferry();this.cycling=new FieldCycling();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);this.obstacle=new FieldBreak();this.fieldBreakWarm=new Set();this.obstacleInk=new RescueInkRenderer();this.scene.add(this.obstacleInk.mesh);
+  this.seamMaterials=new Map();this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
+  this.fallsInk=new RescueInkRenderer();this.scene.add(this.fallsInk.mesh);this.ash=new AshField();this.ashInk=new RescueInkRenderer();this.scene.add(this.ashInk.mesh);this.ferry=new Ferry();this.cycling=new FieldCycling();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);this.obstacle=new FieldBreak();this.fieldBreakWarm=new Set();this.obstacleInk=new RescueInkRenderer();this.scene.add(this.obstacleInk.mesh);
   this.ferryWake=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,depthWrite:false}));this.ferryWake.visible=false;this.ferryWake.frustumCulled=false;this.ferryWake.renderOrder=12;this.scene.add(this.ferryWake);
   this.horizon=new HorizonScene(this);this.currentId=null;this.current=null;this.active=false;this.busy=false;this.last=0;this.epoch=0;this.clock=0;this.error=null;this.blockedActors='';
  }
@@ -130,7 +132,7 @@ export class EmeraldRenderer {
   if(d.kind==='human'&&this.source.has&&!this.source.has(d.key+'/scene.json')&&map.id===TOWN&&a.graphic!==89)return {kind:'town',key:'town/'+a.id,alias:a.id,scale:[5,6].includes(a.id)?1:.84};
   return d;
  }
- fieldCast(s,map){this.ash.sample(s);const actors=fieldActors(s,map);if(s.id===10){if(!this.circuit.sample(map.circuit,s))throw Error('Native Wattson circuit layout or live grid unavailable');actors.push(...this.circuit.buttons())}else this.circuit.reset();return this.obstacle.sample(s,this.cycling.sample(s,this.ferry.sample(s,map,actors)))}
+ fieldCast(s,map){this.ash.sample(s);const actors=fieldActors(s,map);if(s.id===10){if(!this.circuit.sample(map.circuit,s))throw Error('Native Wattson circuit layout or live grid unavailable');actors.push(...this.circuit.buttons())}else this.circuit.reset();return this.obstacle.sample(s,this.cycling.sample(s,this.ferry.sample(s,map,actors))).map(a=>s.falls?{...a,lift:(a.lift||0)+waterfallLevel(s,a.px,a.pz)}:a)}
  trackCycling(s){if(!s||!this.active)return;if(s.phase!=='field'){this.ash.reset();this.cycling.suspend();return}if(this.currentId===s.id){this.fieldCast(s,this.current.meta);this.warmFieldBreak(s)}}
  warmFieldBreak(s){
   if(!this.nativeField||!s.breakPartners?.length)return;
@@ -170,7 +172,7 @@ export class EmeraldRenderer {
  layout(s){
   const bounds=this.canvas.hidden?this.canvas.parentElement.getBoundingClientRect():this.canvas.getBoundingClientRect(),w=Math.max(2,bounds.width),h=Math.max(2,bounds.height),aspect=w/h;
   if(this.w!==w||this.h!==h){this.w=w;this.h=h;this.renderer.setSize(w,h,false);this.fieldUniforms.screenHeight.value=this.canvas.height}
-  const subject=this.ferry.camera??[s.player.px,s.player.pz],cam=fieldCamera(subject[0],subject[1],aspect,this.current.meta);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.target);this.camera.updateProjectionMatrix();this.camera.projectionMatrix.copy(metalFieldProjection(aspect,cam.scale));this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();this.camera.updateMatrixWorld();
+  const subject=this.ferry.camera??[s.player.px,s.player.pz],cam=fieldCamera(subject[0],subject[1],aspect,this.current.meta);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.target);this.camera.updateProjectionMatrix();this.camera.projectionMatrix.copy(metalFieldProjection(aspect,cam.scale));this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();if(s.falls){const x=subject[0],z=subject[1],h=waterfallLevel(s,x,z);let close=0;for(const b of s.falls)if(b[1]>0){const reach=waterfallEase((z-b[2]+3.8)/4.3)*waterfallEase((b[3]+4.5-z)/5);close=Math.max(close,reach*waterfallEase((b[1]+3-Math.abs(x-b[0]))/3))}const amount=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:close,focus=new T.Vector3(x,.96,z-.64),track=new T.Vector3(0,h+.09*amount,-.14*amount),arm=this.camera.position.clone().sub(focus),lower=Math.max(0,Math.atan2(arm.y,arm.z)-.59)*amount*.74,turn=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.38*amount).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),lower));this.camera.position.copy(focus.add(track).add(arm.applyQuaternion(turn).multiplyScalar(1-.19*amount)));this.camera.quaternion.premultiply(turn);}this.camera.updateMatrixWorld();
   this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse))
  }
  visible(c,s,l){
@@ -178,7 +180,7 @@ export class EmeraldRenderer {
   const x=s.player.px,z=s.player.pz,rad=this.nativeField?Infinity:this.software?10:14;
   if(c.right+l.x<x-rad||c.left+l.x>x+rad||c.far+l.z<z-rad||c.near+l.z>z+rad)return false;
   if(this.nativeField&&!c.region&&m?.grove)return !this.frustum.planes.some(p=>p.normal.x*((p.normal.x<0?c.left:c.right)+l.x)+p.normal.z*((p.normal.z<0?c.near:c.far)+l.z)+p.normal.y*(p.normal.y<0?-.2:c.top)+p.constant<-.32);
-  if(this.nativeField&&c.region)return !this.frustum.planes.some(p=>p.normal.x*(c.x+l.x)+p.normal.z*(c.z+l.z)+p.constant+(Math.abs(p.normal.x)+Math.abs(p.normal.z))*c.radius+Math.max(-p.normal.y,p.normal.y*(c.top+(c.y||0)))<0);
+  if(this.nativeField&&c.region)return !this.frustum.planes.some(p=>p.normal.x*(c.x+l.x)+p.normal.z*(c.z+l.z)+p.constant+(Math.abs(p.normal.x)+Math.abs(p.normal.z))*c.radius+Math.max(-p.normal.y,p.normal.y*(c.top+(c.y||0)+(s.falls?3.6:0)))<0);
   return this.frustum.intersectsBox(new T.Box3(new T.Vector3(c.left+l.x-1.4,-2,c.near+l.z-1.4),new T.Vector3(c.right+l.x+1.4,Math.max(2,c.top+(c.y||0)+2),c.far+l.z+1.4)))
  }
  async populate(s,epoch,{currentOnly=false}={}){
@@ -194,13 +196,28 @@ export class EmeraldRenderer {
   try{for(let i=0;i<wanted.length&&!this.dead&&epoch===this.epoch;i+=4){const batch=wanted.slice(i,i+4);await Promise.all(batch.map(w=>this.loadTerrain(w.m,w.c)));await nextTick()}}
   finally{for(const w of wanted)this.pending.delete(w.key);if(epoch===this.epoch)this.spans.clear()}
  }
+ clearTerrainSeams(){
+  for(const m of this.maps.values())for(const mesh of m.meshes.values())if(mesh?.userData.seams){for(const overlay of mesh.userData.seams.values())mesh.remove(overlay);mesh.userData.seams.clear()}
+  for(const mat of this.seamMaterials.values()){mat.userData.groveFields.forEach(t=>t.dispose());mat.dispose()}this.seamMaterials.clear()
+ }
+ syncTerrainSeams(){
+  const maps=this.placements.map(l=>({l,m:this.maps.get(l.id)})).filter(q=>q.m?.root.visible);
+  for(const {l,m} of maps)for(const exit of m.meta.links){
+   const link=maps.find(q=>q.l.id===exit.id),n=link?.m;if(!n?.grove?.map.soil||!m.grove||m.meta.indoor||n.meta.indoor)continue;
+   const b={...link.l,width:n.meta.width,height:n.meta.height},a={...l,width:m.meta.width,height:m.meta.height},edge=terrainSeam(a,b);if(!edge)continue;
+   const key=m.meta.id+':'+n.meta.id,weight=m.grove.map.soil?.5:1;
+   let mat=this.seamMaterials.get(key);if(!mat){mat=groveSoilMaterial(n.grove.scene,this.fieldUniforms,false,true);this.seamMaterials.set(key,mat)}
+   mat.uniforms.seam.value.set(edge.axis,edge.border,edge.side,edge.band);mat.uniforms.seamExtent.value.set(edge.start,edge.end);mat.uniforms.seamWeight.value=weight;
+   for(const [i,mesh] of m.meshes){const c=m.meta.chunks[i];if(!mesh||!c||c.material!==1||!terrainSeamTouches(c,l,edge))continue;const overlays=mesh.userData.seams??=new Map();if(!overlays.has(key)){const overlay=new T.Mesh(mesh.geometry,mat);overlay.renderOrder=7;overlay.userData.seamOverlay=true;overlay.frustumCulled=false;mesh.add(overlay);overlays.set(key,overlay)}}
+  }
+ }
  trim(){
   const retain=new Set([...this.placements,...this.horizon.extras].map(l=>l.id));const old=[...this.maps.entries()].filter(([id])=>!retain.has(id)).sort((a,b)=>a[1].stamp-b[1].stamp);
   while(this.maps.size>4&&old.length){const [id,m]=old.shift();m.disposed=true;this.scene.remove(m.root);if(m.grove){this.scene.remove(m.grove.scene.root);m.grove.scene.dispose();if(m.grove.soilMaterial){m.grove.soilMaterial.userData.groveFields.forEach(t=>t.dispose());m.grove.soilMaterial.dispose()}}for(const g of m.geometries.values())g.then(g=>g?.dispose()).catch(()=>{});this.maps.delete(id)}
  }
  async prepare(s){
   if(!this.supports(s))throw Error('Map is not supported');
-  const before=this.placements.map(l=>({...l,map:this.maps.get(l.id)}));for(const p of this.horizon.active)p.root.visible=false;const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
+  this.clearTerrainSeams();const before=this.placements.map(l=>({...l,map:this.maps.get(l.id)}));for(const p of this.horizon.active)p.root.visible=false;const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
   for(const a of this.people.values())this.removePerson(a);this.people.clear();
   const current=await this.getMap(s.id);if(epoch!==this.epoch||this.dead)return false;
   this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove||current.meta.nativeWithoutGrove);this.fieldCast(s,current.meta);if([0,0x1100,0x1200,0x1300,0x0300,0x0b18,0x1f00,0x0418,0x0011,0x0b00,0x1400,0x1500,0x1600,0x1700,0x1800,0x0100,0x1900,0x0200,0x1a00,0x1b00,0x1c00,0x1d00,0x0d00,0x2000,0x2100].includes(s.id)&&!this.nativeField)throw Error("Original regional Grove graphics are not installed");this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
@@ -249,7 +266,7 @@ export class EmeraldRenderer {
    for(const mesh of p.parts)if(mesh.morphTargetInfluences){nativeWalkWeights(mesh.morphTargetInfluences,a.phase??p.phase,a.weight??p.weight)}
    p.px=a.px;p.pz=a.pz;p.placed=true
   }
-  this.updateFerryWake();this.ashInk.update(this.ash.draw(new T.Vector2(s.player.px,s.player.pz),globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));this.obstacleInk.update(this.obstacle.draw(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false));this.circuitInk.update(this.circuit.draw(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));if(this.nativeField)this.renderField(s);else this.renderer.render(this.scene,this.camera);
+  this.updateFerryWake();this.fallsInk.update(waterfallCurtain(s,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));this.ashInk.update(this.ash.draw(new T.Vector2(s.player.px,s.player.pz),globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));this.obstacleInk.update(this.obstacle.draw(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false));this.circuitInk.update(this.circuit.draw(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));if(this.nativeField)this.renderField(s);else this.renderer.render(this.scene,this.camera);
   if(!this.busy&&performance.now()-this.last>(this.ferry.riding?120:800)){this.last=performance.now();this.busy=true;this.populate(s,epoch).catch(e=>{this.error=e}).finally(()=>{if(epoch===this.epoch)this.busy=false})}
   return true;
  }
@@ -262,13 +279,13 @@ export class EmeraldRenderer {
   this.ferryWake.geometry.dispose();this.ferryWake.geometry=g;
  }
  renderField(s){
-  const u=this.fieldUniforms,regional=s.id!==TOWN;u.dojoLamp.value.set(...dojoUniform(s.dojo,s.player));const ink=dojoBackdrop(s.dojo);if(ink)this.scene.background.setRGB(...ink);else if(this.current.meta.indoor)this.scene.background.setRGB(0,0,0);u.hero.value.set(s.player.px,s.player.pz);const groves=[...this.placements,...this.horizon.extras].map(l=>({l,m:this.maps.get(l.id)})).filter(x=>x.m?.grove);for(const {l,m} of groves){m.grove.scene.root.visible=true;m.grove.scene.uniforms.offset.value.set(l.x,l.z);m.grove.scene.uniforms.horizonVeil.value=m.veil||0;if(m.grove.soilMaterial)m.grove.soilMaterial.uniforms.cut.value=m.meta.id===TOWN&&s.id!==TOWN?1:0;}const actor=this.people.get("player");resetNativeContacts(u.contacts.value,this.ferry.riding?[]:[{id:255,x:s.player.px,z:s.player.pz,scale:actor?.scale||.84,lift:Math.max(0,(actor?.group.position.y||.012)-.012)}]);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
+  const u=this.fieldUniforms,regional=s.id!==TOWN;for(let i=0;i<2;i++)u.falls.value[i].set(...(s.falls?.[i]||[0,0,0,0]));u.fallFlow.value.set(s.player.px,s.player.pz,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:s.frame/59.7275,0);u.dojoLamp.value.set(...dojoUniform(s.dojo,s.player));const ink=dojoBackdrop(s.dojo);if(ink)this.scene.background.setRGB(...ink);else if(this.current.meta.indoor)this.scene.background.setRGB(0,0,0);u.hero.value.set(s.player.px,s.player.pz);const groves=[...this.placements,...this.horizon.extras].map(l=>({l,m:this.maps.get(l.id)})).filter(x=>x.m?.grove);for(const {l,m} of groves){m.grove.scene.root.visible=true;m.grove.scene.uniforms.offset.value.set(l.x,l.z);m.grove.scene.uniforms.horizonVeil.value=m.veil||0;if(m.grove.soilMaterial)m.grove.soilMaterial.uniforms.cut.value=m.meta.id===TOWN&&s.id!==TOWN?1:0;}this.syncTerrainSeams();const actor=this.people.get("player");resetNativeContacts(u.contacts.value,this.ferry.riding?[]:[{id:255,x:s.player.px,z:s.player.pz,scale:actor?.scale||.84,lift:Math.max(0,(actor?.group.position.y||.012)-.012)}]);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
   if(groves.length){const hero=[s.player.px,s.player.pz],people=this.fieldCast(s,this.current.meta).filter(a=>a.id!==255&&(this.people.get(actorKey(a,this.currentId))?.scale||0)>.2).map(a=>[a.px,a.pz]).sort((a,b)=>Math.hypot(a[0]-hero[0],a[1]-hero[1])-Math.hypot(b[0]-hero[0],b[1]-hero[1])).slice(0,3);if(this.wind.step(u.clock.value,s.id,hero,[hero,...people],globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false))this.shadowDirty=true;}else this.wind.indoor();
   const sunKey=regional?[Math.round(s.player.px),Math.round(s.player.pz),s.id].join(':'):'town';
   if(this.sunKey!==sunKey){this.sunKey=sunKey;this.sun=nativeSunProjection(s.player.px,s.player.pz,regional);u.sunMatrix.value.copy(this.sun.matrix);u.sunSpan.value.set(...this.sun.span);this.shadowDirty=true}
   if(this.shadowDirty){
-   const shadowPlanes=new T.Frustum().setFromProjectionMatrix(this.sun.matrix).planes;this.budgetGroves(groves,s,shadowPlanes,true);this.horizon.pass(shadowPlanes,true);const swapped=[];this.scene.traverse(mesh=>{if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10,48,49].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
-   const ashVisible=this.ashInk.mesh.visible,circuitVisible=this.circuitInk.mesh.visible,obstacleVisible=this.obstacleInk.mesh.visible;this.ashInk.mesh.visible=false;this.circuitInk.mesh.visible=false;this.obstacleInk.mesh.visible=false;this.renderer.setRenderTarget(this.sunTarget);this.renderer.clear();this.renderer.render(this.scene,this.sun.camera);this.renderer.setRenderTarget(null);this.ashInk.mesh.visible=ashVisible;this.circuitInk.mesh.visible=circuitVisible;this.obstacleInk.mesh.visible=obstacleVisible;for(const [mesh,material,visible]of swapped){mesh.material=material;mesh.visible=visible}this.shadowDirty=false;
+   const shadowPlanes=new T.Frustum().setFromProjectionMatrix(this.sun.matrix).planes;this.budgetGroves(groves,s,shadowPlanes,true);this.horizon.pass(shadowPlanes,true);const swapped=[];this.scene.traverse(mesh=>{if(mesh.userData.seamOverlay){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10,48,49].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
+   const fallsVisible=this.fallsInk.mesh.visible,ashVisible=this.ashInk.mesh.visible,circuitVisible=this.circuitInk.mesh.visible,obstacleVisible=this.obstacleInk.mesh.visible;this.fallsInk.mesh.visible=false;this.ashInk.mesh.visible=false;this.circuitInk.mesh.visible=false;this.obstacleInk.mesh.visible=false;this.renderer.setRenderTarget(this.sunTarget);this.renderer.clear();this.renderer.render(this.scene,this.sun.camera);this.renderer.setRenderTarget(null);this.fallsInk.mesh.visible=fallsVisible;this.ashInk.mesh.visible=ashVisible;this.circuitInk.mesh.visible=circuitVisible;this.obstacleInk.mesh.visible=obstacleVisible;for(const [mesh,material,visible]of swapped){mesh.material=material;mesh.visible=visible}this.shadowDirty=false;
   }
   this.budgetGroves(groves,s,this.frustum.planes,false);this.horizon.pass(this.frustum.planes,false);this.renderer.render(this.scene,this.camera)
  }
@@ -285,6 +302,6 @@ export class EmeraldRenderer {
   for(const model of this.models.values())model.then(m=>{for(const g of m.pool.values())g.then(g=>g.dispose()).catch(()=>{})}).catch(()=>{});
   for(const m of this.materials.values())m.then(m=>m.dispose()).catch(()=>{});
   for(const t of this.textures.values())t.then(t=>t.dispose()).catch(()=>{});
-  for(const v of this.fieldMaterials.values())v.then(({material,shadow})=>{material.dispose();shadow.dispose()}).catch(()=>{});this.ferryWake.geometry.dispose();this.ferryWake.material.dispose();this.circuitInk.dispose();this.obstacleInk.dispose();this.ashInk.dispose();this.horizon.dispose();this.wind.dispose();this.sunTarget.dispose();this.bake?.dispose();this.spans.clear();this.renderer.dispose()
+  for(const v of this.fieldMaterials.values())v.then(({material,shadow})=>{material.dispose();shadow.dispose()}).catch(()=>{});this.ferryWake.geometry.dispose();this.ferryWake.material.dispose();this.circuitInk.dispose();this.obstacleInk.dispose();this.ashInk.dispose();this.fallsInk.dispose();this.horizon.dispose();this.wind.dispose();this.sunTarget.dispose();this.bake?.dispose();this.spans.clear();this.renderer.dispose()
  }
 }
