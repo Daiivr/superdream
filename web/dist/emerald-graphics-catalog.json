@@ -8188,6 +8188,116 @@
       "sha256": "e62aae0bf2767c12a60265b4da029747c987bd965ae7b1a0c7135dee958f3836",
       "stored": 519736,
       "offset": 231883848
+    },
+    "grove/0.1.bin": {
+      "path": "grove/0.1.bin",
+      "bytes": 1163755,
+      "sha256": "40495c49a0d33e786527c6c468609e8ab6cec66311c4fa440f0c15b827c2d36b"
+    },
+    "humans/110/scene.bin": {
+      "path": "humans/110/scene.bin",
+      "bytes": 3299876,
+      "sha256": "afc3299651991b8c6f7f6ef2d9d4f300e9afe3c164729972d42b85c610e5fafc"
+    },
+    "humans/110/scene.json": {
+      "path": "humans/110/scene.json",
+      "bytes": 239,
+      "sha256": "ba3624e88b40ca237b18e3aac2a4a34ff77335c730e877816d56a02f56f6b7c5"
+    },
+    "humans/110/t1.png": {
+      "path": "humans/110/t1.png",
+      "bytes": 380118,
+      "sha256": "b29d9f1c47601cd73925725c3408786a66fc64ad57477cf850c1a0013e46da77"
+    },
+    "humans/118/scene.bin": {
+      "path": "humans/118/scene.bin",
+      "bytes": 5964312,
+      "sha256": "649191897960d68599e0664f1348507416a4f172c11059e8968ad2eb437e0dd5"
+    },
+    "humans/118/scene.json": {
+      "path": "humans/118/scene.json",
+      "bytes": 238,
+      "sha256": "0ed9dc585526bf64762a783d342037efba9fdcf95f24744302998a615196cfcb"
+    },
+    "humans/118/t1.png": {
+      "path": "humans/118/t1.png",
+      "bytes": 545222,
+      "sha256": "c00be944965f37dbff92f8f4e11adc570b1e4fd6f7e591e97c6448747fe2c8b8"
+    },
+    "humans/27/scene.bin": {
+      "path": "humans/27/scene.bin",
+      "bytes": 4423868,
+      "sha256": "acdef9758c9bb83042679cf1bab37d86b1d107132c407dffcecbdcbb2a3d83b4"
+    },
+    "humans/27/scene.json": {
+      "path": "humans/27/scene.json",
+      "bytes": 237,
+      "sha256": "0c5ee213f5dbcaad4f2c0fa2018a4551e3e735e3e8709d55669ac6429f018f8a"
+    },
+    "humans/27/t1.png": {
+      "path": "humans/27/t1.png",
+      "bytes": 436431,
+      "sha256": "d63fe561c2f175a27f288b75a34f84877827b07ad3d29496f6cfaf62c658d685"
+    },
+    "humans/53/scene.bin": {
+      "path": "humans/53/scene.bin",
+      "bytes": 4222640,
+      "sha256": "456c1377ecfb8ece99738d77d6f736efe97d61c719dc77672facadff4dd3ac73"
+    },
+    "humans/53/scene.json": {
+      "path": "humans/53/scene.json",
+      "bytes": 237,
+      "sha256": "8bd7083f1a65103f8765cfa40d064a3a2f0a649620df9467835a6b4ffa584f01"
+    },
+    "humans/53/t1.png": {
+      "path": "humans/53/t1.png",
+      "bytes": 465677,
+      "sha256": "ef1ca032eceebfbab0630b85edf7c399daaeaf46961fde4650cd8ca9fda9ca50"
+    },
+    "humans/54/scene.bin": {
+      "path": "humans/54/scene.bin",
+      "bytes": 4711168,
+      "sha256": "e0bf7e92f0da0e425cafcea6c39c749671099b4c2353dbf43d83517c23b54e7e"
+    },
+    "humans/54/scene.json": {
+      "path": "humans/54/scene.json",
+      "bytes": 236,
+      "sha256": "bdc7b2de0485a60793477f9ca1a1b7d77ac79f6c8011e3d54a9351f08d4c5c6c"
+    },
+    "humans/54/t1.png": {
+      "path": "humans/54/t1.png",
+      "bytes": 435993,
+      "sha256": "2c1940da90fa158710d342f5cf8b6aba8baa07f919578dcfe067ca8ea6b5f79a"
+    },
+    "humans/68/scene.bin": {
+      "path": "humans/68/scene.bin",
+      "bytes": 6034728,
+      "sha256": "fc1a1b5a5d03ed3f94542234bd3848b8ff19627d98854aaf0d8e2a0b4e1faf08"
+    },
+    "humans/68/scene.json": {
+      "path": "humans/68/scene.json",
+      "bytes": 236,
+      "sha256": "2a2a1d24e97e91202b35f2c27be33e33385e876865f68c7211b17ba57b50684f"
+    },
+    "humans/68/t1.png": {
+      "path": "humans/68/t1.png",
+      "bytes": 468827,
+      "sha256": "555f9be724c7ee2fd72a0b752751d0a3b4b3945950aaedbdce40a5215b41102b"
+    },
+    "regions/0.1.bin": {
+      "path": "regions/0.1.bin",
+      "bytes": 26299480,
+      "sha256": "69743e755d76c448851e8b767060d716f5b5806244db28e580efe83212b9ced2"
+    },
+    "regions/0.23.bin": {
+      "path": "regions/0.23.bin",
+      "bytes": 5332880,
+      "sha256": "cc33a4a132ee71b2c64247d29ff832ea853d2612f9a23c28c7aa3415986acadc"
+    },
+    "regions/0.24.bin": {
+      "path": "regions/0.24.bin",
+      "bytes": 11225348,
+      "sha256": "874437d517efc136a49ead6da9df788f872a3946b13260f2adb900d36694231b"
     }
   },
   "parts": [
@@ -8849,6 +8959,35 @@
       "indoor": true,
       "metadata": "regions/24.10.json",
       "mesh": "regions/24.10.bin"
+    },
+    "256": {
+      "id": 256,
+      "name": "Slateport City",
+      "width": 40,
+      "height": 60,
+      "indoor": false,
+      "metadata": "regions/0.1.json",
+      "mesh": "regions/0.1.bin"
+    },
+    "5888": {
+      "id": 5888,
+      "name": "Route 108",
+      "width": 60,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.23.json",
+      "mesh": "regions/0.23.bin",
+      "nativeWithoutGrove": true
+    },
+    "6144": {
+      "id": 6144,
+      "name": "Route 109",
+      "width": 40,
+      "height": 63,
+      "indoor": false,
+      "metadata": "regions/0.24.json",
+      "mesh": "regions/0.24.bin",
+      "nativeWithoutGrove": true
     }
   },
   "rescue": {
@@ -8951,6 +9090,13 @@
       "bytes": 4188608,
       "sha256": "cdad25ad79d5f7d835edfd7c13fa774b95e2dcf4843515e60e4941d72ff7f2d2",
       "source": "grove/0.22.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.1.raw.bin": {
+      "path": "grove/0.1.raw.bin",
+      "bytes": 6084945,
+      "sha256": "e05913a9a18744600f6bea68150e1a2ccf1633118e3443031e5fe968d0cfcb9d",
+      "source": "grove/0.1.bin",
       "format": "native-lzfse-raw"
     }
   }
