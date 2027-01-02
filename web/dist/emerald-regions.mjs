@@ -1,3 +1,4 @@
+import {surfSupported} from './emerald-surf.mjs';
 import {CABLE_SKYWAY,cableAssetsReady,cablePlatform,cableStation} from './emerald-cable.mjs';
 import {ASH_MAP} from './emerald-ash-reader.mjs';
 // Derived from Superdream Region.swift, Renderer.swift and HumanCatalog.swift.
@@ -11,7 +12,7 @@ export const TOWN=0x0900,ROUTE=0x1000;
 export const actorKey=(actor,mapId)=>actor.id===255?'player':String(actor.mapId??mapId)+':'+actor.id;
 export const fieldName=(state,catalog)=>catalog?.areas?.[state?.id]?.name||'Classic scene';
 export function supportedField(state,catalog){
- const a=catalog?.areas?.[state?.id];if(a?.renderOnly)return !!(state.id===CABLE_SKYWAY&&state.renderOnly&&state.phase==='field'&&state.cable?.phase===2&&state.cableFlight&&cableAssetsReady(catalog));return !!(a&&state.phase==='field'&&(!state.mirageTower||state.mirage?.height>0)&&(!a.requiresMirageFloor||!!state.mirageFloor)&&(state.id!==ASH_MAP||!!state.ash)&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json'))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
+ const a=catalog?.areas?.[state?.id];if(a?.renderOnly)return !!(state.id===CABLE_SKYWAY&&state.renderOnly&&state.phase==='field'&&state.cable?.phase===2&&state.cableFlight&&cableAssetsReady(catalog));return !!(a&&state.phase==='field'&&(!state.mirageTower||state.mirage?.height>0)&&(!a.requiresMirageFloor||!!state.mirageFloor)&&(state.id!==ASH_MAP||!!state.ash)&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&(state.surf?surfSupported(state.surf,state.player,catalog):([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json')))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
 }
 export function normalizeMap(meta,spec,catalog){
  if(!meta||meta.bytes!==catalog.entries[spec.mesh].bytes||!Array.isArray(meta.chunks)||meta.chunks.length>8192||!meta.chunks.length)throw Error('Invalid native map metadata');

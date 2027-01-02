@@ -9,7 +9,7 @@ import {DOJO_ATTENUATE_GLSL} from './emerald-dojo-light.mjs';
 // PolyForm Noncommercial 1.0.0. Specialized Grove, Wind, water, post and battle passes remain separate.
 import * as T from './vendor/three/three.module.min.js';
 import {windCloudGLSL} from './emerald-wind.mjs';
-import {NATIVE_WATER_GLSL} from './emerald-map-water.mjs';
+import {NATIVE_WATER_GLSL,SURF_HEIGHT_GLSL} from './emerald-map-water.mjs';
 import {GROVE_LOOK} from './emerald-grove-look.mjs';
 const palette=a=>a.map(v=>'vec3('+v.map(n=>Number.isInteger(n)?n.toFixed(1):n).join(',')+')').join(',');
 
@@ -35,7 +35,8 @@ const vertex=`
 #include <common>
 #include <morphtarget_pars_vertex>
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
-attribute float tree;uniform float actor,regionDraw;uniform vec4 falls[2];uniform vec2 springAction;
+attribute float tree;uniform float actor,regionDraw;uniform vec4 falls[2];uniform vec2 springAction,hero;
+${SURF_HEIGHT_GLSL}
 ${SPRING_LEG_GLSL}
 ${FALL_HEIGHT_GLSL}
 #ifdef NATIVE_ASH
@@ -58,6 +59,7 @@ void main(){
  uint bits=uint(ashCoat.x)|(uint(ashCoat.y)<<15u);if((bits&(1u<<uint(ashBlade.x)))!=0u){float t=ashBlade.x==ashAction.x?ashAction.y:1.;float release=smoothstep(0.,1.,t*1.55-.52*(1.-flex));vec3 rgb=sqrt(max(color,vec3(0.)))*160.;vec3 leaf=row<2.?vec3(16.,44.,32.):row<4.?vec3(36.,87.,46.):vec3(92.,130.,55.);leaf*=.69+.39*rgb.g/(row<4.?84.:140.);vec3 shade=floor(mix(rgb,leaf,release))/160.;vPigment=shade*shade;vWorld.y*=1.-flex*(.085*release+.24*sin(3.14159265*t));}
 #endif
  if(actor==0.&&regionDraw==1.)for(int i=0;i<2;i++){float h=fallHeight(vWorld.xz,falls[i]);if(h>0.){vec2 grad=vec2(fallHeight(vWorld.xz+vec2(.025,0.),falls[i]),fallHeight(vWorld.xz+vec2(0.,.025),falls[i]));vNormal.xz-=(grad-h)*(40.*vNormal.y);vWorld.y+=h;}}
+ if(surfEnabled>0.&&actor==0.&&regionDraw==1.&&kind==0.&&abs(vWorld.y)<.14&&color.b>color.r&&color.g>color.r&&all(lessThan(abs(vWorld.xz-hero),vec2(4.))))vWorld.y+=surfHeight(vWorld.xz);
  gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
 }`;
 const fragment=`
@@ -165,14 +167,14 @@ export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  return;}`;
  const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
  const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1),...(c.ashTag===1130?{NATIVE_ASH:1}:{})},vertexShader:vertex,fragmentShader:shader,
- uniforms:{skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},springAction:{value:new T.Vector2()},fieldFlash:{value:0},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
+ uniforms:{surfEnabled:{value:0},surfContact:{value:new T.Vector4()},surfRing:{value:new T.Vector4()},surfCourse:{value:new T.Vector3()},skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},springAction:{value:new T.Vector2()},fieldFlash:{value:0},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){
  const fragment=`varying vec3 vWorld;varying vec2 vUV;uniform sampler2D paint;uniform float hasTexture,actor,regionDraw;
 #define kind NATIVE_KIND
 uniform vec2 regionOffset;out vec4 fragColor;void main(){if(actor==0.&&regionDraw==2.&&vWorld.z<regionOffset.y-.5)discard;if(kind==2.&&hasTexture>0.&&texture(paint,vUV).a<.45)discard;fragColor=vec4(0.);}`;
- const keys=['paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction','falls','springAction'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
+ const keys=['surfEnabled','surfContact','surfRing','hero','paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction','falls','springAction'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
 }
 // Exact native walking phase indices (Renderer.swift): rest first,
 // blend into nearest cyclic pose until the walk reaches full weight.

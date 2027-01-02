@@ -10029,6 +10029,188 @@
       "sha256": "9e30e0d6424fcf98eb376afdd6132ae07e135e22bcf8d056db2b4da6c0b8752f",
       "stored": 1779,
       "offset": 674506646
+    },
+    "dex/183/scene.bin": {
+      "bytes": 285064,
+      "path": "dex/183/scene.bin",
+      "sha256": "b2ad4c6df0668c260c76c7c1ea03c6cf2a6e15df79b9b9e3bc022b1346b12d90",
+      "stored": 26046,
+      "offset": 28499549
+    },
+    "dex/183/scene.json": {
+      "bytes": 2008,
+      "path": "dex/183/scene.json",
+      "sha256": "8f827e08403e5eb1c2267841b417c57504cd1aa4ad3256e48ebf38aa84d21289",
+      "stored": 2008,
+      "offset": 28525595
+    },
+    "dex/184/scene.bin": {
+      "bytes": 331656,
+      "path": "dex/184/scene.bin",
+      "sha256": "6b9b2c8d6fac5710bb5e93fd5f5e46359040283e3dbbf075ff1350b04a570097",
+      "stored": 28847,
+      "offset": 28704336
+    },
+    "dex/184/scene.json": {
+      "bytes": 2008,
+      "path": "dex/184/scene.json",
+      "sha256": "751dc19b2814d5de2ee4301355f7226195a5d465c101796478fa99acfa7fa80b",
+      "stored": 2008,
+      "offset": 28733183
+    },
+    "dex/313/scene.bin": {
+      "bytes": 139080,
+      "path": "dex/313/scene.bin",
+      "sha256": "4d73ee0f99c378e8a049c51ee7fc9f0dc60db8487732212114dea5f4009204e0",
+      "stored": 17865,
+      "offset": 62490419
+    },
+    "dex/313/scene.json": {
+      "bytes": 1316,
+      "path": "dex/313/scene.json",
+      "sha256": "097ec20dd354a36be756ce707a637d310b9fbb813d44fd98e0389491114b53ee",
+      "stored": 1316,
+      "offset": 62508284
+    },
+    "humans/2/scene.bin": {
+      "bytes": 2750784,
+      "path": "humans/2/scene.bin",
+      "sha256": "3351f8df5817851d8857e95b38b690edfc34bb6d6e76d17b2555f43302067020",
+      "stored": 146675,
+      "offset": 248047394
+    },
+    "humans/2/scene.json": {
+      "bytes": 361,
+      "path": "humans/2/scene.json",
+      "sha256": "bc41190a98a664a28cc07e65a9e80bdb38f8873da6b1968b40156997595d8843",
+      "stored": 361,
+      "offset": 248194069
+    },
+    "humans/92/scene.bin": {
+      "bytes": 3162192,
+      "path": "humans/92/scene.bin",
+      "sha256": "2aa1d29c158d39c317f3ce3c058c6c6fb5e455afb055135f26026745f974b496",
+      "stored": 149852,
+      "offset": 322853177
+    },
+    "humans/92/scene.json": {
+      "bytes": 362,
+      "path": "humans/92/scene.json",
+      "sha256": "74d2e341cb7855a6bcf6485a1d1d2851ab16a624eafedcd4d6291bf8c3657a29",
+      "stored": 362,
+      "offset": 323003029
+    },
+    "dex/183/t1.png": {
+      "bytes": 4747,
+      "path": "dex/183/t1.png",
+      "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
+      "stored": 4747,
+      "offset": 28527603
+    },
+    "dex/183/t2.png": {
+      "bytes": 18574,
+      "path": "dex/183/t2.png",
+      "sha256": "03fff6ae306a79c20aa5ad91a9ac0b2787bb56343fda1751eb4f239823cfd615",
+      "stored": 18574,
+      "offset": 28532350
+    },
+    "dex/184/t1.png": {
+      "bytes": 4747,
+      "path": "dex/184/t1.png",
+      "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
+      "stored": 4747,
+      "offset": 28735191
+    },
+    "dex/184/t2.png": {
+      "bytes": 18570,
+      "path": "dex/184/t2.png",
+      "sha256": "c8d68ed63e451fedad3b6c2ae8b900d6fc72542366c3e154c67411f01a87af8e",
+      "stored": 18570,
+      "offset": 28739938
+    },
+    "dex/313/t1.png": {
+      "bytes": 4747,
+      "path": "dex/313/t1.png",
+      "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
+      "stored": 4747,
+      "offset": 62509600
+    },
+    "dex/313/t2.png": {
+      "bytes": 18510,
+      "path": "dex/313/t2.png",
+      "sha256": "d41bee92cf3b73fc4e45112e942415c0d012d8828cb090238fb6df7262d41692",
+      "stored": 18510,
+      "offset": 62514347
+    },
+    "humans/2/t1.png": {
+      "bytes": 4747,
+      "path": "humans/2/t1.png",
+      "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
+      "stored": 4747,
+      "offset": 248194430
+    },
+    "humans/2/t2.png": {
+      "bytes": 17822,
+      "path": "humans/2/t2.png",
+      "sha256": "6d602c2c3f6b4103ee7846015d819fe42f19d4ee6286080d43702d93680852fd",
+      "stored": 17822,
+      "offset": 248199177
+    },
+    "humans/92/t1.png": {
+      "bytes": 4747,
+      "path": "humans/92/t1.png",
+      "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
+      "stored": 4747,
+      "offset": 323003391
+    },
+    "humans/92/t2.png": {
+      "bytes": 17816,
+      "path": "humans/92/t2.png",
+      "sha256": "63eb2e7f079f13564313ed76b15277cb9419f6a02527281915bcdb6dde8ed87c",
+      "stored": 17816,
+      "offset": 323008138
+    },
+    "dex/288/manifest.json": {
+      "bytes": 379,
+      "path": "dex/288/manifest.json",
+      "sha256": "5bd2a6cebd33b42046826a90779207275b00d1d6f185b0391629e237777ac8b4",
+      "stored": 379,
+      "offset": 55492165
+    },
+    "dex/288/scene.bin": {
+      "bytes": 297080,
+      "path": "dex/288/scene.bin",
+      "sha256": "8bd1c7dc1840c8b2328972f288cb8a5faf35900c0e674462df3239d9e709f215",
+      "stored": 29336,
+      "offset": 55492544
+    },
+    "dex/288/scene.json": {
+      "bytes": 2244,
+      "path": "dex/288/scene.json",
+      "sha256": "27a0ed887377968926f01c82430b862dd154a9279fb77a824aefc4f8470b80cc",
+      "stored": 2244,
+      "offset": 55521880
+    },
+    "dex/288/t1.png": {
+      "bytes": 18828,
+      "path": "dex/288/t1.png",
+      "sha256": "438acfa82c8d365fa5dc642311c6bda207a8dbfc59c2f249aa94338202dcdcd2",
+      "stored": 18828,
+      "offset": 55524124
+    },
+    "dex/288/t2.png": {
+      "bytes": 17811,
+      "path": "dex/288/t2.png",
+      "sha256": "62a0a08a19f31be249fa16f350894de84ea05bae62d037934b4da6e5e1ad9b59",
+      "stored": 17811,
+      "offset": 55542952
+    },
+    "dex/manifest.json": {
+      "bytes": 320473,
+      "path": "dex/manifest.json",
+      "sha256": "0cca2799c19fcaad0a620906848cf42146b35e35a1d792a7762e7321b7c2535a",
+      "stored": 320473,
+      "offset": 104706931
     }
   },
   "parts": [
@@ -11581,6 +11763,17 @@
           0.9505208333333334
         ]
       ]
+    }
+  },
+  "surfContacts": {
+    "288": {
+      "scale": 1.5359999999999998,
+      "submerged": 0.6049999999999999,
+      "seatAdjustment": 0,
+      "source": "dex/288/scene.bin",
+      "height": 1.01953125,
+      "top": 0.7552083333333334,
+      "span": 0.85546875
     }
   }
 }

@@ -2,6 +2,18 @@
 // Copyright 2026 Anshu Chimala and contributors, PolyForm Noncommercial 1.0.0.
 // Source-preserving GLSL: packed shoreline coordinates, fresh water and seas,
 // waves, bed refraction, foam, water/rock light and exact native repeating texture.
+
+// Literal Field.metal surfHeight. Keep the world-space splash centre and
+// course separate from the hero; foam follows the curved travel path.
+export const SURF_HEIGHT_GLSL=`
+uniform float surfEnabled;uniform vec4 surfContact,surfRing;
+float surfHeight(vec2 p){
+ float distanceToBody=distance(p,surfContact.xy),bow=1.-smoothstep(.02,.58,abs(distanceToBody-.57));
+ float shell=distance(p,surfRing.xy)-(.22+1.56*(1.-(1.-surfRing.z/44.)*(1.-surfRing.z/44.))*sqrt(max(0.,surfRing.w)));
+ float wave=exp2(-18.*shell*shell)*cos(shell*9.);
+ return bow*surfContact.z*.038+.094*wave*(1.-surfRing.z/44.)*surfRing.w;
+}`;
+
 export const NATIVE_WATER_GLSL=`
 const float seaLevel=-.105;
 const vec3 waterKey=vec3(.38630,.81552,-.42922);
@@ -16,7 +28,10 @@ float waterSun(vec3 p,vec3 n){
  float s=texture(shadow,vec3(st,z))+texture(shadow,vec3(st+o,z))+texture(shadow,vec3(st-o,z))+texture(shadow,vec3(st+vec2(o.y,-o.x),z))+texture(shadow,vec3(st-vec2(o.y,-o.x),z));
  vec2 edge=min(st,1.-st);return mix(1.,.2*s,waterSmooth(0.,.05,min(edge.x,edge.y)));
 }
-vec3 mapWake(vec2 p){vec2 d=p-hero;float r=length(d);if(r>3.)return vec3(0);float ring=cos(26.*r-2.6*clock)*exp2(-30.*(r-.24)*(r-.24));return vec3(d/max(r,.05)*.30*ring,.34*exp2(-160.*(r-.20)*(r-.20)));}
+${SURF_HEIGHT_GLSL}
+uniform vec3 surfCourse;
+vec3 trailing(vec2 d,vec2 course,float bend){float speed=length(course);if(speed<.03)return vec3(0);vec2 ahead=course/speed,side=vec2(ahead.y,-ahead.x);float x=.35-dot(d,ahead);if(x<0.)return vec3(0);float y=dot(d,side)-.5*bend*x*x,away=abs(y),hand=y<0.?-1.:1.,start=smoothstep(0.,.7,x),fade=exp2(-.30*x)*speed*start*(1.-smoothstep(7.5,9.5,x));float arm=away-(.26+.34*x),band=exp2(-2.4*arm*arm);vec2 outward=normalize(side*hand+ahead*.34),slope=outward*(sin(7.4*arm)*band*.30*fade);float inside=1.-smoothstep(-.35,.05,arm);slope+=ahead*(sin(5.2*x+1.6*y*y)*inside*.10*fade);float width=.20+.055*x,churn=exp2(-away*away/(width*width))*exp2(-.42*x)*.62,crest=exp2(-26.*(arm+.06)*(arm+.06))*exp2(-.62*x)*.70;return vec3(slope,max(churn,crest)*speed*start);}
+vec3 mapWake(vec2 p){vec2 d=p-hero;float r=length(d);if(surfEnabled>0.){vec3 w=vec3(0);if(r<3.){float h=surfHeight(p);w=vec3((h-surfHeight(p+vec2(.05,0)))*20.,(h-surfHeight(p+vec2(0,.05)))*20.,clamp(9.*h-.10,0.,1.));}return r<10.?w+trailing(p-surfContact.xy,surfCourse.xy,surfCourse.z):w;}if(r>3.)return vec3(0);float ring=cos(26.*r-2.6*clock)*exp2(-30.*(r-.24)*(r-.24));return vec3(d/max(r,.05)*.30*ring,.34*exp2(-160.*(r-.20)*(r-.20)));}
 
 float softNoise(vec2 xy) {
     vec2 uv = floor(xy);
