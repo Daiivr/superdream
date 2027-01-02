@@ -33,8 +33,9 @@ export function decodeNativeChunk(c,vertices,indexBytes,{step=1,animate=false,cr
   uv[k*2]=d.getInt16(at+6,true)/1024;uv[k*2+1]=d.getInt16(at+8,true)/1024;
   tree[k]=d.getUint8(at+17);for(let j=0;j<3;j++)color[k*3+j]=(d.getUint8(at+14+j)/160)**2;
  }
+ const ashBlade=c.ashTag===1130?new Float32Array(source.length*2):null;if(ashBlade)for(let k=0;k<source.length;k++){const id=source[k],root=(id-id%575)*20,x=Math.round(d.getInt16(root,true)/768)+2,z=Math.round(d.getInt16(root+4,true)/768)+2;ashBlade[2*k]=Math.max(0,Math.min(24,x+5*z));ashBlade[2*k+1]=id%5;}
  const poses=[],poseNormals=[];if(animate)for(let pose=1;pose<c.poses;pose++){const arr=new Float32Array(p.length),normal=new Float32Array(p.length);for(let k=0;k<source.length;k++){const base=pose*c.stride+source[k]*20;readPosition(arr,k,base);readNormal(normal,k,base)}poses.push(arr);poseNormals.push(normal);}
- return {positions:p,normals:no,colors:color,uv,tree,indices:new Uint32Array(indices),poses,poseNormals,sourceIndices:new Uint32Array(source)};
+ return {positions:p,normals:no,colors:color,uv,tree,indices:new Uint32Array(indices),poses,poseNormals,sourceIndices:new Uint32Array(source),ashBlade};
 }
 
 // Renderer.swift uses adjacent packed native frames; use the identical linear

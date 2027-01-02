@@ -1,3 +1,4 @@
+import {ASH_MAP} from './emerald-ash-reader.mjs';
 // Derived from Superdream Region.swift, Renderer.swift and HumanCatalog.swift.
 // Copyright 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
 // Original region metadata, chunk transforms, actor graphics and connected-map offsets;
@@ -9,7 +10,7 @@ export const TOWN=0x0900,ROUTE=0x1000;
 export const actorKey=(actor,mapId)=>actor.id===255?'player':String(actor.mapId??mapId)+':'+actor.id;
 export const fieldName=(state,catalog)=>catalog?.areas?.[state?.id]?.name||'Classic scene';
 export function supportedField(state,catalog){
- const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&!state.mirageTower&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json'))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
+ const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&!state.mirageTower&&(state.id!==ASH_MAP||!!state.ash)&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json'))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
 }
 export function normalizeMap(meta,spec,catalog){
  if(!meta||meta.bytes!==catalog.entries[spec.mesh].bytes||!Array.isArray(meta.chunks)||meta.chunks.length>8192||!meta.chunks.length)throw Error('Invalid native map metadata');
@@ -19,7 +20,8 @@ export function normalizeMap(meta,spec,catalog){
   if(town)return {...validateChunk(c,meta.bytes),i,source:spec.mesh,texture:c.tex?'t'+c.tex+'.png':null,region:false};
   const {x,z,radius,yaw,scale,y=0}=c;
   if(![x,z,radius,yaw,scale,y].every(Number.isFinite)||radius<0||radius>1024||scale<=0||scale>100)throw Error('Invalid native region placement');
-  const normalized={...c,actor:0,poses:1,stride:c.start-c.vertex,left:x-radius,right:x+radius,near:z-radius,far:z+radius,i,source:spec.mesh,texture:c.tex?'t'+c.tex+'.png':null,region:true,y};
+  const ashTag=spec.id===ASH_MAP&&c.material>=1130&&c.material<=1134?c.material:0;
+  const normalized={...c,ashTag,material:ashTag===1130?6:ashTag?0:c.material,actor:0,poses:1,stride:c.start-c.vertex,left:x-radius,right:x+radius,near:z-radius,far:z+radius,i,source:spec.mesh,texture:c.tex?'t'+c.tex+'.png':null,region:true,y};
   return validateChunk(normalized,meta.bytes);
  });
  const links=town?[{id:ROUTE,x:0,z:-catalog.areas[ROUTE].height}]:(meta.links||[]);
@@ -92,7 +94,11 @@ export function actorAsset(actor,map,catalog){
  if(actor.asset&&Object.hasOwn(catalog.entries,actor.asset+'/scene.json'))return {kind:'prop',key:actor.asset,scale:actor.scale??1};
  if(actor.graphic>=240)return null; // unresolved cartridge graphics variables are not costumes
  if(map.id!==0x0401&&actor.graphic===59&&map.propIDs?.includes(actor.id)&&Object.hasOwn(catalog.entries,'props/item/scene.json'))return {kind:'prop',key:'props/item',scale:1};
- const g=actor.graphic;let id=Object.hasOwn(catalog.entries,`humans/${g}/scene.json`)?g:rival[g];
+ const g=actor.graphic;
+ // HumanCatalog.fieldModel, SpeciesAppearance.Pack.pairScale and FieldScale.person.
+ // Only exact verified catalog bounds and mounted geometry may be used.
+ const species=catalog.fieldSpecies?.[g];if(species&&actor.id>=1&&actor.id<=64&&map.id!==TOWN&&!Object.hasOwn(catalog.entries,'humans/'+g+'/scene.json')){const b=species.bounds,key='dex/'+species.species;if(!Array.isArray(b)||b.length!==2||b.some(v=>v.length!==3||!v.every(Number.isFinite))||!catalog.entries[key+'/scene.json']||!catalog.entries[key+'/scene.bin'])return null;const d=Math.max(b[1][0]-b[0][0],b[1][2]-b[0][2]);return {kind:'prop',key,scale:.84*(g<200&&g!==187&&g!==188?.38:.7)*Math.min(1,1.63/Math.max(.1,d),1.56/Math.max(.1,b[1][1]))}}
+ let id=Object.hasOwn(catalog.entries,`humans/${g}/scene.json`)?g:rival[g];
  if(id!==undefined&&Object.hasOwn(catalog.entries,`humans/${id}/scene.json`))return {kind:'human',key:'humans/'+id,scale:.84};
  // Native town has authored local slots, including its delivery truck.
  let alias=map.id===TOWN?actor.id:map.actors[String(actor.id)];

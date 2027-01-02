@@ -33,6 +33,9 @@ const vertex=`
 #include <morphtarget_pars_vertex>
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
 attribute float tree;uniform float actor,regionDraw;
+#ifdef NATIVE_ASH
+attribute vec2 ashBlade;uniform vec4 ashCoat;uniform vec2 ashAction;
+#endif
 #define grovePose NATIVE_GROVE_POSE
 #define kind NATIVE_KIND
 void main(){
@@ -44,6 +47,10 @@ void main(){
  vWorld=(modelMatrix*vec4(transformed,1.)).xyz;
  vNormal=normalize(mat3(modelMatrix)*objectNormal);
  vPigment=color;vUV=uv;vTree=tree;
+#ifdef NATIVE_ASH
+ float row=ashBlade.y,flex=row<2.?0.:row<4.?.36:1.;float wave=sin(dot(vWorld.xz,vec2(1.8,.71))+17.*ashCoat.z),flutter=sin(dot(vWorld.xz,vec2(4.5,-2.3))+39.*ashCoat.z);vWorld.xz+=vec2(.061*wave+.017*flutter,-.023*wave)*flex*ashCoat.w;
+ uint bits=uint(ashCoat.x)|(uint(ashCoat.y)<<15u);if((bits&(1u<<uint(ashBlade.x)))!=0u){float t=ashBlade.x==ashAction.x?ashAction.y:1.;float release=smoothstep(0.,1.,t*1.55-.52*(1.-flex));vec3 rgb=sqrt(max(color,vec3(0.)))*160.;vec3 leaf=row<2.?vec3(16.,44.,32.):row<4.?vec3(36.,87.,46.):vec3(92.,130.,55.);leaf*=.69+.39*rgb.g/(row<4.?84.:140.);vec3 shade=floor(mix(rgb,leaf,release))/160.;vPigment=shade*shade;vWorld.y*=1.-flex*(.085*release+.24*sin(3.14159265*t));}
+#endif
  gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
 }`;
 const fragment=`
@@ -146,15 +153,15 @@ export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  #include <colorspace_fragment>
  return;}`;
  const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
- const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1)},vertexShader:vertex,fragmentShader:shader,
- uniforms:{dojoLamp:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},fieldFlash:{value:0}}});
+ const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1),...(c.ashTag===1130?{NATIVE_ASH:1}:{})},vertexShader:vertex,fragmentShader:shader,
+ uniforms:{dojoLamp:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},fieldFlash:{value:0},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){
  const fragment=`varying vec3 vWorld;varying vec2 vUV;uniform sampler2D paint;uniform float hasTexture,actor,regionDraw;
 #define kind NATIVE_KIND
 uniform vec2 regionOffset;out vec4 fragColor;void main(){if(actor==0.&&regionDraw==2.&&vWorld.z<regionOffset.y-.5)discard;if(kind==2.&&hasTexture>0.&&texture(paint,vUV).a<.45)discard;fragColor=vec4(0.);}`;
- const keys=['paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
+ const keys=['paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
 }
 // Exact native walking phase indices (Renderer.swift): rest first,
 // blend into nearest cyclic pose until the walk reaches full weight.

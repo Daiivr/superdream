@@ -3727,15 +3727,15 @@
       "bytes": 1012768,
       "path": "far/0.13.bin",
       "sha256": "a06d1564ad99bb7a293660b484dae0873df35c618493a8802baca34c709f816c",
-      "offset": 107062920,
-      "stored": 292935
+      "stored": 292935,
+      "offset": 107062920
     },
     "far/0.13.json": {
       "bytes": 45541,
       "path": "far/0.13.json",
       "sha256": "23cfaf63a153e9284cedf0bd5b50f22769770af578efcf30c131d81346dd4878",
-      "offset": 107355855,
-      "stored": 45541
+      "stored": 45541,
+      "offset": 107355855
     },
     "far/0.14.bin": {
       "bytes": 1038324,
@@ -3951,29 +3951,29 @@
       "bytes": 1758084,
       "path": "far/0.28.bin",
       "sha256": "9b92bd2c7054b69e01f23461b392710ab13aa2d31a18df93cd491c81c2a2ffda",
-      "offset": 112733559,
-      "stored": 472724
+      "stored": 472724,
+      "offset": 112733559
     },
     "far/0.28.json": {
       "bytes": 107892,
       "path": "far/0.28.json",
       "sha256": "ba0dc2edb58afd7ece60ed69bcff00c9d93046e51110ff554fe4f69b44e1113d",
-      "offset": 113206283,
-      "stored": 107892
+      "stored": 107892,
+      "offset": 113206283
     },
     "far/0.29.bin": {
       "bytes": 1664696,
       "path": "far/0.29.bin",
       "sha256": "c6344d1564c7ea1b051bff4ba2613ba4a4f0aa24727f87d8e9e37ca28ac2f88a",
-      "offset": 113314175,
-      "stored": 441495
+      "stored": 441495,
+      "offset": 113314175
     },
     "far/0.29.json": {
       "bytes": 149981,
       "path": "far/0.29.json",
       "sha256": "b757536d4f6daefb14e934d24c68b72c5fbc00d0a48b09a8a89dbb4b86345e58",
-      "offset": 113755670,
-      "stored": 149981
+      "stored": 149981,
+      "offset": 113755670
     },
     "far/0.3.bin": {
       "bytes": 1654784,
@@ -4469,15 +4469,15 @@
       "bytes": 602572,
       "path": "far/base/0.13.bin",
       "sha256": "b68886cf9e877a0f10571b82a5af80f7f8bf0cd89781301ee51aeaf447b0de44",
-      "offset": 127525934,
-      "stored": 28008
+      "stored": 28008,
+      "offset": 127525934
     },
     "far/base/0.13.json": {
       "bytes": 54250,
       "path": "far/base/0.13.json",
       "sha256": "5f17d5a95d42bc8475cd596c9f6d914dbb477efc372dd6319b7ac694f7b970c4",
-      "offset": 127553942,
-      "stored": 54250
+      "stored": 54250,
+      "offset": 127553942
     },
     "far/base/0.14.bin": {
       "bytes": 551380,
@@ -4693,29 +4693,29 @@
       "bytes": 340144,
       "path": "far/base/0.28.bin",
       "sha256": "f75fe1fe24b4bbb0119f2f40a8e166ea79acf5ff9b18f27654dc91f34f2f3d98",
-      "offset": 128519621,
-      "stored": 29332
+      "stored": 29332,
+      "offset": 128519621
     },
     "far/base/0.28.json": {
       "bytes": 116796,
       "path": "far/base/0.28.json",
       "sha256": "9d97c511bbdf57ecd0e1e853017842c3726d4a22b24725ab012050cb3ab390b5",
-      "offset": 128548953,
-      "stored": 116796
+      "stored": 116796,
+      "offset": 128548953
     },
     "far/base/0.29.bin": {
       "bytes": 650340,
       "path": "far/base/0.29.bin",
       "sha256": "7a57ecf05d0482c1c7b034db60dbf242c4ca50d28edac943a61a779accefddbf",
-      "offset": 128665749,
-      "stored": 38753
+      "stored": 38753,
+      "offset": 128665749
     },
     "far/base/0.29.json": {
       "bytes": 98300,
       "path": "far/base/0.29.json",
       "sha256": "bc57ea565a9231cecef377a02ca72281a04514c6645295c3306a34dfa16fc5f6",
-      "offset": 128704502,
-      "stored": 98300
+      "stored": 98300,
+      "offset": 128704502
     },
     "far/base/0.3.bin": {
       "bytes": 679632,
@@ -5365,8 +5365,8 @@
       "bytes": 57199,
       "path": "regions/0.13.json",
       "sha256": "7f7b2d046c89f30e5d1d17a1696e10fb4527bfe74dbd5d512a3834ed28a97815",
-      "offset": 378479594,
-      "stored": 57199
+      "stored": 57199,
+      "offset": 378479594
     },
     "regions/0.14.json": {
       "bytes": 59101,
@@ -5470,15 +5470,15 @@
       "bytes": 210987,
       "path": "regions/0.28.json",
       "sha256": "30d759665b8c3662489ad545e7a5e2aad6f793e8a4b294bcf52c5b4ef922241c",
-      "offset": 427806939,
-      "stored": 210987
+      "stored": 210987,
+      "offset": 427806939
     },
     "regions/0.29.json": {
       "bytes": 276070,
       "path": "regions/0.29.json",
       "sha256": "7c8f6bc93daa7ebad78b137606bf15a916a85eef3e5044639ca6f941a408f258",
-      "offset": 435110691,
-      "stored": 276070
+      "stored": 276070,
+      "offset": 435110691
     },
     "regions/0.3.json": {
       "bytes": 132634,
@@ -9301,6 +9301,356 @@
       "sha256": "68198759772b7305d8f00f5e651896680a8930089be3fb28fff76dcf46cafc53",
       "stored": 1542870,
       "offset": 632194142
+    },
+    "regions/0.28.bin": {
+      "bytes": 38953320,
+      "path": "regions/0.28.bin",
+      "sha256": "952cf59b08f53f3d459c9ae07b1f07d0cea379788d200c90548c02c0b3b71239",
+      "stored": 5758979,
+      "offset": 422047960
+    },
+    "regions/0.13.bin": {
+      "bytes": 13932908,
+      "path": "regions/0.13.bin",
+      "sha256": "10b4ad31a2d2c0875cbb9e11dd4651f05a1107184b3edc51b4e0b61b423b5037",
+      "stored": 1492322,
+      "offset": 376987272
+    },
+    "regions/0.29.bin": {
+      "bytes": 53160456,
+      "path": "regions/0.29.bin",
+      "sha256": "41f4e57092755e5060db29949a62126cb0b5125962c0506c275b653d5125173d",
+      "stored": 7092765,
+      "offset": 428017926
+    },
+    "regions/5.0.json": {
+      "bytes": 1732,
+      "path": "regions/5.0.json",
+      "sha256": "b0ad5f947a149fa9c2516aa8ac5253628b0dcfd9ac6b94b74f44bb67a279d89c",
+      "stored": 1732,
+      "offset": 682394343
+    },
+    "regions/5.0.bin": {
+      "bytes": 110784,
+      "path": "regions/5.0.bin",
+      "sha256": "2daafaf421370195748f79c955a2be3579b4b754094ddf780c0491bc1c2759c5",
+      "stored": 8440,
+      "offset": 682385903
+    },
+    "regions/5.1.json": {
+      "bytes": 1775,
+      "path": "regions/5.1.json",
+      "sha256": "60daf2dbe72341609c82c42735fb69d05e3660b4f3daa1687cc1d5cf8d6c5e5a",
+      "stored": 1775,
+      "offset": 682406366
+    },
+    "regions/5.1.bin": {
+      "bytes": 191960,
+      "path": "regions/5.1.bin",
+      "sha256": "83477a73458cd4d08d6e6c0134cfb8291396e6d348bd84fce76541ed5f235890",
+      "stored": 10291,
+      "offset": 682396075
+    },
+    "regions/5.2.json": {
+      "bytes": 693,
+      "path": "regions/5.2.json",
+      "sha256": "734bdb12a445d9746dbb9d2948fde4861210107d0c5b1b64d04a44415a96ba92",
+      "stored": 693,
+      "offset": 682412521
+    },
+    "regions/5.2.bin": {
+      "bytes": 54892,
+      "path": "regions/5.2.bin",
+      "sha256": "91df6b374b0d99b575b12a93c0b6020b43af26dcfb953eb073c69c0ee4a07c15",
+      "stored": 4380,
+      "offset": 682408141
+    },
+    "regions/5.3.json": {
+      "bytes": 1631,
+      "path": "regions/5.3.json",
+      "sha256": "cc561ad4b2b98daeadc7bbc352480fed01ee626b558d2d9cbbcfc586fdb83582",
+      "stored": 1631,
+      "offset": 682419940
+    },
+    "regions/5.3.bin": {
+      "bytes": 63472,
+      "path": "regions/5.3.bin",
+      "sha256": "7ccfcab8579a01ebc44888749a297ff38010b4a21395c3f3dd106c51add197d0",
+      "stored": 6726,
+      "offset": 682413214
+    },
+    "regions/5.4.json": {
+      "bytes": 1090,
+      "path": "regions/5.4.json",
+      "sha256": "78c8db09a15102bc9d74315246fa44550e526b545146e893942e147617eeec7c",
+      "stored": 1090,
+      "offset": 682642418
+    },
+    "regions/5.4.bin": {
+      "bytes": 2447908,
+      "path": "regions/5.4.bin",
+      "sha256": "ec12e9c8c3703b5f9a91f091769417ee22088a44c07d312d4d4e4966d4e4cefc",
+      "stored": 220847,
+      "offset": 682421571
+    },
+    "regions/5.5.json": {
+      "bytes": 2552,
+      "path": "regions/5.5.json",
+      "sha256": "84b4c565180777552a2e280bd6b97756253490d0b3a03e3e3ce8a6d1bcbbaf3e",
+      "stored": 2552,
+      "offset": 682653414
+    },
+    "regions/5.5.bin": {
+      "bytes": 128232,
+      "path": "regions/5.5.bin",
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "stored": 9906,
+      "offset": 682643508
+    },
+    "regions/5.6.json": {
+      "bytes": 818,
+      "path": "regions/5.6.json",
+      "sha256": "6bbe6dc91e0e37eac5557954dc1dc0e069dfe3b0c3411416a590224e9dbb2f63",
+      "stored": 818,
+      "offset": 682869522
+    },
+    "regions/5.6.bin": {
+      "bytes": 2523356,
+      "path": "regions/5.6.bin",
+      "sha256": "c97b4cfccc86fa6fa54f0f1732675365f478cb6c9722f0bf0d44634caa9096ba",
+      "stored": 213556,
+      "offset": 682655966
+    },
+    "regions/5.7.json": {
+      "bytes": 1402,
+      "path": "regions/5.7.json",
+      "sha256": "022cc3310e67a17c59f5635d241d974d326e5eccfcd407ba3b35e27ec38103d7",
+      "stored": 1402,
+      "offset": 683231332
+    },
+    "regions/5.7.bin": {
+      "bytes": 4565340,
+      "path": "regions/5.7.bin",
+      "sha256": "25b33307351ccf05669988145714d419d00f4beaca4d2dd778f061615dea0adb",
+      "stored": 360992,
+      "offset": 682870340
+    },
+    "regions/20.1.json": {
+      "bytes": 4763,
+      "path": "regions/20.1.json",
+      "sha256": "f6ce3756ee4fbd26f0b6de70bdc6de633b74f47ad7e21ed0403dfe07f4fb1048",
+      "stored": 4763,
+      "offset": 614388978
+    },
+    "regions/20.1.bin": {
+      "bytes": 94400,
+      "path": "regions/20.1.bin",
+      "sha256": "6fb7c03ed9564261de3b9dd5f5f3ee1b474949231002b5dac756198139614da1",
+      "stored": 19457,
+      "offset": 614369521
+    },
+    "regions/20.2.json": {
+      "bytes": 1101,
+      "path": "regions/20.2.json",
+      "sha256": "72cb120891c0a586d5bdbe7ab1c0f9d7a69042f04b4085abcfdc0a5e4f94c11a",
+      "stored": 1101,
+      "offset": 614611354
+    },
+    "regions/20.2.bin": {
+      "bytes": 4275920,
+      "path": "regions/20.2.bin",
+      "sha256": "aaeba87c47279a1c847a52aa70721196d9d1dd63fb7e96b2ebf966cd5d2437fd",
+      "stored": 217613,
+      "offset": 614393741
+    },
+    "regions/24.0.json": {
+      "bytes": 22405,
+      "path": "regions/24.0.json",
+      "sha256": "63ab355262066ac18cc4f8aa681434c443412633a197b1f7c0ba9655abb6c138",
+      "stored": 22405,
+      "offset": 616667212
+    },
+    "regions/24.0.bin": {
+      "bytes": 11048524,
+      "path": "regions/24.0.bin",
+      "sha256": "37691e3a1a9e96f7f68559ac7df8e88def9c6769eecd356091c9bea1ed05376b",
+      "stored": 1878503,
+      "offset": 614788709
+    },
+    "regions/24.1.json": {
+      "bytes": 11072,
+      "path": "regions/24.1.json",
+      "sha256": "0090ebbf0633d6bd84908fa855b2f13ac11c0374ef9287372a64701d2f8b0224",
+      "stored": 11072,
+      "offset": 616729613
+    },
+    "regions/24.1.bin": {
+      "bytes": 282488,
+      "path": "regions/24.1.bin",
+      "sha256": "6c626aeb791213db34a1a79c593f621c5f01fcf6909be1654daadf11f697f1ce",
+      "stored": 39996,
+      "offset": 616689617
+    },
+    "regions/24.2.json": {
+      "bytes": 12492,
+      "path": "regions/24.2.json",
+      "sha256": "9e8254d788ed809637bc1929f2a5e6c54285f75e817304e1321ba60597bf032d",
+      "stored": 12492,
+      "offset": 634193562
+    },
+    "regions/24.2.bin": {
+      "bytes": 314232,
+      "path": "regions/24.2.bin",
+      "sha256": "679fd94530bebcb789ad9155952d6da33a29eb5573e9cbe072bbc2308106175b",
+      "stored": 48100,
+      "offset": 634145462
+    },
+    "regions/24.3.json": {
+      "bytes": 3310,
+      "path": "regions/24.3.json",
+      "sha256": "17036ea72c1157757dc8bde5b2c50f226dd5d2c842f251ce09fc980d3bc32591",
+      "stored": 3310,
+      "offset": 644465892
+    },
+    "regions/24.3.bin": {
+      "bytes": 65912,
+      "path": "regions/24.3.bin",
+      "sha256": "edbc1fb0c156c1f745c703c79733a677041110fd5c5152dfebc746298a23804f",
+      "stored": 12739,
+      "offset": 644453153
+    },
+    "regions/24.104.json": {
+      "bytes": 4719,
+      "path": "regions/24.104.json",
+      "sha256": "b016e5b150891715b4b064bd40d8f1a174ddd9f57318aadb354144ff9e0f1a7f",
+      "stored": 4719,
+      "offset": 617115737
+    },
+    "regions/24.104.bin": {
+      "bytes": 103256,
+      "path": "regions/24.104.bin",
+      "sha256": "cc40f7e6c46e5a38523266e3b935815e17d18aa4203f5050b3a3d7de7d5fc25c",
+      "stored": 22807,
+      "offset": 617092930
+    },
+    "grove/0.28.bin": {
+      "bytes": 1730101,
+      "path": "grove/0.28.bin",
+      "sha256": "c3444e4a6689a973405fcf8a27267028e8b51f7ef7ee4ed247ca8e37b0ed1685",
+      "stored": 1730101,
+      "offset": 152156303
+    },
+    "grove/0.13.bin": {
+      "bytes": 641024,
+      "path": "grove/0.13.bin",
+      "sha256": "4306a695b5e549f7a660065edae79f6eaa866b71c689d9a27bd490075786cbfc",
+      "stored": 641024,
+      "offset": 135440675
+    },
+    "grove/0.29.bin": {
+      "bytes": 2136049,
+      "path": "grove/0.29.bin",
+      "sha256": "7f3490b58ce24cc46923c2c88b86cb86a477000fede890546ec43f2fbabd9a18",
+      "stored": 2136049,
+      "offset": 153886404
+    },
+    "humans/214/scene.bin": {
+      "bytes": 1456184,
+      "path": "humans/214/scene.bin",
+      "sha256": "9185979786aca317e29708a10eb333b2c39551e0e5a55f6a32ae7631c209f625",
+      "stored": 64076,
+      "offset": 251404695
+    },
+    "humans/214/scene.json": {
+      "bytes": 505,
+      "path": "humans/214/scene.json",
+      "sha256": "5cb85658d208c61e19248af35cbe78bb6ee242f95baecf97afb5b4130b1dd45f",
+      "stored": 505,
+      "offset": 251468771
+    },
+    "humans/214/t1.png": {
+      "bytes": 3657,
+      "path": "humans/214/t1.png",
+      "sha256": "30384ef337ef0fab5fca60444f4e03a2ce0bdc08f286225fbb9ab49fa1a16392",
+      "stored": 3657,
+      "offset": 251469276
+    },
+    "humans/214/t2.png": {
+      "bytes": 18615,
+      "path": "humans/214/t2.png",
+      "sha256": "a8d75274c09284d1856d825642d36f722ff72b21d52bacd1c16f43edc4635cca",
+      "stored": 18615,
+      "offset": 251472933
+    },
+    "dex/315/manifest.json": {
+      "bytes": 379,
+      "path": "dex/315/manifest.json",
+      "sha256": "f44c6fd74735023ebb31c54a55fdf017920fa6f43a582981b0899149f3425ea8",
+      "stored": 379,
+      "offset": 62867959
+    },
+    "dex/315/scene.bin": {
+      "bytes": 244888,
+      "path": "dex/315/scene.bin",
+      "sha256": "8d000a9240bb13aeb0a93315c1e37403fbe9eea350134c9b736f3ac3280f48fb",
+      "stored": 21709,
+      "offset": 62868338
+    },
+    "dex/315/scene.json": {
+      "bytes": 2795,
+      "path": "dex/315/scene.json",
+      "sha256": "e4c29f25c06321e0710abc261b92d5b76e727a68688508de232b26910b3cec4b",
+      "stored": 2795,
+      "offset": 62890047
+    },
+    "dex/315/t1.png": {
+      "bytes": 5161,
+      "path": "dex/315/t1.png",
+      "sha256": "a5e7f8e534fc8638c1d1fa7d048848c8be4b982b0ec7de4d7c759bbb1f12154b",
+      "stored": 5161,
+      "offset": 62892842
+    },
+    "dex/315/t2.png": {
+      "bytes": 18536,
+      "path": "dex/315/t2.png",
+      "sha256": "d997e92cc48c25826b7b07fcbfd03618905301df423016e4755f1c996866cd2e",
+      "stored": 18536,
+      "offset": 62898003
+    },
+    "dex/286/manifest.json": {
+      "bytes": 379,
+      "path": "dex/286/manifest.json",
+      "sha256": "87f06e7e69be2475a4a7e5327e0b1e2f5ae4baa821e973d84e68bedf39d258f7",
+      "stored": 379,
+      "offset": 54970025
+    },
+    "dex/286/scene.bin": {
+      "bytes": 312168,
+      "path": "dex/286/scene.bin",
+      "sha256": "730ce0c18d0fb6132836c08211bb867ea5f5fb78ce9fc01929932dbc3dc18c3e",
+      "stored": 27720,
+      "offset": 54970404
+    },
+    "dex/286/scene.json": {
+      "bytes": 2836,
+      "path": "dex/286/scene.json",
+      "sha256": "256eec16f5ce04b3ef43a94cf4c15cf52ed5e2ac95087676bb22cf3445c20398",
+      "stored": 2836,
+      "offset": 54998124
+    },
+    "dex/286/t1.png": {
+      "bytes": 17811,
+      "path": "dex/286/t1.png",
+      "sha256": "62a0a08a19f31be249fa16f350894de84ea05bae62d037934b4da6e5e1ad9b59",
+      "stored": 17811,
+      "offset": 55000960
+    },
+    "dex/286/t2.png": {
+      "bytes": 18243,
+      "path": "dex/286/t2.png",
+      "sha256": "55c8691397819a547f4f9d3ae26ec3dfa38c3b715cb6913f48fc64d911217efe",
+      "stored": 18243,
+      "offset": 55018771
     }
   },
   "parts": [
@@ -10306,6 +10656,169 @@
       "indoor": true,
       "metadata": "regions/24.14.json",
       "mesh": "regions/24.14.bin"
+    },
+    "7168": {
+      "id": 7168,
+      "name": "Route 113",
+      "width": 100,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.28.json",
+      "mesh": "regions/0.28.bin"
+    },
+    "3328": {
+      "id": 3328,
+      "name": "Fallarbor Town",
+      "width": 20,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.13.json",
+      "mesh": "regions/0.13.bin"
+    },
+    "7424": {
+      "id": 7424,
+      "name": "Route 114",
+      "width": 40,
+      "height": 80,
+      "indoor": false,
+      "metadata": "regions/0.29.json",
+      "mesh": "regions/0.29.bin"
+    },
+    "5": {
+      "id": 5,
+      "name": "Fallarbor Town Mart",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/5.0.json",
+      "mesh": "regions/5.0.bin"
+    },
+    "261": {
+      "id": 261,
+      "name": "Fallarbor Town Battle Tent Lobby",
+      "width": 13,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/5.1.json",
+      "mesh": "regions/5.1.bin"
+    },
+    "517": {
+      "id": 517,
+      "name": "Fallarbor Town Battle Tent Corridor",
+      "width": 5,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/5.2.json",
+      "mesh": "regions/5.2.bin"
+    },
+    "773": {
+      "id": 773,
+      "name": "Fallarbor Town Battle Tent Battle Room",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/5.3.json",
+      "mesh": "regions/5.3.bin"
+    },
+    "1029": {
+      "id": 1029,
+      "name": "Fallarbor Town Pokémon Center 1F",
+      "width": 14,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/5.4.json",
+      "mesh": "regions/5.4.bin"
+    },
+    "1285": {
+      "id": 1285,
+      "name": "Fallarbor Town Pokémon Center 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/5.5.json",
+      "mesh": "regions/5.5.bin"
+    },
+    "1541": {
+      "id": 1541,
+      "name": "Fallarbor Town · Professor Cozmo’s House",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/5.6.json",
+      "mesh": "regions/5.6.bin"
+    },
+    "1797": {
+      "id": 1797,
+      "name": "Fallarbor Town · Move Reminder’s House",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/5.7.json",
+      "mesh": "regions/5.7.bin"
+    },
+    "276": {
+      "id": 276,
+      "name": "Route 114 Fossil Maniacs Tunnel",
+      "width": 13,
+      "height": 26,
+      "indoor": false,
+      "metadata": "regions/20.1.json",
+      "mesh": "regions/20.1.bin",
+      "nativeWithoutGrove": true
+    },
+    "532": {
+      "id": 532,
+      "name": "Route 114 · Lanette’s House",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/20.2.json",
+      "mesh": "regions/20.2.bin"
+    },
+    "24": {
+      "id": 24,
+      "name": "Meteor Falls",
+      "width": 30,
+      "height": 42,
+      "indoor": true,
+      "metadata": "regions/24.0.json",
+      "mesh": "regions/24.0.bin"
+    },
+    "280": {
+      "id": 280,
+      "name": "Meteor Falls 1F 2R",
+      "width": 30,
+      "height": 32,
+      "indoor": true,
+      "metadata": "regions/24.1.json",
+      "mesh": "regions/24.1.bin"
+    },
+    "536": {
+      "id": 536,
+      "name": "Meteor Falls B1F 1R",
+      "width": 29,
+      "height": 38,
+      "indoor": true,
+      "metadata": "regions/24.2.json",
+      "mesh": "regions/24.2.bin"
+    },
+    "792": {
+      "id": 792,
+      "name": "Meteor Falls B1F 2R",
+      "width": 11,
+      "height": 18,
+      "indoor": true,
+      "metadata": "regions/24.3.json",
+      "mesh": "regions/24.3.bin"
+    },
+    "26648": {
+      "id": 26648,
+      "name": "Terra Cave Entrance",
+      "width": 20,
+      "height": 20,
+      "indoor": true,
+      "metadata": "regions/24.104.json",
+      "mesh": "regions/24.104.bin"
     }
   },
   "rescue": {
@@ -10458,6 +10971,59 @@
       "sha256": "fc5d150bb45f24ee6d7e0a5d01ccf9d57ce9cfa2bab1b7fda1470d1e42b34e64",
       "source": "grove/0.33.bin",
       "format": "native-lzfse-raw"
+    },
+    "grove/0.28.raw.bin": {
+      "path": "grove/0.28.raw.bin",
+      "bytes": 6146371,
+      "sha256": "e94c3cfd2e05ba1e6ca822a1d9c7797b30092fe991b55421eab3daab7b2ca79d",
+      "source": "grove/0.28.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.13.raw.bin": {
+      "path": "grove/0.13.raw.bin",
+      "bytes": 2281441,
+      "sha256": "362a77fb778c0d3c0a10c78d506d003c39efff3b511ace9421f9d14a8edf2eb4",
+      "source": "grove/0.13.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.29.raw.bin": {
+      "path": "grove/0.29.raw.bin",
+      "bytes": 7590935,
+      "sha256": "12778267c384930121e460c0b9eaea0a66f376500b45f792c80e6f67c91ffdae",
+      "source": "grove/0.29.bin",
+      "format": "native-lzfse-raw"
+    }
+  },
+  "fieldSpecies": {
+    "203": {
+      "species": 315,
+      "bounds": [
+        [
+          -0.4596354166666667,
+          0.0,
+          -0.9205729166666666
+        ],
+        [
+          0.4596354166666667,
+          1.4309895833333333,
+          0.8502604166666666
+        ]
+      ]
+    },
+    "220": {
+      "species": 286,
+      "bounds": [
+        [
+          -0.4427083333333333,
+          0.0,
+          -0.8268229166666666
+        ],
+        [
+          0.4427083333333333,
+          1.2330729166666667,
+          0.9505208333333334
+        ]
+      ]
     }
   }
 }
