@@ -8,7 +8,7 @@ export const TOWN=0x0900,ROUTE=0x1000;
 export const actorKey=(actor,mapId)=>actor.id===255?'player':String(actor.mapId??mapId)+':'+actor.id;
 export const fieldName=(state,catalog)=>catalog?.areas?.[state?.id]?.name||'Classic scene';
 export function supportedField(state,catalog){
- const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&state.width===a.width&&state.height===a.height&&[0,89].includes(state.player?.graphic))
+ const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&[0,89].includes(state.player?.graphic))
 }
 export function normalizeMap(meta,spec,catalog){
  if(!meta||meta.bytes!==catalog.entries[spec.mesh].bytes||!Array.isArray(meta.chunks)||meta.chunks.length>8192||!meta.chunks.length)throw Error('Invalid native map metadata');
@@ -46,6 +46,8 @@ const rival={100:0,101:1,105:89};
 // props use live actors or clear hide-flag templates, never an invented pickup.
 export function fieldActors(state,map){
  let cast=[state.player,...state.actors].map(a=>({...a}));const ids=new Set(map.propIDs||[]);
+ // PropCatalog.swift: zero-alias smash rocks use their live save templates.
+ for(const [local,alias] of Object.entries(map.actors||{}))if(alias===0&&map.graphics?.[local]===86&&+local>=1&&+local<=64)ids.add(+local);
  if(map.id===0x0401){
   const t=state.tiles,layout=t?.length===169?(t[60]===0x3202&&t[61]===0x0631&&t[62]===0x0642?'lab-cartons':t[60]===0x0693&&t[61]===0x0694&&t[62]===0x0695?'lab-table':null):null;
   if(!layout)return [...cast,{id:1100,graphic:-1,px:9,pz:4,facing:1,unsupported:true}];

@@ -1,3 +1,4 @@
+import {dojoRequired,readDojoLight} from './emerald-dojo-light.mjs';
 // Derived from Superdream Emerald Sources/Region.c and Emerald.c.
 // Copyright 2026 Anshu Chimala and contributing authors. PolyForm Noncommercial 1.0.0.
 // Strict subset: ordinary live field layout/tiles and on-screen actor interpolation.
@@ -75,6 +76,7 @@ export function observeEmerald(r,digest){
  const id=r.half(save+4),header=mapHeader(r,id),layout=r.word(MAP);
  const labAlternate=id===0x0401&&layout===0x08480dac;
  if(!header||!ROM(r,layout,24)||(!labAlternate&&(r.word(header)!==layout||r.word(MAP+4)!==r.word(header+4))))return base;
+ const dojo=dojoRequired(r,id)?readDojoLight(r,id):null;if(dojoRequired(r,id)&&!dojo)return base;
  const width=r.word(layout),height=r.word(layout+4),grid=(width+15)*(height+14);
  if(!width||!height||width>1024||height>1024||grid>10240||!RAM(r,0x02032318,grid*2))return base;
  const playerIndex=r.byte(0x02037594);
@@ -94,5 +96,5 @@ export function observeEmerald(r,digest){
    if(graphic===60){const slot=r.half(object+14);if(slot>=128||!RAM(r,save,0x1a9c))continue;const tree=save+0x169c+slot*8;prop.berry=r.byte(tree);prop.stage=r.byte(tree+1)&127;prop.yieldCount=r.byte(tree+4);if(prop.stage>5||prop.berry>43)continue;prop.watered=prop.stage>=1&&prop.stage<=4&&!!(r.byte(tree+5)&(1<<(3+prop.stage)));prop.motion=berryMotion(r,r.half(save+4),prop);}
    props.push(prop);
  }
- return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
+ return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,dojo,ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
 }

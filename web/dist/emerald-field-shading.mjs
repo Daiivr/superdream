@@ -1,3 +1,4 @@
+import {DOJO_ATTENUATE_GLSL} from './emerald-dojo-light.mjs';
 // Direct GLSL translation of common field material paths, daylight and grade:
 // ios/Packages/Emerald/Sources/Field.metal and Renderer.swift,
 // ios/Rendering/Meadow/{Meadow.h,Meadow.metal,NatureSurface.metal}.
@@ -106,6 +107,7 @@ vec3 rockShade(vec3 c,vec3 p,vec3 n,float sun){float gap;vec3 own=rockHash(vec2(
 vec3 rockPaint(vec3 p,vec3 n,float sun){vec2 q=vec2(p.x+p.y*.45,p.z-p.y*.62);float gap,unused;vec3 a=rockHash(q*vec2(2.7,3.3),gap),b=rockHash(q*vec2(9,15),unused),m=normalize(n+.62*(a-.5));float lit=sat(dot(m,vec3(.83,.512,.22)))*sun,moss=n.y+.30*(b.x-.5)+.22*(a.z-.5),w=fwidth(p.x)*1.5+.002;vec3 stone=mix(vec3(.105,.10,.135),vec3(.56,.48,.38),sat(.14+.80*lit+.12*m.y+.06*(a.x-.5)));stone*=1.-.30*reverseSmooth(.035+w,.035-w,gap);float t=clamp(.10+.12*n.y+.38*sat(dot(n,vec3(.83,.512,.22)))*sun+.26*(b.y-.5),0.,.99)*5.;int i=int(t);return mix(stone*(1.-.4*smoothstep(.50,.62,moss)),mix(nativeGrassRamp[i],nativeGrassRamp[i+1],t-float(i)),step(.62,moss));}
 
 /* NATIVE_WATER_FUNCTIONS */
+${DOJO_ATTENUATE_GLSL}
 void main(){
  vec3 p=vWorld,n=normalize(vNormal);vec4 texelColor=hasTexture>0.?texture(paint,vUV):vec4(1.);
  if(shadowPass){if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5)discard;if(kind==2.&&texelColor.a<.45)discard;gl_FragColor=vec4(0.);return;}
@@ -133,18 +135,18 @@ void main(){
   if(kind==5.)c=vPigment*.72;c=litSurface(c,p,n,sun,person);
   if(kind==11.)c=mix(c*(.84+.24*n.y+.13*n.x)+vec3(.045,.063,.008)*smoothstep(.5,.8,n.y),vec3(.42,.69,.79),.04+.29*smoothstep(4.,12.,15.-p.z));
  }
- float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);c=mix(c,vec3(.40,.66,.95),wash);c=grade(c);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
+ float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);c=mix(c,vec3(.40,.66,.95),wash);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }
 `;
 export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  const coast=[44,45,46,48,49].includes(c.material)&&c.actor===0;
- const seaBranch=`if(actor==0.){vec3 c=kind>=48.?mapWater(kind==49.,p,n,vPigment,vUV,vTree/255.,mapWake(p.xz),cameraPosition,clock,waterHome,windCloud(p.xz),paint):coastSurface(kind,p,n,vPigment,vUV,vTree,cameraPosition,clock,paint);c=grade(c);float away=distance(p.xz,hero);if(kind>=48.)c=mix(c,vec3(.40,.66,.95),.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away));gl_FragColor=vec4(c,1.);
+ const seaBranch=`if(actor==0.){vec3 c=kind>=48.?mapWater(kind==49.,p,n,vPigment,vUV,vTree/255.,mapWake(p.xz),cameraPosition,clock,waterHome,windCloud(p.xz),paint):coastSurface(kind,p,n,vPigment,vUV,vTree,cameraPosition,clock,paint);c=grade(c);float away=distance(p.xz,hero);if(kind>=48.)c=mix(c,vec3(.40,.66,.95),.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away));c=dojoAttenuate(c,p,n);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  return;}`;
  const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
  const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1)},vertexShader:vertex,fragmentShader:shader,
- uniforms:{...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false}}});
+ uniforms:{dojoLamp:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){
