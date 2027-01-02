@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "0f3f675eb50f8b81acb019a425f4c15a5b47f0f9307741c1f25f063389c68808",
+      "sha256": "72e98241548c162f35a349d4f9f81f5b771394e1cd42f9e9835615333a9c1c72",
       "source": "web/dist/app.mjs; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/audio.mjs": {
@@ -5609,7 +5609,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "f5651dff2a25fcc6bd2ac4291d3edeb6543e262b26c022051c1b05d59682ecc2",
+      "sha256": "9f63594b6d42059e510acee94fc12e7e6827fa8b2e372dcbb65216d156a4811f",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5889,7 +5889,7 @@
     },
     "web/dist/style.css": {
       "license": "MIT AND PolyForm-Noncommercial-1.0.0",
-      "sha256": "59c39494cf5d19dbfc2d276931e79c58722903ad64ecaa6169c7a29ad69c6af0",
+      "sha256": "cab97583c59bbcb27b69e69754c145f0154a70e0f3718317d0af2ba35a6afe9a",
       "source": "web/dist/style.css; ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift; ios/Packages/Emerald/Sources/StartHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/PartyHUD.swift; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/TrainerCardHUD.swift; ios/Packages/Emerald/Sources/SavePrompt.swift; ios/Packages/Emerald/Sources/IndexBook.swift; DexViewer.swift; ios/Packages/Emerald/Sources/DexSearch.swift; ios/Packages/Emerald/Sources/MatchCall.swift; ios/Packages/Emerald/Sources/NavPages.c; ios/Packages/Emerald/Sources/NavPages.swift; ios/Packages/Emerald/Sources/NavPages.c; ios/Packages/Emerald/Sources/NavPages.swift; ios/Packages/Emerald/Sources/MatchCall.c; ios/Packages/Emerald/Sources/MatchCall.swift; ios/Packages/Emerald/Sources/MatchCallContacts.h; ios/Packages/Emerald/Sources/BirchRating.h"
     },
     "web/scripts/decode-grove.mjs": {
@@ -6340,17 +6340,42 @@
     "web/dist/emerald-fly.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/FlyMap.c; FlyMap.h; FlyMap.swift",
-      "sha256": "6457a5b12b29a5b358e6de83cbd1d2508b3424245d9a37e6bc1a84388ef4680b"
+      "sha256": "f45b7bfaa29b85dde89b3c064e3c426959444018c77f9cc3332d018a9ede172e"
     },
     "web/dist/emerald-fly-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/FlyHUD.swift; FlyChart.swift; GameCornerHUD.swift",
-      "sha256": "02f25f966f04c01470a451066c09569061b6e2f8e11e991ffe33dff392552eb1"
+      "sha256": "57a468d33055dee0a083cee1a6872ccb31601f39c43b3d52f4f41330a860a543"
     },
     "web/tests/fly-map.test.cjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "Native FlyMap and FlyHUD browser regression tests",
       "sha256": "753d291ba351ce584e4b25993692a8d46905c9acafcec69a6a857d00571d5875"
+    },
+    "web/dist/emerald-flight-pose.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/RideSkeleton.swift; FlightPose.swift; FlightStage.swift",
+      "sha256": "803efbb7c7248dce8954f19a7cc53a4a6fd02253a4630bffc33ea0162b525ea0"
+    },
+    "web/dist/emerald-flight-shaders.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/Flight.metal",
+      "sha256": "2092fd842b28f12171371468584a6144170a1151015986b9008b67613b48f8f9"
+    },
+    "web/dist/emerald-flight-stage.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/FlightStage.swift; Flight.metal",
+      "sha256": "d65be0139c0ce110d5cb3b5d2e6967fba49311dfac34b3ab8a66cc2e52c15731"
+    },
+    "web/dist/emerald-flight-sky.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/FlightSky.swift",
+      "sha256": "3327b3841d76908c5c78ea771471716c9e4c4d0ae46492eb122971a214640269"
+    },
+    "web/tests/flight-stage.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "Original flight source translation regression tests",
+      "sha256": "6315175b4137509aa8428ffbce74ae299aaa06332818da511f2494e9086859b1"
     }
   },
   "inventory": {
