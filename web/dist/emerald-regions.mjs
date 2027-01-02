@@ -78,7 +78,7 @@ export function fieldActors(state,map){
  return cast;
 }
 export function actorAsset(actor,map,catalog){
- if(actor.unsupported)return null;
+ if(actor.unsupported||actor.graphic>=240)return null; // unanimated, unresolved cartridge graphics variables are not costumes
  if(actor.asset&&Object.hasOwn(catalog.entries,actor.asset+'/scene.json'))return {kind:'prop',key:actor.asset,scale:actor.scale??1};
  if(map.id!==0x0401&&actor.graphic===59&&map.propIDs?.includes(actor.id)&&Object.hasOwn(catalog.entries,'props/item/scene.json'))return {kind:'prop',key:'props/item',scale:1};
  const g=actor.graphic;let id=Object.hasOwn(catalog.entries,`humans/${g}/scene.json`)?g:rival[g];

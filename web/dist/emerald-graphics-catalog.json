@@ -8615,6 +8615,153 @@
       "sha256": "702eee647356acd6fa4dde3ff4861a73b435c7159c9223991297777d97ed29e7",
       "stored": 4027,
       "offset": 685914020
+    },
+    "grove/0.25.bin": {
+      "path": "grove/0.25.bin",
+      "bytes": 2130605,
+      "sha256": "a50ada8f32010209e46a0d486f52bdc8f01573a67cb039480a8768d264a29324",
+      "stored": 2130605,
+      "offset": 144139133
+    },
+    "humans/56/scene.bin": {
+      "path": "humans/56/scene.bin",
+      "bytes": 3849988,
+      "sha256": "eaaaa24e4d3780dc17c6a7e6f8dff1b48b04e5501a6a550214ce9d9ccff5eb7c",
+      "stored": 499901,
+      "offset": 297693192
+    },
+    "humans/56/scene.json": {
+      "path": "humans/56/scene.json",
+      "bytes": 237,
+      "sha256": "9a696954e3bc89fce2fee06eb5e1d96410dbea262940157df032741710649c5b",
+      "stored": 237,
+      "offset": 298193093
+    },
+    "humans/56/t1.png": {
+      "path": "humans/56/t1.png",
+      "bytes": 469825,
+      "sha256": "c980000ff746c2b74d59eebd2216746f2fc1a3d057c0647cd0e63a9254f68024",
+      "stored": 469825,
+      "offset": 298193330
+    },
+    "humans/57/scene.bin": {
+      "path": "humans/57/scene.bin",
+      "bytes": 3716148,
+      "sha256": "1c9ae56cf395f87c337417c8a7d97e697cbbc9ea8cac1003caa4af2076e0dbce",
+      "stored": 510224,
+      "offset": 298663155
+    },
+    "humans/57/scene.json": {
+      "path": "humans/57/scene.json",
+      "bytes": 237,
+      "sha256": "fbdab6bb7563533bae288d944042d60967465e8aaeb54d29d57fdf430dfafc14",
+      "stored": 237,
+      "offset": 299173379
+    },
+    "humans/57/t1.png": {
+      "path": "humans/57/t1.png",
+      "bytes": 388136,
+      "sha256": "23eb75f52907ce7acdf3c669dd11df75e584037730ac745ef48351e7ee3efcf5",
+      "stored": 388136,
+      "offset": 299173616
+    },
+    "regions/0.25.bin": {
+      "path": "regions/0.25.bin",
+      "bytes": 50578992,
+      "sha256": "50b39f4e41d57ff2ab327f675ae67367782e799891fdc0690fc557fab878c90a",
+      "stored": 5438989,
+      "offset": 404501307
+    },
+    "grove/0.2.bin": {
+      "path": "grove/0.2.bin",
+      "bytes": 622919,
+      "sha256": "e8c239caf2fae3c65ebccabc16b7e96fc57336ea63c4083765401980445e7120",
+      "stored": 622919,
+      "offset": 143136774
+    },
+    "humans/127/scene.bin": {
+      "path": "humans/127/scene.bin",
+      "bytes": 4893068,
+      "sha256": "da041fea361e43acb16326e696cfc33ee1448518e29628c9b6d72d31482bda8a",
+      "stored": 675447,
+      "offset": 222833651
+    },
+    "humans/127/scene.json": {
+      "path": "humans/127/scene.json",
+      "bytes": 239,
+      "sha256": "85e2282399f22a35ac669aee94f9f54cd4ba59caebd2fb5e5717c47053742c25",
+      "stored": 239,
+      "offset": 223509098
+    },
+    "humans/127/t1.png": {
+      "path": "humans/127/t1.png",
+      "bytes": 506380,
+      "sha256": "8e61a0b1fec893ca7762c79d53ec26fe3285c923f22303d2b11c776958fd9b06",
+      "stored": 506380,
+      "offset": 223509337
+    },
+    "regions/0.2.bin": {
+      "path": "regions/0.2.bin",
+      "bytes": 16672616,
+      "sha256": "8be662771ee5bf71018de642857a42f16ff441fbf8c147761bb865976fa11c76",
+      "stored": 1442211,
+      "offset": 395662175
+    },
+    "regions/29.0.bin": {
+      "path": "regions/29.0.bin",
+      "bytes": 72352,
+      "sha256": "df26214a539b366128ba768964be1ff79c4920520ba16905472208369ba6e79d",
+      "stored": 6275,
+      "offset": 679010037
+    },
+    "regions/29.0.json": {
+      "path": "regions/29.0.json",
+      "bytes": 1688,
+      "sha256": "d85f7d2cabc0a34adbb657bd80ea050a3cdc4821ac4ae584026a81a3a03f1050",
+      "stored": 1688,
+      "offset": 679016312
+    },
+    "regions/29.11.bin": {
+      "path": "regions/29.11.bin",
+      "bytes": 88896,
+      "sha256": "9bd34f2a28d79b34a8153f9c8fa76781353a11fd0ed13bcb6f62696959d921c5",
+      "stored": 4911,
+      "offset": 679040280
+    },
+    "regions/29.11.json": {
+      "path": "regions/29.11.json",
+      "bytes": 2042,
+      "sha256": "ea31668a965683e2849a52f957fef99c152ef073edf61b25888c35476b7d53c8",
+      "stored": 2042,
+      "offset": 679045191
+    },
+    "regions/29.12.bin": {
+      "path": "regions/29.12.bin",
+      "bytes": 88896,
+      "sha256": "9bd34f2a28d79b34a8153f9c8fa76781353a11fd0ed13bcb6f62696959d921c5",
+      "stored": 4911,
+      "offset": 679047233
+    },
+    "regions/29.12.json": {
+      "path": "regions/29.12.json",
+      "bytes": 2042,
+      "sha256": "63aa6a8eea6c97b7e921ddf8993fb70345d2ef4cb4e210c6620075f450aad833",
+      "stored": 2042,
+      "offset": 679052144
+    },
+    "regions/24.52.bin": {
+      "path": "regions/24.52.bin",
+      "bytes": 34008,
+      "sha256": "6da4d05c1142f1fb4af747ca5f9e40c245f4564a3375b3f896e6019eed69da8f",
+      "stored": 3115,
+      "offset": 659888686
+    },
+    "regions/24.52.json": {
+      "path": "regions/24.52.json",
+      "bytes": 1192,
+      "sha256": "8db6731a6e34722518d2ac509aa7a240b1ef8aae3f595f6d2b5aa5dc68da765c",
+      "stored": 1192,
+      "offset": 659891801
     }
   },
   "parts": [
@@ -9431,6 +9578,60 @@
       "indoor": true,
       "metadata": "regions/9.9.json",
       "mesh": "regions/9.9.bin"
+    },
+    "6400": {
+      "id": 6400,
+      "name": "Route 110",
+      "width": 40,
+      "height": 100,
+      "indoor": false,
+      "metadata": "regions/0.25.json",
+      "mesh": "regions/0.25.bin"
+    },
+    "512": {
+      "id": 512,
+      "name": "Mauville City",
+      "width": 40,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.2.json",
+      "mesh": "regions/0.2.bin"
+    },
+    "29": {
+      "id": 29,
+      "name": "Route 110 Trick House Entrance",
+      "width": 12,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/29.0.json",
+      "mesh": "regions/29.0.bin"
+    },
+    "2845": {
+      "id": 2845,
+      "name": "Route 110 Seaside Cycling Road South Entrance",
+      "width": 15,
+      "height": 6,
+      "indoor": true,
+      "metadata": "regions/29.11.json",
+      "mesh": "regions/29.11.bin"
+    },
+    "3101": {
+      "id": 3101,
+      "name": "Route 110 Seaside Cycling Road North Entrance",
+      "width": 15,
+      "height": 6,
+      "indoor": true,
+      "metadata": "regions/29.12.json",
+      "mesh": "regions/29.12.bin"
+    },
+    "13336": {
+      "id": 13336,
+      "name": "New Mauville Entrance",
+      "width": 9,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/24.52.json",
+      "mesh": "regions/24.52.bin"
     }
   },
   "rescue": {
@@ -9540,6 +9741,20 @@
       "bytes": 6084945,
       "sha256": "e05913a9a18744600f6bea68150e1a2ccf1633118e3443031e5fe968d0cfcb9d",
       "source": "grove/0.1.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.25.raw.bin": {
+      "path": "grove/0.25.raw.bin",
+      "bytes": 9105905,
+      "sha256": "9a3243df79d25c3e3bdebe798232c1987adbd64dcaa6204cc8472043128e551d",
+      "source": "grove/0.25.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.2.raw.bin": {
+      "path": "grove/0.2.raw.bin",
+      "bytes": 3303393,
+      "sha256": "bb4eb295d675ff5649fc067c23c29f190dbb8c2586c8428f1ac6514885c38994",
+      "source": "grove/0.2.bin",
       "format": "native-lzfse-raw"
     }
   }
