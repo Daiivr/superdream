@@ -5547,6 +5547,16 @@
       "sha256": "89a30557f9c4e7d0ba9f62ea662469d4663be9885cc3013d862f50ba0ec9da95",
       "source": "web/dist/emerald-assets.mjs"
     },
+    "web/dist/emerald-awakening-light.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/Region.c; Awakening.swift; FieldLegend.swift; RescueRig.swift; AwakeningLight.h; ios/Rendering/Meadow/Post.metal",
+      "sha256": "5310f7529b06d70ded9e369e895407e8da72e8e3aca68c54f425e006a5c67f71"
+    },
+    "web/dist/emerald-awakening.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/Region.c; Awakening.swift; FieldLegend.swift; RescueRig.swift; AwakeningLight.h; ios/Rendering/Meadow/Post.metal",
+      "sha256": "6fc367926556016ce8d9814b12e58da7070581422f9547935c36c43291d05469"
+    },
     "web/dist/emerald-battle-reader.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "1db29a5387a027f7a10ca9856f1efcfb0c49c0df3e0621492ecaef8476938cbc",
@@ -5566,6 +5576,11 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/Circuit.swift; ios/Packages/Emerald/Sources/PropCatalog.swift",
       "sha256": "1305d4f8b8bb0e05505eee88f761cdf21911217bf435a9be50a2b97ab999e0cb"
+    },
+    "web/dist/emerald-current.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/CurrentRide.c; CurrentRide.swift; CurrentRide.h; SurfRide.swift; SurfWake.swift",
+      "sha256": "ad9ab38a5e2db41288c3ffd6929a95c21cf7b9b9698898f20a6140c063c26782"
     },
     "web/dist/emerald-cycling.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5689,7 +5704,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "48fbd1746d9ccaef7d7d008fa33ac69dbea6aa5a7062ad52b6870ebd553c3704",
+      "sha256": "fefa357f0ca021da3ebc9c2d0991e7894691e2bca603c32ce9d6af804e7ba55f",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5834,8 +5849,8 @@
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "63dfc88b0ae38ac30b18899e5dc0a5bb32ce04060c39e3ed28e73573227648c6",
-      "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
+      "sha256": "acb27b30afba894a260ebaaf67b55ab44f5d5f5872663874f9ed47a254311e7a",
+      "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift; CurrentRide.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5935,7 +5950,7 @@
     "web/dist/emerald-surf.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/SurfRide.swift; ios/Packages/Emerald/Sources/SurfWake.swift; ios/Packages/Emerald/Sources/CurrentRide.swift",
-      "sha256": "8e4dfbea75f490438274ebe4dfd18dd40364acad4a5f92a33577a596fe7b88ce"
+      "sha256": "cf9d847bcc34921bfdfd3aac2cfad2d3c383958065640874fd2f15bbf6192a2c"
     },
     "web/dist/emerald-terrain-seam.mjs": {
       "license": "MIT",
@@ -5984,7 +5999,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "1467233e5ac2b82627addde6f62c3e25ac327acffbd52fc46ce441fb1d632c18",
+      "sha256": "676e83c456ad03a50691beb252a7ac888e30430359e403e556dc2ef5eb15e2a8",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -6034,7 +6049,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "eb161173abcbede2290a17537da531df3a3168bf6f2d68466d5df94a1e89ac0b",
+      "sha256": "c2edeb8688f7a78047fa6e60d546b859f9c7b5803467fc6b5f3e450ef4265d26",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -6112,6 +6127,11 @@
       "source": "web/tests/ash-field.test.cjs",
       "sha256": "66636a5cfa126cda4d0b91384f063c7a291e9e6c28f952950218e18e9f46a29a"
     },
+    "web/tests/awakening.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/Region.c; Awakening.swift; FieldLegend.swift; RescueRig.swift; AwakeningLight.h; ios/Rendering/Meadow/Post.metal",
+      "sha256": "8706e6daf7a150ba65bb5c2b4d148bc332c39c22b75327d72386c9920d6d1d17"
+    },
     "web/tests/bag-prompt-layout.test.cjs": {
       "license": "MIT",
       "sha256": "980985d7c3bd02b04ac479c1d0a39e5ec450644f783c13590299568e317cfaaf",
@@ -6137,10 +6157,20 @@
       "source": "web/tests/circuit.test.cjs",
       "sha256": "fbd4e60b3dd370c78661af9e2bff7f6877dfad40bc4747324ab01208e554e648"
     },
+    "web/tests/coastal-regions.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "Original coastal region metadata and Grove packet regression tests",
+      "sha256": "705123017f0d0d028782d58e02136c06556253b636cba63e131f811dc61d4846"
+    },
     "web/tests/core.test.cjs": {
       "license": "MIT",
       "sha256": "da0d5432730a1d59a9d1784528b1185d4461936a25ed5f4d808656c5f14fe94d",
       "source": "web/tests/core.test.cjs"
+    },
+    "web/tests/current.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "CurrentRide.c and CurrentRide.swift regression tests",
+      "sha256": "937271d53b21bbd4408cc0f79a5b5772d50a62f8dd5d21e26fa85397902788ec"
     },
     "web/tests/cycling.test.cjs": {
       "license": "MIT",
@@ -6387,6 +6417,11 @@
       "source": "web/tests/spring-jet.test.cjs",
       "sha256": "37fe1fb19997e2cf9bcb187ee71622e6e42a85e23e06a29b67fa4e6053821185"
     },
+    "web/tests/strength.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "FieldBreak.swift and Region.c Strength regression tests",
+      "sha256": "7f3b771755179be97af8eb465d4fd17e4a47f8bfb8eafbed9e0546368dba5937"
+    },
     "web/tests/summary-prompts.test.cjs": {
       "license": "MIT",
       "sha256": "4683da46002c1255b3730ec89c4c2bf0b904bcc0ab6864ae105086849be766de",
@@ -6431,26 +6466,6 @@
       "license": "MIT",
       "source": "web/tests/woods-rustboro.test.cjs",
       "sha256": "2767476e9a6a70ad154b05198426a024fe2f27e3d349d5b902937b002986d0e9"
-    },
-    "web/tests/strength.test.cjs": {
-      "license": "PolyForm-Noncommercial-1.0.0",
-      "source": "FieldBreak.swift and Region.c Strength regression tests",
-      "sha256": "7f3b771755179be97af8eb465d4fd17e4a47f8bfb8eafbed9e0546368dba5937"
-    },
-    "web/dist/emerald-awakening-light.mjs": {
-      "license": "PolyForm-Noncommercial-1.0.0",
-      "source": "ios/Packages/Emerald/Sources/Region.c; Awakening.swift; FieldLegend.swift; RescueRig.swift; AwakeningLight.h; ios/Rendering/Meadow/Post.metal",
-      "sha256": "5310f7529b06d70ded9e369e895407e8da72e8e3aca68c54f425e006a5c67f71"
-    },
-    "web/dist/emerald-awakening.mjs": {
-      "license": "PolyForm-Noncommercial-1.0.0",
-      "source": "ios/Packages/Emerald/Sources/Region.c; Awakening.swift; FieldLegend.swift; RescueRig.swift; AwakeningLight.h; ios/Rendering/Meadow/Post.metal",
-      "sha256": "6fc367926556016ce8d9814b12e58da7070581422f9547935c36c43291d05469"
-    },
-    "web/tests/awakening.test.cjs": {
-      "license": "PolyForm-Noncommercial-1.0.0",
-      "source": "ios/Packages/Emerald/Sources/Region.c; Awakening.swift; FieldLegend.swift; RescueRig.swift; AwakeningLight.h; ios/Rendering/Meadow/Post.metal",
-      "sha256": "8706e6daf7a150ba65bb5c2b4d148bc332c39c22b75327d72386c9920d6d1d17"
     }
   },
   "inventory": {

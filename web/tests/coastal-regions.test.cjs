@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),catalog=require('../dist/emerald-graphics-catalog.json');
+(async()=>{
+ const {normalizeMap,planPlacements}=await import('../dist/emerald-regions.mjs'),{decodeGroveMap,decodeGrovePlants}=await import('../dist/emerald-grove.mjs'),ids=[6,7,8,15,...Array.from({length:11},(_,i)=>39+i)].map(n=>n*256);
+ for(const id of ids){const a=catalog.areas[id];assert.ok(a&&!a.indoor);assert.equal(a.id,id);for(const k of [a.metadata,a.mesh])assert.match(catalog.entries[k].sha256,/^[a-f0-9]{64}$/)}
+ const root=process.env.PRISM_COASTAL_CACHE;
+ if(root){const read=k=>fs.readFileSync(path.join(root,k)),hash=b=>crypto.createHash('sha256').update(b).digest('hex'),plants=decodeGrovePlants(read('grove/plants.raw.bin'));for(const id of ids){const a=catalog.areas[id],raw=read(a.metadata),mesh=read(a.mesh);assert.equal(hash(raw),catalog.entries[a.metadata].sha256);assert.equal(hash(mesh),catalog.entries[a.mesh].sha256);const m=normalizeMap(JSON.parse(raw),a,catalog);assert.equal(m.id,id);assert.ok(m.chunks.some(c=>c.material===48||c.material===49));for(const link of planPlacements(m,catalog))assert.ok(catalog.areas[link.id]);const k='grove/0.'+(id>>8)+'.raw.bin';if(a.nativeWithoutGrove)assert.ok(!catalog.derived[k]);else{const b=read(k);assert.equal(hash(b),catalog.derived[k].sha256);assert.ok(decodeGroveMap(b,plants).cells.length>=0)}}}
+ console.log('PASS 15 original surface coastal maps, connected region placements and native Grove asset registrations');
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,6 +1,7 @@
+import {readCurrent,CurrentRide,bankPalette} from './emerald-current.mjs';
 // Direct translation of Region.c fieldSurfRead, SurfRide.swift and SurfWake.swift.
 // Copyright 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
-// First verified surface ride subset; Dive, forced currents and unsupported
+// Surface ride and original current reader; Dive and unsupported
 // species deliberately remain Classic. No gameplay/input or cartridge writes.
 import * as T from './vendor/three/three.module.min.js';
 import {InkGeometry} from './emerald-rescue-ink.mjs';
@@ -43,7 +44,7 @@ export function readSurfSignal(r,map){
    else {const a=r.byte(p+28),frame=r.half(0x02020630+68*slot+58);if(a<58||a>61||frame>32)return null;jump=frame/32;phase=phase===4?4:2}
   }
   const party=[];for(let j=0;j<6;j++){const m=readBattlePartyMon(r,0x020244ec+100*j);if(m)party.push(m)}
-  return {phase,partner,selected:selectSurfPartner(partner,party),jump,diveTick:tick,forced:[0x2f00,0x3000,0x3100,0x2118,0x2218].includes(map)};
+  const current=readCurrent(r,map),forced=[0x2f00,0x3000,0x3100,0x2118,0x2218].includes(map)&&!!(flags&64)&&!current;return {phase,partner,selected:selectSurfPartner(partner,party),jump,diveTick:tick,forced,...(current?{current}:{})};
  }
  return null
 }
@@ -95,12 +96,13 @@ export class SurfWake{
 // Surface poses literal SurfRide.sample subset, per observed cartridge frame.
 export class SurfRide{
  constructor(){this.reset()}
- reset(){this.map=null;this.frame=null;this.previous=null;this.lastRide=null;this.cached=null;this.swimming=false;this.species=0;this.calling=0;this.time=0;this.heading=0;this.power=0;this.stroke=0;this.wake=new SurfWake()}
+ reset(){this.map=null;this.frame=null;this.previous=null;this.lastRide=null;this.cached=null;this.swimming=false;this.species=0;this.calling=0;this.time=0;this.heading=0;this.power=0;this.stroke=0;this.wake=new SurfWake();this.current=new CurrentRide()}
  get active(){return this.swimming||!!this.wake.history.length||!!this.wake.rings.length}
+ draw(quiet=false){const g=this.wake.draw(quiet);g.vertices.push(...this.current.draw(quiet).vertices);return g}
  sample(s,actors,catalog,map){
   if(this.frame===s.frame&&this.map===s.id)return this.cached??actors;
   let hero=actors.find(a=>a.id===255),signal=s.surf;
-  if(this.map!==s.id){const link=this.meta?.links?.find(l=>l.id===s.id);if(this.swimming&&link&&signal?.phase===3&&this.previous){const shift=[-link.x,-link.z];this.wake.rebase(shift);this.previous=this.previous.map((q,i)=>q+shift[i])}else this.reset();this.map=s.id}
+  if(this.map!==s.id){const link=this.meta?.links?.find(l=>l.id===s.id);if(this.swimming&&link&&signal?.phase===3&&this.previous){const shift=[-link.x,-link.z];this.wake.rebase(shift);this.current.rebase(shift);this.previous=this.previous.map((q,i)=>q+shift[i])}else this.reset();this.map=s.id}
   if(this.frame!==null&&(s.frame<this.frame||s.frame-this.frame>120)){this.reset();this.map=s.id}
   this.meta=map;this.frame=s.frame;this.wake.advance();
   if(!surfSupported(signal,hero,catalog)){
@@ -108,10 +110,10 @@ export class SurfRide{
   }
   const {phase,jump:progress}=signal,partner=this.swimming&&this.species&&(phase!==1||!signal.partner||signal.partner===this.species)?this.species:signal.selected||313;
   this.species=partner;this.swimming=true;this.time++;
-  const girl=[89,92,93,112].includes(hero.graphic),a=angle(hero.facing);if(!this.previous)this.heading=a;this.heading+=atan2(sin(a-this.heading),cos(a-this.heading))*.35;
+  const girl=[89,92,93,112].includes(hero.graphic),a=angle(hero.facing);if(!this.previous)this.heading=a;const course=this.current.sample(signal,hero,s.id,this.heading);this.heading=course===null?this.heading+atan2(sin(a-this.heading),cos(a-this.heading))*.35:course;
   const forward=[sin(this.heading),cos(this.heading)],target=[hero.x,hero.z],jumping=phase===2||phase===4,entered=phase===2,landing=phase===4,callingNow=phase===1;
   if(callingNow){if(signal.partner&&this.calling<26)this.calling=26;this.calling++}
-  let center=[hero.px,hero.pz];if(callingNow||jumping)center=target.map((q,i)=>q+forward[i]*(callingNow?1:entered?0:-1));
+  let center=this.current.center?.toArray()??[hero.px,hero.pz];if(callingNow||jumping)center=target.map((q,i)=>q+forward[i]*(callingNow?1:entered?0:-1));
   const step=this.previous?hypot(center[0]-this.previous[0],center[1]-this.previous[1]):0;if(step>1.75)this.wake=new SurfWake();
   const speed=step<.5&&phase===3?min(1,8*step):0;this.power+=(speed-this.power)*.235;this.stroke+=.064+.158*this.power;
   const motion=sin(this.stroke),buoyancy=.042*motion+.021*sin(this.time*.11+1.17),surface=s.id===0x1200?.075:.028,seat=jumping?(entered?progress:1-progress):1,flight=jumping?sin(progress*PI):0,load=entered?ramp((progress-.84)*6):0,bounce=phase===3?this.wake.compression:0,flotation=surface+buoyancy-.087*load-bounce;
@@ -120,6 +122,7 @@ export class SurfRide{
   let trainer={...hero,deck:true,surfRider:true,action:0,weight:1,yaw:this.heading,scale:hero.scale??.84};
   if(callingNow){trainer.graphic=girl?93:3;const cue=4*ramp(this.calling/27)+2*ramp((this.calling-27)/24)+5*ramp((this.calling-73)/35);trainer.phase=cue*2*PI/12;trainer.yaw+=.25*sin(PI*ramp((this.calling-12)/87));const q=.128*sin(PI*ramp((this.calling-12)/89));trainer.px=target[0]-forward[0]*q;trainer.pz=target[1]-forward[1]*q;trainer.tilt=0;trainer.lift=0;this.wake.call([trainer.px,trainer.pz],[body.px,body.pz],this.calling,amount)}
   else{trainer.graphic=girl?92:2;let arc=seat<1?5*seat:5+12*(this.stroke%(2*PI))/(2*PI);trainer.phase=arc*2*PI/18;trainer.px=jumping?target[0]-forward[0]*(1-progress):center[0];trainer.pz=jumping?target[1]-forward[1]*(1-progress):center[1];trainer.tilt=seat*.026*cos(this.stroke)+.189*flight*(1-2*progress);trainer.lift=.79*flight+(flotation+(marill?-.072:-.085)-.027*motion)*seat+seatAdjustment*seat+(landing?.045*flight:0)}
+  this.current.fit(trainer,body);
   if(callingNow&&this.calling===54||phase===3&&this.lastRide?.phase===2||landing&&this.lastRide?.phase===3)this.wake.splash(center,surface,phase===3);
   this.wake.shore(s);this.wake.sample(center,forward,surface,amount,this.power,this.time);this.previous=center;this.lastRide={...signal};
   this.cached=actors.map(q=>q.id===255?trainer:q);if(amount>.001)this.cached.push(body);return this.cached
@@ -144,7 +147,7 @@ export function surfPalette(joints,body){
   else if(n==='Float')z=.35*sin(t*.91);
   else if(/^tail/i.test(n)&&/\d/.test(n)){const j=Number(n.replace(/\D/g,'')),q=t-j*.34;x=(j===1?.37:0)+.047*cos(q);y=.103*sin(q)*stroke}
   const m=new T.Matrix4().makeRotationY(y).multiply(new T.Matrix4().makeRotationX(x)).multiply(new T.Matrix4().makeRotationZ(z)),p=V(...bone.pivot),d=p.clone().sub(p.clone().applyMatrix4(m));m.setPosition(d);mat.push(bone.parent<0?m:mat[bone.parent].clone().multiply(m))
- }return mat
+ }return bankPalette(mat,body)
 }
 export function applySurfSkin(basePos,baseNormal,skin,palette,pos,normal){
  for(let i=0;i<pos.length;i+=3){let x=0,y=0,z=0,nx=0,ny=0,nz=0;for(let j=0;j<4;j++){const q=i/3*4+j,w=skin.weights[q];if(!w)continue;const m=palette[skin.indices[q]].elements,a=basePos[i],b=basePos[i+1],c=basePos[i+2],u=baseNormal[i],v=baseNormal[i+1],k=baseNormal[i+2];x+=w*(m[0]*a+m[4]*b+m[8]*c+m[12]);y+=w*(m[1]*a+m[5]*b+m[9]*c+m[13]);z+=w*(m[2]*a+m[6]*b+m[10]*c+m[14]);nx+=w*(m[0]*u+m[4]*v+m[8]*k);ny+=w*(m[1]*u+m[5]*v+m[9]*k);nz+=w*(m[2]*u+m[6]*v+m[10]*k)}pos[i]=x;pos[i+1]=y;pos[i+2]=z;const length=hypot(nx,ny,nz)||1;normal[i]=nx/length;normal[i+1]=ny/length;normal[i+2]=nz/length}

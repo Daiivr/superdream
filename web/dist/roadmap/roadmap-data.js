@@ -2,8 +2,8 @@
    acceptance checks have been demonstrated. Edit evidence to identify the check. */
 window.ROADMAP = {
   updated: "2027-01-02",
-  version: "Preview 0.11.57 · original Groudon awakening",
-  releaseNote: "Translated the original Magma Hideout Groudon awakening: 732 consecutive actual cartridge event frames from 0 to 731, original 19-joint pack rig, eyes, standing, steps, cry and departure, source camera, orb lighting, ink trails and radial pressure. Seven actual event keyframes rendered with original models and translated field GLSL on offscreen Mesa GLES3; exact ink and radial pressure shader tested. Browser live GPU remains pending. 195 maps, 68 passing local suites. Next: Maxie, Aqua Hideout actual story, coastal regions and Dive.",
+  version: "Preview 0.11.58 · original coastal routes and currents",
+  releaseNote: "Registered 15 original coastal surfaces (210 maps total): Mossdeep, Sootopolis, Ever Grande, Pacifidlog and Routes 124–134. Original geometry and metadata verified, including five native Grove packets. Ten coastal views rendered using actual cartridge map-layout fixtures and source shader materials, with original Surf rider and mount. Original CurrentRide reader, steering, banked saddle, bow wash and beads translated; three fixture paths use actual ROM forced-current tiles on Routes 132–134. All 70 local suites passed. Actual story traversal, five Grove-map visual checks and live browser GPU remain pending; Maxie battle still in progress. Next: original underwater Dive rendering, actual Maxie and Aqua Hideout progression.",
   phases: [
     {
       id: "foundation", title: "Port foundation", subtitle: "Establish the architecture and legal boundary before building.",
