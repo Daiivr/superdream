@@ -68,14 +68,31 @@ export function ferryPassenger(r,id,actors){
  const launch=actors.find(a=>a.graphic===88&&!a.distant);
  return boat&&graphic>=0&&launch?{...launch,id:255,graphic}:null;
 }
+// Native Region.c fieldObstacleRead: exact Cut/Rock Smash script and target.
+export function readFieldBreak(r,id){
+ if(!r||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb||!r.byte(0x03000f2c)||!Number.isInteger(id)||id<0)return null;
+ const pc=r.word(0x03000e48),pair={0x082906ff:[82,1],0x0829071a:[82,2],0x082907ea:[86,1],0x08290805:[86,2]}[pc];
+ if(!pair)return null;const [graphic,phase]=pair;
+ let avatar=0;for(let i=0;i<16;i++){const o=OBJECT+36*i;if((r.byte(o)&1)&&r.byte(o+8)===255){avatar=o;break}}
+ if(!avatar||r.byte(avatar+28)!==57)return null;
+ const face=r.byte(avatar+24)&15;if(face<1||face>4)return null;
+ const x=r.half(avatar+16)+Number(face===4)-Number(face===3),z=r.half(avatar+18)+Number(face===1)-Number(face===2);
+ for(let i=0;i<16;i++){
+  const o=OBJECT+36*i;if(!(r.byte(o)&1)||r.byte(o+5)!==graphic||r.half(o+16)!==x||r.half(o+18)!==z)continue;
+  const local=r.byte(o+8),move=r.byte(o+28);if(!local||local>64||phase===2&&move!==(graphic===82?91:90)&&move!==255)return null;
+  let species=r.half(0x02038c08);if(species!==r.half(0x0203ccee)||species>411||species>251&&species<277)species=0;
+  return {graphic,phase,id:local,x:x-7,z:z-7,species};
+ }
+ return null
+}
 export function observeEmerald(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
  const callback=r.word(0x030022c4),destinationGroup=r.byte(0x020322e4),destinationNumber=r.byte(0x020322e5),base={frame:r.frame,callback,phase:'classic',destination:destinationGroup<34?destinationGroup|(destinationNumber<<8):-1};
  if(callback!==PLAY)return base;
  const save=r.word(0x03005d8c);if(save&3||!RAM(r,save,0x34))return base;
  const id=r.half(save+4),header=mapHeader(r,id),layout=r.word(MAP);
- const labAlternate=id===0x0401&&layout===0x08480dac;
- if(!header||!ROM(r,layout,24)||(!labAlternate&&(r.word(header)!==layout||r.word(MAP+4)!==r.word(header+4))))return base;
+ const labAlternate=id===0x0401&&layout===0x08480dac,route111Alternate=id===0x1a00&&layout===0x08470bd8;
+ if(!header||!ROM(r,layout,24)||(!labAlternate&&r.word(MAP+4)!==r.word(header+4))||(!labAlternate&&!route111Alternate&&r.word(header)!==layout))return base;
  const dojo=dojoRequired(r,id)?readDojoLight(r,id):null;if(dojoRequired(r,id)&&!dojo)return base;
  const width=r.word(layout),height=r.word(layout+4),grid=(width+15)*(height+14);
  if(!width||!height||width>1024||height>1024||grid>10240||!RAM(r,0x02032318,grid*2))return base;
@@ -96,5 +113,5 @@ export function observeEmerald(r,digest){
    if(graphic===60){const slot=r.half(object+14);if(slot>=128||!RAM(r,save,0x1a9c))continue;const tree=save+0x169c+slot*8;prop.berry=r.byte(tree);prop.stage=r.byte(tree+1)&127;prop.yieldCount=r.byte(tree+4);if(prop.stage>5||prop.berry>43)continue;prop.watered=prop.stage>=1&&prop.stage<=4&&!!(r.byte(tree+5)&(1<<(3+prop.stage)));prop.motion=berryMotion(r,r.half(save+4),prop);}
    props.push(prop);
  }
- return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,dojo,ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
+ return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,dojo,mirageTower:id===0x1a00&&!route111Alternate&&(tiles[58*width+19]&0x3ff)===0x3e4&&Math.abs(player.x-19)<13&&Math.abs(player.z-58)<15,obstacle:readFieldBreak(r,id),ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
 }

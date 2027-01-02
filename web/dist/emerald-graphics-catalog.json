@@ -9161,6 +9161,146 @@
       "sha256": "02816803375c6422d35ac63142b18b11a76f202582e45356e2246c1a4441a0d9",
       "stored": 1649837,
       "offset": 163656318
+    },
+    "dex/281/scene.bin": {
+      "bytes": 248984,
+      "path": "dex/281/scene.bin",
+      "sha256": "7bca6be0b2f4b933cfb5a7041c2321717ea94ecdcaa33e8b2bcaae636a699604",
+      "stored": 34603,
+      "offset": 53760142
+    },
+    "dex/281/scene.json": {
+      "bytes": 3596,
+      "path": "dex/281/scene.json",
+      "sha256": "48ca243009e6399a4ff423acacd20c4074c1ccf001f8899c930efef1ea406b19",
+      "stored": 3596,
+      "offset": 53794745
+    },
+    "dex/281/t1.png": {
+      "bytes": 5161,
+      "path": "dex/281/t1.png",
+      "sha256": "a5e7f8e534fc8638c1d1fa7d048848c8be4b982b0ec7de4d7c759bbb1f12154b",
+      "stored": 5161,
+      "offset": 53798341
+    },
+    "dex/281/t2.png": {
+      "bytes": 18138,
+      "path": "dex/281/t2.png",
+      "sha256": "f1133bc711b6660f1ebbe9cab8d82230bd7ffc9d366f8d3860dd6c86e7e71804",
+      "stored": 18138,
+      "offset": 53803502
+    },
+    "humans/3/scene.bin": {
+      "bytes": 2750784,
+      "path": "humans/3/scene.bin",
+      "sha256": "3ffc1de661208f2d5bf29291344d8eddb1d122ae0a5903e2a9327d61627b4f6b",
+      "stored": 142839,
+      "offset": 269209145
+    },
+    "humans/3/scene.json": {
+      "bytes": 361,
+      "path": "humans/3/scene.json",
+      "sha256": "9abf7ddb7440c5d681a6243d0efc38e371b43842c42c6a1412ca2a2f8a83817b",
+      "stored": 361,
+      "offset": 269351984
+    },
+    "humans/3/t1.png": {
+      "bytes": 4747,
+      "path": "humans/3/t1.png",
+      "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
+      "stored": 4747,
+      "offset": 269352345
+    },
+    "humans/3/t2.png": {
+      "bytes": 17822,
+      "path": "humans/3/t2.png",
+      "sha256": "6d602c2c3f6b4103ee7846015d819fe42f19d4ee6286080d43702d93680852fd",
+      "stored": 17822,
+      "offset": 269357092
+    },
+    "humans/93/scene.bin": {
+      "bytes": 3162192,
+      "path": "humans/93/scene.bin",
+      "sha256": "d365f18c4f7a78150ac3d6d2dcfcf9e8738b1db7bcff2049d29d7b97c173b4e5",
+      "stored": 146815,
+      "offset": 323025954
+    },
+    "humans/93/scene.json": {
+      "bytes": 362,
+      "path": "humans/93/scene.json",
+      "sha256": "651dafba0edfb6d86697e15ef28202976f425ce546b96b4b4e508a2bf5c7d10f",
+      "stored": 362,
+      "offset": 323172769
+    },
+    "humans/93/t1.png": {
+      "bytes": 4747,
+      "path": "humans/93/t1.png",
+      "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
+      "stored": 4747,
+      "offset": 323173131
+    },
+    "humans/93/t2.png": {
+      "bytes": 17816,
+      "path": "humans/93/t2.png",
+      "sha256": "63eb2e7f079f13564313ed76b15277cb9419f6a02527281915bcdb6dde8ed87c",
+      "stored": 17816,
+      "offset": 323177878
+    },
+    "props/boulder/scene.bin": {
+      "bytes": 71764,
+      "path": "props/boulder/scene.bin",
+      "sha256": "46aeabd3a630a4acad181462091225d74cea3c672d8e1a5bed6f602dc9761144",
+      "stored": 4528,
+      "offset": 366936917
+    },
+    "props/boulder/scene.json": {
+      "bytes": 270,
+      "path": "props/boulder/scene.json",
+      "sha256": "48e1394ec58c550da5407238f193874ae6de25c1be0b4e9ee3b3483ecc453211",
+      "stored": 270,
+      "offset": 366941445
+    },
+    "regions/18.0.json": {
+      "bytes": 1863,
+      "path": "regions/18.0.json",
+      "sha256": "0ec59f9065cffe509902b037b5fe117a214270e8abae4a25b619d4c81eda4119",
+      "stored": 1863,
+      "offset": 613339124
+    },
+    "regions/18.0.bin": {
+      "bytes": 73984,
+      "path": "regions/18.0.bin",
+      "sha256": "af6b52a219dfad1f61d26a83f3c7f16ea2add79dde073b99651a3c56f40f0425",
+      "stored": 7123,
+      "offset": 613332001
+    },
+    "regions/18.1.json": {
+      "bytes": 628,
+      "path": "regions/18.1.json",
+      "sha256": "f7e0e10653c21e5145c065d24d82d164d70f39a3245ee932a0ee6d971df2eb56",
+      "stored": 628,
+      "offset": 613492730
+    },
+    "regions/18.1.bin": {
+      "bytes": 1935928,
+      "path": "regions/18.1.bin",
+      "sha256": "3637e40e2c88bf7cd44a620ffea178ce4c2ed3fe3e8c8afe4256742998213131",
+      "stored": 151743,
+      "offset": 613340987
+    },
+    "regions/24.14.json": {
+      "bytes": 17803,
+      "path": "regions/24.14.json",
+      "sha256": "8b9ee5d5f4b575dd365ef00b5e50a37e4e7a9b67f0ed39fd826814837c154f94",
+      "stored": 17803,
+      "offset": 633737012
+    },
+    "regions/24.14.bin": {
+      "bytes": 7048760,
+      "path": "regions/24.14.bin",
+      "sha256": "68198759772b7305d8f00f5e651896680a8930089be3fb28fff76dcf46cafc53",
+      "stored": 1542870,
+      "offset": 632194142
     }
   },
   "parts": [
@@ -10139,6 +10279,33 @@
       "indoor": false,
       "metadata": "regions/0.33.json",
       "mesh": "regions/0.33.bin"
+    },
+    "18": {
+      "id": 18,
+      "name": "Route 111 Winstrate Familys House",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/18.0.json",
+      "mesh": "regions/18.0.bin"
+    },
+    "274": {
+      "id": 274,
+      "name": "Old Lady’s Rest Stop",
+      "width": 10,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/18.1.json",
+      "mesh": "regions/18.1.bin"
+    },
+    "3608": {
+      "id": 3608,
+      "name": "Fiery Path",
+      "width": 35,
+      "height": 38,
+      "indoor": true,
+      "metadata": "regions/24.14.json",
+      "mesh": "regions/24.14.bin"
     }
   },
   "rescue": {

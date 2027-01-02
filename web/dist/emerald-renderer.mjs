@@ -11,7 +11,8 @@ import {GroveScene,groveSoilMaterial} from './emerald-grove-renderer.mjs';
 import {TOWN,normalizeMap,planPlacements,fieldCamera,supportedField,actorAsset,fieldActors,actorKey} from './emerald-regions.mjs';
 import {Ferry,nativeCoastalStride} from './emerald-ferry.mjs';
 import {dojoUniform,dojoBackdrop} from './emerald-dojo-light.mjs';
-import {FieldCycling,cyclingGraphic,sampleCyclingFrames} from './emerald-cycling.mjs';
+import {FieldBreak} from './emerald-field-break.mjs';
+import {FieldCycling,cyclingGraphic,sampleCyclingFrames,samplePackedCycleFrames} from './emerald-cycling.mjs';
 import {Circuit} from './emerald-circuit.mjs';
 import {RescueInkRenderer} from './emerald-rescue-ink.mjs';
 const angle=face=>face===2?Math.PI:face===3?-Math.PI/2:face===4?Math.PI/2:0;
@@ -31,7 +32,7 @@ export class EmeraldRenderer {
   this.camera=new T.PerspectiveCamera(42,1,.1,250);
   this.frustum=new T.Frustum();this.matrix=new T.Matrix4();
   this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
-  this.ferry=new Ferry();this.cycling=new FieldCycling();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);
+  this.ferry=new Ferry();this.cycling=new FieldCycling();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);this.obstacle=new FieldBreak();this.fieldBreakWarm=new Set();this.obstacleInk=new RescueInkRenderer();this.scene.add(this.obstacleInk.mesh);
   this.ferryWake=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,depthWrite:false}));this.ferryWake.visible=false;this.ferryWake.frustumCulled=false;this.ferryWake.renderOrder=12;this.scene.add(this.ferryWake);
   this.horizon=new HorizonScene(this);this.currentId=null;this.current=null;this.active=false;this.busy=false;this.last=0;this.epoch=0;this.clock=0;this.error=null;this.blockedActors='';
  }
@@ -89,7 +90,7 @@ export class EmeraldRenderer {
  }
  setupNativeMesh(mesh,parts,c,map=null){
   mesh.userData.shadow=parts.shadow;mesh.userData.field=parts.material;mesh.userData.chunk=c;
-  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);if(material.uniforms.horizonVeil)material.uniforms.horizonVeil.value=map?.veil||0;if(material.uniforms.waterHome){const at=map?.meta.at||[0,0];material.uniforms.waterHome.value.set(at[0]-(map?.root.position.x||0),at[1]-(map?.root.position.z||0))}if(material.uniforms.grovePose){const g=map?.grove?.map;material.uniforms.grovePose.value=!g?0:c.region?4:g.stones.has(c.i)?3:c.material===5||g.leafy.has(c.i)?2:1}material.uniformsNeedUpdate=true}};
+  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(material.uniforms?.fieldFlash){material.uniforms.fieldFlash.value=mesh.userData.fieldFlash??0;material.uniformsNeedUpdate=true}if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);if(material.uniforms.horizonVeil)material.uniforms.horizonVeil.value=map?.veil||0;if(material.uniforms.waterHome){const at=map?.meta.at||[0,0];material.uniforms.waterHome.value.set(at[0]-(map?.root.position.x||0),at[1]-(map?.root.position.z||0))}if(material.uniforms.grovePose){const g=map?.grove?.map;material.uniforms.grovePose.value=!g?0:c.region?4:g.stones.has(c.i)?3:c.material===5||g.leafy.has(c.i)?2:1}material.uniformsNeedUpdate=true}};
   return mesh
  }
  async prepareGrove(m){
@@ -127,13 +128,20 @@ export class EmeraldRenderer {
   if(d.kind==='human'&&this.source.has&&!this.source.has(d.key+'/scene.json')&&map.id===TOWN&&a.graphic!==89)return {kind:'town',key:'town/'+a.id,alias:a.id,scale:[5,6].includes(a.id)?1:.84};
   return d;
  }
- fieldCast(s,map){const actors=fieldActors(s,map);if(s.id===10){if(!this.circuit.sample(map.circuit,s))throw Error('Native Wattson circuit layout or live grid unavailable');actors.push(...this.circuit.buttons())}else this.circuit.reset();return this.cycling.sample(s,this.ferry.sample(s,map,actors))}
- trackCycling(s){if(!s||!this.active)return;if(s.phase!=='field'){this.cycling.suspend();return}if(this.currentId===s.id)this.fieldCast(s,this.current.meta)}
+ fieldCast(s,map){const actors=fieldActors(s,map);if(s.id===10){if(!this.circuit.sample(map.circuit,s))throw Error('Native Wattson circuit layout or live grid unavailable');actors.push(...this.circuit.buttons())}else this.circuit.reset();return this.obstacle.sample(s,this.cycling.sample(s,this.ferry.sample(s,map,actors)))}
+ trackCycling(s){if(!s||!this.active)return;if(s.phase!=='field'){this.cycling.suspend();return}if(this.currentId===s.id){this.fieldCast(s,this.current.meta);this.warmFieldBreak(s)}}
+ warmFieldBreak(s){
+  if(!this.nativeField||!s.breakPartners?.length)return;
+  const cue=[89,93].includes(s.player.graphic)?93:3,keys=['humans/'+cue,...s.breakPartners.map(id=>'dex/'+id)];
+  for(const key of keys)if(!this.fieldBreakWarm.has(key)&&this.catalog.entries[key+'/scene.json']){
+   this.fieldBreakWarm.add(key);this.getModel({kind:key.startsWith('dex/')?'prop':'human',key,scale:.84}).catch(()=>{});
+  }
+ }
  trackFerry(s){if(this.active&&this.currentId===s.id&&s.ferryAboard)this.fieldCast(s,this.current.meta)}
  removePerson(p){this.scene.remove(p.group);for(const mesh of p.parts)if(mesh.userData.cycleFrames)mesh.geometry.dispose()}
- cyclingMesh(part){
+ packedPoseMesh(part,expected){
   const source=part.g,geo=new T.BufferGeometry(),positions=source.morphAttributes.position,normals=source.morphAttributes.normal;
-  if(positions?.length!==18||normals?.length!==18)throw Error('Original bike costume is missing nineteen packed poses');
+  if(positions?.length!==expected||normals?.length!==expected)throw Error('Original costume is missing packed poses');
   for(const [key,attr] of Object.entries(source.attributes))geo.setAttribute(key,key==='position'||key==='normal'?attr.clone().setUsage(T.DynamicDrawUsage):attr.clone());
   geo.setIndex(source.index.clone());geo.boundingSphere=source.boundingSphere?.clone()??null;
   const mesh=this.setupNativeMesh(new T.Mesh(geo,part.mat.material),part.mat,part.chunk);
@@ -151,7 +159,7 @@ export class EmeraldRenderer {
    }
    if(this.dead||epoch!==this.epoch)return;
    if(old)this.removePerson(old);
-   const group=new T.Group(),parts=model.parts.map(part=>{const mesh=cyclingGraphic(a.graphic)?this.cyclingMesh(part):this.setupNativeMesh(new T.Mesh(part.g,part.mat.material),part.mat,part.chunk);group.add(mesh);return mesh});group.visible=false;this.scene.add(group);
+   const group=new T.Group(),parts=model.parts.map(part=>{const mesh=cyclingGraphic(a.graphic)?this.packedPoseMesh(part,18):a.fieldBreak&&a.id===255&&[3,93].includes(a.graphic)?this.packedPoseMesh(part,12):this.setupNativeMesh(new T.Mesh(part.g,part.mat.material),part.mat,part.chunk);group.add(mesh);return mesh});group.visible=false;this.scene.add(group);
    this.people.set(key,{key:d.key,group,parts,frame:null,phase:0,weight:0,sprint:0,yaw:0,px:0,pz:0,placed:false,scale:d.scale});
   }
   for(const [id,a] of this.people)if(!cast.some(c=>actorKey(c,map.id)===id)){this.removePerson(a);this.people.delete(id)}
@@ -221,6 +229,11 @@ export class EmeraldRenderer {
   for(const [id,p] of this.people){
    const a=cast.find(a=>actorKey(a,this.currentId)===id);p.group.visible=!!a;if(!a)continue;
    if(p.frame===s.frame&&p.placed)continue;p.frame=s.frame;const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=!a.asset&&!a.deck&&p.placed&&r>.0001&&r<.8;
+   if(a.fieldBreak){
+    p.group.position.set(a.px,.012+(a.lift??0),a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??0;p.group.rotation.y=a.yaw??0;p.group.scale.setScalar(a.scale??p.scale);
+    for(const mesh of p.parts){mesh.userData.fieldFlash=a.flash??0;if(mesh.userData.cycleFrames){for(const key of ['position','normal']){const attr=mesh.geometry.attributes[key];samplePackedCycleFrames(mesh.userData.cycleFrames[key],a.phase??0,attr.array);attr.needsUpdate=true}}else if(mesh.morphTargetInfluences)nativeWalkWeights(mesh.morphTargetInfluences,a.phase??0,a.weight??0)}
+    p.px=a.px;p.pz=a.pz;p.yaw=a.yaw??0;p.phase=a.phase??0;p.weight=a.weight??0;p.placed=true;this.shadowDirty=true;continue
+   }
    if(a.cycling){
     p.group.position.set(a.px,.012+a.lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt;p.group.rotation.y=a.yaw;p.group.scale.setScalar(a.scale);
     for(const mesh of p.parts)if(mesh.userData.cycleFrames){
@@ -234,7 +247,7 @@ export class EmeraldRenderer {
    for(const mesh of p.parts)if(mesh.morphTargetInfluences){nativeWalkWeights(mesh.morphTargetInfluences,a.phase??p.phase,a.weight??p.weight)}
    p.px=a.px;p.pz=a.pz;p.placed=true
   }
-  this.updateFerryWake();this.circuitInk.update(this.circuit.draw(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));if(this.nativeField)this.renderField(s);else this.renderer.render(this.scene,this.camera);
+  this.updateFerryWake();this.obstacleInk.update(this.obstacle.draw(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false));this.circuitInk.update(this.circuit.draw(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));if(this.nativeField)this.renderField(s);else this.renderer.render(this.scene,this.camera);
   if(!this.busy&&performance.now()-this.last>(this.ferry.riding?120:800)){this.last=performance.now();this.busy=true;this.populate(s,epoch).catch(e=>{this.error=e}).finally(()=>{if(epoch===this.epoch)this.busy=false})}
   return true;
  }
@@ -253,7 +266,7 @@ export class EmeraldRenderer {
   if(this.sunKey!==sunKey){this.sunKey=sunKey;this.sun=nativeSunProjection(s.player.px,s.player.pz,regional);u.sunMatrix.value.copy(this.sun.matrix);u.sunSpan.value.set(...this.sun.span);this.shadowDirty=true}
   if(this.shadowDirty){
    const shadowPlanes=new T.Frustum().setFromProjectionMatrix(this.sun.matrix).planes;this.budgetGroves(groves,s,shadowPlanes,true);this.horizon.pass(shadowPlanes,true);const swapped=[];this.scene.traverse(mesh=>{if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10,48,49].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
-   const circuitVisible=this.circuitInk.mesh.visible;this.circuitInk.mesh.visible=false;this.renderer.setRenderTarget(this.sunTarget);this.renderer.clear();this.renderer.render(this.scene,this.sun.camera);this.renderer.setRenderTarget(null);this.circuitInk.mesh.visible=circuitVisible;for(const [mesh,material,visible]of swapped){mesh.material=material;mesh.visible=visible}this.shadowDirty=false;
+   const circuitVisible=this.circuitInk.mesh.visible,obstacleVisible=this.obstacleInk.mesh.visible;this.circuitInk.mesh.visible=false;this.obstacleInk.mesh.visible=false;this.renderer.setRenderTarget(this.sunTarget);this.renderer.clear();this.renderer.render(this.scene,this.sun.camera);this.renderer.setRenderTarget(null);this.circuitInk.mesh.visible=circuitVisible;this.obstacleInk.mesh.visible=obstacleVisible;for(const [mesh,material,visible]of swapped){mesh.material=material;mesh.visible=visible}this.shadowDirty=false;
   }
   this.budgetGroves(groves,s,this.frustum.planes,false);this.horizon.pass(this.frustum.planes,false);this.renderer.render(this.scene,this.camera)
  }
@@ -270,6 +283,6 @@ export class EmeraldRenderer {
   for(const model of this.models.values())model.then(m=>{for(const g of m.pool.values())g.then(g=>g.dispose()).catch(()=>{})}).catch(()=>{});
   for(const m of this.materials.values())m.then(m=>m.dispose()).catch(()=>{});
   for(const t of this.textures.values())t.then(t=>t.dispose()).catch(()=>{});
-  for(const v of this.fieldMaterials.values())v.then(({material,shadow})=>{material.dispose();shadow.dispose()}).catch(()=>{});this.ferryWake.geometry.dispose();this.ferryWake.material.dispose();this.circuitInk.dispose();this.horizon.dispose();this.wind.dispose();this.sunTarget.dispose();this.bake?.dispose();this.spans.clear();this.renderer.dispose()
+  for(const v of this.fieldMaterials.values())v.then(({material,shadow})=>{material.dispose();shadow.dispose()}).catch(()=>{});this.ferryWake.geometry.dispose();this.ferryWake.material.dispose();this.circuitInk.dispose();this.obstacleInk.dispose();this.horizon.dispose();this.wind.dispose();this.sunTarget.dispose();this.bake?.dispose();this.spans.clear();this.renderer.dispose()
  }
 }

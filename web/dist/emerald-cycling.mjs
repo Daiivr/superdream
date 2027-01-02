@@ -67,9 +67,11 @@ export class FieldCycling{
 // same two-frame interpolation to independent dynamic attributes for mounted
 // models: these large 19-pose, three-part costumes exceed reliable WebGL
 // morph-texture handling on some browser GPUs. No mesh is regenerated.
-export function sampleCyclingFrames(frames,phase,target){
- const n=frames.length;if(n!==18||frames.some(f=>f.length!==target.length)||!Number.isFinite(phase))throw Error('Invalid original cycling frames');
+export function samplePackedCycleFrames(frames,phase,target){
+ const n=frames.length;if(![12,18].includes(n)||frames.some(f=>f.length!==target.length)||!Number.isFinite(phase))throw Error('Invalid original packed cycle frames');
  const cycle=phase/(2*PI),sample=(cycle-Math.floor(cycle))*n,k=Math.floor(sample)%n,t=sample-Math.floor(sample),a=frames[k],b=frames[(k+1)%n];
  for(let i=0;i<target.length;i++)target[i]=a[i]+(b[i]-a[i])*t;
  return target
 }
+
+export function sampleCyclingFrames(frames,phase,target){if(frames.length!==18)throw Error('Invalid original cycling frames');return samplePackedCycleFrames(frames,phase,target)}

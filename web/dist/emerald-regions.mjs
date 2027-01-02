@@ -9,7 +9,7 @@ export const TOWN=0x0900,ROUTE=0x1000;
 export const actorKey=(actor,mapId)=>actor.id===255?'player':String(actor.mapId??mapId)+':'+actor.id;
 export const fieldName=(state,catalog)=>catalog?.areas?.[state?.id]?.name||'Classic scene';
 export function supportedField(state,catalog){
- const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)))
+ const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&!state.mirageTower&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json'))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
 }
 export function normalizeMap(meta,spec,catalog){
  if(!meta||meta.bytes!==catalog.entries[spec.mesh].bytes||!Array.isArray(meta.chunks)||meta.chunks.length>8192||!meta.chunks.length)throw Error('Invalid native map metadata');
@@ -47,7 +47,15 @@ const bikeAvailable=(g,c)=>[g,rival[g]].some(i=>i!==undefined&&Object.hasOwn(c.e
 // LabProps.swift's exact tile triples and authored furniture offsets. Item
 // props use live actors or clear hide-flag templates, never an invented pickup.
 export function fieldActors(state,map){
- let cast=[state.player,...state.actors].map(a=>({...a}));const ids=new Set(map.propIDs||[]);
+ let cast=[state.player,...state.actors].map(a=>{
+  // PropCatalog.swift: Strength boulders preserve actual live fractional
+  // coordinates and fixed orientation; do not reconstruct save-template tiles.
+  if(a.id!==255&&a.graphic===87&&(a.mapId??state.id)===state.id){
+   const heave=Math.sin(Math.PI*Math.max(Math.abs(a.px-Math.round(a.px)),Math.abs(a.pz-Math.round(a.pz))));
+   return {...a,asset:'props/boulder',lift:.021*heave,tilt:.052*heave,yaw:(a.id%8)*.7853982,scale:1,phase:0,weight:0}
+  }
+  return {...a}
+ });const ids=new Set(map.propIDs||[]);
  // PropCatalog.swift: zero-alias smash rocks use their live save templates.
  for(const [local,alias] of Object.entries(map.actors||{}))if(alias===0&&map.graphics?.[local]===86&&+local>=1&&+local<=64)ids.add(+local);
  if(map.id===0x0401){
@@ -80,8 +88,9 @@ export function fieldActors(state,map){
  return cast;
 }
 export function actorAsset(actor,map,catalog){
- if(actor.unsupported||actor.graphic>=240)return null; // unanimated, unresolved cartridge graphics variables are not costumes
+ if(actor.unsupported)return null;
  if(actor.asset&&Object.hasOwn(catalog.entries,actor.asset+'/scene.json'))return {kind:'prop',key:actor.asset,scale:actor.scale??1};
+ if(actor.graphic>=240)return null; // unresolved cartridge graphics variables are not costumes
  if(map.id!==0x0401&&actor.graphic===59&&map.propIDs?.includes(actor.id)&&Object.hasOwn(catalog.entries,'props/item/scene.json'))return {kind:'prop',key:'props/item',scale:1};
  const g=actor.graphic;let id=Object.hasOwn(catalog.entries,`humans/${g}/scene.json`)?g:rival[g];
  if(id!==undefined&&Object.hasOwn(catalog.entries,`humans/${id}/scene.json`))return {kind:'human',key:'humans/'+id,scale:.84};

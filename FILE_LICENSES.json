@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "5305cfc4b630cccdf3fc94c87f32d217a82107ee7407293b6f3601e5dad3747b",
+      "sha256": "b5beed1e56116f46ac2cb2b5ccac65719a3ca1b5e3fc73cad7612a60604e6783",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5599,12 +5599,12 @@
     },
     "web/dist/emerald-field-shading.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "ad679de842ccfe7940bcc0d8ba3c2fad3603dce9ff7ebca7ded8b1e49950502a",
+      "sha256": "6cfe15e31635aee4d16e54607864a7ab5cac06a94b0d1a60afec368c63278dc8",
       "source": "ios/Packages/Emerald/Sources/Field.metal; Renderer.swift; ios/Rendering/Meadow/Meadow.h; Meadow.metal; NatureSurface.metal; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h"
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "0cc55f0710c4abdc4f038d60c6dcf2d78d85cd15cad20420f1eadbd170fd143c",
+      "sha256": "67d21e3576e1dc201d8cad6076bbef40642d3de54950b856c68dc735d91dc6e6",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5669,7 +5669,7 @@
     },
     "web/dist/emerald-observer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "bbdda24918b64689cb14c1af359061517602fe028ce24d281f46c549f38888c3",
+      "sha256": "56510c1a0007e6fdae3c6786fd5e1f6510c655ce8bca8030f9f4801d9f750fbd",
       "source": "ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/Emerald.c; ios/Packages/Emerald/Sources/BerryPlant.c; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h"
     },
     "web/dist/emerald-record-hud.mjs": {
@@ -5684,12 +5684,12 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "e82f5166371536d5c866f67a85b8664f1711fa5d5bf0ffbbc2825cb0c461285a",
+      "sha256": "015a0f940fdd2a55901b9d4f85d18c4377a812bc98c4694ad8ea6db837272dd6",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "48a3ddc2163671f472e7ee57a8743c52757c2d6518380ea5d7572386a4138b17",
+      "sha256": "f13b88eb25c3d33d35a5f90144a0117a5197c74422521c8962efda7136f45994",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h"
     },
     "web/dist/emerald-rescue-board.mjs": {
@@ -6215,7 +6215,7 @@
     "web/dist/emerald-cycling.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/Cycling.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/Renderer.swift",
-      "sha256": "84c208a072f4c3db32ed463478210ce8cc3e6f76e824001fd320b4d3e2299be5"
+      "sha256": "081bc4077a81201c45de95be5d001c9799763c9be0ab25742ced61eb5345e805"
     },
     "web/tests/cycling.test.cjs": {
       "license": "MIT",
@@ -6226,6 +6226,11 @@
       "license": "MIT",
       "source": "web/tests/mauville-routes.test.cjs",
       "sha256": "bb8bf1932b4598e57e62d8446093c42df3e29542e450f3eace9b98fc417ec61c"
+    },
+    "web/dist/emerald-field-break.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/FieldBreak.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/Region.c",
+      "sha256": "1eddb8105994ed611c6da78a1d0616c3a76d3d680fb2c588b601c88a7ec6f18f"
     }
   },
   "inventory": {
