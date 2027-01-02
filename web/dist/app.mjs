@@ -70,7 +70,17 @@ function showEmerald(s){
  s=cableView.observe(s,emeraldCatalog);
  if(s?.phase==='registration'){resetFieldMenuHud(menuHud);resetRescueHud(rescueHud);$('#emerald-canvas').hidden=true;screen.hidden=false;renderClassic(emulator.frame());if(drawRegistration(registrationHud,s,emeraldSource,emeraldCatalog,()=>{if(!paused&&mode==='emerald')registrationClock.request()}))$('#adapter-name').textContent='Emerald · original Pokédex registration';return}
  closeRegistration(registrationHud);
- if(menuState?.kind==='fly'){if(!menuHud.classList.contains('native-fly-menu'))resetFieldMenuHud(menuHud);const land=menuState.phase===FLIGHT.land;screen.hidden=!land;$('#emerald-canvas').hidden=true;if(land)renderClassic(emulator.frame());resetRescueHud(rescueHud);drawFlyHUD(menuHud,menuState,target=>{if(paused||mode!=='emerald')return;if(target.type==='cell')flyClock.move(target.x,target.y);else if(target.type==='fly')flyClock.confirm();else if(target.type==='back')flyClock.cancel()},emeraldSource,emeraldCatalog);$('#adapter-name').textContent=menuHud.dataset.flight3d==='true'?'Emerald · original 3D flight':'Emerald · original Fly chart';return}
+ if(menuState?.kind==='fly'){
+  const flight=menuState,land=flight.phase===FLIGHT.land,renderer=emeraldRenderer;
+  renderer?.warmArrival(flight);
+  if(land&&s?.phase==='field'&&s.locked&&renderer?.arrivalReady(flight)){
+   const field={...s,arrival:flight};if(renderer.supports(field)){
+    if(!renderer.active||renderer.currentId!==field.id){const signature='arrival:'+field.id;
+     if(!emeraldPreparing&&emeraldBlocked!==signature){const epoch=modeEpoch;emeraldPreparing=true;renderer.prepare(field).then(ok=>{if(epoch===modeEpoch&&renderer===emeraldRenderer&&!ok)emeraldBlocked=signature}).catch(()=>{if(renderer===emeraldRenderer)emeraldBlocked=signature}).finally(()=>{if(renderer===emeraldRenderer)emeraldPreparing=false})}
+    }else if(flight.age>=37&&renderer.draw(field)){screen.hidden=true;$('#emerald-canvas').hidden=false;resetFlyHUD(menuHud);resetFieldMenuHud(menuHud);resetRescueHud(rescueHud);$('#adapter-name').textContent='Emerald · original flight recall';return}
+   }
+  }
+  if(!menuHud.classList.contains('native-fly-menu'))resetFieldMenuHud(menuHud);screen.hidden=!land;$('#emerald-canvas').hidden=true;if(land)renderClassic(emulator.frame());resetRescueHud(rescueHud);drawFlyHUD(menuHud,menuState,target=>{if(paused||mode!=='emerald')return;if(target.type==='cell')flyClock.move(target.x,target.y);else if(target.type==='fly')flyClock.confirm();else if(target.type==='back')flyClock.cancel()},emeraldSource,emeraldCatalog);$('#adapter-name').textContent=menuHud.dataset.flight3d==='true'?'Emerald · original 3D flight':'Emerald · original Fly chart';return}
  resetFlyHUD(menuHud);
  if(['nav-main','nav-map','nav-condition'].includes(menuState?.kind)){screen.hidden=true;$('#emerald-canvas').hidden=true;resetRescueHud(rescueHud);drawFieldMenuHud(menuHud,menuState,target=>{if(!paused&&mode==='emerald')menuChoice.request(menuState,target,tickCount)},emeraldSource,emeraldCatalog);$('#adapter-name').textContent='Emerald · original PokéNav';return}
  if(menuState?.kind==='trainer-card')menuState.art=cardArt(emeraldSource,emeraldCatalog,menuState.card);

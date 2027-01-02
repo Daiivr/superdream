@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "72e98241548c162f35a349d4f9f81f5b771394e1cd42f9e9835615333a9c1c72",
+      "sha256": "838a41bacbbb46421db8d4aee58438b4d49a28f67fd52a08636692d812d9b194",
       "source": "web/dist/app.mjs; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/audio.mjs": {
@@ -5604,12 +5604,12 @@
     },
     "web/dist/emerald-field-shading.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "488533ebecf8a6f008e59f9744bcf6f9b54c0be31dae790db1370902036e8814",
+      "sha256": "0e4d06486b6424650669cbf191807614270e2daf420c3cab7e0dacf21928a604",
       "source": "ios/Packages/Emerald/Sources/Field.metal; Renderer.swift; ios/Rendering/Meadow/Meadow.h; Meadow.metal; NatureSurface.metal; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "9f63594b6d42059e510acee94fc12e7e6827fa8b2e372dcbb65216d156a4811f",
+      "sha256": "45054cc0b2dd8f328ce0bb5a4c01cafe315b9d49d438e03a4c0b295e935a37a3",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5689,12 +5689,12 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "997ff2652de4842322d2f4faf64276602c58aecf2f5901e61ac258c40344eb7e",
+      "sha256": "0d256e21f73783c902ffce098fd5d038c6ab4d84e9e689d991bba7520e3f338b",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/HumanCatalog.swift; SpeciesAppearance.swift; EmeraldProfile.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "488841afe788233ffc951f25b4d0f32814955ab96f935c46a10cd35eb9d16eb4",
+      "sha256": "359806f8fbc5eb22026b1fba73f825450ca9a49f63fb29ebb01cb283221697d5",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
@@ -6340,7 +6340,7 @@
     "web/dist/emerald-fly.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/FlyMap.c; FlyMap.h; FlyMap.swift",
-      "sha256": "f45b7bfaa29b85dde89b3c064e3c426959444018c77f9cc3332d018a9ede172e"
+      "sha256": "014ff78f8756db1fa34dd69766a83a9cd638781fbfe9ca45b0fcd433304a6962"
     },
     "web/dist/emerald-fly-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -6376,6 +6376,21 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "Original flight source translation regression tests",
       "sha256": "6315175b4137509aa8428ffbce74ae299aaa06332818da511f2494e9086859b1"
+    },
+    "web/dist/emerald-flight-arrival.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/FlightPose.swift; Renderer.swift; BattleInk.swift",
+      "sha256": "4a59494aae73379a72011414fe1bc20b36d1a22e0b7e90def1fe53d175677746"
+    },
+    "web/tests/flight-arrival.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "Native FlightArrival browser regression tests",
+      "sha256": "f44fbe2b28b4fd9edcc4be2d274552ced2a7dc35cda79d2987e44556e59079d5"
+    },
+    "web/tests/lilycove-regions.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "Original Lilycove map catalog and decoded Grove descriptors regression tests",
+      "sha256": "3b0f43ab0c3feb7105821a6a5af3d5967d9e834a016b7d32628bf9ad2cea3913"
     }
   },
   "inventory": {

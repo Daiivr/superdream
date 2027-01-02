@@ -36,7 +36,7 @@ const vertex=`
 #include <common>
 #include <morphtarget_pars_vertex>
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
-attribute float tree;uniform float actor,regionDraw;uniform vec4 falls[2];uniform vec2 springAction,hero;
+attribute float tree;uniform float actor,regionDraw,flightLid;uniform vec4 falls[2];uniform vec2 springAction,hero;
 ${SURF_HEIGHT_GLSL}
 ${SPRING_LEG_GLSL}
 ${FALL_HEIGHT_GLSL}
@@ -51,6 +51,7 @@ void main(){
  #include <begin_vertex>
  #include <morphtarget_vertex>
  if(actor!=0.)transformed=springLegs(transformed,springAction);
+ if(kind==12.&&flightLid>0.&&color.r>4.*color.g){float a=-1.42*flightLid;mat2 hinge=mat2(cos(a),sin(a),-sin(a),cos(a));transformed.yz=hinge*(transformed.yz+vec2(0,.11))-vec2(0,.11);objectNormal.yz=hinge*objectNormal.yz;}
  if(actor==0.&&regionDraw!=1.&&grovePose>=1.&&tree==1.)transformed=vec3(0,-900,0);if(actor==0.&&regionDraw!=1.&&grovePose==2.&&kind==5.&&color.g>4.*color.r)transformed=vec3(0,-900,0);
  vWorld=(modelMatrix*vec4(transformed,1.)).xyz;
  vNormal=normalize(mat3(modelMatrix)*objectNormal);
@@ -170,14 +171,14 @@ export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  return;}`;
  const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
  const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1),...(c.ashTag===1130?{NATIVE_ASH:1}:{})},vertexShader:vertex,fragmentShader:shader,
- uniforms:{surfEnabled:{value:0},surfContact:{value:new T.Vector4()},surfRing:{value:new T.Vector4()},surfCourse:{value:new T.Vector3()},skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},springAction:{value:new T.Vector2()},fieldFlash:{value:0},scopeReveal:{value:new T.Vector4(0,0,0,0)},scopeScale:{value:1},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
+ uniforms:{surfEnabled:{value:0},surfContact:{value:new T.Vector4()},surfRing:{value:new T.Vector4()},surfCourse:{value:new T.Vector3()},skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},springAction:{value:new T.Vector2()},fieldFlash:{value:0},flightLid:{value:0},scopeReveal:{value:new T.Vector4(0,0,0,0)},scopeScale:{value:1},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){
  const fragment=`varying vec3 vWorld;varying vec2 vUV;uniform sampler2D paint;uniform float hasTexture,actor,regionDraw;
 #define kind NATIVE_KIND
 uniform vec2 regionOffset;out vec4 fragColor;void main(){if(actor==0.&&regionDraw==2.&&vWorld.z<regionOffset.y-.5)discard;if(kind==2.&&hasTexture>0.&&texture(paint,vUV).a<.45)discard;fragColor=vec4(0.);}`;
- const keys=['surfEnabled','surfContact','surfRing','hero','paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction','falls','springAction'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
+ const keys=['surfEnabled','surfContact','surfRing','hero','paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction','falls','springAction','flightLid'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
 }
 // Exact native walking phase indices (Renderer.swift): rest first,
 // blend into nearest cyclic pose until the walk reaches full weight.
