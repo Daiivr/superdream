@@ -2,8 +2,8 @@
    acceptance checks have been demonstrated. Edit evidence to identify the check. */
 window.ROADMAP = {
   updated: "2027-01-02",
-  version: "Preview 0.11.61 · original Sootopolis and Pokémon League interiors",
-  releaseNote: "Registered all 15 original Sootopolis and 15 Ever Grande/League interiors (266 maps). All 30 visually checked offscreen using the original 3D assets, native source shaders and actual cartridge-layout fixtures; ice puzzle geometry, original camera, fracture, chute/stair and fall/landing state translation added. Actual puzzle traversal, HM08 gameplay, story progression and live browser GPU verification remain pending. 75 passing local suites. Next: finish Maxie and Aqua Hideout, original Mossdeep story, Sky Pillar and Victory Road.",
+  version: "Preview 0.11.62 · Sky Pillar, Victory Road and Maxie",
+  releaseNote: "Actual Maxie victory confirmed after using real Revive and Super Potion through the battle Bag; all three opponents defeated via normal controller input. Registered 14 original Cave of Origin, Victory Road and Sky Pillar environments (280 maps), visually verified offscreen with native source shaders and cartridge-layout test fixtures. Original Sky Pillar dynamic stone and shaft geometry, dust, fall/landing clocks and 16-frame verified loader hold translated; Victory Road native darkness visually checked separately. The Rayquaza event, live traversal, Aqua Hideout and HM08 gameplay and browser GPU verification remain pending. 76 passing local suites. Next: Aqua Hideout and Mossdeep, original Rayquaza/Kyogre sequences.",
   phases: [
     {
       id: "foundation", title: "Port foundation", subtitle: "Establish the architecture and legal boundary before building.",

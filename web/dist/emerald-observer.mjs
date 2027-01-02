@@ -1,4 +1,4 @@
-import {ICE_GYM,readIceGym,iceGymPlayer} from './emerald-ice-gym.mjs';
+import {ICE_GYM,ICE_PILLAR,readIceGym,iceGymPlayer} from './emerald-ice-gym.mjs';
 import {readAwakening} from './emerald-awakening.mjs';
 import {readAirGates,AIR_GATE_MAP} from './emerald-air-gate.mjs';
 import {readFieldScope} from './emerald-field-scope.mjs';
@@ -120,7 +120,7 @@ export function observeEmerald(r,digest){
    if(header&&ROM(r,layout,24)&&layout===r.word(header)){const cable=readFieldCable(r,source);if(cable)base.cable=cable}
   }
  }
- if(cableLoading(r)){base.cableLoad=true;base.springLoad=true;}
+ if(cableLoading(r)){base.cableLoad=true;base.springLoad=true;base.iceGymLoad=true;}
  if(callback!==PLAY)return base;
  const save=r.word(0x03005d8c);if(save&3||!RAM(r,save,0x34))return base;
  const id=r.half(save+4),header=mapHeader(r,id),layout=r.word(MAP);
@@ -131,7 +131,7 @@ export function observeEmerald(r,digest){
  if(!width||!height||width>1024||height>1024||grid>10240||!RAM(r,0x02032318,grid*2))return base;
  const spring=springFloor(id)?readFieldSpring(r,id):null,springTrainers=springFloor(id)?readSpringTrainers(r,id):null;
  const airGates=id===AIR_GATE_MAP?readAirGates(r,id):null;if(id===AIR_GATE_MAP&&!airGates)return base;
- const locked=!!r.byte(0x03000f2c),mirage=readMirage(r,id,locked),mirageFloor=readMirageFloor(r,id,locked),iceGym=readIceGym(r,id,locked);if(id===ICE_GYM&&!iceGym)return base;
+ const locked=!!r.byte(0x03000f2c),mirage=readMirage(r,id,locked),mirageFloor=readMirageFloor(r,id,locked),iceGym=readIceGym(r,id,locked);if((id===ICE_GYM||id===ICE_PILLAR)&&!iceGym)return base;
  const playerIndex=r.byte(0x02037594);
  if(playerIndex>=16)return base;
  const actors=[];for(let i=0;i<16;i++){const a=actor(r,save,i);if(a&&a.id!==255)actors.push(a);}
