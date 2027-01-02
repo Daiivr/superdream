@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "838a41bacbbb46421db8d4aee58438b4d49a28f67fd52a08636692d812d9b194",
+      "sha256": "9cd665c52dab8896a28cfbca4eb086e1de357a5472a905ba2cf4e778c44ca383",
       "source": "web/dist/app.mjs; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/audio.mjs": {
@@ -5609,7 +5609,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "45054cc0b2dd8f328ce0bb5a4c01cafe315b9d49d438e03a4c0b295e935a37a3",
+      "sha256": "3ad38c1cce1c64a3874a31902174833b46af82890c146131b6232cd9b64e7ecd",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5689,12 +5689,12 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "0d256e21f73783c902ffce098fd5d038c6ab4d84e9e689d991bba7520e3f338b",
+      "sha256": "e3d9ae1a6bce505b795d98148a0d873a3e0e33402fb00ed1e0518d453c9ba4b2",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/HumanCatalog.swift; SpeciesAppearance.swift; EmeraldProfile.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "359806f8fbc5eb22026b1fba73f825450ca9a49f63fb29ebb01cb283221697d5",
+      "sha256": "1a83d7a9a2001ade6b22afe20e4c3dd9d281a3cb5f4b7253dac1a473d1b91add",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
@@ -5889,7 +5889,7 @@
     },
     "web/dist/style.css": {
       "license": "MIT AND PolyForm-Noncommercial-1.0.0",
-      "sha256": "cab97583c59bbcb27b69e69754c145f0154a70e0f3718317d0af2ba35a6afe9a",
+      "sha256": "2f43f83ff73a7108205f94ffc5bbfd2f9c76ec10d80539f0ecb742b9fb0e7a94",
       "source": "web/dist/style.css; ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift; ios/Packages/Emerald/Sources/StartHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/PartyHUD.swift; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/TrainerCardHUD.swift; ios/Packages/Emerald/Sources/SavePrompt.swift; ios/Packages/Emerald/Sources/IndexBook.swift; DexViewer.swift; ios/Packages/Emerald/Sources/DexSearch.swift; ios/Packages/Emerald/Sources/MatchCall.swift; ios/Packages/Emerald/Sources/NavPages.c; ios/Packages/Emerald/Sources/NavPages.swift; ios/Packages/Emerald/Sources/NavPages.c; ios/Packages/Emerald/Sources/NavPages.swift; ios/Packages/Emerald/Sources/MatchCall.c; ios/Packages/Emerald/Sources/MatchCall.swift; ios/Packages/Emerald/Sources/MatchCallContacts.h; ios/Packages/Emerald/Sources/BirchRating.h"
     },
     "web/scripts/decode-grove.mjs": {
@@ -6390,7 +6390,27 @@
     "web/tests/lilycove-regions.test.cjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "Original Lilycove map catalog and decoded Grove descriptors regression tests",
-      "sha256": "3b0f43ab0c3feb7105821a6a5af3d5967d9e834a016b7d32628bf9ad2cea3913"
+      "sha256": "2c9079a17c72a57eb46ba16e34b5634be76cb3f8d6e1e0b5b39d9ebfebf7b0ee"
+    },
+    "web/dist/emerald-lilycove.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/StoreLift.c; StoreLift.swift; GameCorner.c; Lottery.swift",
+      "sha256": "756a39794b143c68463801da0866886cf7305845ea931f1d9af469c7b60eca88"
+    },
+    "web/dist/emerald-lilycove-hud.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/StoreLift.swift; StoreLiftHUD.swift; LotteryHUD.swift; GameCornerHUD.swift",
+      "sha256": "138009b24a71cea7a793c7a2affcbc3121dadad389cd037b9de8e2a5638214da"
+    },
+    "web/tests/lilycove-ui.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "Native StoreLift and Lottery regression tests",
+      "sha256": "735b4f00351db8dfe755a3246967c37ae7d4a7a96540b116f55c47af5f855150"
+    },
+    "web/tests/pyre-regions.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "Original Route 122 and Mt. Pyre map catalog regression tests",
+      "sha256": "ee480e4e3e16f07518eb10e6a9a5570ee40e8c870d6fab4a6b5759316698801f"
     }
   },
   "inventory": {

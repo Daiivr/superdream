@@ -56,6 +56,9 @@ const bikeAvailable=(g,c)=>[g,rival[g]].some(i=>i!==undefined&&Object.hasOwn(c.e
 export function fieldActors(state,map){
  if(state.renderOnly)return state.cableFlight?.actors||[];
  let cast=[state.player,...state.actors].map(a=>{
+  // Native PropCatalog liveBerths: the harbor hull shares the actual event.
+  if(map.fieldModels&&a.id>=1&&a.id<=64&&a.graphic===140){const sea=map.berths?.[String(a.id)];if(map.graphics?.[String(a.id)]!==140||![1,-1].includes(sea))return {...a,unsupported:true};return {...a,asset:'props/liner',pz:a.pz+.5*sea,yaw:sea>0?0:Math.PI,scale:1}}
+
   if(map.fieldModels&&a.graphic===199&&a.id>=1&&a.id<=64)return {...a,asset:'props/fossil',scale:1,yaw:0};
   // PropCatalog.swift: Strength boulders preserve actual live fractional
   // coordinates and fixed orientation; do not reconstruct save-template tiles.
@@ -104,8 +107,10 @@ export function actorAsset(actor,map,catalog){
  const g=actor.graphic;
  // HumanCatalog.fieldModel, SpeciesAppearance.Pack.pairScale and FieldScale.person.
  // Only exact verified catalog bounds and mounted geometry may be used.
- const species=catalog.fieldSpecies?.[g];if(species&&((g===203&&map.id===5&&actor.id===4)||(g===220&&(map.id===7424&&actor.id===13||map.id===3096&&map.graphics?.[String(actor.id)]===g)))&&!Object.hasOwn(catalog.entries,'humans/'+g+'/scene.json')){const b=species.bounds,key='dex/'+species.species;if(!Array.isArray(b)||b.length!==2||b.some(v=>v.length!==3||!v.every(Number.isFinite))||!catalog.entries[key+'/scene.json']||!catalog.entries[key+'/scene.bin'])return null;const d=Math.max(b[1][0]-b[0][0],b[1][2]-b[0][2]);return {kind:'prop',key,scale:.84*(g<200&&g!==187&&g!==188?.38:.7)*Math.min(1,1.63/Math.max(.1,d),1.56/Math.max(.1,b[1][1]))}}
+ const species=catalog.fieldSpecies?.[g];if(species&&((g===203&&map.id===5&&actor.id===4)||(g===210&&map.id===4109&&actor.id===6&&map.graphics?.[String(actor.id)]===210)||(g===220&&(map.id===7424&&actor.id===13||map.id===3096&&map.graphics?.[String(actor.id)]===g)))&&!Object.hasOwn(catalog.entries,'humans/'+g+'/scene.json')){const b=species.bounds,key='dex/'+species.species;if(!Array.isArray(b)||b.length!==2||b.some(v=>v.length!==3||!v.every(Number.isFinite))||!catalog.entries[key+'/scene.json']||!catalog.entries[key+'/scene.bin'])return null;const d=Math.max(b[1][0]-b[0][0],b[1][2]-b[0][2]);return {kind:'prop',key,scale:.84*(g<200&&g!==187&&g!==188?.38:.7)*Math.min(1,1.63/Math.max(.1,d),1.56/Math.max(.1,b[1][1]))}}
  let id=Object.hasOwn(catalog.entries,`humans/${g}/scene.json`)?g:rival[g];
+ // HumanCatalog.uniforms: only the original live regional object may use its authored uniform alias.
+ if(id===undefined&&actor.id>=1&&actor.id<=64&&map.graphics?.[String(actor.id)]===g)id={28:24,115:46,227:58}[g];
  if(id!==undefined&&Object.hasOwn(catalog.entries,`humans/${id}/scene.json`))return {kind:'human',key:'humans/'+id,scale:.84};
  // Native town has authored local slots, including its delivery truck.
  let alias=map.id===TOWN?actor.id:map.actors[String(actor.id)];

@@ -430,3 +430,17 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 .native-fly-menu .fly-sky{position:absolute;box-sizing:border-box;border-radius:16px;pointer-events:none}
 .native-fly-menu .fly-stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .native-fly-menu .fly-stage[hidden]{display:none}
+
+/* StoreLiftHUD, LotteryHUD and ArcadeBezel, translated from native UIKit. */
+.native-lilycove-menu{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#174754,#070a1a 54%,#261233);color:#fff8e0;font-family:"Avenir Next Condensed Heavy Italic","Avenir Next Condensed",system-ui,sans-serif}
+.native-lilycove-menu .lily-title,.native-lilycove-menu .lily-ledger,.native-lilycove-menu .lily-prompt,.native-lilycove-menu .lily-stop,.native-lilycove-menu .lily-shaft,.native-lilycove-menu .lily-ticket,.native-lilycove-menu .lily-ticket-banner,.native-lilycove-menu .lily-digit,.native-lilycove-menu .lily-paper,.native-lilycove-menu .lily-ticket-scan{position:absolute;margin:0;box-sizing:border-box}
+.native-lilycove-menu .lily-title,.native-lilycove-menu .lily-ledger,.native-lilycove-menu .lily-stop,.native-lilycove-menu .lily-prompt,.native-lilycove-menu .lily-ticket-banner{display:flex;align-items:center;font-weight:900;overflow:hidden;line-height:1.1}
+.native-lilycove-menu .lily-ledger{justify-content:flex-end;color:#ffcf52;font-family:ui-monospace,monospace}
+.native-lilycove-menu .lily-prompt{justify-content:center;text-align:center;white-space:pre-line}
+.native-lilycove-menu .lily-prompt.mint{color:#54f0c2}
+.native-lilycove-menu .lily-ticket{filter:drop-shadow(0px 5px 6px rgba(0,0,0,.55));color:#070a1a}
+.native-lilycove-menu .lily-ticket-banner{justify-content:center;text-align:center;white-space:nowrap}
+.native-lilycove-menu .lily-digit{display:grid;place-items:center;color:#070a1a;border:1.5px solid rgba(7,10,26,.68);font:900 52px ui-monospace,monospace}
+.native-lilycove-menu .lily-ticket-scan{pointer-events:none;background:linear-gradient(115deg,transparent,rgba(255,255,255,.76),transparent);animation:lily-scan .78s ease-in-out infinite alternate}
+@keyframes lily-scan{from{transform:translateX(0)}to{transform:translateX(var(--scan-width))}}
+.native-lilycove-menu [hidden]{display:none}.native-lilycove-menu .search-stroke{pointer-events:auto}
