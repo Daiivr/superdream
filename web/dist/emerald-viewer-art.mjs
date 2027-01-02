@@ -37,15 +37,15 @@ function survey(c,sections,pins,random){
  strokeCoast(.61,0xaed171,.35);strokeCoast(.19,0xe4d788,.72);c.restore()
 }
 const charts=new Map();
-function chartBase(chart,w,h){
- const key=w+'x'+h+':'+chart.sections.join(',');if(charts.has(key))return charts.get(key);
+export function chartBase(chart,w,h,mask=0){
+ const key=w+'x'+h+':'+mask+':'+chart.sections.join(',');if(charts.has(key))return charts.get(key);
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const c=canvas.getContext('2d'),unit=w/30,random=rand();c.scale(unit,unit);c.translate(1.5,1.5);c.lineCap='round';c.lineJoin='round';const g=c.createLinearGradient(20,14,11,0);g.addColorStop(0,'#114564');g.addColorStop(1,'#206584');c.fillStyle=g;c.fillRect(-1.5,-1.5,30,17);
  for(let n=-1;n<=28;n++)line(c,[n,-1.5,n,15.5],0xb4e8e1,.02,.14);for(let n=-1;n<=15;n++)line(c,[-1.5,n,28.5,n],0xb4e8e1,.02,.14);
  for(let i=0;i<260;i++){let x=random()*30-1.5,y=random()*17-1.5;line(c,[x,y,x+random()*.28+.06,y],0xb6f9f1,.046,.15+.3*random())}
  compass(c,25.8,.85);survey(c,chart.sections,chart.pins,random);
  const {roads,shipping}=roadSegments(chart.sections,chart.pins);for(let i=0;i<420;i++)if(chart.sections[i]>=39&&chart.sections[i]<=43)oval(c,i%28,Math.floor(i/28),.06,.06,0xaddaec,.62);
  strokes(c,roads,0x744521,.43,.65);strokes(c,roads,0xe79442,.32);strokes(c,roads,0xffe8a7,.154);strokes(c,shipping,0x154969,.37,.71);strokes(c,shipping,0x43bfd5,.23,.8);c.setLineDash([.14,.19]);strokes(c,shipping,0xe4fcfc,.1,.93);c.setLineDash([]);
- for(const pin of chart.pins){let x=pin.x+(pin.width-1)/2,y=pin.y+(pin.height-1)/2,r=.31,w=pin.width-1,h=pin.height-1;c.beginPath();c.roundRect(x-w/2-r,y-h/2-r,w+2*r,h+2*r,r);c.save();c.beginPath();c.roundRect(x-w/2-r,y-h/2-r+.14,w+2*r,h+2*r,r);c.strokeStyle=rgba(0x092942,.48);c.lineWidth=.24;c.stroke();c.restore();c.beginPath();c.roundRect(x-w/2-r,y-h/2-r,w+2*r,h+2*r,r);c.strokeStyle=rgba(0x102639);c.lineWidth=.22;c.stroke();c.fillStyle='#25415b';c.fill();c.strokeStyle='#a3c6c3';c.lineWidth=.12;c.stroke();line(c,[x-.1,y,x+.1,y],0xacc4c8,.078)}
+ for(const [i,pin] of chart.pins.entries()){let open=!!(mask&(1<<i)),x=pin.x+(pin.width-1)/2,y=pin.y+(pin.height-1)/2,r=open?.41:.31,w=pin.width-1,h=pin.height-1;c.beginPath();c.roundRect(x-w/2-r,y-h/2-r,w+2*r,h+2*r,r);c.save();c.beginPath();c.roundRect(x-w/2-r,y-h/2-r+.14,w+2*r,h+2*r,r);c.strokeStyle=rgba(0x092942,.48);c.lineWidth=.24;c.stroke();c.restore();c.beginPath();c.roundRect(x-w/2-r,y-h/2-r,w+2*r,h+2*r,r);c.strokeStyle=rgba(0x102639);c.lineWidth=.22;c.stroke();c.fillStyle=open?'#cc2544':'#25415b';c.fill();c.strokeStyle=open?'#fff9d4':'#a3c6c3';c.lineWidth=.12;c.stroke();if(open){oval(c,x-.045,y-.04,.18,.18,0xffb05f);oval(c,x-.09,y-.10,.123,.123,0xfff9cd)}else line(c,[x-.1,y,x+.1,y],0xacc4c8,.078)}
  c.beginPath();c.roundRect(-1.38,-1.38,29.76,16.76,.65);c.strokeStyle=rgba(0xb2e0d6,.49);c.lineWidth=.044;c.stroke();
  if(charts.size>2)charts.delete(charts.keys().next().value);charts.set(key,canvas);return canvas
 }

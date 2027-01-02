@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "6fd327c40362ea2222775bf1d479cfce84cd0b7ccb44b5981188b40feba88cbb",
+      "sha256": "0f3f675eb50f8b81acb019a425f4c15a5b47f0f9307741c1f25f063389c68808",
       "source": "web/dist/app.mjs; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/audio.mjs": {
@@ -5799,7 +5799,7 @@
     },
     "web/dist/emerald-viewer-art.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "d3f2e5c4c0e9a034775c3f562a7ffd64dd3c5985c0c025effac3cdf5275ca5c1",
+      "sha256": "4e8abee46318b83a67eaaa9ff1ec41c8fad9b8a8b6efc49d634183d6603a0fcf",
       "source": "ios/Packages/Emerald/Sources/FlyChart.swift; ios/Packages/Emerald/Sources/DexViewer.swift; ios/Packages/Emerald/Sources/DexSize.swift"
     },
     "web/dist/emerald-viewer-hud.mjs": {
@@ -5889,7 +5889,7 @@
     },
     "web/dist/style.css": {
       "license": "MIT AND PolyForm-Noncommercial-1.0.0",
-      "sha256": "5a46be8fe4f5aac8973cb8eb4ef22034cb0b9d7016035b3bf429eb1cfcfa7d4f",
+      "sha256": "59c39494cf5d19dbfc2d276931e79c58722903ad64ecaa6169c7a29ad69c6af0",
       "source": "web/dist/style.css; ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift; ios/Packages/Emerald/Sources/StartHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/PartyHUD.swift; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/TrainerCardHUD.swift; ios/Packages/Emerald/Sources/SavePrompt.swift; ios/Packages/Emerald/Sources/IndexBook.swift; DexViewer.swift; ios/Packages/Emerald/Sources/DexSearch.swift; ios/Packages/Emerald/Sources/MatchCall.swift; ios/Packages/Emerald/Sources/NavPages.c; ios/Packages/Emerald/Sources/NavPages.swift; ios/Packages/Emerald/Sources/NavPages.c; ios/Packages/Emerald/Sources/NavPages.swift; ios/Packages/Emerald/Sources/MatchCall.c; ios/Packages/Emerald/Sources/MatchCall.swift; ios/Packages/Emerald/Sources/MatchCallContacts.h; ios/Packages/Emerald/Sources/BirchRating.h"
     },
     "web/scripts/decode-grove.mjs": {
@@ -6336,6 +6336,21 @@
       "license": "MIT",
       "source": "web/tests/air-gate.test.cjs",
       "sha256": "0876aa9f6833620ca49fb56f2a318bee969bd0107f99e7c8eb854c888d79d0af"
+    },
+    "web/dist/emerald-fly.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/FlyMap.c; FlyMap.h; FlyMap.swift",
+      "sha256": "6457a5b12b29a5b358e6de83cbd1d2508b3424245d9a37e6bc1a84388ef4680b"
+    },
+    "web/dist/emerald-fly-hud.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/FlyHUD.swift; FlyChart.swift; GameCornerHUD.swift",
+      "sha256": "02f25f966f04c01470a451066c09569061b6e2f8e11e991ffe33dff392552eb1"
+    },
+    "web/tests/fly-map.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "Native FlyMap and FlyHUD browser regression tests",
+      "sha256": "753d291ba351ce584e4b25993692a8d46905c9acafcec69a6a857d00571d5875"
     }
   },
   "inventory": {
