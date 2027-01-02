@@ -1,4 +1,4 @@
-// Direct translation of Region.c fieldObstacleRead (Cut/Rock Smash branch)
+// Direct translation of Region.c fieldObstacleRead (Cut/Rock Smash/Strength branches)
 // and FieldBreak.swift. Copyright 2026 Anshu Chimala and contributors;
 // PolyForm Noncommercial 1.0.0. No input, RAM writes, collision or inventory.
 import * as T from './vendor/three/three.module.min.js';
@@ -9,15 +9,15 @@ const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=(x=0,z=0)=>new T.Vector2(x,z),C=(x
 export const FIELD_PARTNER=9500;
 export class FieldBreak{
  constructor(){this.reset()}
- reset(){this.id=0;this.cut=false;this.start=Q();this.target=Q();this.side=Q();this.point=Q();this.deck=Q();this.time=0;this.crush=-1;this.recall=0;this.summon=0;this.called=false;this.frame=null;this.map=null;this.pose=null;this.prop=null;this.guest=null}
+ reset(){this.id=0;this.cut=false;this.strength=false;this.start=Q();this.target=Q();this.side=Q();this.point=Q();this.deck=Q();this.time=0;this.crush=-1;this.recall=0;this.summon=0;this.called=false;this.frame=null;this.map=null;this.pose=null;this.prop=null;this.guest=null}
  get active(){return this.id!==0}
  get hit(){return this.crush>=0}
  sample(s,actors){
   const signal=s?.obstacle,player=actors.find(a=>a.id===255);
-  if(!signal||![1,2].includes(signal.phase)||![82,86].includes(signal.graphic)||!player){if(this.active)this.reset();return actors}
+  if(!signal||![1,2].includes(signal.phase)||![82,86,87].includes(signal.graphic)||!player){if(this.active)this.reset();return actors}
   const target=Q(signal.x,signal.z);
   if(this.map!==s.id||this.frame!==null&&(s.frame<this.frame||s.frame-this.frame>120)||this.id!==signal.id||!target.equals(this.target)){
-   this.reset();this.cut=signal.graphic===82;this.id=signal.id;this.start=Q(player.px,player.pz);this.target=target;
+   this.reset();this.cut=signal.graphic===82;this.strength=signal.graphic===87;this.id=signal.id;this.start=Q(player.px,player.pz);this.target=target;
    const d=target.clone().sub(this.start);if(d.lengthSq()<=.1){this.reset();return actors}
    this.side=Q(d.y,-d.x).normalize();if(signal.phase===2)this.time=110;else if(signal.species>0)this.time=26;
   }
@@ -25,6 +25,16 @@ export class FieldBreak{
    if(signal.phase===2){this.crush++;this.time=110+this.crush}
    const forward=Q(-this.side.y,this.side.x),yaw=atan2(forward.x,forward.y),hand=this.side.y<-.5?-1:1;
    this.deck=add(add(this.start,this.side,.62*hand),forward,.47);
+   if(this.strength){
+    // FieldBreak.callPartner: activation never removes or moves the boulder.
+    const rise=ramp((this.time-26)/13),brace=ramp((this.time-47)/18),cast=ramp((this.time-65)/7),recover=ramp((this.time-80)/17);
+    this.recall=ramp((this.time-96)/17);this.summon=rise*(1-this.recall);
+    const coil=brace-cast,drive=cast-recover;this.point=add(this.deck,forward,.22*drive-.09*coil);
+    this.guest=null;if(signal.species>0&&this.summon>.001){this.guest={id:FIELD_PARTNER,mapId:s.id,graphic:signal.species,asset:'dex/'+signal.species,px:this.point.x,pz:this.point.y,facing:player.facing,action:0,progress:1,scale:.69*this.summon,flash:.82*(1-this.summon)+.08*drive,yaw:yaw-hand*.81,lift:.2*sin(PI*rise)+.085*sin(PI*cast),tilt:.22*coil+.17*drive,fieldBreak:true};this.called=true}
+    const cue=4*ramp(this.time/27)+2*rise+2*cast+3*this.recall;
+    this.pose={...player,graphic:[93,89].includes(player.graphic)?93:3,weight:1,phase:cue*2*PI/12,yaw:yaw+hand*.44*this.summon,px:player.px-forward.x*.12*this.summon,pz:player.pz-forward.y*.12*this.summon,lift:0,tilt:0,fieldBreak:true};
+    this.time++;this.frame=s.frame;this.map=s.id;
+   }else{
    const jump=ramp((this.time-84)/25),rebound=ramp((this.crush-3)/23),recover=ramp((this.crush-21)/28),reach=jump*(1-rebound);
    const plant=add(this.deck.clone().lerp(this.target,reach),forward,-.24*reach);this.point=plant;
    const mount=ramp((this.time-26)/12);this.recall=ramp((this.crush-29)/16);this.summon=mount*(1-this.recall);
@@ -35,6 +45,7 @@ export class FieldBreak{
    const fall=this.hit?ramp(this.crush/(this.cut?18:8)):0,at=add(this.target,forward,fall*(this.cut?.43:.09));
    this.prop={px:at.x,pz:at.y,scale:1-fall,yaw:this.hit?yaw:0,tilt:fall*(this.cut?1.23:.23),lift:sin(PI*fall)*(this.cut?.12:.06),fieldBreak:true};
    this.time++;this.frame=s.frame;this.map=s.id;
+   }
   }
   const out=actors.flatMap(a=>a.id===255?[this.pose]:a.id===signal.id&&a.mapId===s.id&&a.asset===(this.cut?'props/sapling':'props/smash')?this.prop.scale<.01?[]:[{...a,...this.prop}]:[a]);
   if(this.guest)out.push(this.guest);return out
@@ -50,6 +61,9 @@ export class FieldBreak{
    if(this.recall>0)g.strip([aim,ball,hand],[V(),mul(right,2),V()],light,1)
   }
   if(this.called&&this.summon>0){const flare=sin(PI*this.summon),axis=V(.22,0,0);if(flare>.002)g.strip([add(partner,axis,-4),add(partner,axis)],[mul(up,.64),mul(up,.64)],C(.17,.79,.97,flare),2)}
+  if(this.strength){if(this.called){const floor=V(center.x,.058,center.z);
+   for(let i=0;i<18;i++){const t=(this.time-69-(i%4)*1.75)/(15+(i%6)*2);if(t<=0||t>=1)continue;const a=i*2.39996,dir=V(cos(a),0,sin(a)),h=4*t*(1-t)*(.09+(i%3)*.105),tip=add(add(floor,dir,.39+t*.5),up,h),width=V(-dir.z,0,dir.x).multiplyScalar(.05*(1-t));g.quad(add(tip,width),add(tip,up,.038),add(tip,width,-1),add(tip,dir,-.08),C(.87,.46,.11,1-t),C(0,0,0,0))}
+  }return g}
   if(this.cut&&this.time>94&&this.crush<14){
    const progress=ramp((this.time-94)/19),decay=1-ramp(this.crush/14),axis=add(across,V(.54,0,0)).normalize(),points=[],widths=[];
    for(let i=0;i<=19;i++){const s=i/19,u=progress*(1-s*.86),arc=add(add(mul(axis,(u-.5)*1.86),up,.62-u*.91),forward,-sin(u*PI)*.41);points.push(add(center,arc));widths.push(mul(up,sin(s*PI)*.19))}

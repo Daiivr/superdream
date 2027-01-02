@@ -77,11 +77,20 @@ export function ferryPassenger(r,id,actors){
  const launch=actors.find(a=>a.graphic===88&&!a.distant);
  return boat&&graphic>=0&&launch?{...launch,id:255,graphic}:null;
 }
-// Native Region.c fieldObstacleRead: exact Cut/Rock Smash script and target.
+// Native Region.c fieldCall and fieldObstacleRead: verify the shared
+// summon task rather than treating unvalidated party-index args as species.
+function fieldStrengthCall(r){
+ for(let i=0;i<16;i++){const t=0x03005e00+i*40;if(r.byte(t+4)!==1)continue;
+  const fn=r.word(t);if(fn===0x0813552d)return {phase:1,species:0};
+  if(fn===0x08135579||fn===0x0813561d){const species=r.half(0x02038c08);if(!species||species>411||species>251&&species<277||species!==r.half(0x0203ccee))return null;return {phase:1,species}}
+ }
+ return null
+}
+// Native Region.c fieldObstacleRead: exact Cut/Rock Smash/Strength script and target.
 export function readFieldBreak(r,id){
  if(!r||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb||!r.byte(0x03000f2c)||!Number.isInteger(id)||id<0)return null;
- const pc=r.word(0x03000e48),pair={0x082906ff:[82,1],0x0829071a:[82,2],0x082907ea:[86,1],0x08290805:[86,2]}[pc];
- if(!pair)return null;const [graphic,phase]=pair;
+ const pc=r.word(0x03000e48),pair={0x082906ff:[82,1],0x0829071a:[82,2],0x082907ea:[86,1],0x08290805:[86,2],0x082908f7:[87,1]}[pc];
+ if(!pair)return null;const [graphic,phase]=pair,call=graphic===87?fieldStrengthCall(r):null;if(graphic===87&&!call)return null;
  let avatar=0;for(let i=0;i<16;i++){const o=OBJECT+36*i;if((r.byte(o)&1)&&r.byte(o+8)===255){avatar=o;break}}
  if(!avatar||r.byte(avatar+28)!==57)return null;
  const face=r.byte(avatar+24)&15;if(face<1||face>4)return null;
@@ -89,6 +98,7 @@ export function readFieldBreak(r,id){
  for(let i=0;i<16;i++){
   const o=OBJECT+36*i;if(!(r.byte(o)&1)||r.byte(o+5)!==graphic||r.half(o+16)!==x||r.half(o+18)!==z)continue;
   const local=r.byte(o+8),move=r.byte(o+28);if(!local||local>64||phase===2&&move!==(graphic===82?91:90)&&move!==255)return null;
+  if(graphic===87)return move===255?{graphic,phase,id:local,x:x-7,z:z-7,species:call.species}:null;
   let species=r.half(0x02038c08);if(species!==r.half(0x0203ccee)||species>411||species>251&&species<277)species=0;
   return {graphic,phase,id:local,x:x-7,z:z-7,species};
  }

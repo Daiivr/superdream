@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "2d22097f76cc9f2fa05b5f5de51f6f87ceb1bb95f3820440de94691c0df7168c",
+      "sha256": "c227f5f08343e9792bab6bfc93dc42d55c6b6d1bef71ddf8f35bb1b8eb0b57f3",
       "source": "web/dist/app.mjs; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/audio.mjs": {
@@ -5630,7 +5630,7 @@
     "web/dist/emerald-field-break.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/FieldBreak.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/Region.c",
-      "sha256": "1eddb8105994ed611c6da78a1d0616c3a76d3d680fb2c588b601c88a7ec6f18f"
+      "sha256": "dbbe2529a14c9553ae97c862374ecca83cc8d2bcb23cf06bbb1c9f9b27cdf401"
     },
     "web/dist/emerald-field-menu-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5804,7 +5804,7 @@
     },
     "web/dist/emerald-observer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "28770292dcbc9e0ff1fe10ef70264c6698e2b55d33916bceb2edcfd5f5e7671a",
+      "sha256": "66f2f13dc080cdc718231811afc0073dde4edf37efbd0a2f73376da928b8a2b8",
       "source": "ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/Emerald.c; ios/Packages/Emerald/Sources/BerryPlant.c; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/emerald-paired-battle.mjs": {
@@ -5984,7 +5984,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "d2a0806ffb471432d44ec32d9e56e69027947a8b5cfdd010ed0f203161aae31a",
+      "sha256": "f02a109881694f6e103b0ba8edaca5f489457dd1303f1444ae22c203b9090fd8",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -6034,7 +6034,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "5335c401345b1355c9d1dac92ea115abba2f384e978a03194d985e418d162f47",
+      "sha256": "28c2574edb6a6bf5c6d785519c81e5d3376b0d1f16f7e02a144f47483da60a4c",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -6431,6 +6431,11 @@
       "license": "MIT",
       "source": "web/tests/woods-rustboro.test.cjs",
       "sha256": "2767476e9a6a70ad154b05198426a024fe2f27e3d349d5b902937b002986d0e9"
+    },
+    "web/tests/strength.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "FieldBreak.swift and Region.c Strength regression tests",
+      "sha256": "7f3b771755179be97af8eb465d4fd17e4a47f8bfb8eafbed9e0546368dba5937"
     }
   },
   "inventory": {
