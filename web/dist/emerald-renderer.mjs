@@ -1,3 +1,4 @@
+import {actorGround,regionGround} from './emerald-ledge-relief.mjs';
 import {SurfRide,surfPalette,applySurfSkin} from './emerald-surf.mjs';
 import {validateRig,decodeSkin} from './emerald-skin.mjs';
 import {mirageActors,mirageCamera,mirageInk} from './emerald-mirage.mjs';
@@ -248,7 +249,7 @@ export class EmeraldRenderer {
   this.clearTerrainSeams();const before=this.placements.map(l=>({...l,map:this.maps.get(l.id)}));for(const p of this.horizon.active)p.root.visible=false;const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
   for(const a of this.people.values())this.removePerson(a);this.people.clear();
   if(s.id===CABLE_SKYWAY&&this.cableWarm)await this.cableWarm;const current=await this.getMap(s.id);if(epoch!==this.epoch||this.dead)return false;
-  this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove||current.meta.nativeWithoutGrove);this.fieldCast(s,current.meta);if([0,0x1100,0x1200,0x1300,0x0300,0x0b18,0x1f00,0x0418,0x0011,0x0b00,0x1400,0x1500,0x1600,0x1700,0x1800,0x0100,0x1900,0x0200,0x1a00,0x1b00,0x1c00,0x1d00,0x0d00,0x2000,0x2100,0x0c00,0x0c18,0x0d18].includes(s.id)&&!this.nativeField)throw Error("Original regional Grove graphics are not installed");this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
+  this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove||current.meta.nativeWithoutGrove);this.fieldCast(s,current.meta);if([0,0x1100,0x1200,0x1300,0x0300,0x0b18,0x1f00,0x0418,0x0011,0x0b00,0x1400,0x1500,0x1600,0x1700,0x1800,0x0100,0x1900,0x0200,0x1a00,0x1b00,0x1c00,0x1d00,0x0d00,0x2000,0x2100,0x0c00,0x0c18,0x0d18,0x2200,0x0400,0x2300,0x2400,0x2600].includes(s.id)&&!this.nativeField)throw Error("Original regional Grove graphics are not installed");this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
   for(const m of this.maps.values()){m.veil=0;m.root.visible=false;if(m.grove)m.grove.scene.root.visible=false;}current.root.position.set(0,0,0);current.root.visible=true;current.stamp=++this.clock;
   if(current.meta.requiresMirageFloor&&!this.mirageRock){const c={material:0,actor:450,region:false,texture:null};const parts=await this.nativeMaterial(c);if(epoch!==this.epoch||this.dead)return false;this.mirageRock=this.setupNativeMesh(new T.Mesh(mirageFloorGeometry([]),parts.material),parts,c);this.scene.add(this.mirageRock);this.mirageRock.visible=false}
   // Current map models and visible terrain must arrive before enabling 3D.
@@ -273,22 +274,23 @@ export class EmeraldRenderer {
   }
   this.layout(s);this.horizon.update(s.frame/59.7275);
   for(const l of [...this.placements,...this.horizon.extras]){let m=this.maps.get(l.id);if(!m)continue;for(const c of m.meta.chunks){let mesh=m.meshes.get(c.i);if(mesh){const visible=this.visible(c,s,l);if(mesh.visible!==visible)this.shadowDirty=true;mesh.visible=visible}}}
-  const cast=this.fieldCast(s,this.current.meta);
+  const cast=this.fieldCast(s,this.current.meta),groundMaps=this.nativeField?[...this.placements,...this.horizon.extras].map(offset=>({offset,map:this.maps.get(offset.id)?.meta})).filter(q=>q.map):[];
+  const ground=(x,z)=>regionGround(groundMaps,x,z);
   for(const [id,p] of this.people){
    const a=cast.find(a=>actorKey(a,this.currentId)===id);p.group.visible=!!a;if(!a)continue;
-   if(p.frame===s.frame&&p.placed)continue;for(const mesh of p.parts)mesh.userData.springAction=[a.springTuck??0,a.springBend??0];p.frame=s.frame;const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=!a.asset&&!a.deck&&p.placed&&r>.0001&&r<.8;
+   if(p.frame===s.frame&&p.placed)continue;for(const mesh of p.parts)mesh.userData.springAction=[a.springTuck??0,a.springBend??0];p.frame=s.frame;const floorLift=actorGround(a,ground);const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=!a.asset&&!a.deck&&p.placed&&r>.0001&&r<.8;
    if(a.surfRider||a.surfMount){
-    p.group.position.set(a.px,.012+a.lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??0;p.group.rotation.y=a.yaw??0;p.group.scale.setScalar(a.scale??p.scale);
+    p.group.position.set(a.px,.012+a.lift+floorLift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??0;p.group.rotation.y=a.yaw??0;p.group.scale.setScalar(a.scale??p.scale);
     for(const mesh of p.parts){mesh.userData.fieldFlash=a.flash??0;const q=mesh.userData.surfSkin;if(q){const palette=surfPalette(q.joints,a);if(palette){applySurfSkin(q.position,q.normal,q.skin,palette,mesh.geometry.attributes.position.array,mesh.geometry.attributes.normal.array);mesh.geometry.attributes.position.needsUpdate=true;mesh.geometry.attributes.normal.needsUpdate=true}}else if(mesh.userData.cycleFrames){for(const key of ['position','normal']){const attr=mesh.geometry.attributes[key];samplePackedCycleFrames(mesh.userData.cycleFrames[key],a.phase??0,attr.array);attr.needsUpdate=true}}}
     p.px=a.px;p.pz=a.pz;p.yaw=a.yaw??0;p.phase=a.phase??0;p.weight=a.weight??0;p.placed=true;this.shadowDirty=true;continue
    }
    if(a.fieldBreak){
-    p.group.position.set(a.px,.012+(a.lift??0),a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??0;p.group.rotation.y=a.yaw??0;p.group.scale.setScalar(a.scale??p.scale);
+    p.group.position.set(a.px,.012+(a.lift??0)+floorLift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??0;p.group.rotation.y=a.yaw??0;p.group.scale.setScalar(a.scale??p.scale);
     for(const mesh of p.parts){mesh.userData.fieldFlash=a.flash??0;if(mesh.userData.cycleFrames){for(const key of ['position','normal']){const attr=mesh.geometry.attributes[key];samplePackedCycleFrames(mesh.userData.cycleFrames[key],a.phase??0,attr.array);attr.needsUpdate=true}}else if(mesh.morphTargetInfluences)nativeWalkWeights(mesh.morphTargetInfluences,a.phase??0,a.weight??0)}
     p.px=a.px;p.pz=a.pz;p.yaw=a.yaw??0;p.phase=a.phase??0;p.weight=a.weight??0;p.placed=true;this.shadowDirty=true;continue
    }
    if(a.cycling){
-    p.group.position.set(a.px,.012+a.lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt;p.group.rotation.y=a.yaw;p.group.scale.setScalar(a.scale);
+    p.group.position.set(a.px,.012+a.lift+floorLift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt;p.group.rotation.y=a.yaw;p.group.scale.setScalar(a.scale);
     for(const mesh of p.parts)if(mesh.userData.cycleFrames){
      for(const key of ['position','normal']){const attr=mesh.geometry.attributes[key];sampleCyclingFrames(mesh.userData.cycleFrames[key],a.phase,attr.array);attr.needsUpdate=true}
     }else if(mesh.morphTargetInfluences)nativeWalkWeights(mesh.morphTargetInfluences,a.phase,a.weight);
@@ -296,7 +298,7 @@ export class EmeraldRenderer {
    }
    const yaw=a.yaw??(moving?Math.atan2(dx,dz):angle(a.facing));
    const before=p.phase,priorWeight=p.weight;p.yaw=p.placed?p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw))*.48:yaw;if(moving)p.phase+=r*4.38/.84;p.weight+=((moving?1:0)-p.weight)*.36;const hurry=(a.id===255&&r>.1||a.action>=53&&a.action<=56)&&r>.035&&r<.36;p.sprint+=((hurry?1:0)-p.sprint)*.24;const vault=a.action>=12&&a.action<=15&&a.progress<1,air=4*a.progress*(1-a.progress);if(vault)p.phase=before;else p.phase+=(before-p.phase)*.24*p.sprint;let lift=vault?air*.73:.061*p.sprint*Math.abs(Math.sin(p.phase)),tilt=vault?.18*air*(1-2*a.progress):.105*p.sprint;const coastal=!a.deck&&nativeCoastalStride(a.graphic,before,p.placed?r:0,a.scale??p.scale,a.graphic===211?priorWeight:p.weight);if(coastal){p.phase=coastal.phase;p.weight=coastal.weight;lift=coastal.lift;tilt=coastal.tilt;this.shadowDirty=true}else if(a.deck){lift=0;tilt=0}if(moving||a.deck||a.asset==='props/dynamo-key'||Math.abs(p.weight)>.005||vault||!p.placed)this.shadowDirty=true;
-   p.group.position.set(a.px,.012+(a.lift||0)+lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??tilt;p.group.rotation.y=a.yaw??(p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw);p.group.scale.setScalar(a.scale??p.scale);
+   p.group.position.set(a.px,.012+(a.lift||0)+lift+floorLift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??tilt;p.group.rotation.y=a.yaw??(p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw);p.group.scale.setScalar(a.scale??p.scale);
    for(const mesh of p.parts)if(mesh.morphTargetInfluences){nativeWalkWeights(mesh.morphTargetInfluences,a.phase??p.phase,a.weight??p.weight)}
    p.px=a.px;p.pz=a.pz;p.placed=true
   }

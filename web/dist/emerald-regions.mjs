@@ -1,3 +1,4 @@
+import {ledgeRelief} from './emerald-ledge-relief.mjs';
 import {surfSupported} from './emerald-surf.mjs';
 import {CABLE_SKYWAY,cableAssetsReady,cablePlatform,cableStation} from './emerald-cable.mjs';
 import {ASH_MAP} from './emerald-ash-reader.mjs';
@@ -28,7 +29,7 @@ export function normalizeMap(meta,spec,catalog){
  });
  const links=town?[{id:ROUTE,x:0,z:-catalog.areas[ROUTE].height}]:(meta.links||[]);
  if(!Array.isArray(links)||links.length>16||links.some(l=>!Number.isSafeInteger(l.id)||!Number.isFinite(l.x)||!Number.isFinite(l.z)))throw Error('Invalid region links');
- return {...meta,...spec,chunks,links,actors:meta.actors||{},graphics:meta.graphics||{},buildings:meta.buildings||[]};
+ return {...meta,...spec,chunks,links,ledge:ledgeRelief(meta.relief,spec.width,spec.height),actors:meta.actors||{},graphics:meta.graphics||{},buildings:meta.buildings||[]};
 }
 export function planPlacements(map,catalog){
  return [{id:map.id,x:0,z:0},...map.links.filter(l=>Object.hasOwn(catalog.areas,l.id)&&l.id!==map.id)];

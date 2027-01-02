@@ -4,9 +4,9 @@
   "generation": "67eb767910bf2a74c4c2d7ace2182a904b365d7a3ce24d094b65b57a4894a2cf",
   "graphicsVersion": 2,
   "rights": {
-    "attribution": "Original Emerald enhancement artwork © 2026 Anshu Chimala and the contributing artists, where they hold rights.",
+    "attribution": "Original Emerald enhancement artwork \u00a9 2026 Anshu Chimala and the contributing artists, where they hold rights.",
     "license": "CC-BY-NC-4.0",
-    "notice": "Creative Commons Attribution-NonCommercial 4.0 International. https://creativecommons.org/licenses/by-nc/4.0/ • Keep credit, the source, this license link and any prior modification notices. Identify changes you make. The license includes a disclaimer of warranties. Separate permissions may be necessary.",
+    "notice": "Creative Commons Attribution-NonCommercial 4.0 International. https://creativecommons.org/licenses/by-nc/4.0/ \u2022 Keep credit, the source, this license link and any prior modification notices. Identify changes you make. The license includes a disclaimer of warranties. Separate permissions may be necessary.",
     "scope": "Only original artwork, models, materials, textures, scene and animation data that their creators authorize for this pack. Excludes all cartridge content, underlying game IP, third-party material, trademarks and personal layers. No endorsement or rights in excluded material.",
     "source": "https://github.com/achimala/superdream/tree/main/assets/Emerald"
   },
@@ -10211,6 +10211,328 @@
       "sha256": "0cca2799c19fcaad0a620906848cf42146b35e35a1d792a7762e7321b7c2535a",
       "stored": 320473,
       "offset": 104706931
+    },
+    "grove/0.4.bin": {
+      "bytes": 1026323,
+      "path": "grove/0.4.bin",
+      "sha256": "00b74e1fc8efe2b90ec5c0ba3dec18b23c2d4653f2ed9787710426a3fb4bddc1",
+      "offset": 180453018,
+      "stored": 1026323
+    },
+    "grove/0.35.bin": {
+      "bytes": 3886316,
+      "path": "grove/0.35.bin",
+      "sha256": "a5e22d469b1cbc24a428841ed1f2cb231ed5bec5312fa4401f227b399cff1829",
+      "offset": 170346640,
+      "stored": 3886316
+    },
+    "grove/0.34.bin": {
+      "bytes": 5040485,
+      "path": "grove/0.34.bin",
+      "sha256": "0ba0bcd32860de0726ae10770b9502fe6a3f95e3ab78fbb4937cb0ace5d74b2f",
+      "offset": 165306155,
+      "stored": 5040485
+    },
+    "regions/0.34.bin": {
+      "bytes": 44006104,
+      "path": "regions/0.34.bin",
+      "sha256": "e4b4a084e49fc7100beed4344559371fcb52e8211206d76e8742967cd2718a86",
+      "offset": 468529887,
+      "stored": 7270368
+    },
+    "regions/0.4.bin": {
+      "bytes": 21598560,
+      "path": "regions/0.4.bin",
+      "sha256": "03807be7d583a8437d3e6576672acf4bea9f9d9b518b70df8a96982d9d2b4f6c",
+      "offset": 510681926,
+      "stored": 2548557
+    },
+    "regions/0.35.bin": {
+      "bytes": 82009804,
+      "path": "regions/0.35.bin",
+      "sha256": "f9b4cab6ffa7628e770f47a9deb527197a13f794bc4ac786bcf47ac15c6ad869",
+      "offset": 476349957,
+      "stored": 9481106
+    },
+    "humans/212/scene.bin": {
+      "bytes": 2903720,
+      "path": "humans/212/scene.bin",
+      "sha256": "13b60cc9191737625eed5bcfa87a36c0938b85b3bb5276798f1e287f561ec665",
+      "offset": 251269173,
+      "stored": 115230
+    },
+    "humans/212/scene.json": {
+      "bytes": 496,
+      "path": "humans/212/scene.json",
+      "sha256": "22fe368c82cf40d588cf8aa91d2389729562946ed1583caa856a8ae8c120729d",
+      "offset": 251384403,
+      "stored": 496
+    },
+    "humans/212/t1.png": {
+      "bytes": 1516,
+      "path": "humans/212/t1.png",
+      "sha256": "6a12ac3f9430722b63be39a63a71d6d82b713941d133ff1e8abba25fe9a6b5ab",
+      "offset": 251384899,
+      "stored": 1516
+    },
+    "humans/212/t2.png": {
+      "bytes": 18280,
+      "path": "humans/212/t2.png",
+      "sha256": "dd9f23cd17b50b16ae37ca776727773f26e6f47892eb9134f730e7afbc034b0f",
+      "offset": 251386415,
+      "stored": 18280
+    },
+    "regions/0.38.bin": {
+      "bytes": 98087712,
+      "path": "regions/0.38.bin",
+      "sha256": "e59999e2bdf181183721a818a51f08aef694e61d78019b694d40edffb41c96a3",
+      "offset": 491605554,
+      "stored": 12004298
+    },
+    "humans/40/scene.bin": {
+      "bytes": 5940524,
+      "path": "humans/40/scene.bin",
+      "sha256": "e31ef580dfe33952c40d4bc34e8736999b8b8cd0ddc7b9828c4ef26947307c6b",
+      "offset": 280728827,
+      "stored": 784308
+    },
+    "humans/40/scene.json": {
+      "bytes": 237,
+      "path": "humans/40/scene.json",
+      "sha256": "77e81a5e70b314e9d5c776cfedd4eb1a90ea91b2d36f05605cfea91182f45e59",
+      "offset": 281513135,
+      "stored": 237
+    },
+    "humans/40/t1.png": {
+      "bytes": 449314,
+      "path": "humans/40/t1.png",
+      "sha256": "d556a1ff54f13d9c441d13fc8f4bd1eb55809b8bc48dcc9a48205fcf6cbf6a57",
+      "offset": 281513372,
+      "stored": 449314
+    },
+    "regions/0.36.bin": {
+      "bytes": 34278644,
+      "path": "regions/0.36.bin",
+      "sha256": "2989e0cd47e4c9f8be96b830193ffe1efbae53f37a9d25e4ce71944348deb49c",
+      "offset": 486267113,
+      "stored": 3736668
+    },
+    "regions/12.0.json": {
+      "bytes": 1271,
+      "path": "regions/12.0.json",
+      "sha256": "64eea7a83572e433c93eed304fcc85534a93d0b7c98d315c09505cd51045e72d",
+      "offset": 600420301,
+      "stored": 1271
+    },
+    "regions/12.0.bin": {
+      "bytes": 33304,
+      "path": "regions/12.0.bin",
+      "sha256": "e7d2b94813ae3015da2e9cd718e9f53637a28403b8fc6bac45864ff8535090d9",
+      "offset": 600417379,
+      "stored": 2922
+    },
+    "regions/12.1.json": {
+      "bytes": 4195,
+      "path": "regions/12.1.json",
+      "sha256": "70fb290326d9b7d8108089730267da557a09f741f755a4bfc6ca846ab35162d3",
+      "offset": 601134806,
+      "stored": 4195
+    },
+    "regions/12.1.bin": {
+      "bytes": 7810884,
+      "path": "regions/12.1.bin",
+      "sha256": "0541b6fbbe950eb83042278076a8a731415dbcfc58fbbc49050b6b35e346b56c",
+      "offset": 600421572,
+      "stored": 713234
+    },
+    "humans/130/scene.bin": {
+      "bytes": 4353656,
+      "path": "humans/130/scene.bin",
+      "sha256": "9956deb37fb3adcfb7a7f596b0da5314c0820484e5b63166a969ceb64fb00ad7",
+      "offset": 226684424,
+      "stored": 542392
+    },
+    "humans/130/scene.json": {
+      "bytes": 237,
+      "path": "humans/130/scene.json",
+      "sha256": "2e541e149444129fcd84299f07f367916c5a271def46db76833e77d65f32d238",
+      "offset": 227226816,
+      "stored": 237
+    },
+    "humans/130/t1.png": {
+      "bytes": 424784,
+      "path": "humans/130/t1.png",
+      "sha256": "a1a5f92a66ecdd642a55efd7891d150aac9745dc33a16dd7d9edf3545943d518",
+      "offset": 227227053,
+      "stored": 424784
+    },
+    "regions/12.2.json": {
+      "bytes": 1081,
+      "path": "regions/12.2.json",
+      "sha256": "101accb1381a37e2ef5f7747ad06a81e7c8a09670511b7979df19dc642c41060",
+      "offset": 601433382,
+      "stored": 1081
+    },
+    "regions/12.2.bin": {
+      "bytes": 2930864,
+      "path": "regions/12.2.bin",
+      "sha256": "2912b4ee45febb2db650d1ef17ad64a804de20609c29ad207bc1477701e3384c",
+      "offset": 601139001,
+      "stored": 294381
+    },
+    "regions/12.3.json": {
+      "bytes": 2549,
+      "path": "regions/12.3.json",
+      "sha256": "e21db505151f316b767067347e50d8c149610bf5faa84ece5d0e99e4d2e36793",
+      "offset": 601444369,
+      "stored": 2549
+    },
+    "regions/12.3.bin": {
+      "bytes": 128232,
+      "path": "regions/12.3.bin",
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "offset": 601434463,
+      "stored": 9906
+    },
+    "regions/12.4.json": {
+      "bytes": 1718,
+      "path": "regions/12.4.json",
+      "sha256": "0116200ee9ceaa63b37cc47d99ea22139e174c59ef1ebbc2faa7c097179fb2f4",
+      "offset": 601455358,
+      "stored": 1718
+    },
+    "regions/12.4.bin": {
+      "bytes": 110784,
+      "path": "regions/12.4.bin",
+      "sha256": "2daafaf421370195748f79c955a2be3579b4b754094ddf780c0491bc1c2759c5",
+      "offset": 601446918,
+      "stored": 8440
+    },
+    "regions/12.5.json": {
+      "bytes": 1261,
+      "path": "regions/12.5.json",
+      "sha256": "652dee0a1024f09fef61957888ff86b5a956ccfb9cb7b4b967abaccab055a42e",
+      "offset": 601460450,
+      "stored": 1261
+    },
+    "regions/12.5.bin": {
+      "bytes": 43040,
+      "path": "regions/12.5.bin",
+      "sha256": "9630d11ac3012f089db67fe1ad7994ff74d26e542a4f2c34cdd12161721f503c",
+      "offset": 601457076,
+      "stored": 3374
+    },
+    "regions/12.6.json": {
+      "bytes": 1260,
+      "path": "regions/12.6.json",
+      "sha256": "938863cf405b472629210ae9a01ba3463af9a8120aaa710b1e2522146eb2cff2",
+      "offset": 601464633,
+      "stored": 1260
+    },
+    "regions/12.6.bin": {
+      "bytes": 33888,
+      "path": "regions/12.6.bin",
+      "sha256": "ec4d89ca3c9d9ababbbf0a7bb8542a17ba0bf26df3fcc8ba6077b93fe8043f86",
+      "offset": 601461711,
+      "stored": 2922
+    },
+    "regions/12.7.json": {
+      "bytes": 1275,
+      "path": "regions/12.7.json",
+      "sha256": "363c6598a8deb16d625fe46c9c73539b093d7adec7f8693f5ebb81e542df7edd",
+      "offset": 601469267,
+      "stored": 1275
+    },
+    "regions/12.7.bin": {
+      "bytes": 43040,
+      "path": "regions/12.7.bin",
+      "sha256": "9630d11ac3012f089db67fe1ad7994ff74d26e542a4f2c34cdd12161721f503c",
+      "offset": 601465893,
+      "stored": 3374
+    },
+    "regions/12.8.json": {
+      "bytes": 1274,
+      "path": "regions/12.8.json",
+      "sha256": "dde49195af901cfddd3a7ad8c7759b4f676421fea6ce41a2ce523e6df3ae334b",
+      "offset": 601473464,
+      "stored": 1274
+    },
+    "regions/12.8.bin": {
+      "bytes": 33888,
+      "path": "regions/12.8.bin",
+      "sha256": "ec4d89ca3c9d9ababbbf0a7bb8542a17ba0bf26df3fcc8ba6077b93fe8043f86",
+      "offset": 601470542,
+      "stored": 2922
+    },
+    "regions/12.9.json": {
+      "bytes": 1295,
+      "path": "regions/12.9.json",
+      "sha256": "ea39f142ff1ea7b6e0936805218b0fc84fab329d5e9bf991599758ffd76a0009",
+      "offset": 601477708,
+      "stored": 1295
+    },
+    "regions/12.9.bin": {
+      "bytes": 45832,
+      "path": "regions/12.9.bin",
+      "sha256": "283d5503bf46c9258f88beadbb988d96dcf0eca93fcc8e3527cd25b0dd140253",
+      "offset": 601474738,
+      "stored": 2970
+    },
+    "grove/0.36.bin": {
+      "bytes": 1362372,
+      "path": "grove/0.36.bin",
+      "sha256": "a37712c405be725bed372ea741eb6c68f81089466d5a8be072d8ace08d017b09",
+      "offset": 174232956,
+      "stored": 1362372
+    },
+    "grove/0.38.bin": {
+      "bytes": 3316853,
+      "path": "grove/0.38.bin",
+      "sha256": "6e531d7a2202fbf03363ca51a748f0c4ccbb9e9590f7ae494e93ba29498925ad",
+      "offset": 176044342,
+      "stored": 3316853
+    },
+    "regions/32.1.json": {
+      "bytes": 3128,
+      "path": "regions/32.1.json",
+      "sha256": "57ac703366805a60b778ac2df5a22e4c5330987d6c63bad280b75d4ede8a1661",
+      "offset": 680227340,
+      "stored": 3128
+    },
+    "regions/32.1.bin": {
+      "bytes": 2482860,
+      "path": "regions/32.1.bin",
+      "sha256": "41a6e6d8db2ad7c60e20cf47c2fb7c6d81ee00cb98d68a43aaa281369ee7edca",
+      "offset": 680101020,
+      "stored": 126320
+    },
+    "regions/32.2.json": {
+      "bytes": 5401,
+      "path": "regions/32.2.json",
+      "sha256": "ab287d8d20794305d73ec83e643f693c6fae9c2ed9a7e1c528b319e04a9b71ef",
+      "offset": 681232050,
+      "stored": 5401
+    },
+    "regions/32.2.bin": {
+      "bytes": 12411632,
+      "path": "regions/32.2.bin",
+      "sha256": "861d82a8f20514d4d5849b599437eb983b70d724e5db899f82f9f065749d52f9",
+      "offset": 680230468,
+      "stored": 1001582
+    },
+    "regions/32.0.json": {
+      "bytes": 1944,
+      "path": "regions/32.0.json",
+      "sha256": "35530906b3a214d0f5707574ba19b4500933bd6a0c555797d3fde66263907f48",
+      "offset": 680099076,
+      "stored": 1944
+    },
+    "regions/32.0.bin": {
+      "bytes": 2453436,
+      "path": "regions/32.0.bin",
+      "sha256": "63cf6eba6e7fcaa3391e19dff9455a7e8ee85f382f4820cbdcd3475c627067be",
+      "offset": 679979951,
+      "stored": 119125
     }
   },
   "parts": [
@@ -10330,7 +10652,7 @@
   "areas": {
     "1": {
       "id": 1,
-      "name": "Brendan’s House · 1F",
+      "name": "Brendan\u2019s House \u00b7 1F",
       "width": 11,
       "height": 9,
       "indoor": true,
@@ -10339,7 +10661,7 @@
     },
     "257": {
       "id": 257,
-      "name": "Brendan’s House · 2F",
+      "name": "Brendan\u2019s House \u00b7 2F",
       "width": 9,
       "height": 8,
       "indoor": true,
@@ -10348,7 +10670,7 @@
     },
     "513": {
       "id": 513,
-      "name": "May’s House · 1F",
+      "name": "May\u2019s House \u00b7 1F",
       "width": 11,
       "height": 9,
       "indoor": true,
@@ -10357,7 +10679,7 @@
     },
     "769": {
       "id": 769,
-      "name": "May’s House · 2F",
+      "name": "May\u2019s House \u00b7 2F",
       "width": 9,
       "height": 8,
       "indoor": true,
@@ -10366,7 +10688,7 @@
     },
     "1025": {
       "id": 1025,
-      "name": "Littleroot Town Birch’s Lab",
+      "name": "Littleroot Town Birch\u2019s Lab",
       "width": 13,
       "height": 13,
       "indoor": true,
@@ -10438,7 +10760,7 @@
     },
     "2": {
       "id": 2,
-      "name": "Oldale Town · House 1",
+      "name": "Oldale Town \u00b7 House 1",
       "width": 10,
       "height": 9,
       "indoor": true,
@@ -10447,7 +10769,7 @@
     },
     "258": {
       "id": 258,
-      "name": "Oldale Town · House 2",
+      "name": "Oldale Town \u00b7 House 2",
       "width": 11,
       "height": 8,
       "indoor": true,
@@ -10456,7 +10778,7 @@
     },
     "514": {
       "id": 514,
-      "name": "Oldale Town Pokémon Center 1F",
+      "name": "Oldale Town Pok\u00e9mon Center 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -10465,7 +10787,7 @@
     },
     "770": {
       "id": 770,
-      "name": "Oldale Town Pokémon Center 2F",
+      "name": "Oldale Town Pok\u00e9mon Center 2F",
       "width": 14,
       "height": 10,
       "indoor": true,
@@ -10483,7 +10805,7 @@
     },
     "8": {
       "id": 8,
-      "name": "Wally’s House",
+      "name": "Wally\u2019s House",
       "width": 11,
       "height": 8,
       "indoor": true,
@@ -10519,7 +10841,7 @@
     },
     "1032": {
       "id": 1032,
-      "name": "Petalburg City Pokémon Center 1F",
+      "name": "Petalburg City Pok\u00e9mon Center 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -10528,7 +10850,7 @@
     },
     "1288": {
       "id": 1288,
-      "name": "Petalburg City Pokémon Center 2F",
+      "name": "Petalburg City Pok\u00e9mon Center 2F",
       "width": 14,
       "height": 10,
       "indoor": true,
@@ -10564,7 +10886,7 @@
     },
     "2571": {
       "id": 2571,
-      "name": "Rustboro City · Trader’s House",
+      "name": "Rustboro City \u00b7 Trader\u2019s House",
       "width": 13,
       "height": 8,
       "indoor": true,
@@ -10582,7 +10904,7 @@
     },
     "3851": {
       "id": 3851,
-      "name": "Rustboro Flat 2 · 3F",
+      "name": "Rustboro Flat 2 \u00b7 3F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -10600,7 +10922,7 @@
     },
     "4107": {
       "id": 4107,
-      "name": "Rustboro City · Elders’ House",
+      "name": "Rustboro City \u00b7 Elders\u2019 House",
       "width": 12,
       "height": 9,
       "indoor": true,
@@ -10609,7 +10931,7 @@
     },
     "1291": {
       "id": 1291,
-      "name": "Rustboro City Pokémon Center 1F",
+      "name": "Rustboro City Pok\u00e9mon Center 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -10618,7 +10940,7 @@
     },
     "1547": {
       "id": 1547,
-      "name": "Rustboro City Pokémon Center 2F",
+      "name": "Rustboro City Pok\u00e9mon Center 2F",
       "width": 14,
       "height": 10,
       "indoor": true,
@@ -10627,7 +10949,7 @@
     },
     "3595": {
       "id": 3595,
-      "name": "Rustboro Flat 2 · 2F",
+      "name": "Rustboro Flat 2 \u00b7 2F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -10636,7 +10958,7 @@
     },
     "2315": {
       "id": 2315,
-      "name": "Rustboro City Flat 1 · 2F",
+      "name": "Rustboro City Flat 1 \u00b7 2F",
       "width": 14,
       "height": 8,
       "indoor": true,
@@ -10663,7 +10985,7 @@
     },
     "1035": {
       "id": 1035,
-      "name": "Rustboro Pokémon School",
+      "name": "Rustboro Pok\u00e9mon School",
       "width": 12,
       "height": 11,
       "indoor": true,
@@ -10672,7 +10994,7 @@
     },
     "2059": {
       "id": 2059,
-      "name": "Rustboro City Flat 1 · 1F",
+      "name": "Rustboro City Flat 1 \u00b7 1F",
       "width": 14,
       "height": 8,
       "indoor": true,
@@ -10690,7 +11012,7 @@
     },
     "2827": {
       "id": 2827,
-      "name": "Cutter’s House",
+      "name": "Cutter\u2019s House",
       "width": 11,
       "height": 9,
       "indoor": true,
@@ -10699,7 +11021,7 @@
     },
     "3083": {
       "id": 3083,
-      "name": "Rustboro City · Family Home",
+      "name": "Rustboro City \u00b7 Family Home",
       "width": 12,
       "height": 9,
       "indoor": true,
@@ -10708,7 +11030,7 @@
     },
     "3339": {
       "id": 3339,
-      "name": "Rustboro Flat 2 · 1F",
+      "name": "Rustboro Flat 2 \u00b7 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -10735,7 +11057,7 @@
     },
     "17": {
       "id": 17,
-      "name": "Mr. Briney’s Cottage",
+      "name": "Mr. Briney\u2019s Cottage",
       "width": 12,
       "height": 9,
       "indoor": true,
@@ -10791,7 +11113,7 @@
     },
     "259": {
       "id": 259,
-      "name": "Dewford Town Pokémon Center 1F",
+      "name": "Dewford Town Pok\u00e9mon Center 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -10800,7 +11122,7 @@
     },
     "515": {
       "id": 515,
-      "name": "Dewford Town Pokémon Center 2F",
+      "name": "Dewford Town Pok\u00e9mon Center 2F",
       "width": 14,
       "height": 10,
       "indoor": true,
@@ -10837,7 +11159,7 @@
     },
     "1816": {
       "id": 1816,
-      "name": "Granite Cave · 1F",
+      "name": "Granite Cave \u00b7 1F",
       "width": 42,
       "height": 15,
       "indoor": true,
@@ -10866,7 +11188,7 @@
     },
     "2584": {
       "id": 2584,
-      "name": "Granite Cave • Steven’s Room",
+      "name": "Granite Cave \u2022 Steven\u2019s Room",
       "width": 15,
       "height": 14,
       "indoor": true,
@@ -10904,7 +11226,7 @@
     },
     "9": {
       "id": 9,
-      "name": "Stern’s Shipyard 1F",
+      "name": "Stern\u2019s Shipyard 1F",
       "width": 21,
       "height": 15,
       "indoor": true,
@@ -10931,7 +11253,7 @@
     },
     "2825": {
       "id": 2825,
-      "name": "Slateport City Pokémon Center 1F",
+      "name": "Slateport City Pok\u00e9mon Center 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -10940,7 +11262,7 @@
     },
     "3081": {
       "id": 3081,
-      "name": "Slateport City Pokémon Center 2F",
+      "name": "Slateport City Pok\u00e9mon Center 2F",
       "width": 14,
       "height": 10,
       "indoor": true,
@@ -10994,7 +11316,7 @@
     },
     "1545": {
       "id": 1545,
-      "name": "Slateport City Pokémon Fan Club",
+      "name": "Slateport City Pok\u00e9mon Fan Club",
       "width": 14,
       "height": 11,
       "indoor": true,
@@ -11003,7 +11325,7 @@
     },
     "1801": {
       "id": 1801,
-      "name": "Slateport City · Oceanic Museum 1F",
+      "name": "Slateport City \u00b7 Oceanic Museum 1F",
       "width": 20,
       "height": 9,
       "indoor": true,
@@ -11021,7 +11343,7 @@
     },
     "2313": {
       "id": 2313,
-      "name": "Slateport City · Harbor",
+      "name": "Slateport City \u00b7 Harbor",
       "width": 24,
       "height": 15,
       "indoor": true,
@@ -11093,7 +11415,7 @@
     },
     "266": {
       "id": 266,
-      "name": "Mauville City · Rydel’s Cycles",
+      "name": "Mauville City \u00b7 Rydel\u2019s Cycles",
       "width": 12,
       "height": 9,
       "indoor": true,
@@ -11102,7 +11424,7 @@
     },
     "522": {
       "id": 522,
-      "name": "Mauville City · Rock Smash House",
+      "name": "Mauville City \u00b7 Rock Smash House",
       "width": 11,
       "height": 8,
       "indoor": true,
@@ -11111,7 +11433,7 @@
     },
     "778": {
       "id": 778,
-      "name": "Mauville City · Game Corner",
+      "name": "Mauville City \u00b7 Game Corner",
       "width": 22,
       "height": 11,
       "indoor": true,
@@ -11120,7 +11442,7 @@
     },
     "1034": {
       "id": 1034,
-      "name": "Mauville City · House 2",
+      "name": "Mauville City \u00b7 House 2",
       "width": 10,
       "height": 9,
       "indoor": true,
@@ -11129,7 +11451,7 @@
     },
     "1290": {
       "id": 1290,
-      "name": "Mauville City Pokémon Center 1F",
+      "name": "Mauville City Pok\u00e9mon Center 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -11138,7 +11460,7 @@
     },
     "1546": {
       "id": 1546,
-      "name": "Mauville City Pokémon Center 2F",
+      "name": "Mauville City Pok\u00e9mon Center 2F",
       "width": 14,
       "height": 10,
       "indoor": true,
@@ -11147,7 +11469,7 @@
     },
     "1802": {
       "id": 1802,
-      "name": "Mauville City · Poké Mart",
+      "name": "Mauville City \u00b7 Pok\u00e9 Mart",
       "width": 11,
       "height": 8,
       "indoor": true,
@@ -11201,7 +11523,7 @@
     },
     "274": {
       "id": 274,
-      "name": "Old Lady’s Rest Stop",
+      "name": "Old Lady\u2019s Rest Stop",
       "width": 10,
       "height": 8,
       "indoor": true,
@@ -11282,7 +11604,7 @@
     },
     "1029": {
       "id": 1029,
-      "name": "Fallarbor Town Pokémon Center 1F",
+      "name": "Fallarbor Town Pok\u00e9mon Center 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -11291,7 +11613,7 @@
     },
     "1285": {
       "id": 1285,
-      "name": "Fallarbor Town Pokémon Center 2F",
+      "name": "Fallarbor Town Pok\u00e9mon Center 2F",
       "width": 14,
       "height": 10,
       "indoor": true,
@@ -11300,7 +11622,7 @@
     },
     "1541": {
       "id": 1541,
-      "name": "Fallarbor Town · Professor Cozmo’s House",
+      "name": "Fallarbor Town \u00b7 Professor Cozmo\u2019s House",
       "width": 10,
       "height": 9,
       "indoor": true,
@@ -11309,7 +11631,7 @@
     },
     "1797": {
       "id": 1797,
-      "name": "Fallarbor Town · Move Reminder’s House",
+      "name": "Fallarbor Town \u00b7 Move Reminder\u2019s House",
       "width": 11,
       "height": 8,
       "indoor": true,
@@ -11328,7 +11650,7 @@
     },
     "532": {
       "id": 532,
-      "name": "Route 114 · Lanette’s House",
+      "name": "Route 114 \u00b7 Lanette\u2019s House",
       "width": 11,
       "height": 8,
       "indoor": true,
@@ -11382,7 +11704,7 @@
     },
     "19": {
       "id": 19,
-      "name": "Route 112 · Cable Car Station",
+      "name": "Route 112 \u00b7 Cable Car Station",
       "width": 13,
       "height": 12,
       "indoor": true,
@@ -11456,7 +11778,7 @@
     },
     "516": {
       "id": 516,
-      "name": "Lavaridge Town Gym · B1F",
+      "name": "Lavaridge Town Gym \u00b7 B1F",
       "width": 17,
       "height": 19,
       "indoor": true,
@@ -11483,7 +11805,7 @@
     },
     "1284": {
       "id": 1284,
-      "name": "Lavaridge Town Pokémon Center 1F",
+      "name": "Lavaridge Town Pok\u00e9mon Center 1F",
       "width": 14,
       "height": 9,
       "indoor": true,
@@ -11492,7 +11814,7 @@
     },
     "1540": {
       "id": 1540,
-      "name": "Lavaridge Town Pokémon Center 2F",
+      "name": "Lavaridge Town Pok\u00e9mon Center 2F",
       "width": 14,
       "height": 10,
       "indoor": true,
@@ -11501,7 +11823,7 @@
     },
     "24088": {
       "id": 24088,
-      "name": "Mirage Tower · 1F",
+      "name": "Mirage Tower \u00b7 1F",
       "width": 21,
       "height": 17,
       "indoor": true,
@@ -11510,7 +11832,7 @@
     },
     "24344": {
       "id": 24344,
-      "name": "Mirage Tower · 2F",
+      "name": "Mirage Tower \u00b7 2F",
       "width": 21,
       "height": 17,
       "indoor": true,
@@ -11520,7 +11842,7 @@
     },
     "24600": {
       "id": 24600,
-      "name": "Mirage Tower · 3F",
+      "name": "Mirage Tower \u00b7 3F",
       "width": 21,
       "height": 17,
       "indoor": true,
@@ -11530,13 +11852,175 @@
     },
     "24856": {
       "id": 24856,
-      "name": "Mirage Tower · 4F",
+      "name": "Mirage Tower \u00b7 4F",
       "width": 13,
       "height": 10,
       "indoor": true,
       "metadata": "regions/24.97.json",
       "mesh": "regions/24.97.bin",
       "fieldModels": true
+    },
+    "8704": {
+      "id": 8704,
+      "name": "Route 119",
+      "width": 40,
+      "height": 140,
+      "indoor": false,
+      "metadata": "regions/0.34.json",
+      "mesh": "regions/0.34.bin"
+    },
+    "1024": {
+      "id": 1024,
+      "name": "Fortree City",
+      "width": 40,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.4.json",
+      "mesh": "regions/0.4.bin"
+    },
+    "8960": {
+      "id": 8960,
+      "name": "Route 120",
+      "width": 40,
+      "height": 100,
+      "indoor": false,
+      "metadata": "regions/0.35.json",
+      "mesh": "regions/0.35.bin"
+    },
+    "9728": {
+      "id": 9728,
+      "name": "Route 123",
+      "width": 140,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.38.json",
+      "mesh": "regions/0.38.bin"
+    },
+    "9216": {
+      "id": 9216,
+      "name": "Route 121",
+      "width": 80,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.36.json",
+      "mesh": "regions/0.36.bin"
+    },
+    "12": {
+      "id": 12,
+      "name": "Fortree City House 1",
+      "width": 8,
+      "height": 6,
+      "indoor": true,
+      "metadata": "regions/12.0.json",
+      "mesh": "regions/12.0.bin"
+    },
+    "268": {
+      "id": 268,
+      "name": "Fortree City Gym",
+      "width": 20,
+      "height": 25,
+      "indoor": true,
+      "metadata": "regions/12.1.json",
+      "mesh": "regions/12.1.bin"
+    },
+    "524": {
+      "id": 524,
+      "name": "Fortree City Pok\u00e9mon Center 1F",
+      "width": 14,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/12.2.json",
+      "mesh": "regions/12.2.bin"
+    },
+    "780": {
+      "id": 780,
+      "name": "Fortree City Pok\u00e9mon Center 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/12.3.json",
+      "mesh": "regions/12.3.bin"
+    },
+    "1036": {
+      "id": 1036,
+      "name": "Fortree City Mart",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/12.4.json",
+      "mesh": "regions/12.4.bin"
+    },
+    "1292": {
+      "id": 1292,
+      "name": "Fortree City House 2",
+      "width": 8,
+      "height": 6,
+      "indoor": true,
+      "metadata": "regions/12.5.json",
+      "mesh": "regions/12.5.bin"
+    },
+    "1548": {
+      "id": 1548,
+      "name": "Fortree City House 3",
+      "width": 8,
+      "height": 6,
+      "indoor": true,
+      "metadata": "regions/12.6.json",
+      "mesh": "regions/12.6.bin"
+    },
+    "1804": {
+      "id": 1804,
+      "name": "Fortree City House 4",
+      "width": 8,
+      "height": 6,
+      "indoor": true,
+      "metadata": "regions/12.7.json",
+      "mesh": "regions/12.7.bin"
+    },
+    "2060": {
+      "id": 2060,
+      "name": "Fortree City House 5",
+      "width": 8,
+      "height": 6,
+      "indoor": true,
+      "metadata": "regions/12.8.json",
+      "mesh": "regions/12.8.bin"
+    },
+    "2316": {
+      "id": 2316,
+      "name": "Fortree City Decoration Shop",
+      "width": 8,
+      "height": 6,
+      "indoor": true,
+      "metadata": "regions/12.9.json",
+      "mesh": "regions/12.9.bin"
+    },
+    "288": {
+      "id": 288,
+      "name": "Weather Institute 2F",
+      "width": 20,
+      "height": 11,
+      "indoor": true,
+      "metadata": "regions/32.1.json",
+      "mesh": "regions/32.1.bin"
+    },
+    "544": {
+      "id": 544,
+      "name": "Route 119 Cabin",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/32.2.json",
+      "mesh": "regions/32.2.bin"
+    },
+    "32": {
+      "id": 32,
+      "name": "Weather Institute 1F",
+      "width": 20,
+      "height": 13,
+      "indoor": true,
+      "metadata": "regions/32.0.json",
+      "mesh": "regions/32.0.bin"
     }
   },
   "rescue": {
@@ -11730,6 +12214,41 @@
       "bytes": 4328412,
       "sha256": "62b6caaa71f3572decdb84be0c4db3f83f85a0d94ea27041644c22ee18421dbb",
       "source": "grove/24.13.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.4.raw.bin": {
+      "bytes": 3301913,
+      "path": "grove/0.4.raw.bin",
+      "sha256": "f50378c1e42290651738aa5c6de763accab7b7e1351fd31076d5ea9096bd2bfc",
+      "source": "grove/0.4.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.35.raw.bin": {
+      "bytes": 9538754,
+      "path": "grove/0.35.raw.bin",
+      "sha256": "75be9efeaa92972a99e5b20b51fe319e5b45593508fc10787cf46b9dc9f8e40e",
+      "source": "grove/0.35.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.34.raw.bin": {
+      "bytes": 12783966,
+      "path": "grove/0.34.raw.bin",
+      "sha256": "fb7429d2c188f808812b232420035a282105aab2b733dd4106a71818837f972f",
+      "source": "grove/0.34.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.36.raw.bin": {
+      "bytes": 5289972,
+      "path": "grove/0.36.raw.bin",
+      "sha256": "91378c5ccae9668e43fcd05041e38ad5e2ded436a8b361e7c8f0af81c2aabc54",
+      "source": "grove/0.36.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.38.raw.bin": {
+      "bytes": 8516180,
+      "path": "grove/0.38.raw.bin",
+      "sha256": "a42d0426cfd9b2a878cbb661f2fc57d662330925fb4d6ae5288352162ead42c5",
+      "source": "grove/0.38.bin",
       "format": "native-lzfse-raw"
     }
   },
