@@ -1,3 +1,4 @@
+import {observeDialogue} from './emerald-dialogue.mjs';
 // Direct translation of MatchCall.c directory/message/reply and
 // MatchCallContacts.h/BirchRating.h. Original copyright 2026 Anshu
 // Chimala and contributors; PolyForm Noncommercial 1.0.0. Read only.
@@ -25,3 +26,30 @@ export function observeMatchDirectory(r,text){
  s.mode='directory';s.cursor=cursor-first;s.first=first;s.count=count;s.ready&&=fn!==0x081cabfd;for(let i=0;i<count;i++){const m=matchContact(r,save,mc+28+4*(first+i),text);if(!m)return null;s.rows.push({...m,index:i})}if(first>0)s.rows.push({id:-2,name:'Previous',index:s.rows.length});if(first+count<n)s.rows.push({id:-3,name:'Next',index:s.rows.length});const registered=label(r,0x085ebe5f,text),battles=label(r,0x085ebe6e,text);if(!registered||!battles)return null;s.message=registered+'  '+n+'     •     '+battles+'  '+s.battles;return s
 }
 export function matchDirectoryKey(s,t){if(!s?.ready||!s.neutral||s.closing)return 0;if(s.mode==='outgoing')return t.type==='continue'?1:0;if(!['directory','options'].includes(s.mode))return 0;if(t.type==='back'){if(s.mode==='directory')return s.forced?0:2;const i=s.rows.findIndex(r=>r.id===2);if(i<0)return 0;t={type:'row',index:i}}if(t.type!=='row'||!Number.isInteger(t.index)||t.index<0||t.index>=s.rows.length)return 0;const row=s.rows[t.index];return row.id===-2?64:row.id===-3?128:t.index===s.cursor?1:t.index<s.cursor?64:128}
+
+// MatchCall.c callField/callerInfo/radioPage: pin calls to the exact
+// waiting script and radio task; the normal dialogue reader owns other fields.
+const flag=(r,p,id)=>!!(r.byte(p+0x1270+(id>>>3))&(1<<(id%8)));
+function callField(r,save){return flag(r,save,0x862)&&r.half(0x04000008)===0x1f08&&(r.half(0x04000000)&0x180)===0x100}
+function callerInfo(r,save,pc,s,text){
+ let id,trigger;if(pc===0x08224199||pc===0x082241a0){const may=pc===0x08224199;if(r.word(0x03000e4c)!==(may?0x08224182:0x0822418d))return false;const p=r.word(table+4*(may?3:2));if(p<0x08624d7c||p>=table||(p&3)||r.byte(p)!==4)return false;s.role=label(r,r.word(p+4),text);s.name=label(r,r.word(p+8),text);return !!(s.role&&s.name)}
+ switch(pc){case 0x081ed106:id=5;trigger=0;break;case 0x08213082:id=9;trigger=0x80;break;case 0x081df7c1:id=4;trigger=0x88;break;case 0x081f49f3:id=8;trigger=0x8a;break;case 0x081fa4dd:id=8;trigger=0x72;break;default:return false}
+ if(trigger?!flag(r,save,trigger):r.half(save+4)!==0x1400)return false;const p=r.word(table+4*id);if(p<0x08624d7c||p>=table||(p&3))return false;const labels=p+(id===8?4:8);s.role=label(r,r.word(labels),text);if(!s.role)return false;
+ if(id===8||id===5)s.name=label(r,r.word(labels+4),text);else{const rematch=r.half(p+4);if(rematch>=78)return false;const trainer=r.half(0x085500a4+16*rematch);if(!trainer||trainer>=855)return false;s.name=text(r,0x08310030+40*trainer+4,12)}return !!s.name
+}
+function radioPage(r,radio,s){const phase=radio?r.half(radio+8):7;if(phase>7)return false;if(phase>=2&&phase<=6){const child=r.half(radio+18);if(child>=16||task(r,0x08196695)!==0x03005e00+40*child)return false}
+ s.ringing=phase<5;s.closing=phase>=6;const window=r.word(0x0600fb80);if(phase<3||phase===7)return !(window&0x03ff03ff)||!!(radio&&phase===7&&window===0xe271e270);if(window!==0xe271e270)return false;return s.closing||matchPrinter(r,phase===5?0x02021fc4:0x0860ef70,s)
+}
+export function observeMatchIncoming(r,text){
+ const save=r.word(0x03005d8c),pc=r.word(0x03000e48);if(r.word(0x030022c4)!==0x08085e5d||!r.byte(0x03000f2c)||!ram(r,save,0x15c4)||r.word(0x080000ac)!==0x45455042||r.byte(0x080000bc)||!callField(r,save))return null;
+ const s={kind:'nav-incoming',mode:'incoming',frame:r.frame,ready:false,neutral:!r.half(0x030022ec),closing:false,ringing:false,waiting:false,message:'',rows:[],cursor:0,scroll:0};
+ const radio=task(r,0x081960e1),script=r.half(0x03000e40);
+ if(r.word(0x03000e44)===0x0809833d&&(script===0x0200||script===0x0201&&[0x08224199,0x082241a0].includes(pc))){if(!callerInfo(r,save,pc,s,text)||!task(r,0x08098215))return null;return radioPage(r,radio,s)?s:null}
+ if(!radio||r.byte(0x0203cd87))return observeContactRegistration(r,save,pc,s);const id=r.half(0x0203cd84);if(!id||id>=855)return null;const p=0x08310030+40*id,cls=r.byte(p+1);if(cls>65)return null;s.name=text(r,p+4,12);s.role=text(r,0x0830fcd4+13*cls,13);return s.name&&s.role&&radioPage(r,radio,s)?s:null
+}
+
+// MatchCall.c registration: exact nested return address + operand identity,
+// standard field printer only, including the blank pre-fanfare frame.
+function trainerRegistration(r,caller){if(caller<0x0800000f||caller>=0x09000000||r.word(0x03000e50)!==0x082742e0)return false;for(const [off,b] of [[15,0x16],[14,4],[13,0x80],[10,0x25],[9,0xe9],[8,1],[7,0x1a],[6,0],[5,0x80],[2,9],[1,8]])if(r.byte(caller-off)!==b)return false;const trainer=r.byte(caller-4)|(r.byte(caller-3)<<8);return trainer>0&&trainer<855&&r.byte(caller-4)===r.byte(caller-12)&&r.byte(caller-3)===r.byte(caller-11)}
+function contactRegistration(r,map,pc,caller){const mode=r.byte(0x03000e41),wait=r.word(0x03000e44),text=r.word(0x03000ea4);if(mode!==1&&mode!==2)return false;let depth=0;if(text===0x08272e0f){if(!trainerRegistration(r,caller))return false;caller=r.word(0x03000e50);depth=1}if(r.byte(0x03000e40)===depth+1){if(!(pc===0x08271330&&wait===0x0809833d)&&!(pc===0x08271331&&wait===0x0809ac99))return false}else if(r.byte(0x03000e40)!==depth||!(pc===caller+1&&wait===0x0809a509||pc===caller+5&&wait===0x08099d95))return false;if(depth)return true;switch(caller){case 0x081ed114:return map===0x1400&&text===0x081ee463;case 0x08213090:return text===0x08213c01;case 0x081df7cf:return text===0x081dfeb4;case 0x081dcd70:return map===0x0100&&text===0x081df1a6;case 0x081efa91:return map===0x1900&&text===0x081f0c0c;case 0x081fa2e9:return map===0x0401&&text===0x082b603a;default:return false}}
+function observeContactRegistration(r,save,pc,s){if(!contactRegistration(r,r.half(save+4),pc,r.word(0x03000e4c)))return null;s.mode='registration';s.name='POKéNAV';s.role='';if(pc===0x08271330&&r.word(0x020201b0)===0x02021fc4&&r.byte(0x020201b0+27)===1&&task(r,0x080a3141)&&task(r,0x08098155)&&!(r.word(0x0600fb80)&0x03ff03ff))return s;const d=observeDialogue(r);if(!d||d.choice>=0||d.blank)return null;s.message=d.text;s.ready=r.byte(0x020201b0+27)===1||pc===0x08271331&&r.word(0x03000e44)===0x0809ac99&&r.byte(0x03000e41)===2;s.waiting=d.waiting&&s.ready;return s}

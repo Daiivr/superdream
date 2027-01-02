@@ -60,7 +60,7 @@ function showEmerald(s){
  closeRegistration(registrationHud);
  if(['nav-main','nav-map','nav-condition'].includes(menuState?.kind)){screen.hidden=true;$('#emerald-canvas').hidden=true;resetRescueHud(rescueHud);drawFieldMenuHud(menuHud,menuState,target=>{if(!paused&&mode==='emerald')menuChoice.request(menuState,target,tickCount)},emeraldSource,emeraldCatalog);$('#adapter-name').textContent='Emerald · original PokéNav';return}
  if(menuState?.kind==='trainer-card')menuState.art=cardArt(emeraldSource,emeraldCatalog,menuState.card);
- if(menuState&&emeraldReady&&emeraldRenderer?.active&&(menuField||['dialogue','market'].includes(menuState.kind)&&s?.phase==='field')){
+ if(menuState&&emeraldReady&&emeraldRenderer?.active&&(menuField||['dialogue','market','nav-incoming'].includes(menuState.kind)&&s?.phase==='field')){
   const field=s?.phase==='field'?{...s,locked:false}:menuField;
   if(emeraldRenderer.supports(field)&&emeraldRenderer.currentId===field.id){
    screen.hidden=true;$('#emerald-canvas').hidden=false;if(!emeraldRenderer.draw(field)){emeraldFallback();return}
@@ -72,7 +72,7 @@ function showEmerald(s){
  if(s?.phase==='rescue'){menuField=null;showRescue(s);return}
  if(s?.phase==='field'&&s.id===0x1000&&emeraldReady&&emeraldRenderer?.active&&!emeraldPreparing)prepareRescue();
  if(rescueShown){rescueShown=false;rescueChoice.clear();rescueStage?.exit();resetRescueHud(rescueHud)}
- if(!emeraldReady||!emeraldRenderer?.supports(s)||s.locked&&!['dialogue','market'].includes(menuState?.kind)){emeraldFallback();return}
+ if(!emeraldReady||!emeraldRenderer?.supports(s)||s.locked&&!['dialogue','market','nav-incoming'].includes(menuState?.kind)){emeraldFallback();return}
  const signature=s.id+':'+s.player.graphic+':'+s.actors.map(a=>(a.mapId??s.id)+':'+a.id+':'+a.graphic).join(',');
  if(!emeraldRenderer.active||emeraldRenderer.currentId!==s.id){
   emeraldFallback();
@@ -124,7 +124,7 @@ async function startRom(bytes,name,{sample=false,remember=false}={}){
 function loop(now){
  if(!session)return;raf=requestAnimationFrame(loop);if(paused||document.hidden)return;
  const dt=last?Math.min(100,now-last):1000/emulator.rate;last=now;acc+=dt*emulator.rate/1000;let n=Math.min(5,Math.floor(acc));if(n===5)acc=0;else acc-=n;
- for(let i=0;i<n;i++){emulator.step(inputMask());if(mode==='emerald'&&session.isEmerald&&(singleClock.active||emeraldState?.phase==='registration'||emeraldState?.phase==='rescue'||menuState?.kind==='nav-main'||menuState?.kind==='nav-map'||menuState?.kind==='nav-condition'||menuState?.kind==='dialogue'||menuState?.kind==='market'||menuState?.kind==='sell'||menuState?.kind==='dex-viewer'||menuState?.kind==='dex-search'||menuState?.kind==='dex'&&menuState.detail))emeraldState=readEmerald();if(session.isGrove)state=observeGrove(emulator.frame())||state;audio.enqueue(emulator.audio());tickCount++}
+ for(let i=0;i<n;i++){emulator.step(inputMask());if(mode==='emerald'&&session.isEmerald&&(singleClock.active||emeraldState?.phase==='registration'||emeraldState?.phase==='rescue'||menuState?.kind==='nav-main'||menuState?.kind==='nav-map'||menuState?.kind==='nav-condition'||menuState?.kind==='nav-incoming'||menuState?.kind==='dialogue'||menuState?.kind==='market'||menuState?.kind==='sell'||menuState?.kind==='dex-viewer'||menuState?.kind==='dex-search'||menuState?.kind==='dex'&&menuState.detail))emeraldState=readEmerald();if(session.isGrove)state=observeGrove(emulator.frame())||state;audio.enqueue(emulator.audio());tickCount++}
  if(n){if(session.isEmerald&&now-lastObserve>=50){lastObserve=now;updateField()}if(mode==='classic')renderClassic(emulator.frame());else if(mode==='emerald'){if(now-lastRender>=33){lastRender=now;showEmerald(emeraldState)}else if(!screen.hidden)renderClassic(emulator.frame());}else if(garden&&state&&now-lastRender>33){lastRender=now;garden.draw(state,now/1000);}}
  if(now-lastFlush>15000){lastFlush=now;flushBattery()}
  if(now-lastStat>=500){let measured=Math.max(0,(emulator.count-lastStatFrame)*1000/(now-lastStat));$('#frame-count').textContent='FRAME '+emulator.count;$('#fps').textContent=measured.toFixed(0)+' FPS';$('#fps').title='Native target '+emulator.rate.toFixed(2)+' Hz';lastStat=now;lastStatFrame=emulator.count;}
