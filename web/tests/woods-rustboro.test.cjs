@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  for(const [id,name,w,h,key] of [[4864,'Route 104',40,80,'0.19'],[2840,'Petalburg Woods',48,44,'24.11'],[768,'Rustboro City',40,60,'0.3']]){
   const a=c.areas[id];assert.deepEqual([a.name,a.width,a.height,a.indoor],[name,w,h,false]);assert.equal(nativeGroveName(id),key);assert.ok(c.entries[a.mesh]);assert.ok(c.derived['grove/'+key+'.raw.bin']);assert.ok(supportedField({id,width:w,height:h,phase:'field',player:{graphic:0}},c));assert.equal(supportedField({id,width:w-1,height:h,phase:'field',player:{graphic:0}},c),false);
  }
- const plan=planPlacements({id:4864,links:[{id:768,x:0,z:-60},{id:0,x:40,z:50},{id:5120,x:0,z:80}]},c);assert.deepEqual(plan.map(v=>v.id),[4864,768,0]);
+ const plan=planPlacements({id:4864,links:[{id:768,x:0,z:-60},{id:0,x:40,z:50},{id:5120,x:0,z:80}]},c);assert.deepEqual(plan.map(v=>v.id),[4864,768,0,5120]);
  for(const g of [12,13,116,117]){assert.ok(c.entries['humans/'+g+'/scene.json']);assert.ok(c.entries['humans/'+g+'/scene.bin']);assert.equal(actorAsset({id:1,graphic:g},{id:768,propIDs:[],graphics:{}},c).key,'humans/'+g)}
  assert.equal(actorAsset({id:7,graphic:88},{id:4864,propIDs:[],graphics:{7:88},actors:{7:0}},c),null);
  const root=process.env.PRISM_GRAPHICS_ROOT;if(root){

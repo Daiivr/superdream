@@ -7894,6 +7894,76 @@
       "sha256": "3fed2afc5104cffa67eddda4295c3ed4966ec8c83648df333b5eb0a5e190bffd",
       "stored": 268,
       "offset": 367445933
+    },
+    "regions/17.0.json": {
+      "bytes": 478,
+      "path": "regions/17.0.json",
+      "sha256": "865eb28204793a546f0194fdb96aa834c6f1e09ea59aab7d65bfe328302170d5",
+      "stored": 478,
+      "offset": 613081349
+    },
+    "regions/17.0.bin": {
+      "bytes": 1779700,
+      "path": "regions/17.0.bin",
+      "sha256": "80cb482f2fedc3a13ee415b95ad3ab8289ba3c9ee7b704d514de07b2fe6ff631",
+      "stored": 101595,
+      "offset": 612979754
+    },
+    "regions/0.11.bin": {
+      "bytes": 9976232,
+      "path": "regions/0.11.bin",
+      "sha256": "31ef9d33d76201a16f20f426d3a7e792238ce33df4af9edfae3e7b9cc3b24059",
+      "stored": 1480457,
+      "offset": 373373842
+    },
+    "regions/0.20.bin": {
+      "bytes": 11048196,
+      "path": "regions/0.20.bin",
+      "sha256": "39b384a9f9c85654eaa3aa9fbc8dbfc26fa349788cac1279e198526e58a2cfe9",
+      "stored": 1809283,
+      "offset": 397126510
+    },
+    "regions/0.21.bin": {
+      "bytes": 6922096,
+      "path": "regions/0.21.bin",
+      "sha256": "593e841284f0098e33b38d6f02c8d5be5c733fe42ee1b3c4c9a0d755e34cc93e",
+      "stored": 1209717,
+      "offset": 398977884
+    },
+    "regions/0.22.bin": {
+      "bytes": 8566872,
+      "path": "regions/0.22.bin",
+      "sha256": "278e06d076177dc756e496f96f02bd83c57e0eb96e557446e9239e71b7cc0af3",
+      "stored": 1520414,
+      "offset": 400232585
+    },
+    "grove/0.11.bin": {
+      "bytes": 324232,
+      "path": "grove/0.11.bin",
+      "sha256": "a5d1fa3ac50c12e893b0712b21f8e9a102959849820ec051558ddd3f23d7a318",
+      "stored": 324232,
+      "offset": 134257290
+    },
+    "grove/0.22.bin": {
+      "bytes": 379440,
+      "path": "grove/0.22.bin",
+      "sha256": "75eeaf7d1748a02559f0124a3b68cf201d953c1e41c51c347fd8e26896cef822",
+      "stored": 379440,
+      "offset": 143759693
+    },
+    "props/launch/scene.bin": {
+      "bytes": 564416,
+      "path": "props/launch/scene.bin",
+      "sha256": "88c8ce1965a501a6681a576b6bb9b610f8f14d7c7cf34d66900047732191b314",
+      "stored": 21792,
+      "offset": 367241712
+    },
+    "props/launch/scene.json": {
+      "bytes": 272,
+      "path": "props/launch/scene.json",
+      "sha256": "f8a1f1fe80669cb4fd16bb8535634fc209826c22b2fa8f9b97b1f11c157b405d",
+      "stored": 272,
+      "offset": 367263504
     }
   },
   "parts": [
@@ -8415,6 +8485,53 @@
       "indoor": false,
       "metadata": "regions/0.31.json",
       "mesh": "regions/0.31.bin"
+    },
+    "17": {
+      "id": 17,
+      "name": "Mr. Briney’s Cottage",
+      "width": 12,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/17.0.json",
+      "mesh": "regions/17.0.bin"
+    },
+    "2816": {
+      "id": 2816,
+      "name": "Dewford Town",
+      "width": 20,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.11.json",
+      "mesh": "regions/0.11.bin"
+    },
+    "5120": {
+      "id": 5120,
+      "name": "Route 105",
+      "width": 40,
+      "height": 80,
+      "indoor": false,
+      "metadata": "regions/0.20.json",
+      "mesh": "regions/0.20.bin",
+      "nativeWithoutGrove": true
+    },
+    "5376": {
+      "id": 5376,
+      "name": "Route 106",
+      "width": 80,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.21.json",
+      "mesh": "regions/0.21.bin",
+      "nativeWithoutGrove": true
+    },
+    "5632": {
+      "id": 5632,
+      "name": "Route 107",
+      "width": 60,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.22.json",
+      "mesh": "regions/0.22.bin"
     }
   },
   "rescue": {
@@ -8503,6 +8620,20 @@
       "bytes": 6346928,
       "sha256": "5bd6061c4e399c185dd12895bce63ca8790155c4376f7c1eae536cb7fb6eebb8",
       "source": "grove/0.31.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.11.raw.bin": {
+      "path": "grove/0.11.raw.bin",
+      "bytes": 2263102,
+      "sha256": "736dfcd7c5c206f129f32fe6a41c6a15e79ae4e85181205443111d5552983f91",
+      "source": "grove/0.11.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.22.raw.bin": {
+      "path": "grove/0.22.raw.bin",
+      "bytes": 4188608,
+      "sha256": "cdad25ad79d5f7d835edfd7c13fa774b95e2dcf4843515e60e4941d72ff7f2d2",
+      "source": "grove/0.22.bin",
       "format": "native-lzfse-raw"
     }
   }

@@ -52,6 +52,21 @@ function berryMotion(r,mapId,plot){
  for(let i=0;i<16;i++){const t=0x03005e00+40*i;if(!r.byte(t+4)||r.word(t)!==0x080faf65)continue;const cycle=r.half(t+10),left=r.half(player+52);if(cycle<=10&&left<16){m.pour=cycle*16+16-left;m.dx=dx;m.dz=dz}break}
  return m;
 }
+// Ferry.swift serves / Region.c ferryPassenger: a hidden real rider is
+// accepted only while locked, paired with the live launch event.
+export const ferryServes=id=>id===0x0b00||((id&255)===0&&(id>>>8)>=19&&(id>>>8)<=24);
+export function ferryPassenger(r,id,actors){
+ if(!ferryServes(id)||!r.byte(0x03000f2c))return null;
+ let graphic=-1,boat=false;
+ for(let i=0;i<16;i++){
+  const o=OBJECT+i*36;if(!(r.byte(o)&1)||r.byte(o+4)>=64)continue;
+  const local=r.byte(o+8),g=r.byte(o+5),hidden=!!(r.byte(o+1)&32);
+  if(local===255&&hidden&&(g===0||g===89))graphic=g;
+  if([1,4,7].includes(local)&&!hidden&&g===88)boat=true;
+ }
+ const launch=actors.find(a=>a.graphic===88&&!a.distant);
+ return boat&&graphic>=0&&launch?{...launch,id:255,graphic}:null;
+}
 export function observeEmerald(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
  const callback=r.word(0x030022c4),destinationGroup=r.byte(0x020322e4),destinationNumber=r.byte(0x020322e5),base={frame:r.frame,callback,phase:'classic',destination:destinationGroup<34?destinationGroup|(destinationNumber<<8):-1};
@@ -64,11 +79,11 @@ export function observeEmerald(r,digest){
  if(!width||!height||width>1024||height>1024||grid>10240||!RAM(r,0x02032318,grid*2))return base;
  const playerIndex=r.byte(0x02037594);
  if(playerIndex>=16)return base;
- const player=actor(r,save,playerIndex);
+ const actors=[];for(let i=0;i<16;i++){const a=actor(r,save,i);if(a&&a.id!==255)actors.push(a);}
+ const avatar=actor(r,save,playerIndex),passenger=!avatar?ferryPassenger(r,id,actors):null,player=avatar??passenger;
  if(!player||player.id!==255||player.px< -7||player.pz< -7||player.px>width+7||player.pz>height+7)return base;
  const tiles=new Uint16Array(width*height);
  for(let z=0;z<height;z++)for(let x=0;x<width;x++)tiles[z*width+x]=r.half(0x02032318+2*((z+7)*(width+15)+x+7));
- const actors=[];for(let i=0;i<16;i++){const a=actor(r,save,i);if(a&&a.id!==255)actors.push(a);}
  // Original regionProps save templates, hide flags and berry growth records.
  const props=[],events=r.word(MAP+4),count=r.byte(events);
  if(ROM(r,events,4)&&count<=64&&RAM(r,save,0x1390))for(let i=0;i<count;i++){
@@ -79,5 +94,5 @@ export function observeEmerald(r,digest){
    if(graphic===60){const slot=r.half(object+14);if(slot>=128||!RAM(r,save,0x1a9c))continue;const tree=save+0x169c+slot*8;prop.berry=r.byte(tree);prop.stage=r.byte(tree+1)&127;prop.yieldCount=r.byte(tree+4);if(prop.stage>5||prop.berry>43)continue;prop.watered=prop.stage>=1&&prop.stage<=4&&!!(r.byte(tree+5)&(1<<(3+prop.stage)));prop.motion=berryMotion(r,r.half(save+4),prop);}
    props.push(prop);
  }
- return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
+ return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
 }

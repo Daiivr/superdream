@@ -2,6 +2,7 @@
 // Copyright 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
 // Original region metadata, chunk transforms, actor graphics and connected-map offsets;
 // do not guess unknown costumes or load unverified maps.
+import {ferryServes} from './emerald-observer.mjs';
 import {validateChunk} from './emerald-mesh.mjs';
 export const TOWN=0x0900,ROUTE=0x1000;
 export const actorKey=(actor,mapId)=>actor.id===255?'player':String(actor.mapId??mapId)+':'+actor.id;
@@ -36,6 +37,7 @@ export function fieldCamera(x,z,aspect,map,{lead=0,liveRoom=false}={}){
  let offset=Math.max(-.78,Math.min(.78,(map.width*.5-.5-x)*.11))*Math.min(1,aspect);
  if(map.links.some(l=>l.x<0&&l.z===0))offset*=smooth(0,5,x);
  if(map.links.some(l=>l.x>0&&l.z===0))offset*=smooth(0,5,map.width-1-x);
+ if(ferryServes(map.id))offset*=smooth(0,6,Math.min(x,z,map.width-1-x,map.height-1-z));
  let target=[x+lead+offset,.96,z-.64];if(liveRoom){const rear=1-smooth(2,Math.max(3,map.height-1),z);target=[target[0],.3,z+rear*(1+smooth(1,1.32,fieldScale))]}
  return {target,eye:[target[0],target[1]+radius*Math.sin(tilt),target[2]+radius*Math.cos(tilt)],fov:2*Math.atan(.38*scale)*180/Math.PI,scale};
 }
