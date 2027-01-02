@@ -9651,6 +9651,76 @@
       "sha256": "55c8691397819a547f4f9d3ae26ec3dfa38c3b715cb6913f48fc64d911217efe",
       "stored": 18243,
       "offset": 55018771
+    },
+    "props/gondola-door/scene.bin": {
+      "path": "props/gondola-door/scene.bin",
+      "offset": 367177998,
+      "stored": 837,
+      "bytes": 10336,
+      "sha256": "fb28a2cc52dced6a0868b22a30022945506dd8c823353908baa5883a08ad27d8"
+    },
+    "props/gondola-door/scene.json": {
+      "path": "props/gondola-door/scene.json",
+      "offset": 367178835,
+      "stored": 261,
+      "bytes": 261,
+      "sha256": "e1104f7447e80aea2e3c68880fcd20405a8e8cedeb7ceb515f0fcabe4f372224"
+    },
+    "props/gondola/scene.bin": {
+      "path": "props/gondola/scene.bin",
+      "offset": 367179096,
+      "stored": 15429,
+      "bytes": 802488,
+      "sha256": "5f83a90ef75df19f3c67bc9e5a41a5ba8a545e4e157bba05f36a00a9acd909bb"
+    },
+    "props/gondola/scene.json": {
+      "path": "props/gondola/scene.json",
+      "offset": 367194525,
+      "stored": 270,
+      "bytes": 270,
+      "sha256": "004a3c1ea56a796904cbe1460f83af1e070949abb6b6f3be19a853d5b790d2e9"
+    },
+    "regions/19.0.bin": {
+      "path": "regions/19.0.bin",
+      "offset": 613493358,
+      "stored": 118139,
+      "bytes": 2351772,
+      "sha256": "ec16773f7f6b032d140405dfa092cecce33569b8e5c8d6868082076770e47cb8"
+    },
+    "regions/19.0.json": {
+      "path": "regions/19.0.json",
+      "offset": 613611497,
+      "stored": 1262,
+      "bytes": 1262,
+      "sha256": "2399196eccd84646239019857845728efecc678926ac4e722dd7c6eb46a2e87b"
+    },
+    "regions/19.1.bin": {
+      "path": "regions/19.1.bin",
+      "offset": 613612759,
+      "stored": 122525,
+      "bytes": 2690812,
+      "sha256": "04715e6c7447d1afae7f7b4b225af4b78d9ad232f586c2b598a1a05559535495"
+    },
+    "regions/19.1.json": {
+      "path": "regions/19.1.json",
+      "offset": 613735284,
+      "stored": 1108,
+      "bytes": 1108,
+      "sha256": "f53d7d031452fab7c8b5ff37af4aa2dff4c0115928ac90d5ba46917ce70f7ed1"
+    },
+    "regions/254.0.bin": {
+      "path": "regions/254.0.bin",
+      "offset": 676122199,
+      "stored": 209028,
+      "bytes": 2599088,
+      "sha256": "2e8b7dd6e6604eca8899dceb6672d7edaa4f91274d33feecb99973a188dde2de"
+    },
+    "regions/254.0.json": {
+      "path": "regions/254.0.json",
+      "offset": 676331227,
+      "stored": 5217,
+      "bytes": 5217,
+      "sha256": "05eb56d2cc26384f67a9da9ea3bfa0ccf518cd121fc134d3f317ebc12951b261"
     }
   },
   "parts": [
@@ -10819,6 +10889,35 @@
       "indoor": true,
       "metadata": "regions/24.104.json",
       "mesh": "regions/24.104.bin"
+    },
+    "19": {
+      "id": 19,
+      "name": "Route 112 · Cable Car Station",
+      "width": 13,
+      "height": 12,
+      "indoor": true,
+      "metadata": "regions/19.0.json",
+      "mesh": "regions/19.0.bin"
+    },
+    "275": {
+      "id": 275,
+      "name": "Mt. Chimney Cable Car Station",
+      "width": 13,
+      "height": 12,
+      "indoor": true,
+      "metadata": "regions/19.1.json",
+      "mesh": "regions/19.1.bin"
+    },
+    "254": {
+      "id": 254,
+      "name": "Mt. Chimney",
+      "width": 49,
+      "height": 40,
+      "indoor": false,
+      "metadata": "regions/254.0.json",
+      "mesh": "regions/254.0.bin",
+      "nativeWithoutGrove": true,
+      "renderOnly": true
     }
   },
   "rescue": {

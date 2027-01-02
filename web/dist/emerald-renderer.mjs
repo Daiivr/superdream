@@ -1,3 +1,4 @@
+import {CableRide,CABLE_SKYWAY,cableStation,cableProjection,cableAssetsReady} from './emerald-cable.mjs';
 import {terrainSeam,terrainSeamTouches} from './emerald-terrain-seam.mjs';
 import {waterfallLevel,waterfallEase,waterfallCurtain} from './emerald-waterfall.mjs';
 import {AshField} from './emerald-ash-field.mjs';
@@ -32,17 +33,17 @@ export class EmeraldRenderer {
   this.renderer.setPixelRatio(this.software?.60:Math.min(1.25,devicePixelRatio||1));this.renderer.outputColorSpace=T.SRGBColorSpace;
   this.scene=new T.Scene();this.scene.background=new T.Color(0x99c7b2);this.scene.add(new T.HemisphereLight(0xfff0c4,0x7094a1,1.5));const legacySun=new T.DirectionalLight(0xffedbb,2.0);legacySun.position.set(32.4,20,8.6);this.scene.add(legacySun);
   const size=this.software?768:1600;this.sunTarget=new T.WebGLRenderTarget(size,size,{depthBuffer:true,stencilBuffer:false});this.sunTarget.depthTexture=new T.DepthTexture(size,size,T.UnsignedShortType);this.sunTarget.depthTexture.compareFunction=T.LessEqualCompare;this.sunTarget.depthTexture.minFilter=this.sunTarget.depthTexture.magFilter=T.LinearFilter;
-  this.wind=new WindField(this.renderer);this.fieldUniforms={...this.wind.uniforms,falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},dojoLamp:{value:new T.Vector4()},sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},screenHeight:{value:1},contacts:{value:nativeContacts()}};this.fieldMaterials=new Map();this.shadowDirty=true;this.groveShare=1;this.groveCastShare=1;this.groveBudgetKey=null;
+  this.wind=new WindField(this.renderer);this.fieldUniforms={...this.wind.uniforms,skyway:{value:0},skywayTime:{value:0},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},dojoLamp:{value:new T.Vector4()},sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},screenHeight:{value:1},contacts:{value:nativeContacts()}};this.fieldMaterials=new Map();this.shadowDirty=true;this.groveShare=1;this.groveCastShare=1;this.groveBudgetKey=null;
   this.camera=new T.PerspectiveCamera(42,1,.1,250);
   this.frustum=new T.Frustum();this.matrix=new T.Matrix4();
   this.seamMaterials=new Map();this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
-  this.fallsInk=new RescueInkRenderer();this.scene.add(this.fallsInk.mesh);this.ash=new AshField();this.ashInk=new RescueInkRenderer();this.scene.add(this.ashInk.mesh);this.ferry=new Ferry();this.cycling=new FieldCycling();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);this.obstacle=new FieldBreak();this.fieldBreakWarm=new Set();this.obstacleInk=new RescueInkRenderer();this.scene.add(this.obstacleInk.mesh);
+  this.fallsInk=new RescueInkRenderer();this.scene.add(this.fallsInk.mesh);this.ash=new AshField();this.ashInk=new RescueInkRenderer();this.scene.add(this.ashInk.mesh);this.ferry=new Ferry();this.cable=new CableRide();this.cableWarm=null;this.cycling=new FieldCycling();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);this.obstacle=new FieldBreak();this.fieldBreakWarm=new Set();this.obstacleInk=new RescueInkRenderer();this.scene.add(this.obstacleInk.mesh);
   this.ferryWake=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,depthWrite:false}));this.ferryWake.visible=false;this.ferryWake.frustumCulled=false;this.ferryWake.renderOrder=12;this.scene.add(this.ferryWake);
   this.horizon=new HorizonScene(this);this.currentId=null;this.current=null;this.active=false;this.busy=false;this.last=0;this.epoch=0;this.clock=0;this.error=null;this.blockedActors='';
  }
  // Metadata is small; actual artwork is mounted only when a region is visited.
  async init(){await this.getMap(TOWN);try{const bytes=await checkedAsset(this.source,this.catalog,'sun.bin');this.bake=new T.DataTexture(bytes.slice(0,384*384*4),384,384,T.RGBAFormat);this.bake.flipY=false;this.bake.minFilter=this.bake.magFilter=T.LinearFilter;this.bake.needsUpdate=true}catch(e){this.bake=null;this.nativeLightingUnavailable=e.message}}
- supports(s){return supportedField(s,this.catalog)}
+ supports(s){return (!s?.renderOnly||!!this.bake)&&supportedField(s,this.catalog)}
  get meshes(){return new Map(Array.from(this.maps).flatMap(([id,m])=>Array.from(m.meshes,([i,mesh])=>[`${id}:${i}`,mesh])))}
  async getMap(id){
   if(this.maps.has(id))return this.maps.get(id);if(!this.catalog.areas[id])throw Error('Map not ported');
@@ -132,7 +133,7 @@ export class EmeraldRenderer {
   if(d.kind==='human'&&this.source.has&&!this.source.has(d.key+'/scene.json')&&map.id===TOWN&&a.graphic!==89)return {kind:'town',key:'town/'+a.id,alias:a.id,scale:[5,6].includes(a.id)?1:.84};
   return d;
  }
- fieldCast(s,map){this.ash.sample(s);const actors=fieldActors(s,map);if(s.id===10){if(!this.circuit.sample(map.circuit,s))throw Error('Native Wattson circuit layout or live grid unavailable');actors.push(...this.circuit.buttons())}else this.circuit.reset();return this.obstacle.sample(s,this.cycling.sample(s,this.ferry.sample(s,map,actors))).map(a=>s.falls?{...a,lift:(a.lift||0)+waterfallLevel(s,a.px,a.pz)}:a)}
+ fieldCast(s,map){this.ash.sample(s);const actors=fieldActors(s,map);if(s.renderOnly||cableStation(map.id)){this.ferry.reset();this.cycling.reset();this.circuit.reset();this.obstacle.reset()}if(s.renderOnly)return actors;if(cableStation(map.id)){const ride=this.cable.sample(s.cable,map.id,actors,s.frame);return ride?.actors||actors}this.cable.reset();if(s.id===10){if(!this.circuit.sample(map.circuit,s))throw Error('Native Wattson circuit layout or live grid unavailable');actors.push(...this.circuit.buttons())}else this.circuit.reset();return this.obstacle.sample(s,this.cycling.sample(s,this.ferry.sample(s,map,actors))).map(a=>s.falls?{...a,lift:(a.lift||0)+waterfallLevel(s,a.px,a.pz)}:a)}
  trackCycling(s){if(!s||!this.active)return;if(s.phase!=='field'){this.ash.reset();this.cycling.suspend();return}if(this.currentId===s.id){this.fieldCast(s,this.current.meta);this.warmFieldBreak(s)}}
  warmFieldBreak(s){
   if(!this.nativeField||!s.breakPartners?.length)return;
@@ -140,6 +141,10 @@ export class EmeraldRenderer {
   for(const key of keys)if(!this.fieldBreakWarm.has(key)&&this.catalog.entries[key+'/scene.json']){
    this.fieldBreakWarm.add(key);this.getModel({kind:key.startsWith('dex/')?'prop':'human',key,scale:.84}).catch(()=>{});
   }
+ }
+ warmCable(){
+  if(this.cableWarm||!this.nativeField||!cableAssetsReady(this.catalog))return;
+  this.cableWarm=(async()=>{const m=await this.getMap(CABLE_SKYWAY);for(let i=0;i<m.meta.chunks.length&&!this.dead;i+=4)await Promise.all(m.meta.chunks.slice(i,i+4).filter(c=>!m.meshes.has(c.i)).map(c=>this.loadTerrain(m,c)));return m})().catch(()=>{this.cableWarm=null})
  }
  trackFerry(s){if(this.active&&this.currentId===s.id&&s.ferryAboard)this.fieldCast(s,this.current.meta)}
  removePerson(p){this.scene.remove(p.group);for(const mesh of p.parts)if(mesh.userData.cycleFrames)mesh.geometry.dispose()}
@@ -172,6 +177,8 @@ export class EmeraldRenderer {
  layout(s){
   const bounds=this.canvas.hidden?this.canvas.parentElement.getBoundingClientRect():this.canvas.getBoundingClientRect(),w=Math.max(2,bounds.width),h=Math.max(2,bounds.height),aspect=w/h;
   if(this.w!==w||this.h!==h){this.w=w;this.h=h;this.renderer.setSize(w,h,false);this.fieldUniforms.screenHeight.value=this.canvas.height}
+  const shot=s.cableFlight?.shot;
+  if(s.renderOnly&&shot){this.camera.position.set(...shot.focus.map((v,i)=>v+shot.offset[i]));this.camera.lookAt(...shot.focus);this.camera.aspect=aspect;this.camera.projectionMatrix.set(...cableProjection(aspect));this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();this.camera.updateMatrixWorld();this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse));return}
   const subject=this.ferry.camera??[s.player.px,s.player.pz],cam=fieldCamera(subject[0],subject[1],aspect,this.current.meta);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.target);this.camera.updateProjectionMatrix();this.camera.projectionMatrix.copy(metalFieldProjection(aspect,cam.scale));this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();if(s.falls){const x=subject[0],z=subject[1],h=waterfallLevel(s,x,z);let close=0;for(const b of s.falls)if(b[1]>0){const reach=waterfallEase((z-b[2]+3.8)/4.3)*waterfallEase((b[3]+4.5-z)/5);close=Math.max(close,reach*waterfallEase((b[1]+3-Math.abs(x-b[0]))/3))}const amount=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:close,focus=new T.Vector3(x,.96,z-.64),track=new T.Vector3(0,h+.09*amount,-.14*amount),arm=this.camera.position.clone().sub(focus),lower=Math.max(0,Math.atan2(arm.y,arm.z)-.59)*amount*.74,turn=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.38*amount).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),lower));this.camera.position.copy(focus.add(track).add(arm.applyQuaternion(turn).multiplyScalar(1-.19*amount)));this.camera.quaternion.premultiply(turn);}this.camera.updateMatrixWorld();
   this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse))
  }
@@ -216,19 +223,19 @@ export class EmeraldRenderer {
   }
  }
  trim(){
-  const retain=new Set([...this.placements,...this.horizon.extras].map(l=>l.id));const old=[...this.maps.entries()].filter(([id])=>!retain.has(id)).sort((a,b)=>a[1].stamp-b[1].stamp);
-  while(this.maps.size>4&&old.length){const [id,m]=old.shift();m.disposed=true;this.scene.remove(m.root);if(m.grove){this.scene.remove(m.grove.scene.root);m.grove.scene.dispose();if(m.grove.soilMaterial){m.grove.soilMaterial.userData.groveFields.forEach(t=>t.dispose());m.grove.soilMaterial.dispose()}}for(const g of m.geometries.values())g.then(g=>g?.dispose()).catch(()=>{});this.maps.delete(id)}
+  const retain=new Set([...this.placements,...this.horizon.extras].map(l=>l.id));if(cableStation(this.currentId)&&this.cableWarm)retain.add(CABLE_SKYWAY);const old=[...this.maps.entries()].filter(([id])=>!retain.has(id)).sort((a,b)=>a[1].stamp-b[1].stamp);
+  while(this.maps.size>4&&old.length){const [id,m]=old.shift();m.disposed=true;this.scene.remove(m.root);if(m.grove){this.scene.remove(m.grove.scene.root);m.grove.scene.dispose();if(m.grove.soilMaterial){m.grove.soilMaterial.userData.groveFields.forEach(t=>t.dispose());m.grove.soilMaterial.dispose()}}for(const g of m.geometries.values())g.then(g=>g?.dispose()).catch(()=>{});this.maps.delete(id);if(id===CABLE_SKYWAY)this.cableWarm=null}
  }
  async prepare(s){
   if(!this.supports(s))throw Error('Map is not supported');
   this.clearTerrainSeams();const before=this.placements.map(l=>({...l,map:this.maps.get(l.id)}));for(const p of this.horizon.active)p.root.visible=false;const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
   for(const a of this.people.values())this.removePerson(a);this.people.clear();
-  const current=await this.getMap(s.id);if(epoch!==this.epoch||this.dead)return false;
+  if(s.id===CABLE_SKYWAY&&this.cableWarm)await this.cableWarm;const current=await this.getMap(s.id);if(epoch!==this.epoch||this.dead)return false;
   this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove||current.meta.nativeWithoutGrove);this.fieldCast(s,current.meta);if([0,0x1100,0x1200,0x1300,0x0300,0x0b18,0x1f00,0x0418,0x0011,0x0b00,0x1400,0x1500,0x1600,0x1700,0x1800,0x0100,0x1900,0x0200,0x1a00,0x1b00,0x1c00,0x1d00,0x0d00,0x2000,0x2100].includes(s.id)&&!this.nativeField)throw Error("Original regional Grove graphics are not installed");this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
   for(const m of this.maps.values()){m.veil=0;m.root.visible=false;if(m.grove)m.grove.scene.root.visible=false;}current.root.position.set(0,0,0);current.root.visible=true;current.stamp=++this.clock;
   // Current map models and visible terrain must arrive before enabling 3D.
   await Promise.all([this.populate(s,epoch,{currentOnly:true}),this.ensureActors(s,current.meta,epoch)]);
-  if(epoch!==this.epoch||this.dead)return false;this.active=current.meshes.size>0&&this.actorReady(s);
+  if(epoch!==this.epoch||this.dead)return false;this.active=current.meshes.size>0&&this.actorReady(s);if(cableStation(s.id))this.warmCable();
   // Adjacent native maps are asynchronous. Failure leaves the current map
   // playable and Classic fallback remains available at an unsupported exit.
   const adjacent=this.placements.filter(l=>l.id!==s.id);
@@ -270,7 +277,7 @@ export class EmeraldRenderer {
    for(const mesh of p.parts)if(mesh.morphTargetInfluences){nativeWalkWeights(mesh.morphTargetInfluences,a.phase??p.phase,a.weight??p.weight)}
    p.px=a.px;p.pz=a.pz;p.placed=true
   }
-  this.updateFerryWake();this.fallsInk.update(waterfallCurtain(s,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));this.ashInk.update(this.ash.draw(new T.Vector2(s.player.px,s.player.pz),globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));this.obstacleInk.update(this.obstacle.draw(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false));this.circuitInk.update(this.circuit.draw(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));if(this.nativeField)this.renderField(s);else this.renderer.render(this.scene,this.camera);
+  this.updateFerryWake();this.fallsInk.update(waterfallCurtain(s,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));this.ashInk.update(this.ash.draw(new T.Vector2(s.player.px,s.player.pz),globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));this.obstacleInk.update(this.obstacle.draw(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false));this.circuitInk.update(this.circuit.draw(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false));if(this.nativeField)this.renderField(s);else this.renderer.render(this.scene,this.camera);this.canvas.style.filter=s.renderOnly?'brightness('+s.cableFlight.opacity+')':cableStation(s.id)&&this.cable.opacity<1?'brightness('+this.cable.opacity+')':'';
   if(!this.busy&&performance.now()-this.last>(this.ferry.riding?120:800)){this.last=performance.now();this.busy=true;this.populate(s,epoch).catch(e=>{this.error=e}).finally(()=>{if(epoch===this.epoch)this.busy=false})}
   return true;
  }
@@ -283,10 +290,10 @@ export class EmeraldRenderer {
   this.ferryWake.geometry.dispose();this.ferryWake.geometry=g;
  }
  renderField(s){
-  const u=this.fieldUniforms,regional=s.id!==TOWN;for(let i=0;i<2;i++)u.falls.value[i].set(...(s.falls?.[i]||[0,0,0,0]));u.fallFlow.value.set(s.player.px,s.player.pz,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:s.frame/59.7275,0);u.dojoLamp.value.set(...dojoUniform(s.dojo,s.player));const ink=dojoBackdrop(s.dojo);if(ink)this.scene.background.setRGB(...ink);else if(this.current.meta.indoor)this.scene.background.setRGB(0,0,0);u.hero.value.set(s.player.px,s.player.pz);const groves=[...this.placements,...this.horizon.extras].map(l=>({l,m:this.maps.get(l.id)})).filter(x=>x.m?.grove);for(const {l,m} of groves){m.grove.scene.root.visible=true;m.grove.scene.uniforms.offset.value.set(l.x,l.z);m.grove.scene.uniforms.horizonVeil.value=m.veil||0;if(m.grove.soilMaterial)m.grove.soilMaterial.uniforms.cut.value=m.meta.id===TOWN&&s.id!==TOWN?1:0;}this.syncTerrainSeams();const actor=this.people.get("player");resetNativeContacts(u.contacts.value,this.ferry.riding?[]:[{id:255,x:s.player.px,z:s.player.pz,scale:actor?.scale||.84,lift:Math.max(0,(actor?.group.position.y||.012)-.012)}]);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
+  const u=this.fieldUniforms,regional=s.id!==TOWN;u.skyway.value=s.renderOnly?1:0;u.skywayTime.value=s.cableFlight?.shot.time??0;for(let i=0;i<2;i++)u.falls.value[i].set(...(s.falls?.[i]||[0,0,0,0]));u.fallFlow.value.set(s.player.px,s.player.pz,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:s.frame/59.7275,0);u.dojoLamp.value.set(...dojoUniform(s.dojo,s.player));const ink=dojoBackdrop(s.dojo);if(ink)this.scene.background.setRGB(...ink);else if(this.current.meta.indoor)this.scene.background.setRGB(0,0,0);u.hero.value.set(s.player.px,s.player.pz);const groves=[...this.placements,...this.horizon.extras].map(l=>({l,m:this.maps.get(l.id)})).filter(x=>x.m?.grove);for(const {l,m} of groves){m.grove.scene.root.visible=true;m.grove.scene.uniforms.offset.value.set(l.x,l.z);m.grove.scene.uniforms.horizonVeil.value=m.veil||0;if(m.grove.soilMaterial)m.grove.soilMaterial.uniforms.cut.value=m.meta.id===TOWN&&s.id!==TOWN?1:0;}this.syncTerrainSeams();const actor=this.people.get("player");resetNativeContacts(u.contacts.value,this.ferry.riding?[]:[{id:255,x:s.player.px,z:s.player.pz,scale:actor?.scale||.84,lift:Math.max(0,(actor?.group.position.y||.012)-.012)}]);u.regional.value=regional?.5:0;u.clock.value=s.frame/59.7275;
   if(groves.length){const hero=[s.player.px,s.player.pz],people=this.fieldCast(s,this.current.meta).filter(a=>a.id!==255&&(this.people.get(actorKey(a,this.currentId))?.scale||0)>.2).map(a=>[a.px,a.pz]).sort((a,b)=>Math.hypot(a[0]-hero[0],a[1]-hero[1])-Math.hypot(b[0]-hero[0],b[1]-hero[1])).slice(0,3);if(this.wind.step(u.clock.value,s.id,hero,[hero,...people],globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false))this.shadowDirty=true;}else this.wind.indoor();
-  const sunKey=regional?[Math.round(s.player.px),Math.round(s.player.pz),s.id].join(':'):'town';
-  if(this.sunKey!==sunKey){this.sunKey=sunKey;this.sun=nativeSunProjection(s.player.px,s.player.pz,regional);u.sunMatrix.value.copy(this.sun.matrix);u.sunSpan.value.set(...this.sun.span);this.shadowDirty=true}
+  const sunKey=s.renderOnly?'cable:'+s.frame:regional?[Math.round(s.player.px),Math.round(s.player.pz),s.id].join(':'):'town';
+  if(this.sunKey!==sunKey){this.sunKey=sunKey;this.sun=nativeSunProjection(s.player.px,s.player.pz,regional,s.cableFlight?.shot.focus);u.sunMatrix.value.copy(this.sun.matrix);u.sunSpan.value.set(...this.sun.span);this.shadowDirty=true}
   if(this.shadowDirty){
    const shadowPlanes=new T.Frustum().setFromProjectionMatrix(this.sun.matrix).planes;this.budgetGroves(groves,s,shadowPlanes,true);this.horizon.pass(shadowPlanes,true);const swapped=[];this.scene.traverse(mesh=>{if(mesh.userData.seamOverlay){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}if(!mesh.isMesh||!mesh.userData.shadow)return;const c=mesh.userData.chunk;if(c.actor===0&&[1,6,7,10,48,49].includes(c.material)){swapped.push([mesh,mesh.material,mesh.visible]);mesh.visible=false;return}swapped.push([mesh,mesh.material,mesh.visible]);mesh.material=mesh.userData.shadow});
    const fallsVisible=this.fallsInk.mesh.visible,ashVisible=this.ashInk.mesh.visible,circuitVisible=this.circuitInk.mesh.visible,obstacleVisible=this.obstacleInk.mesh.visible;this.fallsInk.mesh.visible=false;this.ashInk.mesh.visible=false;this.circuitInk.mesh.visible=false;this.obstacleInk.mesh.visible=false;this.renderer.setRenderTarget(this.sunTarget);this.renderer.clear();this.renderer.render(this.scene,this.sun.camera);this.renderer.setRenderTarget(null);this.fallsInk.mesh.visible=fallsVisible;this.ashInk.mesh.visible=ashVisible;this.circuitInk.mesh.visible=circuitVisible;this.obstacleInk.mesh.visible=obstacleVisible;for(const [mesh,material,visible]of swapped){mesh.material=material;mesh.visible=visible}this.shadowDirty=false;

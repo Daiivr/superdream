@@ -1,3 +1,4 @@
+import {CABLE_LIGHT_GLSL} from './emerald-cable.mjs';
 import {FALL_HEIGHT_GLSL,FALL_LIGHT_GLSL} from './emerald-waterfall.mjs';
 import {DOJO_ATTENUATE_GLSL} from './emerald-dojo-light.mjs';
 // Direct GLSL translation of common field material paths, daylight and grade:
@@ -21,8 +22,8 @@ export function metalFieldProjection(aspect,scale){
  // Metal NDC z=0..1; WebGL NDC z=-1..1. Only depth row changes.
  return new T.Matrix4().set(t/aspect,0,0,0,0,t,0,0,0,0,-1.0008,-.2,0,0,-1,0)
 }
-export function nativeSunProjection(x,z,regional){
- const center=regional?new T.Vector3(Math.round(x),0,Math.round(z)-2):new T.Vector3(10,0,9);
+export function nativeSunProjection(x,z,regional,focus=null){
+ const center=focus?new T.Vector3(...focus):regional?new T.Vector3(Math.round(x),0,Math.round(z)-2):new T.Vector3(10,0,9);
  const eye=center.clone().add(new T.Vector3(32.4,20,8.6)),camera=new T.Camera();
  camera.position.copy(eye);camera.lookAt(center);camera.updateMatrixWorld(true);
  camera.projectionMatrix.set(regional?2/38:2/43,0,0,regional?0:-9/43,0,regional?2/33:1/17,0,0,0,0,regional?-2/72:-2/60,-1,0,0,0,1);
@@ -60,7 +61,7 @@ const fragment=`
 ${windCloudGLSL}
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
 uniform sampler2D paint,bake;uniform sampler2DShadow shadow;uniform mat4 sunMatrix;
-uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture,actor,regionDraw,regional,clock,horizonVeil,screenHeight,fieldFlash;
+uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture,actor,regionDraw,regional,clock,horizonVeil,screenHeight,fieldFlash,skyway,skywayTime;
 #define grovePose NATIVE_GROVE_POSE
 #define kind NATIVE_KIND
 uniform vec4 contacts[4],falls[2],fallFlow;uniform bool shadowPass;
@@ -119,6 +120,8 @@ vec3 rockShade(vec3 c,vec3 p,vec3 n,float sun){float gap;vec3 own=rockHash(vec2(
 vec3 rockPaint(vec3 p,vec3 n,float sun){vec2 q=vec2(p.x+p.y*.45,p.z-p.y*.62);float gap,unused;vec3 a=rockHash(q*vec2(2.7,3.3),gap),b=rockHash(q*vec2(9,15),unused),m=normalize(n+.62*(a-.5));float lit=sat(dot(m,vec3(.83,.512,.22)))*sun,moss=n.y+.30*(b.x-.5)+.22*(a.z-.5),w=fwidth(p.x)*1.5+.002;vec3 stone=mix(vec3(.105,.10,.135),vec3(.56,.48,.38),sat(.14+.80*lit+.12*m.y+.06*(a.x-.5)));stone*=1.-.30*reverseSmooth(.035+w,.035-w,gap);float t=clamp(.10+.12*n.y+.38*sat(dot(n,vec3(.83,.512,.22)))*sun+.26*(b.y-.5),0.,.99)*5.;int i=int(t);return mix(stone*(1.-.4*smoothstep(.50,.62,moss)),mix(nativeGrassRamp[i],nativeGrassRamp[i+1],t-float(i)),step(.62,moss));}
 
 /* NATIVE_WATER_FUNCTIONS */
+
+${CABLE_LIGHT_GLSL}
 ${DOJO_ATTENUATE_GLSL}
 void main(){
  vec3 p=vWorld,n=normalize(vNormal);vec4 texelColor=hasTexture>0.?texture(paint,vUV):vec4(1.);
@@ -148,7 +151,7 @@ void main(){
   if(kind==11.)c=mix(c*(.84+.24*n.y+.13*n.x)+vec3(.045,.063,.008)*smoothstep(.5,.8,n.y),vec3(.42,.69,.79),.04+.29*smoothstep(4.,12.,15.-p.z));
  }
  if(kind==8.&&actor>255.&&actor<400.)c=mix(c,vec3(1.,.84,.58),fieldFlash*.68);
- float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);c=mix(c,vec3(.40,.66,.95),wash);for(int i=0;i<2;i++)if(falls[i].y>0.)c=fallLight(c,p,n,falls[i],fallFlow,actor!=0.,sun);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
+ float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);if(skyway>0.)c=skywayLight(c,vPigment,p,n,sun,kind,cameraPosition,skywayTime);else c=mix(c,vec3(.40,.66,.95),wash);for(int i=0;i<2;i++)if(falls[i].y>0.)c=fallLight(c,p,n,falls[i],fallFlow,actor!=0.,sun);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }
 `;
@@ -159,7 +162,7 @@ export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  return;}`;
  const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
  const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1),...(c.ashTag===1130?{NATIVE_ASH:1}:{})},vertexShader:vertex,fragmentShader:shader,
- uniforms:{dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},fieldFlash:{value:0},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
+ uniforms:{skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},fieldFlash:{value:0},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){

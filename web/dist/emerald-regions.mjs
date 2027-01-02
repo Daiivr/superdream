@@ -1,3 +1,4 @@
+import {CABLE_SKYWAY,cableAssetsReady,cablePlatform,cableStation} from './emerald-cable.mjs';
 import {ASH_MAP} from './emerald-ash-reader.mjs';
 // Derived from Superdream Region.swift, Renderer.swift and HumanCatalog.swift.
 // Copyright 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
@@ -10,7 +11,7 @@ export const TOWN=0x0900,ROUTE=0x1000;
 export const actorKey=(actor,mapId)=>actor.id===255?'player':String(actor.mapId??mapId)+':'+actor.id;
 export const fieldName=(state,catalog)=>catalog?.areas?.[state?.id]?.name||'Classic scene';
 export function supportedField(state,catalog){
- const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&!state.mirageTower&&(state.id!==ASH_MAP||!!state.ash)&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json'))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
+ const a=catalog?.areas?.[state?.id];if(a?.renderOnly)return !!(state.id===CABLE_SKYWAY&&state.renderOnly&&state.phase==='field'&&state.cable?.phase===2&&state.cableFlight&&cableAssetsReady(catalog));return !!(a&&state.phase==='field'&&!state.mirageTower&&(state.id!==ASH_MAP||!!state.ash)&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json'))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
 }
 export function normalizeMap(meta,spec,catalog){
  if(!meta||meta.bytes!==catalog.entries[spec.mesh].bytes||!Array.isArray(meta.chunks)||meta.chunks.length>8192||!meta.chunks.length)throw Error('Invalid native map metadata');
@@ -49,6 +50,7 @@ const bikeAvailable=(g,c)=>[g,rival[g]].some(i=>i!==undefined&&Object.hasOwn(c.e
 // LabProps.swift's exact tile triples and authored furniture offsets. Item
 // props use live actors or clear hide-flag templates, never an invented pickup.
 export function fieldActors(state,map){
+ if(state.renderOnly)return state.cableFlight?.actors||[];
  let cast=[state.player,...state.actors].map(a=>{
   // PropCatalog.swift: Strength boulders preserve actual live fractional
   // coordinates and fixed orientation; do not reconstruct save-template tiles.
@@ -87,7 +89,7 @@ export function fieldActors(state,map){
    else{const t=((m.sparkle+5*i)%32+.5)/32,reach=stage>=4?.62:.36;cast.push(pose(p,slot,'fruit-5',p.x+Math.cos(angle)*(reach+.14*t),p.z+Math.sin(angle)*(reach+.14*t),reach*(.48+1.8*t),angle,.4*Math.sin(Math.PI*t)))}
   }
  }
- return cast;
+ return cableStation(map.id)?cablePlatform(cast,map.id):cast;
 }
 export function actorAsset(actor,map,catalog){
  if(actor.unsupported)return null;

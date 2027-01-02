@@ -1,0 +1,38 @@
+const assert=require('node:assert/strict');
+(async()=>{
+ const {readFieldCable,cableTransit,cablePlatform,CableRide,cableHeight,cableProjection,CABLE_SKYWAY,CABLE_PANELS,CABLE_CABIN,CABLE_OPPOSITE,CableView,cableAssetsReady,cableLoading,CABLE_LIGHT_GLSL}=await import('../dist/emerald-cable.mjs');
+ const O=0x02037350,bytes=new Map([[O,1],[O+8,255],[O+5,89],[0x03000f2c,1]]),words=new Map([[0x03000e48,0x0822ab65],[0x030022c4,0x0815023d]]);let tick=311;
+ const r={gameCode:'BPEE',crc32:0x1f1c08fb,byte:a=>bytes.get(a)||0,word:a=>words.get(a)||0,half:a=>a===0x02002de6?tick:0};
+ assert.deepEqual(readFieldCable(r,19),{source:19,graphic:89,tick:311,phase:2});
+ assert.equal(readFieldCable(r,275),null);
+ tick=618;assert.equal(readFieldCable(r,19),null);tick=0;
+ bytes.set(O+5,1);assert.equal(readFieldCable(r,19),null);bytes.set(O+5,0);
+ words.set(0x030022c4,0x0814fcc9);bytes.set(0x03000f2c,0);assert.equal(readFieldCable(r,19),null);
+ bytes.set(0x03000f2c,1);assert.equal(readFieldCable(r,19).phase,1);
+ const side=(source,tick,graphic=0)=>cableTransit({source,tick,graphic,phase:2}),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8);
+ const s=side(19,0),e=side(19,617),back=side(275,0),mid=side(19,308,89);
+ const car=x=>x.actors.find(a=>a.id===CABLE_CABIN),other=x=>x.actors.find(a=>a.id===CABLE_OPPOSITE);
+ near(car(s).px,5);near(car(e).px,43);near(car(back).px,43);near(other(s).px,43);
+ near(car(mid).lift,cableHeight(car(mid).px));assert.equal(mid.actors.length,7);assert.equal(mid.actors.find(a=>a.id===255).graphic,89);
+ assert.ok(mid.opacity>.99);assert.equal(s.opacity,0);assert.equal(e.opacity,0);assert.equal(mid.actors.filter(a=>CABLE_PANELS.includes(a.id)).length,4);
+ near(car(mid).px+other(mid).px,48);assert.ok(car(mid).pz!==20);assert.ok(mid.shot.time>0);
+ assert.equal(cableProjection(1)[10],-1.002);assert.equal(cableProjection(1)[11],-.16);assert.ok(cableProjection(.5)[5]<cableProjection(1)[5]);
+ const actors=[{id:255,graphic:0,px:4,pz:5},{id:2,graphic:114,px:4,pz:5,mapId:19}],platform=cablePlatform(actors,19);
+ assert.equal(platform.length,4);assert.ok(!platform.some(a=>a.graphic===114));near(platform.find(a=>a.id===255).lift,.088);
+ near(platform.find(a=>a.id===9702).px,4-.784);assert.equal(cablePlatform(actors,4),actors);
+ const cycle=new CableRide(),ride={phase:1,source:19,graphic:0,tick:-1};
+ const p=cycle.sample(ride,19,platform,30);assert.equal(cycle.sample(ride,19,platform,30),p);assert.equal(cycle.boarding,1);
+ for(let i=31;i<63;i++)cycle.sample(ride,19,platform,i);assert.equal(cycle.opacity,0);
+ cycle.sample({phase:2,source:19,graphic:0,tick:617},CABLE_SKYWAY,[],64);for(let i=65;i<85;i++)assert.ok(cycle.sample(null,CABLE_SKYWAY,[],i,true));
+ assert.equal(cycle.sample(null,CABLE_SKYWAY,[],85,true),null);assert.equal(cycle.opacity,1);
+ const cat=require('../dist/emerald-graphics-catalog.json'),{supportedField}=await import('../dist/emerald-regions.mjs');
+ assert.equal(cat.areas[254].renderOnly,true);assert.equal(cat.areas[19].width,13);assert.equal(cat.areas[275].height,12);assert.equal(cat.entries['props/gondola/scene.bin'].bytes,802488);assert.ok(cableAssetsReady(cat));
+ assert.equal(supportedField({id:254,phase:'field',width:49,height:40,player:{graphic:0}},cat),false);
+ const visual=new CableView(),live={frame:10,phase:'classic',id:19,cable:{phase:2,source:19,graphic:0,tick:617}};
+ const v=visual.observe(live,cat);assert.ok(v.renderOnly&&v.id===254&&supportedField(v,cat));assert.equal(live.id,19);assert.equal(live.phase,'classic');assert.equal(visual.observe(live,cat),v);
+ for(let i=11;i<31;i++)assert.equal(visual.observe({frame:i,phase:'classic',cableLoad:true},cat).id,254);
+ assert.equal(visual.observe({frame:31,phase:'classic',cableLoad:true},cat).id,undefined);
+ words.set(0x030022c4,0x08085ffd);assert.equal(cableLoading(r),true);words.set(0x030022c4,0x0815023d);assert.equal(cableLoading(r),false);
+ assert.ok(!/float kind\b/.test(CABLE_LIGHT_GLSL)); // field shader defines kind as a macro
+ console.log('PASS native cable callback validation, both journey directions, panel pose, camera/projection, frame deduplication and bounded load bridge');
+})().catch(e=>{console.error(e);process.exitCode=1});

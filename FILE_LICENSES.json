@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "fd395aa8dd05b714943d35581cd68b12dd01aab6bdc11869cfaade14cc2bbe1a",
+      "sha256": "211789d3de7d9de45d611ec619d581e3f678f06b7973187d8dcc92a9f14f3f65",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5536,6 +5536,11 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "76d4986715e80749338ffe5fbe0750553c578b85f0d478fe36499fb800822442",
       "source": "web/dist/emerald-battle-reader.mjs"
+    },
+    "web/dist/emerald-cable.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/Field.metal; ios/Rendering/Meadow/MeadowNoise.h",
+      "sha256": "5b9ad3474cdb6246b810c366f86258522b660d16487408c38b45343c1168916e"
     },
     "web/dist/emerald-capture.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5599,12 +5604,12 @@
     },
     "web/dist/emerald-field-shading.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "a0f842a42820ac13e4a727ef70df42bc8031766392369daa6431b2ea748c638d",
-      "source": "ios/Packages/Emerald/Sources/Field.metal; Renderer.swift; ios/Rendering/Meadow/Meadow.h; Meadow.metal; NatureSurface.metal; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift"
+      "sha256": "df193c40c403cb8b959933a54c0d4de45f9f9d785dc5cf4c679f5ca3d656d243",
+      "source": "ios/Packages/Emerald/Sources/Field.metal; Renderer.swift; ios/Rendering/Meadow/Meadow.h; Meadow.metal; NatureSurface.metal; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "b78c10e8c23c9fc72d17652287d6fb9cc1b36c169bc275972adb3a35b0330fc9",
+      "sha256": "ced67e7a13a21ad72994ef98ab20b354381080e14b782f13dcb7df445e93ce72",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5669,8 +5674,8 @@
     },
     "web/dist/emerald-observer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "5d31a1ce9f0741a98f84050c9ef3aa11d70e3eee4159a4c06e51dd19635012b1",
-      "source": "ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/Emerald.c; ios/Packages/Emerald/Sources/BerryPlant.c; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift"
+      "sha256": "2cc760750a0400013879ce7ff3abd67ef61de0111fa31c22acf23ebcbff26cdc",
+      "source": "ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/Emerald.c; ios/Packages/Emerald/Sources/BerryPlant.c; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-record-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5684,13 +5689,13 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "969d0b1462096107246ed2a24f551b95b2c60430d331d424812d1c63e945916d",
-      "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/HumanCatalog.swift; SpeciesAppearance.swift; EmeraldProfile.swift"
+      "sha256": "7b455192526b09d41d067a8e916806c17f50fb7eae84c07a1a7e37049c313de2",
+      "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/HumanCatalog.swift; SpeciesAppearance.swift; EmeraldProfile.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "fca097cedaaf917f1f8eea986f79c3a7517774589a915912be10e2101236ebb0",
-      "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift"
+      "sha256": "99937617a6748999e95b08c7fe117a6c254b3c66a6c17ef71b6b59fb2bdd37a0",
+      "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -6256,6 +6261,11 @@
       "license": "MIT",
       "source": "web/dist/emerald-terrain-seam.mjs",
       "sha256": "5f74d64dd6ff5fb676372d58c1757719b64629cfe6846b13d92f85c760957397"
+    },
+    "web/tests/cable-ride.test.cjs": {
+      "license": "MIT",
+      "source": "web/tests/cable-ride.test.cjs",
+      "sha256": "4a7e8a1cead5376ff4139bdbf541987c3215633c5c6a78d1a62e86bb6a5facab"
     },
     "web/tests/terrain-waterfall.test.cjs": {
       "license": "MIT",

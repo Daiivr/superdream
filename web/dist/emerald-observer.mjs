@@ -1,3 +1,4 @@
+import {readFieldCable,cableLoading} from './emerald-cable.mjs';
 import {readWaterfallSpans} from './emerald-waterfall.mjs';
 import {readAshField} from './emerald-ash-reader.mjs';
 import {dojoRequired,readDojoLight} from './emerald-dojo-light.mjs';
@@ -90,6 +91,16 @@ export function readFieldBreak(r,id){
 export function observeEmerald(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
  const callback=r.word(0x030022c4),destinationGroup=r.byte(0x020322e4),destinationNumber=r.byte(0x020322e5),base={frame:r.frame,callback,phase:'classic',destination:destinationGroup<34?destinationGroup|(destinationNumber<<8):-1};
+ // Cable transit calls do not run the ordinary field callback. Validate the
+ // loaded station against its authentic header before sampling the native task.
+ const script=r.word(0x03000e48);
+ if(script===0x0822ab65||script===0x0822ac99){
+  const at=r.word(0x03005d8c);
+  if(!(at&3)&&RAM(r,at,6)){const source=r.half(at+4),header=mapHeader(r,source),layout=r.word(MAP);
+   if(header&&ROM(r,layout,24)&&layout===r.word(header)){const cable=readFieldCable(r,source);if(cable)base.cable=cable}
+  }
+ }
+ if(cableLoading(r))base.cableLoad=true;
  if(callback!==PLAY)return base;
  const save=r.word(0x03005d8c);if(save&3||!RAM(r,save,0x34))return base;
  const id=r.half(save+4),header=mapHeader(r,id),layout=r.word(MAP);
