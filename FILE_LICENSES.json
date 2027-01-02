@@ -5614,7 +5614,7 @@
     },
     "web/dist/emerald-grove-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "0c667f8c4a8f32a79fd11b07afd1024bd4905ac7c143fb977f738a1a8f8c6494",
+      "sha256": "74189c4dc376255794bcda09c1b3f81e1b716b4da07e62b351afdf7e0431f212",
       "source": "ios/Packages/Emerald/Sources/Grove.metal; Grove.swift; GroveLook.h"
     },
     "web/dist/emerald-grove.mjs": {
@@ -5689,7 +5689,7 @@
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "564734c6a5ce03f4e7b96db08f3e67ff7c4771b99bc5931616b5a657e75561bf",
+      "sha256": "fca097cedaaf917f1f8eea986f79c3a7517774589a915912be10e2101236ebb0",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {

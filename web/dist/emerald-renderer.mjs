@@ -204,11 +204,15 @@ export class EmeraldRenderer {
   const maps=this.placements.map(l=>({l,m:this.maps.get(l.id)})).filter(q=>q.m?.root.visible);
   for(const {l,m} of maps)for(const exit of m.meta.links){
    const link=maps.find(q=>q.l.id===exit.id),n=link?.m;if(!n?.grove?.map.soil||!m.grove||m.meta.indoor||n.meta.indoor)continue;
-   const b={...link.l,width:n.meta.width,height:n.meta.height},a={...l,width:m.meta.width,height:m.meta.height},edge=terrainSeam(a,b);if(!edge)continue;
-   const key=m.meta.id+':'+n.meta.id,weight=m.grove.map.soil?.5:1;
-   let mat=this.seamMaterials.get(key);if(!mat){mat=groveSoilMaterial(n.grove.scene,this.fieldUniforms,false,true);this.seamMaterials.set(key,mat)}
-   mat.uniforms.seam.value.set(edge.axis,edge.border,edge.side,edge.band);mat.uniforms.seamExtent.value.set(edge.start,edge.end);mat.uniforms.seamWeight.value=weight;
-   for(const [i,mesh] of m.meshes){const c=m.meta.chunks[i];if(!mesh||!c||c.material!==1||!terrainSeamTouches(c,l,edge))continue;const overlays=mesh.userData.seams??=new Map();if(!overlays.has(key)){const overlay=new T.Mesh(mesh.geometry,mat);overlay.renderOrder=7;overlay.userData.seamOverlay=true;overlay.frustumCulled=false;mesh.add(overlay);overlays.set(key,overlay)}}
+   const both=m.grove.map.soil&&n.grove.map.soil;
+   // A canonical field at the shared boundary guarantees matching authored paint from either direction.
+   // Let the other field approach it gradually, while retaining each map's original vegetation and geometry.
+   const b={...link.l,width:n.meta.width,height:n.meta.height},a={...l,width:m.meta.width,height:m.meta.height},edge=terrainSeam(a,b,{band:3});if(!edge)continue;
+   const key=m.meta.id+':'+n.meta.id,weight=1,paint=both&&m.meta.id<n.meta.id?m:n;
+   let mat=this.seamMaterials.get(key);if(!mat){mat=groveSoilMaterial(paint.grove.scene,this.fieldUniforms,false,true);this.seamMaterials.set(key,mat)}
+   mat.uniforms.seam.value.set(edge.axis,edge.border,edge.side,edge.band);mat.uniforms.seamExtent.value.set(edge.start,edge.end);mat.uniforms.seamWeight.value=weight;mat.uniforms.seamCommon.value=both?1:0;
+   const coverKey=key+':cover';let cm=this.seamMaterials.get(coverKey);if(!cm){cm=groveSoilMaterial(paint.grove.scene,this.fieldUniforms,false,true);this.seamMaterials.set(coverKey,cm)}cm.uniforms.seam.value.copy(mat.uniforms.seam.value);cm.uniforms.seam.value.w=2.1;cm.uniforms.seamExtent.value.copy(mat.uniforms.seamExtent.value);cm.uniforms.seamWeight.value=weight;cm.uniforms.seamCommon.value=both?1:0;cm.uniforms.seamDecor.value=1;
+   for(const [i,mesh] of m.meshes){const c=m.meta.chunks[i];if(!mesh||!c||!(c.material===1||both&&(c.material===6&&c.top<=.04||c.material===0))||!terrainSeamTouches(c,l,edge))continue;const overlays=mesh.userData.seams??=new Map();if(!overlays.has(key)){const overlay=new T.Mesh(mesh.geometry,c.material===0?cm:mat);overlay.renderOrder=7;overlay.userData.seamOverlay=true;overlay.frustumCulled=false;mesh.add(overlay);overlays.set(key,overlay)}}
   }
  }
  trim(){
