@@ -1,3 +1,4 @@
+import {AWAKENING_LIGHT_GLSL} from './emerald-awakening-light.mjs';
 import {SCOPE_GLSL} from './emerald-field-scope.mjs';
 import {SPRING_LEG_GLSL} from './emerald-spring.mjs';
 import {CABLE_LIGHT_GLSL} from './emerald-cable.mjs';
@@ -76,9 +77,11 @@ uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture
 uniform vec4 contacts[4],falls[2],fallFlow;uniform bool shadowPass;
 ${FALL_HEIGHT_GLSL}
 ${FALL_LIGHT_GLSL}
+uniform vec2 legendEye;uniform float legendActor,awakeningTime;uniform vec4 awakeningOrb,awakeningHead,awakeningPulse;
 out vec4 fragColor;
 #define gl_FragColor fragColor
 float sat(float x){return clamp(x,0.,1.);}
+${AWAKENING_LIGHT_GLSL}
 vec3 grade(vec3 c){return min(c,vec3(.68))+.32*(1.-exp(-max(c-.68,0.)/.32));}
 float rimNoise(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);vec4 h=fract(sin(vec4(0,1,57,58)+i.x+57.*i.y)*43758.55);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}
 bool canopyGap(vec3 p,vec3 eye){vec2 q=p.xz+p.y*vec2(.7,.4);float radius=1.02+.62*rimNoise(q*4.3)+.24*rimNoise(q*13.+5.);float reach=(eye.z-hero.y)/(eye.y-1.);return length(vec2(p.x-hero.x,p.z-hero.y-(p.y-1.)*reach))<radius;}
@@ -133,7 +136,7 @@ vec3 rockPaint(vec3 p,vec3 n,float sun){vec2 q=vec2(p.x+p.y*.45,p.z-p.y*.62);flo
 ${CABLE_LIGHT_GLSL}
 ${DOJO_ATTENUATE_GLSL}
 void main(){
- vec3 p=vWorld,n=normalize(vNormal);vec4 texelColor=hasTexture>0.?texture(paint,vUV):vec4(1.);
+ vec3 p=vWorld,n=normalize(vNormal);vec4 texelColor=hasTexture>0.?texture(paint,vUV+legendEye):vec4(1.);
  if(shadowPass){if(actor==0.&&regionDraw==2.&&p.z<regionOffset.y-.5)discard;if(kind==2.&&texelColor.a<.45)discard;gl_FragColor=vec4(0.);return;}
  if((kind==2.||kind==8.)&&texelColor.a<.45)discard;
  if(actor==0.&&regionDraw==1.&&horizonVeil!=0.){float grain=fract(52.9829189*fract(dot(floor(vec2(gl_FragCoord.x,screenHeight-gl_FragCoord.y)),vec2(.06711056,.00583715))));if((grain<abs(horizonVeil))==(horizonVeil>0.))discard;}
@@ -156,11 +159,11 @@ void main(){
  }else{
   if(kind==3.){float grain=dot(texelColor.rgb,vec3(.32,.55,.13));if(vUV.x<.5&&vUV.y>.5){vec3 clay=vPigment.b>1.4?vec3(.068,.28,.38):vec3(.77,.135,.071);c=clay*(.693+.29*vPigment.g)*(.68+.66*grain);}else if(vUV.y>.5)c=mix(vec3(.113,.049,.058),vec3(.41,.161,.084),smoothstep(.033,.43,vPigment.g))*(.738+1.4*grain);else if(vUV.x<.5)c=vec3(1,.873,.64)*vPigment*(.71+.42*grain);else c=mix(vec3(.44,.316,.284),texelColor.rgb,.55)*vPigment;}
   if(kind==4.){vec2 tile=fract(vUV*2.);if(vUV.x<.5){vec2 q=(vec2(vUV.x*2.,vUV.y)-vec2(.5,.704))*vec2(1,1.85);float diamond=abs(q.x)+abs(q.y);c=mix(mix(vec3(.033,.136,.157),vec3(.112,.383,.352),vUV.y),c,.34);if(diamond<.293)c=vec3(.58,.33,.114);if(diamond<.242)c=vec3(1,.85,.45);}else if(vUV.y>.5){vec2 edge=min(tile,1.-tile);vec3 glass=mix(vec3(.44,.78,.84),vec3(.061,.175,.242),tile.y);if(min(edge.x,edge.y)<.08)glass=vec3(.275,.131,.071);else if(abs(tile.x-.5)<.023||abs(tile.y-.58)<.019)glass=vec3(.87,.675,.436);c=mix(glass,c,.25);}}
-  if(kind==5.)c=vPigment*.72;c=litSurface(c,p,n,sun,person);
+  if(kind==5.)c=vPigment*.72;c=legendActor>0.?fieldLegend(c,n,cameraPosition-p,sun,awakeningTime>=0.?0.:-1.,awakeningHead.w):litSurface(c,p,n,sun,person);
   if(kind==11.)c=mix(c*(.84+.24*n.y+.13*n.x)+vec3(.045,.063,.008)*smoothstep(.5,.8,n.y),vec3(.42,.69,.79),.04+.29*smoothstep(4.,12.,15.-p.z));
  }
  if(kind==8.&&actor>255.&&actor<400.)c=mix(c,vec3(1.,.84,.58),fieldFlash*.68);
- float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);if(skyway>0.)c=skywayLight(c,vPigment,p,n,sun,kind,cameraPosition,skywayTime);else c=mix(c,vec3(.40,.66,.95),wash);for(int i=0;i<2;i++)if(falls[i].y>0.)c=fallLight(c,p,n,falls[i],fallFlow,actor!=0.,sun);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);if(kind==8.&&actor!=0.)c=fieldScopeSweep(c,p,scopeReveal,scopeScale);gl_FragColor=vec4(c,1.);
+ float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);if(skyway>0.)c=skywayLight(c,vPigment,p,n,sun,kind,cameraPosition,skywayTime);else c=mix(c,vec3(.40,.66,.95),wash);for(int i=0;i<2;i++)if(falls[i].y>0.)c=fallLight(c,p,n,falls[i],fallFlow,actor!=0.,sun);if(awakeningTime>=0.)c=awakeningLight(c,p,n,cameraPosition,vec4(awakeningTime,0.,-29.,0.),awakeningOrb,awakeningHead,awakeningPulse,vec4(0.,0.,legendActor>0.?-29.:0.,0.),actor!=0.);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);if(kind==8.&&actor!=0.)c=fieldScopeSweep(c,p,scopeReveal,scopeScale);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }
 `;
@@ -171,7 +174,7 @@ export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  return;}`;
  const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
  const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1),...(c.ashTag===1130?{NATIVE_ASH:1}:{})},vertexShader:vertex,fragmentShader:shader,
- uniforms:{surfEnabled:{value:0},surfContact:{value:new T.Vector4()},surfRing:{value:new T.Vector4()},surfCourse:{value:new T.Vector3()},skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},springAction:{value:new T.Vector2()},fieldFlash:{value:0},flightLid:{value:0},scopeReveal:{value:new T.Vector4(0,0,0,0)},scopeScale:{value:1},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
+ uniforms:{legendEye:{value:new T.Vector2()},legendActor:{value:0},awakeningTime:{value:-1},awakeningOrb:{value:new T.Vector4()},awakeningHead:{value:new T.Vector4()},awakeningPulse:{value:new T.Vector4()},surfEnabled:{value:0},surfContact:{value:new T.Vector4()},surfRing:{value:new T.Vector4()},surfCourse:{value:new T.Vector3()},skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},springAction:{value:new T.Vector2()},fieldFlash:{value:0},flightLid:{value:0},scopeReveal:{value:new T.Vector4(0,0,0,0)},scopeScale:{value:1},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){

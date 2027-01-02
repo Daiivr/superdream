@@ -2,8 +2,8 @@
    acceptance checks have been demonstrated. Edit evidence to identify the check. */
 window.ROADMAP = {
   updated: "2027-01-02",
-  version: "Preview 0.11.56 · original Strength field animation",
-  releaseNote: "Translated the original Strength field-call task, trainer brace and partner summon, recall and gravel effect without altering the boulder or collision. In the actual cartridge HM04 was acquired in Rusturf Tunnel and taught to Marill, 116 authentic summon observations were recognized; two boulders moved by normal controller input, and fractional motion was observed. Source poses and original models checked offscreen with the translated field GLSL and shadows (zero GL errors); live browser GPU still unavailable. 195 maps, 67 passing local suites. Next: actual Magma Hideout traversal, Groudon awakening and Aqua Hideout.",
+  version: "Preview 0.11.57 · original Groudon awakening",
+  releaseNote: "Translated the original Magma Hideout Groudon awakening: 732 consecutive actual cartridge event frames from 0 to 731, original 19-joint pack rig, eyes, standing, steps, cry and departure, source camera, orb lighting, ink trails and radial pressure. Seven actual event keyframes rendered with original models and translated field GLSL on offscreen Mesa GLES3; exact ink and radial pressure shader tested. Browser live GPU remains pending. 195 maps, 68 passing local suites. Next: Maxie, Aqua Hideout actual story, coastal regions and Dive.",
   phases: [
     {
       id: "foundation", title: "Port foundation", subtitle: "Establish the architecture and legal boundary before building.",
