@@ -2,8 +2,8 @@
    acceptance checks have been demonstrated. Edit evidence to identify the check. */
 window.ROADMAP = {
   updated: "2027-01-02",
-  version: "Preview 0.11.62 · Sky Pillar, Victory Road and Maxie",
-  releaseNote: "Actual Maxie victory confirmed after using real Revive and Super Potion through the battle Bag; all three opponents defeated via normal controller input. Registered 14 original Cave of Origin, Victory Road and Sky Pillar environments (280 maps), visually verified offscreen with native source shaders and cartridge-layout test fixtures. Original Sky Pillar dynamic stone and shaft geometry, dust, fall/landing clocks and 16-frame verified loader hold translated; Victory Road native darkness visually checked separately. The Rayquaza event, live traversal, Aqua Hideout and HM08 gameplay and browser GPU verification remain pending. 76 passing local suites. Next: Aqua Hideout and Mossdeep, original Rayquaza/Kyogre sequences.",
+  version: "Preview 0.11.63 · original Kyogre, Rayquaza and cave variants",
+  releaseNote: "Translated original Kyogre and Rayquaza pack-rig performances, native cartridge event clocks, orb/wind particles, camera and pressure effects, and source lighting. Nine 3D event fixtures rendered with original assets and shaders. Added 24 original Seafloor/Shoal rooms and alternate Sky Pillar/Seafloor layouts (304 registered maps); source asset views visually checked. Shoal native tide selection and salt/shell deposit state/ink translated; upstream Shoal meshes remain basic blockouts. 77 passing local suites. Actual live legendary events, Aqua Hideout progression, HM08, remaining underwater entrances and browser GPU testing still pending. Next: actual Aqua Hideout and Mossdeep, native Caldera cinema.",
   phases: [
     {
       id: "foundation", title: "Port foundation", subtitle: "Establish the architecture and legal boundary before building.",

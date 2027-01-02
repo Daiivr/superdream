@@ -1,3 +1,4 @@
+import {readShoalDeposits} from './emerald-shoal-cave.mjs';
 import {ICE_GYM,ICE_PILLAR,readIceGym,iceGymPlayer} from './emerald-ice-gym.mjs';
 import {readAwakening} from './emerald-awakening.mjs';
 import {readAirGates,AIR_GATE_MAP} from './emerald-air-gate.mjs';
@@ -24,6 +25,13 @@ function mapHeader(r,id){
  const table=r.word(0x08486578+group*4),off=(id>>>8)*4;
  if(!ROM(r,table+off,4))return 0;
  const header=r.word(table+off);return ROM(r,header,8)?header:0;
+}
+// Native Region.c loadedAlternate/regionPresentationID for the authored
+// Shoal tides, Seafloor lava and Sky Pillar intact-floor layouts.
+export function alternatePresentation(r,id,save,header,layout){
+ const index=({0x2e18:168,0x2f18:169,0x2418:326,0x4f18:433,0x5018:434,0x5118:435,0x5218:436,0x5418:437,0x5518:438})[id];
+ if(!index||!header||!RAM(r,save,52)||save&3||r.half(save+4)!==id||r.half(save+0x32)!==index||layout!==r.word(0x08481dd4+(index-1)*4)||r.word(MAP+4)!==r.word(header+4))return id;
+ return id===0x2e18?0x3218:id===0x2f18?0x3318:id+65536
 }
 function actualGraphic(r,save,g){
  if(g<240||g>255||save&3||!RAM(r,save,0x13dc))return g;
@@ -124,8 +132,9 @@ export function observeEmerald(r,digest){
  if(callback!==PLAY)return base;
  const save=r.word(0x03005d8c);if(save&3||!RAM(r,save,0x34))return base;
  const id=r.half(save+4),header=mapHeader(r,id),layout=r.word(MAP);
+ const sceneId=alternatePresentation(r,id,save,header,layout);
  const labAlternate=id===0x0401&&layout===0x08480dac,route111Alternate=id===0x1a00&&layout===0x08470bd8;
- if(!header||!ROM(r,layout,24)||(!labAlternate&&r.word(MAP+4)!==r.word(header+4))||(!labAlternate&&!route111Alternate&&r.word(header)!==layout))return base;
+ if(!header||!ROM(r,layout,24)||(!labAlternate&&r.word(MAP+4)!==r.word(header+4))||(!labAlternate&&!route111Alternate&&sceneId===id&&r.word(header)!==layout))return base;
  const dojo=dojoRequired(r,id)?readDojoLight(r,id):null;if(dojoRequired(r,id)&&!dojo)return base;
  const width=r.word(layout),height=r.word(layout+4),grid=(width+15)*(height+14);
  if(!width||!height||width>1024||height>1024||grid>10240||!RAM(r,0x02032318,grid*2))return base;
@@ -149,5 +158,5 @@ export function observeEmerald(r,digest){
    if(graphic===60){const slot=r.half(object+14);if(slot>=128||!RAM(r,save,0x1a9c))continue;const tree=save+0x169c+slot*8;prop.berry=r.byte(tree);prop.stage=r.byte(tree+1)&127;prop.yieldCount=r.byte(tree+4);if(prop.stage>5||prop.berry>43)continue;prop.watered=prop.stage>=1&&prop.stage<=4&&!!(r.byte(tree+5)&(1<<(3+prop.stage)));prop.motion=berryMotion(r,r.half(save+4),prop);}
    props.push(prop);
  }
- return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,dojo,spring,springTrainers,mirage,mirageFloor,iceGym,airGates,scope:readFieldScope(r,actors,locked),surf:readSurfSignal(r,id),falls:readWaterfallSpans(r,id,layout,width,height),mirageTower:id===0x1a00&&!route111Alternate&&(tiles[58*width+19]&0x3ff)===0x3e4&&Math.abs(player.x-19)<13&&Math.abs(player.z-58)<15,awakening:id===0x5b18?readAwakening(r,id):-1,obstacle:readFieldBreak(r,id),ash:readAshField(r,id),ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
+ return {...base,phase:'field',id:sceneId,liveId:id,group:id&255,number:id>>>8,layout,width,height,tiles,player:sceneId===id?player:{...player,mapId:sceneId},actors:sceneId===id?actors:actors.map(a=>a.mapId===id?{...a,mapId:sceneId}:a),props,shoalDeposits:readShoalDeposits(r,id),dojo,spring,springTrainers,mirage,mirageFloor,iceGym,airGates,scope:readFieldScope(r,actors,locked),surf:readSurfSignal(r,id),falls:readWaterfallSpans(r,id,layout,width,height),mirageTower:id===0x1a00&&!route111Alternate&&(tiles[58*width+19]&0x3ff)===0x3e4&&Math.abs(player.x-19)<13&&Math.abs(player.z-58)<15,awakening:readAwakening(r,id),obstacle:readFieldBreak(r,id),ash:readAshField(r,id),ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
 }

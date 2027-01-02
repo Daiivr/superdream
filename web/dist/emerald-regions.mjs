@@ -103,7 +103,8 @@ export function actorAsset(actor,map,catalog){
  if(actor.unsupported)return null;
  // Sky Pillar living Rayquaza requires Awakening.swift and FieldLegend.swift
  // stage/rig rather than a generic static costume; keep Classic until ported.
- if(map.id===0x5518&&[207,41].includes(actor.graphic))return null;
+ if((map.id&65535)===0x5518&&[207,41].includes(actor.graphic)&&!actor.legend)return null;
+ if((map.id&65535)===0x2418&&[197,205].includes(actor.graphic)&&!actor.legend)return null;
  if(actor.asset&&Object.hasOwn(catalog.entries,actor.asset+'/scene.json'))return {kind:'prop',key:actor.asset,scale:actor.scale??1};
  if(actor.graphic>=240)return null; // unresolved cartridge graphics variables are not costumes
  if(map.id!==0x0401&&actor.graphic===59&&map.propIDs?.includes(actor.id)&&Object.hasOwn(catalog.entries,'props/item/scene.json'))return {kind:'prop',key:'props/item',scale:1};

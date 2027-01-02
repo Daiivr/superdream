@@ -26,9 +26,49 @@ float orbSplit(vec3 p, float seam) {
     return p.y + fracture - mix(-.35, 3.82, seam);
 }
 
+// MeadowNoise.h fixed-in-world grain and derivative filter.
+float stoneGrain(vec2 xy){vec2 uv=floor(xy);vec4 x=uv.x+vec4(0,1,0,1),y=uv.y+vec4(0,0,1,1);vec4 salt=fract(x*.03773+y*.1171);salt=fract((salt*17.334+2.121)*salt*(salt+17.61));vec2 f=fract(xy);f=f*f*(3.-2.*f);vec2 row=mix(salt.xz,salt.yw,f.x);vec2 w=fwidth(xy);return mix(mix(row.x,row.y,f.y),.5,smoothstep(.3,.9,max(w.x,w.y)));}
+vec3 pillarLight(vec3 c, vec3 p, vec3 n, vec3 eye,
+                                 vec4 marker, vec4 root, vec4 head,
+                                 vec4 pulse, bool actor, bool legend) {
+  vec3 view = normalize(eye - p);
+  vec3 light = vec3(.16, 1., .64);
+  vec3 solar = vec3(1., .84, .39);
+  float power = head.w;
+  vec3 front = head.xyz - p;
+  vec2 offset = p.xz - root.xz;
+  float d = length(offset);
+  float radial = exp2(-.26 * d * d);
+  float bounce = (sat(dot(n, normalize(front + .0001))) + .23) * radial;
+  vec3 reflected =
+      light * (.23 + .86 * power) + solar * (.086 + power * .24);
+  vec3 cloud = vec3(.55, .75, .89);
+  vec3 original = mix(c, cloud, smoothstep(16.f, 40.f, distance(eye, p)));
+  c *= mix(vec3(1.), vec3(.41, .54, .72), root.w);
+  c += reflected * bounce * (.25 + .54 * c) * root.w * (legend ? .24 : 1.f);
+  if (actor) {
+    float rim = 1.f - sat(dot(n, view));
+    c +=
+        rim * rim * reflected * (.58 + power) * root.w * (legend ? .33 : 1.f);
+    c += c * root.w * .32;
+  } else if (abs(p.y) < .28 && d < 4.2) {
+    float t = marker.x;
+    float gi = stoneGrain(p.xz * 11.85 + sin(p.y * 9.34));
+    float f = sin(d * 21.1 - t * .25 + gi * .77);
+    float beam = smoothstep(.77, 1.f, f) * gi;
+    c += (light + .35 * solar) * beam * power *
+         (1.f - smoothstep(1.3, 4.2, d));
+    c *= 1.f - .46 * exp2(-2.24 * d * d) * root.w;
+  }
+  float haze = smoothstep(8.f, 27.f, distance(eye, p));
+  vec3 result = mix(c, cloud, haze);
+  return mix(original, result, pulse.x);
+}
+
 vec3 awakeningLight(vec3 c, vec3 p, vec3 n, vec3 eye,
                                     vec4 marker, vec4 orb, vec4 head,
                                     vec4 pulse, vec4 action, bool actor) {
+  if(marker.y<0.)return pillarLight(c,p,n,eye,marker,orb,head,pulse,actor,action.z==-29.);
   bool sea = marker.y > .5;
   vec3 dye = sea ? vec3(1, .063, .017) : vec3(.042, .23, 1);
   vec3 hot = sea ? vec3(.024, .68, 1) : vec3(1, .19, .014);

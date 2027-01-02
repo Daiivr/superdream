@@ -3083,8 +3083,8 @@
       "bytes": 50730,
       "path": "dex/404/face.png",
       "sha256": "d4f6ee202373d2452655805a7d182140de52b0cf0f0f7b77d49cabefbc8a6391",
-      "stored": 50730,
-      "offset": 87533472
+      "offset": 87533472,
+      "stored": 50730
     },
     "dex/405/face.png": {
       "bytes": 69612,
@@ -3097,8 +3097,8 @@
       "bytes": 64628,
       "path": "dex/406/face.png",
       "sha256": "08d206fb26c0f36ad332a2cbdaca28714eafaf357259dda8bff6513dd5477f18",
-      "stored": 64628,
-      "offset": 88083311
+      "offset": 88083311,
+      "stored": 64628
     },
     "dex/407/face.png": {
       "bytes": 39951,
@@ -6870,22 +6870,22 @@
       "bytes": 4805016,
       "path": "humans/21/scene.bin",
       "sha256": "5ed56fe269082ffb8c9ac0e959046a905c79eb3ec653cc045d369c3904030fb2",
-      "stored": 673178,
-      "offset": 249942046
+      "offset": 249942046,
+      "stored": 673178
     },
     "humans/21/scene.json": {
       "bytes": 237,
       "path": "humans/21/scene.json",
       "sha256": "7e999dbe1b0e9429e99261f22563a573c4a30d7adccfd2f43d5045efc4070410",
-      "stored": 237,
-      "offset": 250615224
+      "offset": 250615224,
+      "stored": 237
     },
     "humans/21/t1.png": {
       "bytes": 489429,
       "path": "humans/21/t1.png",
       "sha256": "ae7176883eeb5eb4212d5ea695092ff9d5cf31935817adf976c80c3f358d9de4",
-      "stored": 489429,
-      "offset": 250615461
+      "offset": 250615461,
+      "stored": 489429
     },
     "humans/219/scene.bin": {
       "bytes": 6397964,
@@ -7339,22 +7339,22 @@
       "bytes": 3751720,
       "path": "humans/117/scene.bin",
       "sha256": "4919590572ed30161b2cd1432e7884da4b5c157cdb8cfa014c6762e523597e28",
-      "stored": 535092,
-      "offset": 210167648
+      "offset": 210167648,
+      "stored": 535092
     },
     "humans/117/scene.json": {
       "bytes": 239,
       "path": "humans/117/scene.json",
       "sha256": "7b06f818dbb2657e6dcfb551402ee344af132762ca323e3965f97944e1dfb38e",
-      "stored": 239,
-      "offset": 210702740
+      "offset": 210702740,
+      "stored": 239
     },
     "humans/117/t1.png": {
       "bytes": 408513,
       "path": "humans/117/t1.png",
       "sha256": "8369e5f357290f6534dfbcab7975b996bfc8f83118edafce9e720a00ba5968fb",
-      "stored": 408513,
-      "offset": 210702979
+      "offset": 210702979,
+      "stored": 408513
     },
     "humans/12/scene.bin": {
       "bytes": 4645648,
@@ -8218,25 +8218,25 @@
       "offset": 207102984
     },
     "humans/118/scene.bin": {
-      "path": "humans/118/scene.bin",
       "bytes": 5964312,
+      "path": "humans/118/scene.bin",
       "sha256": "649191897960d68599e0664f1348507416a4f172c11059e8968ad2eb437e0dd5",
-      "stored": 761926,
-      "offset": 211111492
+      "offset": 211111492,
+      "stored": 761926
     },
     "humans/118/scene.json": {
-      "path": "humans/118/scene.json",
       "bytes": 238,
+      "path": "humans/118/scene.json",
       "sha256": "0ed9dc585526bf64762a783d342037efba9fdcf95f24744302998a615196cfcb",
-      "stored": 238,
-      "offset": 211873418
+      "offset": 211873418,
+      "stored": 238
     },
     "humans/118/t1.png": {
-      "path": "humans/118/t1.png",
       "bytes": 545222,
+      "path": "humans/118/t1.png",
       "sha256": "c00be944965f37dbff92f8f4e11adc570b1e4fd6f7e591e97c6448747fe2c8b8",
-      "stored": 545222,
-      "offset": 211873656
+      "offset": 211873656,
+      "stored": 545222
     },
     "humans/27/scene.bin": {
       "path": "humans/27/scene.bin",
@@ -8554,25 +8554,25 @@
       "offset": 685522442
     },
     "humans/195/scene.bin": {
-      "path": "humans/195/scene.bin",
       "bytes": 7604840,
+      "path": "humans/195/scene.bin",
       "sha256": "f7a26d88bf26ae9f4903f5350d0539f1938b8ad258f1a4a483a49d3b40d4a480",
-      "stored": 1150251,
-      "offset": 244067706
+      "offset": 244067706,
+      "stored": 1150251
     },
     "humans/195/scene.json": {
-      "path": "humans/195/scene.json",
       "bytes": 239,
+      "path": "humans/195/scene.json",
       "sha256": "1962f784cdcb8651ff65f1cb0c0c4bee793b7e722b85b183e408d721a01376db",
-      "stored": 239,
-      "offset": 245217957
+      "offset": 245217957,
+      "stored": 239
     },
     "humans/195/t1.png": {
-      "path": "humans/195/t1.png",
       "bytes": 749190,
+      "path": "humans/195/t1.png",
       "sha256": "cfc76e49bb025c87762d54061b763bc484893a756b1f6ba8f16d6b717ac7c3bc",
-      "stored": 749190,
-      "offset": 245218196
+      "offset": 245218196,
+      "stored": 749190
     },
     "regions/9.8.bin": {
       "path": "regions/9.8.bin",
@@ -9047,22 +9047,22 @@
       "bytes": 3343036,
       "path": "humans/119/scene.bin",
       "sha256": "ed7bb9901e18f7bf295506260c34c3f67a932c4bbf12d1af1b851457be60c9f6",
-      "stored": 517581,
-      "offset": 212418878
+      "offset": 212418878,
+      "stored": 517581
     },
     "humans/119/scene.json": {
       "bytes": 239,
       "path": "humans/119/scene.json",
       "sha256": "11a36e1150f4b746bb4fb389495b612310f4b2b25294828c76d45d2e7739fdb9",
-      "stored": 239,
-      "offset": 212936459
+      "offset": 212936459,
+      "stored": 239
     },
     "humans/119/t1.png": {
       "bytes": 326223,
       "path": "humans/119/t1.png",
       "sha256": "f3e81ee42de0b7ef70a3371c7abf6b65bd14d2f81d198d79e3d33ca6d61bafc0",
-      "stored": 326223,
-      "offset": 212936698
+      "offset": 212936698,
+      "stored": 326223
     },
     "regions/0.32.bin": {
       "bytes": 34176376,
@@ -9877,25 +9877,25 @@
       "sha256": "5e363e58dbe2b32f158058ae05fd21e81d06956a5599052172cd2331f6ef7652"
     },
     "humans/120/scene.bin": {
-      "path": "humans/120/scene.bin",
-      "offset": 214276546,
-      "stored": 639392,
       "bytes": 4966460,
-      "sha256": "7469d5bb8c9f4bbf2459936dc481d085b4593858a5f2398577074753efab0767"
+      "path": "humans/120/scene.bin",
+      "sha256": "7469d5bb8c9f4bbf2459936dc481d085b4593858a5f2398577074753efab0767",
+      "offset": 214276546,
+      "stored": 639392
     },
     "humans/120/scene.json": {
-      "path": "humans/120/scene.json",
-      "offset": 214915938,
-      "stored": 239,
       "bytes": 239,
-      "sha256": "61eb0473c964706771902001ee4f2a6b8a3844bd9f92a89dfdeea2e63b3836a4"
+      "path": "humans/120/scene.json",
+      "sha256": "61eb0473c964706771902001ee4f2a6b8a3844bd9f92a89dfdeea2e63b3836a4",
+      "offset": 214915938,
+      "stored": 239
     },
     "humans/120/t1.png": {
-      "path": "humans/120/t1.png",
-      "offset": 214916177,
-      "stored": 480283,
       "bytes": 480283,
-      "sha256": "f14efd93cfa4380c2eb3f0ab2c980d6bfb56ec9bb53d00e16030d27dcae8dc47"
+      "path": "humans/120/t1.png",
+      "sha256": "f14efd93cfa4380c2eb3f0ab2c980d6bfb56ec9bb53d00e16030d27dcae8dc47",
+      "offset": 214916177,
+      "stored": 480283
     },
     "humans/128/scene.bin": {
       "path": "humans/128/scene.bin",
@@ -9919,25 +9919,25 @@
       "sha256": "bb8ab31b39624876d149a2692a0ea9d89f791eb301586f11fbddd6bac39b9d5f"
     },
     "humans/196/scene.bin": {
-      "path": "humans/196/scene.bin",
-      "offset": 245967386,
-      "stored": 954727,
       "bytes": 6004244,
-      "sha256": "5ef1b6938419937cdd477ac8f529b70a962778fff7bc483dcc5b36319886f229"
+      "path": "humans/196/scene.bin",
+      "sha256": "5ef1b6938419937cdd477ac8f529b70a962778fff7bc483dcc5b36319886f229",
+      "offset": 245967386,
+      "stored": 954727
     },
     "humans/196/scene.json": {
-      "path": "humans/196/scene.json",
-      "offset": 246922113,
-      "stored": 237,
       "bytes": 237,
-      "sha256": "aa3bdb8ae97931192dd52c2c6c23c0ebbecce6d9880a161133d8e12dc70ef124"
+      "path": "humans/196/scene.json",
+      "sha256": "aa3bdb8ae97931192dd52c2c6c23c0ebbecce6d9880a161133d8e12dc70ef124",
+      "offset": 246922113,
+      "stored": 237
     },
     "humans/196/t1.png": {
-      "path": "humans/196/t1.png",
-      "offset": 246922350,
-      "stored": 739596,
       "bytes": 739596,
-      "sha256": "a5fc9074f8d11c1579acbbd5ec793faaab5996dd8aab1e5c1cd002857c347beb"
+      "path": "humans/196/t1.png",
+      "sha256": "a5fc9074f8d11c1579acbbd5ec793faaab5996dd8aab1e5c1cd002857c347beb",
+      "offset": 246922350,
+      "stored": 739596
     },
     "humans/139/scene.bin": {
       "path": "humans/139/scene.bin",
@@ -13053,6 +13053,377 @@
       "sha256": "01ca7b9739bd33b2d50eabe2df88367cddd189a004cd3fbf6d335e51e9cf8005",
       "offset": 282091009,
       "stored": 18282
+    },
+    "regions/24.27.json": {
+      "bytes": 6779,
+      "path": "regions/24.27.json",
+      "sha256": "3d69103a76ee16a8d37f011d2021f10e850ead94f67aabcda8401fc4cdaa2042",
+      "offset": 642046745,
+      "stored": 6779
+    },
+    "regions/24.27.bin": {
+      "bytes": 3744848,
+      "path": "regions/24.27.bin",
+      "sha256": "f4b52530206f9843e7eba9d86a1f3436db07c623a6738823a6954f9b3fdda08e",
+      "offset": 641443436,
+      "stored": 603309
+    },
+    "regions/24.28.json": {
+      "bytes": 6920,
+      "path": "regions/24.28.json",
+      "sha256": "4235afe4376784587def70769a63f5d30d88b4a981e164d307150c603f8de050",
+      "offset": 642771216,
+      "stored": 6920
+    },
+    "regions/24.28.bin": {
+      "bytes": 4192512,
+      "path": "regions/24.28.bin",
+      "sha256": "1b3c9ddddd94107211794ad3508e7ba6dbfb2e7c559e6592b8c037711c6bc571",
+      "offset": 642053524,
+      "stored": 717692
+    },
+    "regions/24.29.json": {
+      "bytes": 2991,
+      "path": "regions/24.29.json",
+      "sha256": "21682fcdeed1ac243027dce1fb3eee4f3661a46bcbf5cd66291fa6d4a506fc8c",
+      "offset": 643461929,
+      "stored": 2991
+    },
+    "regions/24.29.bin": {
+      "bytes": 4717960,
+      "path": "regions/24.29.bin",
+      "sha256": "6d6de01a666dd271d0d0822488a1fafd8cca7336ec08d5e4907423a7e6609e61",
+      "offset": 642778136,
+      "stored": 683793
+    },
+    "regions/24.30.json": {
+      "bytes": 3755,
+      "path": "regions/24.30.json",
+      "sha256": "be2e25a3bdd33158fbb62fce721bf250fb3d3159bfa3b1eccfd0ab458ea48440",
+      "offset": 645119670,
+      "stored": 3755
+    },
+    "regions/24.30.bin": {
+      "bytes": 3767404,
+      "path": "regions/24.30.bin",
+      "sha256": "63293c886ec311c1c2b8ecc24ed8d15366b8952ab2d3bfd9c98ff1c3a3a306b7",
+      "offset": 644469202,
+      "stored": 650468
+    },
+    "regions/24.31.json": {
+      "bytes": 7822,
+      "path": "regions/24.31.json",
+      "sha256": "870888a80ee406acf5523a8024c3f5e588430c6b90c2813d017f414296338acd",
+      "offset": 646137520,
+      "stored": 7822
+    },
+    "regions/24.31.bin": {
+      "bytes": 5740308,
+      "path": "regions/24.31.bin",
+      "sha256": "2084b9d0808ffccc49cd0adfba0ac79c06bc92afbc121cb6781876cbd7b6cf39",
+      "offset": 645123425,
+      "stored": 1014095
+    },
+    "regions/24.32.json": {
+      "bytes": 2676,
+      "path": "regions/24.32.json",
+      "sha256": "7540fc93eead1139280e51f913daed5649303b592839339a2d45284225d144cf",
+      "offset": 647234991,
+      "stored": 2676
+    },
+    "regions/24.32.bin": {
+      "bytes": 5667956,
+      "path": "regions/24.32.bin",
+      "sha256": "903c73affffe695fc5e2610d7d7ad7ce8ae3a9fa55fcfaa734bc0a7ecc1e4f9f",
+      "offset": 646145342,
+      "stored": 1089649
+    },
+    "regions/24.33.json": {
+      "bytes": 4303,
+      "path": "regions/24.33.json",
+      "sha256": "c992763a86a2661f78f4acd3fc0e1a50484737fa15df293404159ccb84915ebe",
+      "offset": 648028092,
+      "stored": 4303
+    },
+    "regions/24.33.bin": {
+      "bytes": 5406004,
+      "path": "regions/24.33.bin",
+      "sha256": "55f5d522d9cc5696d1f0257907d6c3b9bc07a0bfc7673c60319218fa19b7b2c4",
+      "offset": 647237667,
+      "stored": 790425
+    },
+    "regions/24.34.json": {
+      "bytes": 5720,
+      "path": "regions/24.34.json",
+      "sha256": "b443185b97c5f8a623877af545708d9896229e86956dbf7d73c01906dd509e5d",
+      "offset": 649506047,
+      "stored": 5720
+    },
+    "regions/24.34.bin": {
+      "bytes": 3993516,
+      "path": "regions/24.34.bin",
+      "sha256": "1df138ea7eb7037b0978482f8e991199e179d004dc852c1aefc02388fdd3f3c8",
+      "offset": 648920592,
+      "stored": 585455
+    },
+    "regions/24.35.json": {
+      "bytes": 1236,
+      "path": "regions/24.35.json",
+      "sha256": "543229f5d01ebe97cdd86032fb71fee2d35c1cd884fdb07b269c2f1c6cc28059",
+      "offset": 650718400,
+      "stored": 1236
+    },
+    "regions/24.35.bin": {
+      "bytes": 3356392,
+      "path": "regions/24.35.bin",
+      "sha256": "0be53ef215613c99067f6269db2e7b28b7f65694386d08479d8975ad39b2bd9d",
+      "offset": 650129260,
+      "stored": 589140
+    },
+    "regions/24.36.json": {
+      "bytes": 16702,
+      "path": "regions/24.36.json",
+      "sha256": "5b9c0226643f87e556dfb48c740edebef8d4c1c772b270c69db93ed441e6a231",
+      "offset": 651750600,
+      "stored": 16702
+    },
+    "regions/24.36.bin": {
+      "bytes": 5333044,
+      "path": "regions/24.36.bin",
+      "sha256": "9d58493475d86ef530bb0c206787c7ec3e71d56593c7191d31895477a143fcc9",
+      "offset": 650719636,
+      "stored": 1030964
+    },
+    "regions/24.46.json": {
+      "bytes": 12425,
+      "path": "regions/24.46.json",
+      "sha256": "e2177b4939920fa689b9abf9de76edaf2bfa528c9a5cd98f796a834cdce219df",
+      "offset": 659170011,
+      "stored": 12425
+    },
+    "regions/24.46.bin": {
+      "bytes": 264456,
+      "path": "regions/24.46.bin",
+      "sha256": "5fb6c48602247b293d6f27b0cce68fddd46b2b90be3e3b6c0a9589202659b5e4",
+      "offset": 659115461,
+      "stored": 54550
+    },
+    "regions/24.47.json": {
+      "bytes": 17379,
+      "path": "regions/24.47.json",
+      "sha256": "5f790ec1d84dea0867c5fc10acbd282d4996abf9e8767e5c1e9fe6ea02d0a1a0",
+      "offset": 659265492,
+      "stored": 17379
+    },
+    "regions/24.47.bin": {
+      "bytes": 427888,
+      "path": "regions/24.47.bin",
+      "sha256": "7c583c45283157ab994a3c430bd1883570e5482ebdc4c1a6c6d68e7aadf23b26",
+      "offset": 659182436,
+      "stored": 83056
+    },
+    "regions/24.48.json": {
+      "bytes": 3521,
+      "path": "regions/24.48.json",
+      "sha256": "6356619b6939685e096cdd5932fbe5312b68ab346d7fd80ad332b3d710bdd040",
+      "offset": 659301944,
+      "stored": 3521
+    },
+    "regions/24.48.bin": {
+      "bytes": 89152,
+      "path": "regions/24.48.bin",
+      "sha256": "b7787d3c324bbdf1630b2246fc242e53f62bd702b5172a97ef81c81f225c4f1b",
+      "offset": 659282871,
+      "stored": 19073
+    },
+    "regions/24.49.json": {
+      "bytes": 4619,
+      "path": "regions/24.49.json",
+      "sha256": "064849528ccaf5c23799c3afade86f0da08ab452e7c569afd184a2907d72eb61",
+      "offset": 659328028,
+      "stored": 4619
+    },
+    "regions/24.49.bin": {
+      "bytes": 100936,
+      "path": "regions/24.49.bin",
+      "sha256": "d04fd658211ec42a090ce6acce0be8636a2a72588a309647f31e82ac8b03e4e9",
+      "offset": 659305465,
+      "stored": 22563
+    },
+    "regions/24.50.json": {
+      "bytes": 11319,
+      "path": "regions/24.50.json",
+      "sha256": "cf029163f687771d52c54492c27dccec268f7cd0ec8adc90ba671df5c5b90944",
+      "offset": 659788553,
+      "stored": 11319
+    },
+    "regions/24.50.bin": {
+      "bytes": 225056,
+      "path": "regions/24.50.bin",
+      "sha256": "10ddcac57dafc0a307240d0c0a72e1bfec8fd0289438b891643c9e355943c3b2",
+      "offset": 659742770,
+      "stored": 45783
+    },
+    "regions/24.51.json": {
+      "bytes": 17148,
+      "path": "regions/24.51.json",
+      "sha256": "6876ca2057f3a0c764a97d828a89f41273862bb38c6607951cf9c72b832488d5",
+      "offset": 659871538,
+      "stored": 17148
+    },
+    "regions/24.51.bin": {
+      "bytes": 369472,
+      "path": "regions/24.51.bin",
+      "sha256": "4ef2bdd482dc15ef8885c8f4ae980ab05e6ff1db863c40eb7272bbedf45b1dbf",
+      "offset": 659799872,
+      "stored": 71666
+    },
+    "regions/24.83.json": {
+      "bytes": 6376,
+      "path": "regions/24.83.json",
+      "sha256": "11d3cd592a519ff24849a75971d396cfcc45bc15f5b8f814f38575880be05231",
+      "offset": 665212179,
+      "stored": 6376
+    },
+    "regions/24.83.bin": {
+      "bytes": 161272,
+      "path": "regions/24.83.bin",
+      "sha256": "4dba668698070fd9d1326f222525a9ce127b1f2170d4aa903eda0cda595ecdeb",
+      "offset": 665176480,
+      "stored": 35699
+    },
+    "dex/404/manifest.json": {
+      "bytes": 380,
+      "path": "dex/404/manifest.json",
+      "sha256": "96ce2ae61aa34384ed202b2f28f9104cab8221751c56b693132aea808ebec38a",
+      "offset": 87584202,
+      "stored": 380
+    },
+    "dex/404/scene.bin": {
+      "bytes": 344184,
+      "path": "dex/404/scene.bin",
+      "sha256": "586eabe74d47ba52ca17862bc8d2f1c1b9f2270cc0624011792529845055994c",
+      "offset": 87584582,
+      "stored": 42228
+    },
+    "dex/404/scene.json": {
+      "bytes": 2803,
+      "path": "dex/404/scene.json",
+      "sha256": "e2f4acfe598597d73ec01a99255df2583bd9afe41e933810d4d5a72a96cc97e2",
+      "offset": 87626810,
+      "stored": 2803
+    },
+    "dex/404/t1.png": {
+      "bytes": 4747,
+      "path": "dex/404/t1.png",
+      "sha256": "76caba0e9e0133d0f3bb7d25991fa69dce39f3fb112e5cb6a2647d9fda0827b9",
+      "offset": 87629613,
+      "stored": 4747
+    },
+    "dex/404/t2.png": {
+      "bytes": 18274,
+      "path": "dex/404/t2.png",
+      "sha256": "64e5c1bc2ba19ff4e087116d8f3ab5ac2d2a8a2c88c11ea1bce995884cb580ed",
+      "offset": 87634360,
+      "stored": 18274
+    },
+    "regions/24.292.json": {
+      "bytes": 16586,
+      "path": "regions/24.292.json",
+      "sha256": "68717e88c8db63373f9d98b35c3d9e6b6118369dc296aa82881267758c1db752",
+      "offset": 644436567,
+      "stored": 16586
+    },
+    "regions/24.292.bin": {
+      "bytes": 4990852,
+      "path": "regions/24.292.bin",
+      "sha256": "a6a973cbf1cecac45e1f1d351698029d9dc0374a706da9c9142fdf347c72830c",
+      "offset": 643464920,
+      "stored": 971647
+    },
+    "regions/24.335.json": {
+      "bytes": 1488,
+      "path": "regions/24.335.json",
+      "sha256": "c7720b3a12bb619842d6b8a6fc1b7ed031286aaefa5d1267d9eced3ae730f94c",
+      "offset": 648202625,
+      "stored": 1488
+    },
+    "regions/24.335.bin": {
+      "bytes": 1718816,
+      "path": "regions/24.335.bin",
+      "sha256": "0f647f728e661e0c4c0bd9e9fc99792ade6841ba72e6727c22c5227f47694d01",
+      "offset": 648032395,
+      "stored": 170230
+    },
+    "regions/24.336.json": {
+      "bytes": 1196,
+      "path": "regions/24.336.json",
+      "sha256": "6aefd7b3fb128f69416668050976f881ec896aef37d49e5812c4aff74f721101",
+      "offset": 648365581,
+      "stored": 1196
+    },
+    "regions/24.336.bin": {
+      "bytes": 2095912,
+      "path": "regions/24.336.bin",
+      "sha256": "0a257deb7606c63f34176d3ccb94dc244ee29bbbd91f1fe71fab7a16169d17c3",
+      "offset": 648204113,
+      "stored": 161468
+    },
+    "regions/24.337.json": {
+      "bytes": 1962,
+      "path": "regions/24.337.json",
+      "sha256": "3b7e98ab172529de6e97fc4e04bde648a66a3d828cc95db11fd2b2c6ef6ef442",
+      "offset": 648622370,
+      "stored": 1962
+    },
+    "regions/24.337.bin": {
+      "bytes": 3073884,
+      "path": "regions/24.337.bin",
+      "sha256": "9562e270386ca9d6b51748dc3b947e8164b7ee39b13ab0c3c190e53b74d058ab",
+      "offset": 648366777,
+      "stored": 255593
+    },
+    "regions/24.338.json": {
+      "bytes": 1836,
+      "path": "regions/24.338.json",
+      "sha256": "945af270e50eaf9059d7b33baa696708de53cfb4b2cbd6be07081c7ab5f0f473",
+      "offset": 648918756,
+      "stored": 1836
+    },
+    "regions/24.338.bin": {
+      "bytes": 2976712,
+      "path": "regions/24.338.bin",
+      "sha256": "d6f0658ea0a985f64e490f49483bb2b808bbb4e1314580d70e6bfe2e976343ea",
+      "offset": 648624332,
+      "stored": 294424
+    },
+    "regions/24.340.json": {
+      "bytes": 3111,
+      "path": "regions/24.340.json",
+      "sha256": "6381058a7d6ff9e1bb3753338238468fc4183cf1495fc74b052a296d6e4500a2",
+      "offset": 649786340,
+      "stored": 3111
+    },
+    "regions/24.340.bin": {
+      "bytes": 2356720,
+      "path": "regions/24.340.bin",
+      "sha256": "021852a0cdb764192e6f2b003fb3a8b8e322cf4d9d6bac13e3a3d028b5d343cc",
+      "offset": 649511767,
+      "stored": 274573
+    },
+    "regions/24.341.json": {
+      "bytes": 7042,
+      "path": "regions/24.341.json",
+      "sha256": "dd9d0dd335466de35959a4cc087a6103b2b4689439bf39eb4c196c80f31413a8",
+      "offset": 650122218,
+      "stored": 7042
+    },
+    "regions/24.341.bin": {
+      "bytes": 2640996,
+      "path": "regions/24.341.bin",
+      "sha256": "20d8a2a5aefffd105c4630d71cf5368771f6414cebd3767bdb1df874e81d9e6a",
+      "offset": 649789451,
+      "stored": 332767
     }
   },
   "parts": [
@@ -15727,6 +16098,232 @@
       "indoor": true,
       "metadata": "regions/24.85.json",
       "mesh": "regions/24.85.bin"
+    },
+    "6936": {
+      "id": 6936,
+      "name": "Seafloor Cavern · Entrance",
+      "width": 20,
+      "height": 20,
+      "indoor": true,
+      "metadata": "regions/24.27.json",
+      "mesh": "regions/24.27.bin"
+    },
+    "7192": {
+      "id": 7192,
+      "name": "Seafloor Cavern",
+      "width": 20,
+      "height": 21,
+      "indoor": true,
+      "metadata": "regions/24.28.json",
+      "mesh": "regions/24.28.bin"
+    },
+    "7448": {
+      "id": 7448,
+      "name": "Seafloor Cavern",
+      "width": 18,
+      "height": 12,
+      "indoor": true,
+      "metadata": "regions/24.29.json",
+      "mesh": "regions/24.29.bin"
+    },
+    "7704": {
+      "id": 7704,
+      "name": "Seafloor Cavern",
+      "width": 16,
+      "height": 17,
+      "indoor": true,
+      "metadata": "regions/24.30.json",
+      "mesh": "regions/24.30.bin"
+    },
+    "7960": {
+      "id": 7960,
+      "name": "Seafloor Cavern — Room 4",
+      "width": 18,
+      "height": 19,
+      "indoor": true,
+      "metadata": "regions/24.31.json",
+      "mesh": "regions/24.31.bin"
+    },
+    "8216": {
+      "id": 8216,
+      "name": "Seafloor Cavern • Room 5",
+      "width": 20,
+      "height": 20,
+      "indoor": true,
+      "metadata": "regions/24.32.json",
+      "mesh": "regions/24.32.bin"
+    },
+    "8472": {
+      "id": 8472,
+      "name": "Seafloor Cavern · Room 6",
+      "width": 24,
+      "height": 23,
+      "indoor": true,
+      "metadata": "regions/24.33.json",
+      "mesh": "regions/24.33.bin"
+    },
+    "8728": {
+      "id": 8728,
+      "name": "Seafloor Cavern Room 7",
+      "width": 23,
+      "height": 25,
+      "indoor": true,
+      "metadata": "regions/24.34.json",
+      "mesh": "regions/24.34.bin"
+    },
+    "8984": {
+      "id": 8984,
+      "name": "Seafloor Cavern",
+      "width": 11,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/24.35.json",
+      "mesh": "regions/24.35.bin"
+    },
+    "9240": {
+      "id": 9240,
+      "name": "Seafloor Cavern",
+      "width": 27,
+      "height": 46,
+      "indoor": true,
+      "metadata": "regions/24.36.json",
+      "mesh": "regions/24.36.bin"
+    },
+    "11800": {
+      "id": 11800,
+      "name": "Shoal Cave Low Tide Entrance Room",
+      "width": 35,
+      "height": 35,
+      "indoor": true,
+      "metadata": "regions/24.46.json",
+      "mesh": "regions/24.46.bin"
+    },
+    "12056": {
+      "id": 12056,
+      "name": "Shoal Cave Low Tide Inner Room",
+      "width": 46,
+      "height": 38,
+      "indoor": true,
+      "metadata": "regions/24.47.json",
+      "mesh": "regions/24.47.bin"
+    },
+    "12312": {
+      "id": 12312,
+      "name": "Shoal Cave Low Tide Stairs Room",
+      "width": 21,
+      "height": 15,
+      "indoor": true,
+      "metadata": "regions/24.48.json",
+      "mesh": "regions/24.48.bin"
+    },
+    "12568": {
+      "id": 12568,
+      "name": "Shoal Cave Low Tide Lower Room",
+      "width": 31,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/24.49.json",
+      "mesh": "regions/24.49.bin"
+    },
+    "12824": {
+      "id": 12824,
+      "name": "Shoal Cave High Tide Entrance Room",
+      "width": 35,
+      "height": 35,
+      "indoor": true,
+      "metadata": "regions/24.50.json",
+      "mesh": "regions/24.50.bin",
+      "eventsFrom": 11800
+    },
+    "13080": {
+      "id": 13080,
+      "name": "Shoal Cave High Tide Inner Room",
+      "width": 46,
+      "height": 38,
+      "indoor": true,
+      "metadata": "regions/24.51.json",
+      "mesh": "regions/24.51.bin",
+      "eventsFrom": 12056
+    },
+    "21272": {
+      "id": 21272,
+      "name": "Shoal Cave Low Tide Ice Room",
+      "width": 20,
+      "height": 30,
+      "indoor": true,
+      "metadata": "regions/24.83.json",
+      "mesh": "regions/24.83.bin"
+    },
+    "74776": {
+      "id": 74776,
+      "name": "Seafloor Cavern",
+      "width": 27,
+      "height": 46,
+      "indoor": true,
+      "metadata": "regions/24.292.json",
+      "mesh": "regions/24.292.bin",
+      "alternateOf": 9240
+    },
+    "85784": {
+      "id": 85784,
+      "name": "Sky Pillar 1F",
+      "width": 14,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/24.335.json",
+      "mesh": "regions/24.335.bin",
+      "alternateOf": 20248
+    },
+    "86040": {
+      "id": 86040,
+      "name": "Sky Pillar · 2F",
+      "width": 14,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/24.336.json",
+      "mesh": "regions/24.336.bin",
+      "alternateOf": 20504
+    },
+    "86296": {
+      "id": 86296,
+      "name": "Sky Pillar 3F",
+      "width": 14,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/24.337.json",
+      "mesh": "regions/24.337.bin",
+      "alternateOf": 20760
+    },
+    "86552": {
+      "id": 86552,
+      "name": "Sky Pillar 4F",
+      "width": 14,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/24.338.json",
+      "mesh": "regions/24.338.bin",
+      "alternateOf": 21016,
+      "requiresIceGym": true
+    },
+    "87064": {
+      "id": 87064,
+      "name": "Sky Pillar 5F",
+      "width": 14,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/24.340.json",
+      "mesh": "regions/24.340.bin",
+      "alternateOf": 21528
+    },
+    "87320": {
+      "id": 87320,
+      "name": "Sky Pillar Top",
+      "width": 27,
+      "height": 24,
+      "indoor": true,
+      "metadata": "regions/24.341.json",
+      "mesh": "regions/24.341.bin",
+      "alternateOf": 21784
     }
   },
   "rescue": {
