@@ -22,6 +22,14 @@ const assert=require('node:assert/strict');
  set(0x02020014,0x00640f04,4);assert.equal(observeDialogue(r),null);set(0x02020014,0x00640f06,4);
  set(0x0203cd92,3,1);assert.equal(observeDialogue(r),null);set(0x0203cd92,0,1);
  set(bg+5*64+40,1,2);assert.equal(observeDialogue(r),null);
+ // Native Rydel window has a two-row shape and its own PC/map/border.
+ set(bg+5*64+40,0,2);set(bg+6*64+40,0,4);set(bg+13*64+56,0,4);
+ set(0x03000e48,0x0820ec21,4);set(save+4,0x010a,2);set(bg+8*64+40,0xe2140000,4);set(bg+13*64+52,0xe21ce21b,4);
+ set(0x02020010,0x05091600,4);set(0x02020014,0x00640f04,4);set(0x0203cd94,1,1);
+ const bike=observeDialogue(r);assert.deepEqual(bike.labels,['Mach','Acro']);assert.equal(bike.menu,2);assert.equal(dialogueKey(bike,{type:'row',index:1}),128);
+ set(0x03000e48,0x0820ec20,4);assert.equal(observeDialogue(r),null);set(0x03000e48,0x0820ec21,4);
+ set(0x0203cd92,2,1);assert.equal(observeDialogue(r),null);set(0x0203cd92,0,1);
+ set(bg+7*64+40,1,2);assert.equal(observeDialogue(r),null);
  assert.deepEqual(dialogueButtons(572,3),[[72,3,162,56],[234,1,162,56],[396,0,104,56]]);
  assert.deepEqual(dialogueButtons(334.5,3),[[0,3,127,56],[127,1,127,56],[254,0,80.5,56]]);
  const l=dialogueLayout(900,480);assert.equal(l.width,572);assert.equal(l.height,96);assert.equal(l.x,164);assert.equal(l.y,317);assert.equal(dialogueLayout(630,270).height,84);

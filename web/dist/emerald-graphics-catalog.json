@@ -8762,6 +8762,153 @@
       "sha256": "8db6731a6e34722518d2ac509aa7a240b1ef8aae3f595f6d2b5aa5dc68da765c",
       "stored": 1192,
       "offset": 659891801
+    },
+    "props/dynamo-key/scene.bin": {
+      "path": "props/dynamo-key/scene.bin",
+      "bytes": 18152,
+      "sha256": "ecf1cb2e6a82abfa70c317db1ce84f2fc00e0e542ef6cd1cd6b0e4ec6eccdb8b",
+      "stored": 1852,
+      "offset": 366942794
+    },
+    "props/dynamo-key/scene.json": {
+      "path": "props/dynamo-key/scene.json",
+      "bytes": 273,
+      "sha256": "50fec365b75b7aa3709f795c2a78037d93399e463e1c2a05da112025476a81e9",
+      "stored": 273,
+      "offset": 366944646
+    },
+    "regions/10.0.bin": {
+      "path": "regions/10.0.bin",
+      "bytes": 2031536,
+      "sha256": "0bccad804e861970175206e9d5b9c33950abd20f45c99782fe4f3bcf5e637bc1",
+      "stored": 120706,
+      "offset": 596836109
+    },
+    "regions/10.0.json": {
+      "path": "regions/10.0.json",
+      "bytes": 4136,
+      "sha256": "8ad9eb6dd7877190ccd00e2065b32fe065e2fd6eab02fadf095f6c3c91b31e62",
+      "stored": 4136,
+      "offset": 596956815
+    },
+    "regions/10.1.bin": {
+      "path": "regions/10.1.bin",
+      "bytes": 2447444,
+      "sha256": "96e6e6784d1d03de9d0fe053342c288633b18634ddd3d915fbd468974619da2f",
+      "stored": 170100,
+      "offset": 596960951
+    },
+    "regions/10.1.json": {
+      "path": "regions/10.1.json",
+      "bytes": 1262,
+      "sha256": "60ead0984b4f19c014e9b341ddad83fdcebe6d430e25069e47140c545abd4a45",
+      "stored": 1262,
+      "offset": 597131051
+    },
+    "regions/10.2.bin": {
+      "path": "regions/10.2.bin",
+      "bytes": 2540020,
+      "sha256": "3d89e10fb6dfd417504370e76203d029e27d05fcb6b8574f2aac0e6eb972f440",
+      "stored": 204121,
+      "offset": 597132313
+    },
+    "regions/10.2.json": {
+      "path": "regions/10.2.json",
+      "bytes": 1394,
+      "sha256": "2418dc0552d8f61bfea7112ebcba0e15b0003be2ef70c20ab74cf61932041995",
+      "stored": 1394,
+      "offset": 597336434
+    },
+    "regions/10.3.bin": {
+      "path": "regions/10.3.bin",
+      "bytes": 4371320,
+      "sha256": "083f562fcce54f78cf45546f2e5e54ef3239619fa78b4924656ef439325a176b",
+      "stored": 215436,
+      "offset": 597337828
+    },
+    "regions/10.3.json": {
+      "path": "regions/10.3.json",
+      "bytes": 1357,
+      "sha256": "d6d9920f20bb21a0300779ac2176cc4ee9dfd3bddff566ee3427e32ee63079bb",
+      "stored": 1357,
+      "offset": 597553264
+    },
+    "regions/10.4.bin": {
+      "path": "regions/10.4.bin",
+      "bytes": 2444256,
+      "sha256": "e140ea56570a1ac038c6458b5a2aca324a185de492c2dd481746f7dce5c1d33d",
+      "stored": 140876,
+      "offset": 597554621
+    },
+    "regions/10.4.json": {
+      "path": "regions/10.4.json",
+      "bytes": 632,
+      "sha256": "152c38e759f6d535fe14f69b579d793f36bbb697c3398013c04c736c74f1335e",
+      "stored": 632,
+      "offset": 597695497
+    },
+    "regions/10.5.bin": {
+      "path": "regions/10.5.bin",
+      "bytes": 2376036,
+      "sha256": "a4f0e253d390598143331558785018b8a11cc4a8730ca70d80f9b6ce6b183788",
+      "stored": 190646,
+      "offset": 597696129
+    },
+    "regions/10.5.json": {
+      "path": "regions/10.5.json",
+      "bytes": 1090,
+      "sha256": "1b6b9d949db47b2bfa2cd53ff34ee00c77e217351f45328c06c3a0ea3d88c1c9",
+      "stored": 1090,
+      "offset": 597886775
+    },
+    "regions/10.6.bin": {
+      "path": "regions/10.6.bin",
+      "bytes": 128232,
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "stored": 9906,
+      "offset": 597887865
+    },
+    "regions/10.6.json": {
+      "path": "regions/10.6.json",
+      "bytes": 2564,
+      "sha256": "03e546547667034aeaf70915541635266bd74f1dc198eba0a878f2e1e9ea364f",
+      "stored": 2564,
+      "offset": 597897771
+    },
+    "regions/10.7.bin": {
+      "path": "regions/10.7.bin",
+      "bytes": 4148848,
+      "sha256": "0dd3aa43f3e598fd8a95fe8f07022715fa3fc394a789f6e1970e90b7032a9859",
+      "stored": 219899,
+      "offset": 597900335
+    },
+    "regions/10.7.json": {
+      "path": "regions/10.7.json",
+      "bytes": 1092,
+      "sha256": "9363b4c25125db8ee242898e5d8d321fe0fba781afdc0082b5ccf449b1e0c539",
+      "stored": 1092,
+      "offset": 598120234
+    },
+    "humans/69/scene.bin": {
+      "bytes": 4281648,
+      "path": "humans/69/scene.bin",
+      "sha256": "cbe7c6ead2e46f64c117af76491b4abf7ee493eef8c74221046122ef7670ae0c",
+      "stored": 560748,
+      "offset": 307871981
+    },
+    "humans/69/scene.json": {
+      "bytes": 237,
+      "path": "humans/69/scene.json",
+      "sha256": "9e00c696c9dea10a024e51386696226ba2424b7f99f478d677e89948caedb5c0",
+      "stored": 237,
+      "offset": 308432729
+    },
+    "humans/69/t1.png": {
+      "bytes": 469995,
+      "path": "humans/69/t1.png",
+      "sha256": "cf8bd9bbd4d37d131c5e501c1914e3a1e860503a34b00676da4b6f1a62ae882a",
+      "stored": 469995,
+      "offset": 308432966
     }
   },
   "parts": [
@@ -9632,6 +9779,78 @@
       "indoor": true,
       "metadata": "regions/24.52.json",
       "mesh": "regions/24.52.bin"
+    },
+    "10": {
+      "id": 10,
+      "name": "Mauville City Gym",
+      "width": 10,
+      "height": 21,
+      "indoor": true,
+      "metadata": "regions/10.0.json",
+      "mesh": "regions/10.0.bin"
+    },
+    "266": {
+      "id": 266,
+      "name": "Mauville City · Rydel’s Cycles",
+      "width": 12,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/10.1.json",
+      "mesh": "regions/10.1.bin"
+    },
+    "522": {
+      "id": 522,
+      "name": "Mauville City · Rock Smash House",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/10.2.json",
+      "mesh": "regions/10.2.bin"
+    },
+    "778": {
+      "id": 778,
+      "name": "Mauville City · Game Corner",
+      "width": 22,
+      "height": 11,
+      "indoor": true,
+      "metadata": "regions/10.3.json",
+      "mesh": "regions/10.3.bin"
+    },
+    "1034": {
+      "id": 1034,
+      "name": "Mauville City · House 2",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/10.4.json",
+      "mesh": "regions/10.4.bin"
+    },
+    "1290": {
+      "id": 1290,
+      "name": "Mauville City Pokémon Center 1F",
+      "width": 14,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/10.5.json",
+      "mesh": "regions/10.5.bin"
+    },
+    "1546": {
+      "id": 1546,
+      "name": "Mauville City Pokémon Center 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/10.6.json",
+      "mesh": "regions/10.6.bin"
+    },
+    "1802": {
+      "id": 1802,
+      "name": "Mauville City · Poké Mart",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/10.7.json",
+      "mesh": "regions/10.7.bin"
     }
   },
   "rescue": {
