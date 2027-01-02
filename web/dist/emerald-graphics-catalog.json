@@ -8342,6 +8342,279 @@
       "sha256": "874437d517efc136a49ead6da9df788f872a3946b13260f2adb900d36694231b",
       "stored": 1593740,
       "offset": 402852737
+    },
+    "regions/9.0.bin": {
+      "path": "regions/9.0.bin",
+      "bytes": 2359952,
+      "sha256": "74e5198a39a4268eb7535ef04d10f9d6bcbf8dc12f7d0b04b809c7638e2b3041",
+      "stored": 128005,
+      "offset": 684879636
+    },
+    "regions/9.0.json": {
+      "path": "regions/9.0.json",
+      "bytes": 1709,
+      "sha256": "154ad0eba8b5424b0ba4f56c3cf1885876af14a3381bf65d7a84a99f2b1e2faf",
+      "stored": 1709,
+      "offset": 685007641
+    },
+    "regions/9.1.bin": {
+      "path": "regions/9.1.bin",
+      "bytes": 89776,
+      "sha256": "2b669a6f2e97aff79c74f73c6d6c8a1f9dff569096abff94d3503b41a75dd52f",
+      "stored": 7059,
+      "offset": 685009350
+    },
+    "regions/9.1.json": {
+      "path": "regions/9.1.json",
+      "bytes": 3423,
+      "sha256": "8591752845c52d893c0e4f49f08c6cb46f4add877f06dd93644ba9264ed3c0c7",
+      "stored": 3423,
+      "offset": 685016409
+    },
+    "regions/9.10.bin": {
+      "path": "regions/9.10.bin",
+      "bytes": 75152,
+      "sha256": "ffc4f25f91e5ba9264f899ef467088d55bc8bb4f503e6d7d998e9faf5b2cce9b",
+      "stored": 7267,
+      "offset": 685019832
+    },
+    "regions/9.10.json": {
+      "path": "regions/9.10.json",
+      "bytes": 1827,
+      "sha256": "86841d8e4ee2f22a9b4782d5a7e3c5429f1b2b3fb5eb63bd57bb5eef413f4a8b",
+      "stored": 1827,
+      "offset": 685027099
+    },
+    "regions/9.11.bin": {
+      "path": "regions/9.11.bin",
+      "bytes": 2382284,
+      "sha256": "bdbafa86322bd29a08aae7a662303e2169267a51183f320a0ec1bb779f4976a4",
+      "stored": 191615,
+      "offset": 685028926
+    },
+    "regions/9.11.json": {
+      "path": "regions/9.11.json",
+      "bytes": 1074,
+      "sha256": "1f58ddd7e13e2fb81dd71b098f5f1ffb5734d36923fa2664830fa8ca19d5ea62",
+      "stored": 1074,
+      "offset": 685220541
+    },
+    "regions/9.12.bin": {
+      "path": "regions/9.12.bin",
+      "bytes": 128232,
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "stored": 9906,
+      "offset": 685221615
+    },
+    "regions/9.12.json": {
+      "path": "regions/9.12.json",
+      "bytes": 2552,
+      "sha256": "549c0d4a67f16f7301a9d80f4bbf954a19aecc4b051161efd1aaf54579c3f7c4",
+      "stored": 2552,
+      "offset": 685231521
+    },
+    "regions/9.13.bin": {
+      "path": "regions/9.13.bin",
+      "bytes": 110784,
+      "sha256": "2daafaf421370195748f79c955a2be3579b4b754094ddf780c0491bc1c2759c5",
+      "stored": 8440,
+      "offset": 685234073
+    },
+    "regions/9.13.json": {
+      "path": "regions/9.13.json",
+      "bytes": 1708,
+      "sha256": "c0353152c98f5c29701d4a458b20a2115eb0306ae8e04a2971a10b90c7ce2de6",
+      "stored": 1708,
+      "offset": 685242513
+    },
+    "regions/9.2.bin": {
+      "path": "regions/9.2.bin",
+      "bytes": 191960,
+      "sha256": "83477a73458cd4d08d6e6c0134cfb8291396e6d348bd84fce76541ed5f235890",
+      "stored": 10291,
+      "offset": 685244221
+    },
+    "regions/9.2.json": {
+      "path": "regions/9.2.json",
+      "bytes": 1773,
+      "sha256": "fba199ad7087a773c96500d2ee9593ede521de701a23f34ac3b03e764679cf30",
+      "stored": 1773,
+      "offset": 685254512
+    },
+    "regions/9.3.bin": {
+      "path": "regions/9.3.bin",
+      "bytes": 54892,
+      "sha256": "91df6b374b0d99b575b12a93c0b6020b43af26dcfb953eb073c69c0ee4a07c15",
+      "stored": 4380,
+      "offset": 685256285
+    },
+    "regions/9.3.json": {
+      "path": "regions/9.3.json",
+      "bytes": 693,
+      "sha256": "ec4dce0d99cf53f5893e26b63a0269e380e8a62911c3d02877b87607173f150a",
+      "stored": 693,
+      "offset": 685260665
+    },
+    "regions/9.4.bin": {
+      "path": "regions/9.4.bin",
+      "bytes": 63368,
+      "sha256": "0b620b0b5bd7b7155981964e79d5bd2a738ac9aec34e7344892ebbb6ad639d4a",
+      "stored": 6612,
+      "offset": 685261358
+    },
+    "regions/9.4.json": {
+      "path": "regions/9.4.json",
+      "bytes": 1632,
+      "sha256": "be7e4883b198cdb9000365adae0d5c07dcead6fe76572a420b3ee41a81b59675",
+      "stored": 1632,
+      "offset": 685267970
+    },
+    "regions/9.5.bin": {
+      "path": "regions/9.5.bin",
+      "bytes": 44716,
+      "sha256": "f6dae3bee6742fdd46cd1554488f24fa5398345c3fcbbe67413fa8fad10319ce",
+      "stored": 5905,
+      "offset": 685269602
+    },
+    "regions/9.5.json": {
+      "path": "regions/9.5.json",
+      "bytes": 1234,
+      "sha256": "9f0e7cf97e0cec7eabdb132a7853d9f5d384466ffe00fd40c482b49252927375",
+      "stored": 1234,
+      "offset": 685275507
+    },
+    "regions/9.6.bin": {
+      "path": "regions/9.6.bin",
+      "bytes": 420840,
+      "sha256": "9b9a16cb1ebb7f3cff8d24c5f462842a27a3bce50af45337c279136c386ae792",
+      "stored": 20428,
+      "offset": 685276741
+    },
+    "regions/9.6.json": {
+      "path": "regions/9.6.json",
+      "bytes": 2763,
+      "sha256": "01e3aee8c7b6fc5df2d56a887fd594bc497715094ba6b9154526735f207d1424",
+      "stored": 2763,
+      "offset": 685297169
+    },
+    "humans/45/scene.bin": {
+      "path": "humans/45/scene.bin",
+      "bytes": 6305360,
+      "sha256": "82d2871e5f474eeca9b5ca5500be9402d7607f0f9b091e3ade9c3e6c48504442",
+      "stored": 772649,
+      "offset": 284874864
+    },
+    "humans/45/scene.json": {
+      "path": "humans/45/scene.json",
+      "bytes": 237,
+      "sha256": "361925e83359ade7b78680e59e690a96b9a30e7b028d43e59054eb7297ff865b",
+      "stored": 237,
+      "offset": 285647513
+    },
+    "humans/45/t1.png": {
+      "path": "humans/45/t1.png",
+      "bytes": 401552,
+      "sha256": "afcbb21c86ac742749773e499a3d2b70ac20bfb2a9bedf4cb0c7a92f6de05e48",
+      "stored": 401552,
+      "offset": 285647750
+    },
+    "humans/67/scene.bin": {
+      "path": "humans/67/scene.bin",
+      "bytes": 4148020,
+      "sha256": "9892db260722490b49c0b12afcbf6411793b5694761b9ff22fa8123917b8f6cb",
+      "stored": 525672,
+      "offset": 305633853
+    },
+    "humans/67/scene.json": {
+      "path": "humans/67/scene.json",
+      "bytes": 237,
+      "sha256": "860f879c51e99a27bdff9392a99a5a7d5307e4d3f4ae4759bb92e0affb948b9c",
+      "stored": 237,
+      "offset": 306159525
+    },
+    "humans/67/t1.png": {
+      "path": "humans/67/t1.png",
+      "bytes": 523163,
+      "sha256": "f4c638d5036b6356cefc1f16a4918b68d4c50a1e6c4141b72628fad5d70485e8",
+      "stored": 523163,
+      "offset": 306159762
+    },
+    "regions/9.7.bin": {
+      "path": "regions/9.7.bin",
+      "bytes": 4030424,
+      "sha256": "a79971d4665951b55705476c1042ba09cd16ca85e92816279fa8a2805c9c6418",
+      "stored": 222510,
+      "offset": 685299932
+    },
+    "regions/9.7.json": {
+      "path": "regions/9.7.json",
+      "bytes": 1873,
+      "sha256": "a2c930b9bcd35cfff8c1dbe9b1be8eae046c16b939a8a459db6a3767744e321f",
+      "stored": 1873,
+      "offset": 685522442
+    },
+    "humans/195/scene.bin": {
+      "path": "humans/195/scene.bin",
+      "bytes": 7604840,
+      "sha256": "f7a26d88bf26ae9f4903f5350d0539f1938b8ad258f1a4a483a49d3b40d4a480",
+      "stored": 1150251,
+      "offset": 244067706
+    },
+    "humans/195/scene.json": {
+      "path": "humans/195/scene.json",
+      "bytes": 239,
+      "sha256": "1962f784cdcb8651ff65f1cb0c0c4bee793b7e722b85b183e408d721a01376db",
+      "stored": 239,
+      "offset": 245217957
+    },
+    "humans/195/t1.png": {
+      "path": "humans/195/t1.png",
+      "bytes": 749190,
+      "sha256": "cfc76e49bb025c87762d54061b763bc484893a756b1f6ba8f16d6b717ac7c3bc",
+      "stored": 749190,
+      "offset": 245218196
+    },
+    "regions/9.8.bin": {
+      "path": "regions/9.8.bin",
+      "bytes": 2639136,
+      "sha256": "f433fb5cff7e6504c85ea368415d0326bb64938b31da4a73fb26b003162889aa",
+      "stored": 124997,
+      "offset": 685524315
+    },
+    "regions/9.8.json": {
+      "path": "regions/9.8.json",
+      "bytes": 1814,
+      "sha256": "22375f562437fbbfe29f18c0486e97c736c438ba5d8d2c1f7a3c54d0ccd29b80",
+      "stored": 1814,
+      "offset": 685649312
+    },
+    "humans/141/scene.bin": {
+      "path": "humans/141/scene.bin",
+      "bytes": 4263648,
+      "sha256": "39812c4ccb1cad0797814d3523f12780d65a72b9a0b5e497d6b9df20e6f4d85e",
+      "stored": 30495,
+      "offset": 236358346
+    },
+    "humans/141/scene.json": {
+      "path": "humans/141/scene.json",
+      "bytes": 273,
+      "sha256": "bd7ffe17d13bdc84430b6e389fa494fced591756d093e97eee1498ece8ed8ad6",
+      "stored": 273,
+      "offset": 236388841
+    },
+    "regions/9.9.bin": {
+      "path": "regions/9.9.bin",
+      "bytes": 4316084,
+      "sha256": "34a6d4c7e0a3fa0953ffc69860eb6d96f32a31c13887a95dd2598f8d81b6b028",
+      "stored": 262894,
+      "offset": 685651126
+    },
+    "regions/9.9.json": {
+      "path": "regions/9.9.json",
+      "bytes": 4027,
+      "sha256": "702eee647356acd6fa4dde3ff4861a73b435c7159c9223991297777d97ed29e7",
+      "stored": 4027,
+      "offset": 685914020
     }
   },
   "parts": [
@@ -9032,6 +9305,132 @@
       "metadata": "regions/0.24.json",
       "mesh": "regions/0.24.bin",
       "nativeWithoutGrove": true
+    },
+    "9": {
+      "id": 9,
+      "name": "Stern’s Shipyard 1F",
+      "width": 21,
+      "height": 15,
+      "indoor": true,
+      "metadata": "regions/9.0.json",
+      "mesh": "regions/9.0.bin"
+    },
+    "265": {
+      "id": 265,
+      "name": "Slateport City Sterns Shipyard 2F",
+      "width": 17,
+      "height": 15,
+      "indoor": true,
+      "metadata": "regions/9.1.json",
+      "mesh": "regions/9.1.bin"
+    },
+    "2569": {
+      "id": 2569,
+      "name": "Slateport City House",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/9.10.json",
+      "mesh": "regions/9.10.bin"
+    },
+    "2825": {
+      "id": 2825,
+      "name": "Slateport City Pokémon Center 1F",
+      "width": 14,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/9.11.json",
+      "mesh": "regions/9.11.bin"
+    },
+    "3081": {
+      "id": 3081,
+      "name": "Slateport City Pokémon Center 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/9.12.json",
+      "mesh": "regions/9.12.bin"
+    },
+    "3337": {
+      "id": 3337,
+      "name": "Slateport City Mart",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/9.13.json",
+      "mesh": "regions/9.13.bin"
+    },
+    "521": {
+      "id": 521,
+      "name": "Slateport City Battle Tent Lobby",
+      "width": 13,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/9.2.json",
+      "mesh": "regions/9.2.bin"
+    },
+    "777": {
+      "id": 777,
+      "name": "Slateport City Battle Tent Corridor",
+      "width": 5,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/9.3.json",
+      "mesh": "regions/9.3.bin"
+    },
+    "1033": {
+      "id": 1033,
+      "name": "Slateport City Battle Tent Battle Room",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/9.4.json",
+      "mesh": "regions/9.4.bin"
+    },
+    "1289": {
+      "id": 1289,
+      "name": "Slateport City Name Raters House",
+      "width": 10,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/9.5.json",
+      "mesh": "regions/9.5.bin"
+    },
+    "1545": {
+      "id": 1545,
+      "name": "Slateport City Pokémon Fan Club",
+      "width": 14,
+      "height": 11,
+      "indoor": true,
+      "metadata": "regions/9.6.json",
+      "mesh": "regions/9.6.bin"
+    },
+    "1801": {
+      "id": 1801,
+      "name": "Slateport City · Oceanic Museum 1F",
+      "width": 20,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/9.7.json",
+      "mesh": "regions/9.7.bin"
+    },
+    "2057": {
+      "id": 2057,
+      "name": "Oceanic Museum 2F",
+      "width": 20,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/9.8.json",
+      "mesh": "regions/9.8.bin"
+    },
+    "2313": {
+      "id": 2313,
+      "name": "Slateport City · Harbor",
+      "width": 24,
+      "height": 15,
+      "indoor": true,
+      "metadata": "regions/9.9.json",
+      "mesh": "regions/9.9.bin"
     }
   },
   "rescue": {
