@@ -5504,7 +5504,7 @@
     },
     "web/dist/app.mjs": {
       "license": "MIT",
-      "sha256": "194a2f70091f41a5daba68aee0ed97909bfc1c811aaddd18ac7e7fb937e0b7ba",
+      "sha256": "03bec98c8957603ab3c6009809cca0a195368d1ef5987940874a33971d8aeacd",
       "source": "web/dist/app.mjs"
     },
     "web/dist/audio.mjs": {
@@ -5609,7 +5609,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "43f84f65fccc2c11f58c83e5a878b6bf6c7849a6c05964e3f0d54aa83a7f4965",
+      "sha256": "cdd5a1edf9d4e1d43ebc6fd8e243650740db3eb8d956a44da2b5ef1e0d4f1542",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5674,7 +5674,7 @@
     },
     "web/dist/emerald-observer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "659c048749d6e13710a17ffb6a3976afec297cbd7ec05a3d8163b29cb586ff62",
+      "sha256": "f78685e0cee664cc55a96aaffdbd4f159411238079620849d68ea205b15d4366",
       "source": "ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/Emerald.c; ios/Packages/Emerald/Sources/BerryPlant.c; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-record-hud.mjs": {
@@ -5689,12 +5689,12 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "b03b1b976f109f70346a84838fa7dcee73d9c1a333de919152bc52eb02051fb7",
+      "sha256": "e8bdc51408c787062e506f53d9080faa1ba3b1cde33f250634bba8dadc26c74e",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/HumanCatalog.swift; SpeciesAppearance.swift; EmeraldProfile.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "2b1e5ff8f8fa25c9b202636c4607ca6ed6569d2c0f51e4824a2d9f4729eb0fd6",
+      "sha256": "db5863b33b44134901dbf69796c310385c6482927eed6e38e8ddc3fb894590e4",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
@@ -6286,6 +6286,21 @@
       "license": "MIT",
       "source": "web/tests/spring-jet.test.cjs",
       "sha256": "37fe1fb19997e2cf9bcb187ee71622e6e42a85e23e06a29b67fa4e6053821185"
+    },
+    "web/dist/emerald-mirage.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/MirageTower.swift; ios/Packages/Emerald/Sources/MirageTower.h; ios/Packages/Emerald/Sources/PropCatalog.swift",
+      "sha256": "b5fcd762011926b7da357c2a7c75d9316df3c7636ec1a6a3d0a22f0f3e278e82"
+    },
+    "web/dist/emerald-mirage-floor.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/IceGym.c; ios/Packages/Emerald/Sources/IceGym.swift; ios/Packages/Emerald/Sources/MirageTower.h; ios/Packages/Emerald/Sources/AirGate.swift",
+      "sha256": "fa08ab337ffddff33480256285d17752e9341f373e52bbf1dba7a50c104833aa"
+    },
+    "web/tests/mirage.test.cjs": {
+      "license": "MIT",
+      "source": "web/tests/mirage.test.cjs",
+      "sha256": "a7d4f7cbdbf18d7c685007f3dd32861b0ecfe545b0ee5fe9f8b9a3489c18c79b"
     }
   },
   "inventory": {

@@ -11,7 +11,7 @@ export const TOWN=0x0900,ROUTE=0x1000;
 export const actorKey=(actor,mapId)=>actor.id===255?'player':String(actor.mapId??mapId)+':'+actor.id;
 export const fieldName=(state,catalog)=>catalog?.areas?.[state?.id]?.name||'Classic scene';
 export function supportedField(state,catalog){
- const a=catalog?.areas?.[state?.id];if(a?.renderOnly)return !!(state.id===CABLE_SKYWAY&&state.renderOnly&&state.phase==='field'&&state.cable?.phase===2&&state.cableFlight&&cableAssetsReady(catalog));return !!(a&&state.phase==='field'&&!state.mirageTower&&(state.id!==ASH_MAP||!!state.ash)&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json'))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
+ const a=catalog?.areas?.[state?.id];if(a?.renderOnly)return !!(state.id===CABLE_SKYWAY&&state.renderOnly&&state.phase==='field'&&state.cable?.phase===2&&state.cableFlight&&cableAssetsReady(catalog));return !!(a&&state.phase==='field'&&(!state.mirageTower||state.mirage?.height>0)&&(!a.requiresMirageFloor||!!state.mirageFloor)&&(state.id!==ASH_MAP||!!state.ash)&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)||!!state.obstacle&&[3,93].includes(state.player?.graphic)&&Object.hasOwn(catalog.entries,'humans/'+state.player.graphic+'/scene.json'))&&(!state.obstacle||!state.obstacle.species||Object.hasOwn(catalog.entries,'dex/'+state.obstacle.species+'/scene.json')))
 }
 export function normalizeMap(meta,spec,catalog){
  if(!meta||meta.bytes!==catalog.entries[spec.mesh].bytes||!Array.isArray(meta.chunks)||meta.chunks.length>8192||!meta.chunks.length)throw Error('Invalid native map metadata');
@@ -52,6 +52,7 @@ const bikeAvailable=(g,c)=>[g,rival[g]].some(i=>i!==undefined&&Object.hasOwn(c.e
 export function fieldActors(state,map){
  if(state.renderOnly)return state.cableFlight?.actors||[];
  let cast=[state.player,...state.actors].map(a=>{
+  if(map.fieldModels&&a.graphic===199&&a.id>=1&&a.id<=64)return {...a,asset:'props/fossil',scale:1,yaw:0};
   // PropCatalog.swift: Strength boulders preserve actual live fractional
   // coordinates and fixed orientation; do not reconstruct save-template tiles.
   if(a.id!==255&&a.graphic===87&&(a.mapId??state.id)===state.id){

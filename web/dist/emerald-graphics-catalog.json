@@ -9959,6 +9959,76 @@
       "stored": 336672,
       "bytes": 336672,
       "sha256": "a6d97468fbe363c06b0feb8edfd1dfb69ff4f1ad98c5e21728d836972bb9e3ae"
+    },
+    "props/fossil/scene.bin": {
+      "bytes": 179744,
+      "path": "props/fossil/scene.bin",
+      "sha256": "ed9d39d64fb5e5835e12c9df02d8a627f3eaf967e28a1d52791d2d9ccffea79c",
+      "stored": 21077,
+      "offset": 366944919
+    },
+    "props/fossil/scene.json": {
+      "bytes": 266,
+      "path": "props/fossil/scene.json",
+      "sha256": "be23b7273dcda9307848cfb8e81ba3ac3e22c5cd97c61e4a326c6e2ce90e1eec",
+      "stored": 266,
+      "offset": 366965996
+    },
+    "regions/24.94.bin": {
+      "bytes": 1472000,
+      "path": "regions/24.94.bin",
+      "sha256": "4673c581641ac8c13757b96ae3301fb710c2a387e2d48af03197b48b8cbd6a9f",
+      "stored": 103255,
+      "offset": 674138661
+    },
+    "regions/24.94.json": {
+      "bytes": 4739,
+      "path": "regions/24.94.json",
+      "sha256": "b87599220bf27e1d64aaa21e31337b7746b87f3001729a60f70c6fae73765e7a",
+      "stored": 4739,
+      "offset": 674241916
+    },
+    "regions/24.95.bin": {
+      "bytes": 1513728,
+      "path": "regions/24.95.bin",
+      "sha256": "cc30a704a55c7007abc4301b9003b7a35379788ac3a83176a48c83152f2d339a",
+      "stored": 105288,
+      "offset": 674246655
+    },
+    "regions/24.95.json": {
+      "bytes": 4621,
+      "path": "regions/24.95.json",
+      "sha256": "743dd02d120ce1df11f8f59c664293f8f6acecf95f7f09a8dc2df45e48749cbe",
+      "stored": 4621,
+      "offset": 674351943
+    },
+    "regions/24.96.bin": {
+      "bytes": 1483032,
+      "path": "regions/24.96.bin",
+      "sha256": "116d3a0453358984fe948c4b00faa50024d9cb13e6cb0961374212509b77d726",
+      "stored": 103639,
+      "offset": 674356564
+    },
+    "regions/24.96.json": {
+      "bytes": 4619,
+      "path": "regions/24.96.json",
+      "sha256": "dc632c8305d5c9d7da0adabb8aa2d148e6c93aa01230e926109fa4bc34eebd9c",
+      "stored": 4619,
+      "offset": 674460203
+    },
+    "regions/24.97.bin": {
+      "bytes": 448712,
+      "path": "regions/24.97.bin",
+      "sha256": "47f9572fa8fbc23d4a2d7b9675c1350fdc05c5e8079ee5def83abd8af0257c63",
+      "stored": 41824,
+      "offset": 674464822
+    },
+    "regions/24.97.json": {
+      "bytes": 1779,
+      "path": "regions/24.97.json",
+      "sha256": "9e30e0d6424fcf98eb376afdd6132ae07e135e22bcf8d056db2b4da6c0b8752f",
+      "stored": 1779,
+      "offset": 674506646
     }
   },
   "parts": [
@@ -11246,6 +11316,45 @@
       "indoor": true,
       "metadata": "regions/4.6.json",
       "mesh": "regions/4.6.bin"
+    },
+    "24088": {
+      "id": 24088,
+      "name": "Mirage Tower · 1F",
+      "width": 21,
+      "height": 17,
+      "indoor": true,
+      "metadata": "regions/24.94.json",
+      "mesh": "regions/24.94.bin"
+    },
+    "24344": {
+      "id": 24344,
+      "name": "Mirage Tower · 2F",
+      "width": 21,
+      "height": 17,
+      "indoor": true,
+      "metadata": "regions/24.95.json",
+      "mesh": "regions/24.95.bin",
+      "requiresMirageFloor": true
+    },
+    "24600": {
+      "id": 24600,
+      "name": "Mirage Tower · 3F",
+      "width": 21,
+      "height": 17,
+      "indoor": true,
+      "metadata": "regions/24.96.json",
+      "mesh": "regions/24.96.bin",
+      "requiresMirageFloor": true
+    },
+    "24856": {
+      "id": 24856,
+      "name": "Mirage Tower · 4F",
+      "width": 13,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/24.97.json",
+      "mesh": "regions/24.97.bin",
+      "fieldModels": true
     }
   },
   "rescue": {
