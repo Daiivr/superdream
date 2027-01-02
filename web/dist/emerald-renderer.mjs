@@ -1,3 +1,5 @@
+import {AIR_GATE_MAP,AIR_MOUNTS,validAirGates,AirGateCamera,airGateLean,airGateMesh,updateAirGateMesh} from './emerald-air-gate.mjs';
+import {scopeTilt} from './emerald-field-scope.mjs';
 import {actorGround,regionGround} from './emerald-ledge-relief.mjs';
 import {SurfRide,surfPalette,applySurfSkin} from './emerald-surf.mjs';
 import {validateRig,decodeSkin} from './emerald-skin.mjs';
@@ -42,7 +44,7 @@ export class EmeraldRenderer {
   this.wind=new WindField(this.renderer);this.fieldUniforms={...this.wind.uniforms,surfEnabled:{value:0},surfContact:{value:new T.Vector4()},surfRing:{value:new T.Vector4()},surfCourse:{value:new T.Vector3()},skyway:{value:0},skywayTime:{value:0},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},dojoLamp:{value:new T.Vector4()},sunMatrix:{value:new T.Matrix4()},sunSpan:{value:new T.Vector2()},shadow:{value:this.sunTarget.depthTexture},shadowResolution:{value:size},hero:{value:new T.Vector2()},regional:{value:0},clock:{value:0},screenHeight:{value:1},contacts:{value:nativeContacts()}};this.fieldMaterials=new Map();this.shadowDirty=true;this.groveShare=1;this.groveCastShare=1;this.groveBudgetKey=null;
   this.camera=new T.PerspectiveCamera(42,1,.1,250);
   this.frustum=new T.Frustum();this.matrix=new T.Matrix4();
-  this.seamMaterials=new Map();this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
+  this.airCamera=new AirGateCamera();this.airMeshes=[];this.seamMaterials=new Map();this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
   this.surf=new SurfRide();this.surfInk=new RescueInkRenderer();this.scene.add(this.surfInk.mesh);this.mirageInk=new RescueInkRenderer();this.scene.add(this.mirageInk.mesh);this.mirageFloorInk=new RescueInkRenderer();this.scene.add(this.mirageFloorInk.mesh);this.mirageRock=null;this.mirageCells="";this.spring=new SpringJet();this.springInk=new RescueInkRenderer();this.scene.add(this.springInk.mesh);this.springOverlay=new T.Scene();this.springOverlayCamera=new T.Camera();this.springLensMaterial=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{jet:{value:new T.Vector4()},aspect:{value:1}},vertexShader:'varying vec2 vUV;void main(){vUV=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 vUV;uniform vec4 jet;uniform float aspect;${SPRING_LENS_GLSL} void main(){gl_FragColor=springLens(vec2(vUV.x,1.-vUV.y),aspect,jet);
 #include <colorspace_fragment>
 }`});this.springLensMesh=new T.Mesh(new T.PlaneGeometry(2,2),this.springLensMaterial);this.springLensMesh.frustumCulled=false;this.springOverlay.add(this.springLensMesh);this.springWarm=null;this.fallsInk=new RescueInkRenderer();this.scene.add(this.fallsInk.mesh);this.ash=new AshField();this.ashInk=new RescueInkRenderer();this.scene.add(this.ashInk.mesh);this.ferry=new Ferry();this.cable=new CableRide();this.cableWarm=null;this.cycling=new FieldCycling();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);this.obstacle=new FieldBreak();this.fieldBreakWarm=new Set();this.obstacleInk=new RescueInkRenderer();this.scene.add(this.obstacleInk.mesh);
@@ -103,7 +105,7 @@ export class EmeraldRenderer {
  }
  setupNativeMesh(mesh,parts,c,map=null){
   mesh.userData.shadow=parts.shadow;mesh.userData.field=parts.material;mesh.userData.chunk=c;
-  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(c.ashTag===1130&&material.uniforms?.ashCoat){const q=this.ash.coat(c.x,c.z,map?.meta.id===this.currentId,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false);material.uniforms.ashCoat.value.set(...q.coat);material.uniforms.ashAction.value.set(...q.action);material.uniformsNeedUpdate=true}if(material.uniforms?.springAction){material.uniforms.springAction.value.set(...(mesh.userData.springAction||[0,0]));material.uniformsNeedUpdate=true}if(material.uniforms?.fieldFlash){material.uniforms.fieldFlash.value=mesh.userData.fieldFlash??0;material.uniformsNeedUpdate=true}if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);if(material.uniforms.horizonVeil)material.uniforms.horizonVeil.value=map?.veil||0;if(material.uniforms.waterHome){const at=map?.meta.at||[0,0];material.uniforms.waterHome.value.set(at[0]-(map?.root.position.x||0),at[1]-(map?.root.position.z||0))}if(material.uniforms.grovePose){const g=map?.grove?.map;material.uniforms.grovePose.value=!g?0:c.region?4:g.stones.has(c.i)?3:c.material===5||g.leafy.has(c.i)?2:1}material.uniformsNeedUpdate=true}};
+  mesh.onBeforeRender=(_,scene,camera,geometry,material)=>{if(c.ashTag===1130&&material.uniforms?.ashCoat){const q=this.ash.coat(c.x,c.z,map?.meta.id===this.currentId,globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false);material.uniforms.ashCoat.value.set(...q.coat);material.uniforms.ashAction.value.set(...q.action);material.uniformsNeedUpdate=true}if(material.uniforms?.springAction){material.uniforms.springAction.value.set(...(mesh.userData.springAction||[0,0]));material.uniformsNeedUpdate=true}if(material.uniforms?.scopeReveal){material.uniforms.scopeReveal.value.set(...(mesh.userData.scopeReveal||[0,0,0,0]));material.uniforms.scopeScale.value=mesh.userData.scopeScale??1;material.uniformsNeedUpdate=true}if(material.uniforms?.fieldFlash){material.uniforms.fieldFlash.value=mesh.userData.fieldFlash??0;material.uniformsNeedUpdate=true}if(material.uniforms?.regionDraw){material.uniforms.regionDraw.value=c.region?1:map?.meta.id===TOWN&&this.currentId!==TOWN?2:0;material.uniforms.regionOffset.value.set(map?.root.position.x||0,map?.root.position.z||0);if(material.uniforms.horizonVeil)material.uniforms.horizonVeil.value=map?.veil||0;if(material.uniforms.waterHome){const at=map?.meta.at||[0,0];material.uniforms.waterHome.value.set(at[0]-(map?.root.position.x||0),at[1]-(map?.root.position.z||0))}if(material.uniforms.grovePose){const g=map?.grove?.map;material.uniforms.grovePose.value=!g?0:c.region?4:g.stones.has(c.i)?3:c.material===5||g.leafy.has(c.i)?2:1}material.uniformsNeedUpdate=true}};
   return mesh
  }
  async prepareGrove(m){
@@ -191,9 +193,20 @@ export class EmeraldRenderer {
   for(const [id,a] of this.people)if(!cast.some(c=>actorKey(c,map.id)===id)){this.removePerson(a);this.people.delete(id)}
  }
  actorReady(s){return !!this.current&&this.fieldCast(s,this.current.meta).every(a=>{const d=this.descriptor(a,this.current.meta);return d&&this.people.get(actorKey(a,this.current.meta.id))?.key===d.key})}
+ async ensureAirGates(){
+  if(this.airMeshes.length)return;
+  const chunk={material:0,actor:450,region:false,texture:null},parts=await this.nativeMaterial(chunk);
+  for(const [x,z,w] of AIR_MOUNTS){const mesh=this.setupNativeMesh(new T.Mesh(airGateMesh(w),parts.material),parts,chunk);mesh.position.set(x,0,z);mesh.visible=false;this.scene.add(mesh);this.airMeshes.push(mesh)}
+ }
+ updateAirGates(s){
+  const active=s.id===AIR_GATE_MAP&&validAirGates(s.airGates);
+  for(let i=0;i<this.airMeshes.length;i++){const m=this.airMeshes[i];m.visible=active;if(active&&updateAirGateMesh(m.geometry,s.airGates[i]))this.shadowDirty=true}
+ }
+ airGesture(drag,scale){if(this.currentId===AIR_GATE_MAP&&this.active)this.airCamera.gesture(drag,scale)}
  layout(s){
   const bounds=this.canvas.hidden?this.canvas.parentElement.getBoundingClientRect():this.canvas.getBoundingClientRect(),w=Math.max(2,bounds.width),h=Math.max(2,bounds.height),aspect=w/h;
   if(this.w!==w||this.h!==h){this.w=w;this.h=h;this.renderer.setSize(w,h,false);this.fieldUniforms.screenHeight.value=this.canvas.height}
+  if(s.id===AIR_GATE_MAP&&validAirGates(s.airGates)){const g=this.airCamera.shot([s.player.px,s.player.pz],aspect);this.camera.position.set(...g.eye);this.camera.lookAt(...g.focus);this.camera.aspect=aspect;this.camera.projectionMatrix.copy(g.projection);this.camera.projectionMatrixInverse.copy(g.projection).invert();this.camera.updateMatrixWorld();this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse));return}
   const shot=s.cableFlight?.shot;
   if(s.renderOnly&&shot){this.camera.position.set(...shot.focus.map((v,i)=>v+shot.offset[i]));this.camera.lookAt(...shot.focus);this.camera.aspect=aspect;this.camera.projectionMatrix.set(...cableProjection(aspect));this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();this.camera.updateMatrixWorld();this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(this.camera.projectionMatrix,this.camera.matrixWorldInverse));return}
   const fieldSubject=this.ferry.camera??[s.player.px,s.player.pz],subject=mirageCamera(s.mirage,this.spring.active?this.spring.camera(this.spring.avatar?[this.spring.avatar.px,this.spring.avatar.pz]:fieldSubject):fieldSubject,globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false),cam=fieldCamera(subject[0],subject[1],aspect,this.current.meta);this.camera.aspect=aspect;this.camera.fov=cam.fov;this.camera.position.set(...cam.eye);this.camera.lookAt(...cam.target);this.camera.updateProjectionMatrix();this.camera.projectionMatrix.copy(metalFieldProjection(aspect,cam.scale));this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();if(s.falls){const x=subject[0],z=subject[1],h=waterfallLevel(s,x,z);let close=0;for(const b of s.falls)if(b[1]>0){const reach=waterfallEase((z-b[2]+3.8)/4.3)*waterfallEase((b[3]+4.5-z)/5);close=Math.max(close,reach*waterfallEase((b[1]+3-Math.abs(x-b[0]))/3))}const amount=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:close,focus=new T.Vector3(x,.96,z-.64),track=new T.Vector3(0,h+.09*amount,-.14*amount),arm=this.camera.position.clone().sub(focus),lower=Math.max(0,Math.atan2(arm.y,arm.z)-.59)*amount*.74,turn=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),.38*amount).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),lower));this.camera.position.copy(focus.add(track).add(arm.applyQuaternion(turn).multiplyScalar(1-.19*amount)));this.camera.quaternion.premultiply(turn);}this.camera.updateMatrixWorld();
@@ -244,6 +257,7 @@ export class EmeraldRenderer {
   while(this.maps.size>4&&old.length){const [id,m]=old.shift();m.disposed=true;this.scene.remove(m.root);if(m.grove){this.scene.remove(m.grove.scene.root);m.grove.scene.dispose();if(m.grove.soilMaterial){m.grove.soilMaterial.userData.groveFields.forEach(t=>t.dispose());m.grove.soilMaterial.dispose()}}for(const g of m.geometries.values())g.then(g=>g?.dispose()).catch(()=>{});this.maps.delete(id);if(id===CABLE_SKYWAY)this.cableWarm=null;if(springFloor(id))this.springWarm=null}
  }
  async prepare(s){
+  this.airCamera.reset();for(const mesh of this.airMeshes)mesh.visible=false;
   if(this.mirageRock)this.mirageRock.visible=false;
   if(!this.supports(s))throw Error('Map is not supported');
   this.clearTerrainSeams();const before=this.placements.map(l=>({...l,map:this.maps.get(l.id)}));for(const p of this.horizon.active)p.root.visible=false;const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
@@ -252,6 +266,7 @@ export class EmeraldRenderer {
   this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove||current.meta.nativeWithoutGrove);this.fieldCast(s,current.meta);if([0,0x1100,0x1200,0x1300,0x0300,0x0b18,0x1f00,0x0418,0x0011,0x0b00,0x1400,0x1500,0x1600,0x1700,0x1800,0x0100,0x1900,0x0200,0x1a00,0x1b00,0x1c00,0x1d00,0x0d00,0x2000,0x2100,0x0c00,0x0c18,0x0d18,0x2200,0x0400,0x2300,0x2400,0x2600].includes(s.id)&&!this.nativeField)throw Error("Original regional Grove graphics are not installed");this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
   for(const m of this.maps.values()){m.veil=0;m.root.visible=false;if(m.grove)m.grove.scene.root.visible=false;}current.root.position.set(0,0,0);current.root.visible=true;current.stamp=++this.clock;
   if(current.meta.requiresMirageFloor&&!this.mirageRock){const c={material:0,actor:450,region:false,texture:null};const parts=await this.nativeMaterial(c);if(epoch!==this.epoch||this.dead)return false;this.mirageRock=this.setupNativeMesh(new T.Mesh(mirageFloorGeometry([]),parts.material),parts,c);this.scene.add(this.mirageRock);this.mirageRock.visible=false}
+  if(s.id===AIR_GATE_MAP){if(!this.nativeField)throw Error('Original air gate lighting is unavailable');await this.ensureAirGates();this.updateAirGates(s)}
   // Current map models and visible terrain must arrive before enabling 3D.
   await Promise.all([this.populate(s,epoch,{currentOnly:true}),this.ensureActors(s,current.meta,epoch)]);
   if(epoch!==this.epoch||this.dead)return false;this.active=current.meshes.size>0&&this.actorReady(s);if(cableStation(s.id))this.warmCable();if(springFloor(s.id))this.warmSpring(s.id);
@@ -272,13 +287,13 @@ export class EmeraldRenderer {
    if(!this.busy&&this.blockedActors!==signature){this.busy=true;this.ensureActors(s,this.current.meta,epoch).catch(e=>{this.error=e;this.blockedActors=signature}).finally(()=>{if(epoch===this.epoch)this.busy=false})}
    return false;
   }
-  this.layout(s);this.horizon.update(s.frame/59.7275);
+  this.updateAirGates(s);this.layout(s);this.horizon.update(s.frame/59.7275);
   for(const l of [...this.placements,...this.horizon.extras]){let m=this.maps.get(l.id);if(!m)continue;for(const c of m.meta.chunks){let mesh=m.meshes.get(c.i);if(mesh){const visible=this.visible(c,s,l);if(mesh.visible!==visible)this.shadowDirty=true;mesh.visible=visible}}}
   const cast=this.fieldCast(s,this.current.meta),groundMaps=this.nativeField?[...this.placements,...this.horizon.extras].map(offset=>({offset,map:this.maps.get(offset.id)?.meta})).filter(q=>q.map):[];
   const ground=(x,z)=>regionGround(groundMaps,x,z);
   for(const [id,p] of this.people){
    const a=cast.find(a=>actorKey(a,this.currentId)===id);p.group.visible=!!a;if(!a)continue;
-   if(p.frame===s.frame&&p.placed)continue;for(const mesh of p.parts)mesh.userData.springAction=[a.springTuck??0,a.springBend??0];p.frame=s.frame;const floorLift=actorGround(a,ground);const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=!a.asset&&!a.deck&&p.placed&&r>.0001&&r<.8;
+   if(p.frame===s.frame&&p.placed)continue;for(const mesh of p.parts){mesh.userData.springAction=[a.springTuck??0,a.springBend??0];mesh.userData.scopeReveal=[0,0,0,0];mesh.userData.scopeScale=1;}p.frame=s.frame;const floorLift=actorGround(a,ground);const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=!a.asset&&!a.deck&&p.placed&&r>.0001&&r<.8;
    if(a.surfRider||a.surfMount){
     p.group.position.set(a.px,.012+a.lift+floorLift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??0;p.group.rotation.y=a.yaw??0;p.group.scale.setScalar(a.scale??p.scale);
     for(const mesh of p.parts){mesh.userData.fieldFlash=a.flash??0;const q=mesh.userData.surfSkin;if(q){const palette=surfPalette(q.joints,a);if(palette){applySurfSkin(q.position,q.normal,q.skin,palette,mesh.geometry.attributes.position.array,mesh.geometry.attributes.normal.array);mesh.geometry.attributes.position.needsUpdate=true;mesh.geometry.attributes.normal.needsUpdate=true}}else if(mesh.userData.cycleFrames){for(const key of ['position','normal']){const attr=mesh.geometry.attributes[key];samplePackedCycleFrames(mesh.userData.cycleFrames[key],a.phase??0,attr.array);attr.needsUpdate=true}}}
@@ -298,7 +313,7 @@ export class EmeraldRenderer {
    }
    const yaw=a.yaw??(moving?Math.atan2(dx,dz):angle(a.facing));
    const before=p.phase,priorWeight=p.weight;p.yaw=p.placed?p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw))*.48:yaw;if(moving)p.phase+=r*4.38/.84;p.weight+=((moving?1:0)-p.weight)*.36;const hurry=(a.id===255&&r>.1||a.action>=53&&a.action<=56)&&r>.035&&r<.36;p.sprint+=((hurry?1:0)-p.sprint)*.24;const vault=a.action>=12&&a.action<=15&&a.progress<1,air=4*a.progress*(1-a.progress);if(vault)p.phase=before;else p.phase+=(before-p.phase)*.24*p.sprint;let lift=vault?air*.73:.061*p.sprint*Math.abs(Math.sin(p.phase)),tilt=vault?.18*air*(1-2*a.progress):.105*p.sprint;const coastal=!a.deck&&nativeCoastalStride(a.graphic,before,p.placed?r:0,a.scale??p.scale,a.graphic===211?priorWeight:p.weight);if(coastal){p.phase=coastal.phase;p.weight=coastal.weight;lift=coastal.lift;tilt=coastal.tilt;this.shadowDirty=true}else if(a.deck){lift=0;tilt=0}if(moving||a.deck||a.asset==='props/dynamo-key'||Math.abs(p.weight)>.005||vault||!p.placed)this.shadowDirty=true;
-   p.group.position.set(a.px,.012+(a.lift||0)+lift+floorLift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??tilt;p.group.rotation.y=a.yaw??(p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw);p.group.scale.setScalar(a.scale??p.scale);
+   p.group.position.set(a.px,.012+(a.lift||0)+lift+floorLift,a.pz);p.group.rotation.order='YXZ';const reveal=a.graphic===204?(s.scope?.[a.id]||0):0; p.group.rotation.x=(a.tilt??tilt)+(a.id===255&&s.id===AIR_GATE_MAP?airGateLean(s.airGates):0)+scopeTilt(reveal);p.group.rotation.y=a.yaw??(p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw);p.group.scale.setScalar(a.scale??p.scale);for(const mesh of p.parts){mesh.userData.scopeReveal=[a.px,a.pz,p.group.position.y,reveal];mesh.userData.scopeScale=a.scale??p.scale}
    for(const mesh of p.parts)if(mesh.morphTargetInfluences){nativeWalkWeights(mesh.morphTargetInfluences,a.phase??p.phase,a.weight??p.weight)}
    p.px=a.px;p.pz=a.pz;p.placed=true
   }
@@ -333,6 +348,7 @@ export class EmeraldRenderer {
   return count
  }
  dispose(){
+  for(const m of this.airMeshes){this.scene.remove(m);m.geometry.dispose()}this.airMeshes=[];
   for(const p of this.people.values())this.removePerson(p);this.people.clear();
   this.dead=true;this.epoch++;
   for(const m of this.maps.values()){m.grove?.scene.dispose();if(m.grove?.soilMaterial){m.grove.soilMaterial.userData.groveFields.forEach(t=>t.dispose());m.grove.soilMaterial.dispose()}for(const g of m.geometries.values())g.then(x=>x?.dispose()).catch(()=>{});}
