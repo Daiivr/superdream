@@ -19,6 +19,13 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
  h(0x02032318+2*(7*35+7),0x1234);
  const correct=observeEmerald(make(),EMERALD_SHA1);assert.equal(correct.phase,'field');assert.equal(correct.id,0x900);assert.deepEqual([correct.player.x,correct.player.z],[5,9]);assert.equal(correct.tiles[0],0x1234);console.log('PASS exact native save layout, field identity and coordinates');
  assert.equal(observeEmerald(make(),'mismatch'),null);w(0x030022c4,0x08000000);assert.equal(observeEmerald(make(),EMERALD_SHA1).phase,'classic');w(0x030022c4,0x08085e5d);w(header,layout+4);assert.equal(observeEmerald(make(),EMERALD_SHA1).phase,'classic');w(header,layout);console.log('PASS wrong ROM and map/menu handoffs fall back');
+ // The original gym shaft hides the live hero sprite, but its validated
+ // transfer task provides the avatar; ordinary hidden sprites remain Classic.
+ h(save+4,0x104);w(0x08486578+4*4,table);w(table+4,header);w(layout,17);w(layout+4,19);
+ b(object+1,32);b(0x03000f2c,1);b(0x03005e04,1);w(0x03005e00,0x080b7a8d);h(0x03005e08,2);b(object+24,3);
+ const shaft=observeEmerald(make(),EMERALD_SHA1);assert.equal(shaft.phase,'field');assert.equal(shaft.id,260);assert.equal(shaft.spring.kind,1);assert.deepEqual([shaft.player.x,shaft.player.z,shaft.player.facing],[5,9,3]);
+ b(0x03005e04,0);assert.equal(observeEmerald(make(),EMERALD_SHA1).phase,'classic');b(object+1,0);b(0x03000f2c,0);b(object+24,1);h(save+4,0x900);w(layout,20);w(layout+4,20);
+ console.log('PASS native hidden shaft avatar only accepted for validated transfer task');
  const r=make();assert.equal(r.word(0x03005d8c),save);assert.equal(r.valid(0x0203ffff,2),false);assert.equal(r.word(0x01000000),0);const copy=r.copy(0x02010000,4);copy[0]=200;assert.equal(r.half(save),5);console.log('PASS bounded read-only memory view');
  const v=Buffer.alloc(60),i=Buffer.alloc(12);for(let k=0;k<3;k++){v.writeInt16LE(k*768,k*20);v[k*20+11]=255;v[k*20+10]=v[k*20+12]=128;v[k*20+14]=160;i.writeUInt32LE(k,k*4)}
  const c={vertex:0,start:60,stride:60,count:3,poses:1,actor:0,material:0,tex:0,left:0,right:2,near:0,far:1,top:2};

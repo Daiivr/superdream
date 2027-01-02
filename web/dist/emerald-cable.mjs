@@ -108,7 +108,7 @@ vec3 skywayLight(vec3 c,vec3 pigment,vec3 p,vec3 n,float sun,float materialKind,
 export function cableLoading(r) {
  const cb=r.word(0x030022c4);
  if([0x08085fcd,0x08137201,0x08085ffd].includes(cb))return true;
- return cb===0x081371d5&&r.byte(0x03005e04)===1&&[0x08137405,0x08137421,0x081374c5,0x0813750d,0x08137575,0x081375bd,0x08137679,0x081376dd].includes(r.word(0x03005e00))
+ return cb===0x081371d5&&r.byte(0x03005e04)===1&&[0x08137405,0x08137421,0x081374c5,0x0813750d,0x08137575,0x081375bd,0x081375d9,0x08137679,0x081376dd].includes(r.word(0x03005e00))
 }
 export function cableAssetsReady(catalog){
  const a=catalog?.areas?.[CABLE_SKYWAY],e=catalog?.entries;
