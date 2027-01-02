@@ -9,7 +9,7 @@ import {HorizonScene} from './emerald-horizon.mjs';
 import {WindField} from './emerald-wind.mjs';
 import {GroveScene,groveSoilMaterial} from './emerald-grove-renderer.mjs';
 import {TOWN,normalizeMap,planPlacements,fieldCamera,supportedField,actorAsset,fieldActors,actorKey} from './emerald-regions.mjs';
-import {Ferry} from './emerald-ferry.mjs';
+import {Ferry,nativeCoastalStride} from './emerald-ferry.mjs';
 const angle=face=>face===2?Math.PI:face===3?-Math.PI/2:face===4?Math.PI/2:0;
 const nextTick=()=>new Promise(r=>setTimeout(r,0));
 // Retain the original native pose/camera interface while streaming current
@@ -193,6 +193,7 @@ export class EmeraldRenderer {
   return this.active;
  }
  draw(s){
+  if(this.renderer.getContext().isContextLost()){this.error=Error('WebGL context lost; Classic remains playable');return false}
   if(!this.supports(s)||!this.active||s.id!==this.currentId)return false;
   const epoch=this.epoch;
   if(!this.actorReady(s)){
@@ -207,13 +208,13 @@ export class EmeraldRenderer {
    const a=cast.find(a=>actorKey(a,this.currentId)===id);p.group.visible=!!a;if(!a)continue;
    if(p.frame===s.frame&&p.placed)continue;p.frame=s.frame;const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=!a.asset&&!a.deck&&p.placed&&r>.0001&&r<.8;
    const yaw=a.yaw??(moving?Math.atan2(dx,dz):angle(a.facing));
-   const before=p.phase;p.yaw=p.placed?p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw))*.48:yaw;if(moving)p.phase+=r*4.38/.84;p.weight+=((moving?1:0)-p.weight)*.36;const hurry=(a.id===255&&r>.1||a.action>=53&&a.action<=56)&&r>.035&&r<.36;p.sprint+=((hurry?1:0)-p.sprint)*.24;const vault=a.action>=12&&a.action<=15&&a.progress<1,air=4*a.progress*(1-a.progress);if(vault)p.phase=before;else p.phase+=(before-p.phase)*.24*p.sprint;const lift=vault?air*.73:.061*p.sprint*Math.abs(Math.sin(p.phase)),tilt=vault?.18*air*(1-2*a.progress):.105*p.sprint;if(moving||a.deck||Math.abs(p.weight)>.005||vault||!p.placed)this.shadowDirty=true;
+   const before=p.phase,priorWeight=p.weight;p.yaw=p.placed?p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw))*.48:yaw;if(moving)p.phase+=r*4.38/.84;p.weight+=((moving?1:0)-p.weight)*.36;const hurry=(a.id===255&&r>.1||a.action>=53&&a.action<=56)&&r>.035&&r<.36;p.sprint+=((hurry?1:0)-p.sprint)*.24;const vault=a.action>=12&&a.action<=15&&a.progress<1,air=4*a.progress*(1-a.progress);if(vault)p.phase=before;else p.phase+=(before-p.phase)*.24*p.sprint;let lift=vault?air*.73:.061*p.sprint*Math.abs(Math.sin(p.phase)),tilt=vault?.18*air*(1-2*a.progress):.105*p.sprint;const coastal=!a.deck&&nativeCoastalStride(a.graphic,before,p.placed?r:0,a.scale??p.scale,a.graphic===211?priorWeight:p.weight);if(coastal){p.phase=coastal.phase;p.weight=coastal.weight;lift=coastal.lift;tilt=coastal.tilt;this.shadowDirty=true}else if(a.deck){lift=0;tilt=0}if(moving||a.deck||Math.abs(p.weight)>.005||vault||!p.placed)this.shadowDirty=true;
    p.group.position.set(a.px,.012+(a.lift||0)+lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??tilt;p.group.rotation.y=a.yaw??(p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw);p.group.scale.setScalar(a.scale??p.scale);
    for(const mesh of p.parts)if(mesh.morphTargetInfluences){nativeWalkWeights(mesh.morphTargetInfluences,a.phase??p.phase,a.weight??p.weight)}
    p.px=a.px;p.pz=a.pz;p.placed=true
   }
   this.updateFerryWake();if(this.nativeField)this.renderField(s);else this.renderer.render(this.scene,this.camera);
-  if(!this.busy&&performance.now()-this.last>800){this.last=performance.now();this.busy=true;this.populate(s,epoch).catch(e=>{this.error=e}).finally(()=>{if(epoch===this.epoch)this.busy=false})}
+  if(!this.busy&&performance.now()-this.last>(this.ferry.riding?120:800)){this.last=performance.now();this.busy=true;this.populate(s,epoch).catch(e=>{this.error=e}).finally(()=>{if(epoch===this.epoch)this.busy=false})}
   return true;
  }
  updateFerryWake(){

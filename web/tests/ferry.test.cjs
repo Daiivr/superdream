@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 (async()=>{
- const {Ferry,FerryWake,FERRY_VESSEL,FERRY_HELM,FERRY_GULL}=await import('../dist/emerald-ferry.mjs'),{ferryServes,ferryPassenger}=await import('../dist/emerald-observer.mjs'),{normalizeMap,actorAsset,supportedField,fieldCamera}=await import('../dist/emerald-regions.mjs'),{decodeGroveMap,decodeGrovePlants}=await import('../dist/emerald-grove.mjs'),c=require('../dist/emerald-graphics-catalog.json');
+ const {Ferry,FerryWake,FERRY_VESSEL,FERRY_HELM,FERRY_GULL,nativeCoastalStride}=await import('../dist/emerald-ferry.mjs'),{ferryServes,ferryPassenger}=await import('../dist/emerald-observer.mjs'),{normalizeMap,actorAsset,supportedField,fieldCamera}=await import('../dist/emerald-regions.mjs'),{decodeGroveMap,decodeGrovePlants}=await import('../dist/emerald-grove.mjs'),c=require('../dist/emerald-graphics-catalog.json');
  assert.deepEqual([0x1300,0x1400,0x1500,0x0b00,0x1600,0x1700,0x1800,17,0x1900].map(ferryServes),[true,true,true,true,true,true,true,false,false]);
  const mock=new Map(),r={byte:a=>mock.get(a)||0},object=0x02037350;mock.set(0x03000f2c,1);
  for(const [i,id,g,hidden] of [[0,255,89,32],[2,7,88,0]])for(const [o,v] of [[0,1],[1,hidden],[4,i],[5,g],[8,id]])mock.set(object+i*36+o,v);
@@ -17,6 +17,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  const wake=new FerryWake();for(let i=0;i<20;i++)wake.sample([2,i*.2],[0,1],.8,0,i);
  assert.ok(wake.quads().length>0);const n=wake.history.length;wake.rebase([0,-80]);assert.equal(wake.history.length,n);assert.deepEqual(wake.offset,[0,-80]);
  for(let i=0;i<55;i++)wake.sample([2,4],[0,1],0,0,20+i);assert.equal(wake.history.length,0);
+ const swim=nativeCoastalStride(43,0,0,.84,0);assert.ok(swim.lift<-.77&&swim.lift>-.83);assert.ok(swim.tilt>.14);const peeko=nativeCoastalStride(211,0,.15,.84,0);assert.equal(peeko.weight,.16);assert.ok(peeko.lift>0);assert.equal(nativeCoastalStride(21,0,0,.84,0),null);
  const specs=[17,2816,5120,5376,5632].map(id=>c.areas[id]);assert.deepEqual(specs.map(s=>[s.name,s.width,s.height]),[['Mr. Briney’s Cottage',12,9],['Dewford Town',20,20],['Route 105',40,80],['Route 106',80,20],['Route 107',60,20]]);
  assert.equal(c.areas[5120].nativeWithoutGrove,true);assert.equal(c.areas[5376].nativeWithoutGrove,true);assert.ok(c.derived['grove/0.11.raw.bin']&&c.derived['grove/0.22.raw.bin']);for(const s of specs)assert.ok(supportedField({id:s.id,phase:'field',width:s.width,height:s.height,player:{graphic:89}},c));
  const edge=fieldCamera(1,1,1.5,{id:5120,width:40,height:80,links:[]});assert.ok(edge.target[0]<1.1);

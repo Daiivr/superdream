@@ -5689,8 +5689,8 @@
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "f25023a88cb94b106ee5003ece2233134be3d7e806773b70462af5ebe5436da7",
-      "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift"
+      "sha256": "d7d48d9ba1711bc64d46785be229bf60c0b60c5a148b262e34a3c5d567df895c",
+      "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -6184,12 +6184,12 @@
     },
     "web/dist/emerald-ferry.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "249a8f07673ac2752da1b6743b5adc5ab3e17724a490108a1b35a62a19c21bbc",
-      "source": "ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/BattleInk.swift"
+      "sha256": "2e62d99daecbc199b42ca15b0fe9544d2892792df480e6bc5c53a60c5932491d",
+      "source": "ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/BattleInk.swift; ios/Packages/Emerald/Sources/FieldFooting.swift"
     },
     "web/tests/ferry.test.cjs": {
       "license": "MIT",
-      "sha256": "b9d97a8a85f9d9840a4eb1e974082a5670e89c90816fa0b14126fb6e6eb9ef23",
+      "sha256": "3b26712501d3d87efc014c5b1ee456103d86b2c5590ece79da6706d2c5bf5f9c",
       "source": "web/tests/ferry.test.cjs"
     }
   },

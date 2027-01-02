@@ -50,13 +50,14 @@ export class Ferry{
  reset(){this.previous=[0,0];this.map=-1;this.velocity=[0,0];this.center=[0,0];this.yaw=0;this.waterTime=0;this.travel=0;this.crew=false;this.riding=false;this.flight=0;this.wingPhase=0;this.launch=null;this.wake=new FerryWake();this.camera=null;this.lastFrame=null;this.cached=null}
  sample(state,map,actors){
   if(this.lastFrame===state.frame&&this.map===map.id&&this.cached)return this.cached;
-  if(this.lastFrame!==null&&state.frame<this.lastFrame)this.reset();
+  // A discontinuous save-state restore or replay seek is not a witnessed transfer.
+  if(this.lastFrame!==null&&(state.frame<this.lastFrame||state.frame-this.lastFrame>120))this.reset();
   const boat=ferryServes(map.id)?actors.find(a=>a.graphic===88&&!a.distant):null,hero=actors.find(a=>a.id===255);
   if(!boat||!hero){if(this.map!==-1)this.reset();return actors}
   const aboard=!!state.ferryAboard,p=point(boat),isCove=map.id===0x1300,isPort=map.id===0x0b00,isBeach=map.id===0x1800,home=isCove?[12,54]:isBeach?[21,26]:[12,8],homeID=isCove?7:isBeach?1:4;
   const moored=(isPort||isCove||isBeach)&&length(sub(p,home))<.01,slip=isPort?.83*ramp((p[1]-5.75)/2.25)*ramp((20-p[0])/6):0,desired=sub(p,[0,slip]);
   const link=this.map!==map.id&&map.links?.find(l=>l.id===this.map);
-  if(link){const d=[link.x,link.z];this.previous=add(this.previous,d);this.center=add(this.center,d);if(this.camera)this.camera=add(this.camera,d);this.wake.rebase(d)}
+  if(link&&length(sub(p,add(this.previous,[link.x,link.z])))<=3){const d=[link.x,link.z];this.previous=add(this.previous,d);this.center=add(this.center,d);if(this.camera)this.camera=add(this.camera,d);this.wake.rebase(d)}
   else if(this.map!==map.id||length(sub(p,this.previous))>3){this.reset();this.previous=p;this.center=desired;this.yaw=moored?(isPort?0:pi):angle(boat.facing)}
   this.map=map.id;this.lastFrame=state.frame;
   const delta=sub(p,this.previous);this.previous=p;const speed=length(delta);this.waterTime++;this.travel+=speed;this.velocity=mix(this.velocity,delta,.24);const wash=min(1,length(this.velocity)*4.2);
@@ -95,4 +96,18 @@ export class Ferry{
   }
   this.wake.sample(this.center,forward,wash,spray,this.waterTime);this.cached=cast;return cast;
  }
+}
+
+// FieldFooting.swift: swimmers' walking meshes are deliberately sunk
+// below the waterline, and Peeko's live flight uses its own flap phase.
+export function nativeCoastalStride(graphic,stance,speed,scale,walkWeight){
+ if([42,43,213].includes(graphic)){
+  const phase=stance+.077+Math.min(.24,Math.max(0,speed)*1.8);
+  return {phase,lift:-scale*(graphic===213?.72:.97)+.037*Math.sin(phase),tilt:.11+.035*Math.cos(phase),weight:walkWeight};
+ }
+ if(graphic===211){
+  const moving=speed>.001&&speed<.5,weight=moving?Math.min(1,walkWeight+.16):walkWeight*.87,phase=stance+.26;
+  return {phase,lift:(.24+.058*Math.sin(phase))*weight,tilt:0,weight};
+ }
+ return null;
 }
