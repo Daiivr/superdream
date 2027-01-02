@@ -5604,7 +5604,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "b2eb3939f9e1edd622a2154d8e4fd10dee4355ef944e25b86b1b56bc36b44230",
+      "sha256": "4b0893a4ef4e509d7b6cc4ad16147995f090e0d7cd3eadf94800a07df4ee53fb",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5689,7 +5689,7 @@
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "d46638e1ada514ee665c00b731d827d4d683e7c784ace2b432d50616c52883f3",
+      "sha256": "c2f6caa896dbb530f6b9d560e1c56b72c75570d2f13d73935883b137684e51a5",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift and EmeraldProfile.swift"
     },
     "web/dist/emerald-rescue-board.mjs": {
@@ -6171,6 +6171,11 @@
       "license": "MIT",
       "source": "web/tests/match-call.test.cjs",
       "sha256": "b2e07aeb026f42ac3b96e95d6408749c45e599116eb132573c708b7cd716fa7d"
+    },
+    "web/tests/rusturf-route116.test.cjs": {
+      "license": "MIT",
+      "source": "web/tests/rusturf-route116.test.cjs",
+      "sha256": "2e03929d43e30d34689957ce4dda9dbf7d21e1d8afe9835d77182929f8f9ed86"
     }
   },
   "inventory": {

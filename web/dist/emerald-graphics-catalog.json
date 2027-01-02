@@ -7824,6 +7824,76 @@
       "sha256": "17d86613eb7f92da02dd94e2baa6570c5173642e5c25120fb28072be94803aa0",
       "stored": 1035,
       "offset": 600416344
+    },
+    "regions/0.31.bin": {
+      "bytes": 44680800,
+      "path": "regions/0.31.bin",
+      "sha256": "839f0ea860ef83a384abbf7ed222e4081d90f669bbfbd187af0177343ab6a6ae",
+      "stored": 5230742,
+      "offset": 453824233
+    },
+    "grove/0.31.bin": {
+      "bytes": 2290783,
+      "path": "grove/0.31.bin",
+      "sha256": "4a3d34ce4c5a07c3bedc004b6a470e7fc7627f818cd637c1e6b6bc1160995a06",
+      "stored": 2290783,
+      "offset": 159813294
+    },
+    "regions/24.4.json": {
+      "bytes": 12453,
+      "path": "regions/24.4.json",
+      "sha256": "bbbd9e58fc73d3e9c5568fcd62489044c4fe5325ef91203fea9a947b472c8094",
+      "stored": 12453,
+      "offset": 654821269
+    },
+    "regions/24.4.bin": {
+      "bytes": 7205228,
+      "path": "regions/24.4.bin",
+      "sha256": "55c2c62d8de2ef2393aa7675983eef70310b861e7d17e51ef1c69c6cbda26a6e",
+      "stored": 1332804,
+      "offset": 653488465
+    },
+    "humans/211/scene.bin": {
+      "bytes": 1984520,
+      "path": "humans/211/scene.bin",
+      "sha256": "781ee588a7326bde132e4d73d868f0c405977e80f3deefd723aca76543a0214a",
+      "stored": 143953,
+      "offset": 251104890
+    },
+    "humans/211/scene.json": {
+      "bytes": 466,
+      "path": "humans/211/scene.json",
+      "sha256": "53b2235696c86536ce6d6448ac83eb51f0fa7c1448912fed264428a51388cf41",
+      "stored": 466,
+      "offset": 251248843
+    },
+    "humans/211/t1.png": {
+      "bytes": 1806,
+      "path": "humans/211/t1.png",
+      "sha256": "339d45817f70f5a23bc29e5cf5addbd3ada64c26549ab3fa08c10b3dc798f89d",
+      "stored": 1806,
+      "offset": 251249309
+    },
+    "humans/211/t2.png": {
+      "bytes": 18058,
+      "path": "humans/211/t2.png",
+      "sha256": "6ee5fe8bf372dc67a5fb9374453e5ce57a3a7406e09191ad0ae469b06857d86d",
+      "stored": 18058,
+      "offset": 251251115
+    },
+    "props/smash/scene.bin": {
+      "bytes": 13176,
+      "path": "props/smash/scene.bin",
+      "sha256": "7df0155f8f31c7270ccb850e3e5bd02e7ed5395b7e79032a2a7fed60531a232b",
+      "stored": 2690,
+      "offset": 367443243
+    },
+    "props/smash/scene.json": {
+      "bytes": 268,
+      "path": "props/smash/scene.json",
+      "sha256": "3fed2afc5104cffa67eddda4295c3ed4966ec8c83648df333b5eb0a5e190bffd",
+      "stored": 268,
+      "offset": 367445933
     }
   },
   "parts": [
@@ -8327,6 +8397,24 @@
       "indoor": true,
       "metadata": "regions/11.13.json",
       "mesh": "regions/11.13.bin"
+    },
+    "1048": {
+      "id": 1048,
+      "name": "Rusturf Tunnel",
+      "width": 36,
+      "height": 24,
+      "indoor": true,
+      "metadata": "regions/24.4.json",
+      "mesh": "regions/24.4.bin"
+    },
+    "7936": {
+      "id": 7936,
+      "name": "Route 116",
+      "width": 100,
+      "height": 20,
+      "indoor": false,
+      "metadata": "regions/0.31.json",
+      "mesh": "regions/0.31.bin"
     }
   },
   "rescue": {
@@ -8408,6 +8496,13 @@
       "bytes": 5876045,
       "sha256": "87ff25fed75a36bb0879935b7dcde007e7fa0f02d92f48a5be45611198be59e0",
       "source": "grove/24.11.bin",
+      "format": "native-lzfse-raw"
+    },
+    "grove/0.31.raw.bin": {
+      "path": "grove/0.31.raw.bin",
+      "bytes": 6346928,
+      "sha256": "5bd6061c4e399c185dd12895bce63ca8790155c4376f7c1eae536cb7fb6eebb8",
+      "source": "grove/0.31.bin",
       "format": "native-lzfse-raw"
     }
   }
