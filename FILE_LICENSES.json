@@ -5632,6 +5632,16 @@
       "sha256": "bcf53f42bfeb37b1a76b1ee3a020aefeac18fa82ee276ee1da1324cba8dcfdf0",
       "source": "ios/Packages/Emerald/Sources/Emerald.c; ios/Packages/Emerald/Sources/DialogueSession.swift; ios/Packages/Emerald/Sources/DialogueHUD.swift"
     },
+    "web/dist/emerald-dive-light.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/DiveLight.h; DiveLens.metal; Field.metal; Renderer.swift",
+      "sha256": "279b00409b1cb842fe8d6630e9b3a2554d13cb1c6bcb4b1b297f2100f413d087"
+    },
+    "web/dist/emerald-dive.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/SurfRide.swift (DiveCrossing); SurfWake.swift (DiveColumn)",
+      "sha256": "082c42a4a34d2a8fef09588709cd33ef50c6ca2a46a63ba5fb6ce05ff78ce34e"
+    },
     "web/dist/emerald-dojo-light.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/DojoLight.c; ios/Packages/Emerald/Sources/DojoLight.swift; ios/Packages/Emerald/Sources/DojoLight.h",
@@ -5664,8 +5674,8 @@
     },
     "web/dist/emerald-field-shading.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "e382a80f89a809dcc81c6e9385cf6eca2257633add116ad499dcf52261b57df8",
-      "source": "ios/Packages/Emerald/Sources/Field.metal; Renderer.swift; ios/Rendering/Meadow/Meadow.h; Meadow.metal; NatureSurface.metal; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
+      "sha256": "ced003c2f917852cf80240c527d3c284cfb1bcee2d76750ca1a144cf8f47720e",
+      "source": "ios/Packages/Emerald/Sources/Field.metal; Renderer.swift; ios/Rendering/Meadow/Meadow.h; Meadow.metal; NatureSurface.metal; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift; DiveLight.h; DiveLens.metal"
     },
     "web/dist/emerald-flight-arrival.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5704,7 +5714,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "fefa357f0ca021da3ebc9c2d0991e7894691e2bca603c32ce9d6af804e7ba55f",
+      "sha256": "e3f14421bfd537abe0bbaac2b013ae197ec3634a4821eb9548be32e93b41627f",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5844,13 +5854,13 @@
     },
     "web/dist/emerald-regions.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "e3d9ae1a6bce505b795d98148a0d873a3e0e33402fb00ed1e0518d453c9ba4b2",
+      "sha256": "604ec401b7c01dc64d2a12033c50da320bc754b5b396863115ff97fdc39c16dc",
       "source": "ios/Packages/Emerald/Sources/Region.swift, Renderer.swift, HumanCatalog.swift and LabProps.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; BerryPlant.swift; Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/HumanCatalog.swift; SpeciesAppearance.swift; EmeraldProfile.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift"
     },
     "web/dist/emerald-renderer.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "acb27b30afba894a260ebaaf67b55ab44f5d5f5872663874f9ed47a254311e7a",
-      "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift; CurrentRide.swift"
+      "sha256": "b41c1cdade5819b9d9058ed8c16a0b834939a0800110d6f5b4517d7602ef7fb1",
+      "source": "ios/Packages/Emerald/Sources/Renderer.swift; ios/Packages/Emerald/Sources/EmeraldProfile.swift; ios/Packages/Emerald/Sources/Ferry.swift; ios/Packages/Emerald/Sources/PropCatalog.swift; ios/Packages/Emerald/Sources/FieldFooting.swift; ios/Packages/Emerald/Sources/DojoLight.c; DojoLight.swift; DojoLight.h; ios/Packages/Emerald/Sources/AshField.h; AshField.c; AshField.swift; ios/Packages/Emerald/Sources/Waterfall.c; Waterfall.h; Waterfall.swift; ios/Packages/Emerald/Sources/CableRide.swift; ios/Packages/Emerald/Sources/LedgeRelief.swift; ios/Packages/Emerald/Sources/AirGate.swift; AirGate.c; Region.c; FieldFooting.swift; CurrentRide.swift; DiveLight.h; DiveLens.metal"
     },
     "web/dist/emerald-rescue-board.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5879,8 +5889,8 @@
     },
     "web/dist/emerald-rescue-ink.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "bf3a0d5f531e86d0349d77805c237a5ba0c8ca4dc7b8d4f90a93d3c73e5c9878",
-      "source": "web/dist/emerald-rescue-ink.mjs; ios/Packages/Emerald/Sources/MoveGuard.swift; MoveTrail.swift; MoveVelocity.swift; Field.metal; ios/Rendering/Meadow/Meadow.metal; MeadowNoise.h"
+      "sha256": "fccaa8f2a796adea8d94e5d6d2af1c711cd59ac1aa29d048a77806ca5beae415",
+      "source": "web/dist/emerald-rescue-ink.mjs; ios/Packages/Emerald/Sources/MoveGuard.swift; MoveTrail.swift; MoveVelocity.swift; Field.metal; ios/Rendering/Meadow/Meadow.metal; MeadowNoise.h; Field.metal brush 15; Meadow.metal brush 12"
     },
     "web/dist/emerald-rescue-motion.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5949,8 +5959,8 @@
     },
     "web/dist/emerald-surf.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "source": "ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/SurfRide.swift; ios/Packages/Emerald/Sources/SurfWake.swift; ios/Packages/Emerald/Sources/CurrentRide.swift",
-      "sha256": "cf9d847bcc34921bfdfd3aac2cfad2d3c383958065640874fd2f15bbf6192a2c"
+      "source": "ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/SurfRide.swift; ios/Packages/Emerald/Sources/SurfWake.swift; ios/Packages/Emerald/Sources/CurrentRide.swift; SurfRide.swift DiveCrossing; SurfWake.swift DiveColumn",
+      "sha256": "6b0a2d9cb9b38e43c6fda215854af079f47466dbcd5aecf6fa13ebad7395b2e5"
     },
     "web/dist/emerald-terrain-seam.mjs": {
       "license": "MIT",
@@ -5999,7 +6009,7 @@
     },
     "web/dist/index.html": {
       "license": "MIT",
-      "sha256": "676e83c456ad03a50691beb252a7ac888e30430359e403e556dc2ef5eb15e2a8",
+      "sha256": "de2178a91cc44c9729c29575441ee25ec54374fbb05b4cd6e181af1ca1864e6f",
       "source": "web/dist/index.html"
     },
     "web/dist/licenses/blip_buf-LGPL-2.1.txt": {
@@ -6049,7 +6059,7 @@
     },
     "web/dist/roadmap/roadmap-data.js": {
       "license": "MIT",
-      "sha256": "c2edeb8688f7a78047fa6e60d546b859f9c7b5803467fc6b5f3e450ef4265d26",
+      "sha256": "86403303d78be62af4874aebc5f88312b421341c188a17c290bee513eb858356",
       "source": "web/dist/roadmap/roadmap-data.js"
     },
     "web/dist/roadmap/roadmap.js": {
@@ -6196,6 +6206,11 @@
       "license": "MIT",
       "sha256": "716d5c759b1f2bb1f1711875f02b3bd3f50ad2e2013c77b40a990489f94ece4d",
       "source": "web/tests/dialogue.test.cjs"
+    },
+    "web/tests/dive.test.cjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "Original DiveColumn, DiveCrossing, DiveLight, underwater region and costume regression tests",
+      "sha256": "2dcc2a5952853312aecfa8d83ed201c39b12075a8797d4932b0b7952e3808ed3"
     },
     "web/tests/dojo-light.test.cjs": {
       "license": "MIT",

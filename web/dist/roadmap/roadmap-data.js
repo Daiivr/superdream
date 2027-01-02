@@ -2,8 +2,8 @@
    acceptance checks have been demonstrated. Edit evidence to identify the check. */
 window.ROADMAP = {
   updated: "2027-01-02",
-  version: "Preview 0.11.58 · original coastal routes and currents",
-  releaseNote: "Registered 15 original coastal surfaces (210 maps total): Mossdeep, Sootopolis, Ever Grande, Pacifidlog and Routes 124–134. Original geometry and metadata verified, including five native Grove packets. Ten coastal views rendered using actual cartridge map-layout fixtures and source shader materials, with original Surf rider and mount. Original CurrentRide reader, steering, banked saddle, bow wash and beads translated; three fixture paths use actual ROM forced-current tiles on Routes 132–134. All 70 local suites passed. Actual story traversal, five Grove-map visual checks and live browser GPU remain pending; Maxie battle still in progress. Next: original underwater Dive rendering, actual Maxie and Aqua Hideout progression.",
+  version: "Preview 0.11.59 · original underwater Dive",
+  releaseNote: "Registered six original underwater regions (216 maps total), including both original diving costumes. Translated SurfRide deep buoyancy and pitching, DiveCrossing departure and arrival poses, DiveColumn bubbles, motes, fish shoals, reef avoidance and continuous route origin; original DiveLight caustics, soft shadows, bending foliage, fog and DiveLens overhead water, shafts and refraction. All six authentic map-layout visual fixtures rendered with original geometry and source GLSL in offscreen Mesa GLES3; female Route 105 fixture also checked. 71 passing local suites. Actual HM08 traversal, warp-loader hold, five coastal Grove visuals and browser GPU verification remain pending. Next: actual Maxie and Aqua Hideout progression, coastal vegetation and Mossdeep.",
   phases: [
     {
       id: "foundation", title: "Port foundation", subtitle: "Establish the architecture and legal boundary before building.",

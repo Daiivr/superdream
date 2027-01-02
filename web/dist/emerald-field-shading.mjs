@@ -1,3 +1,4 @@
+import {DIVE_BEND_GLSL,DIVE_FIELD_GLSL} from './emerald-dive-light.mjs';
 import {AWAKENING_LIGHT_GLSL} from './emerald-awakening-light.mjs';
 import {SCOPE_GLSL} from './emerald-field-scope.mjs';
 import {SPRING_LEG_GLSL} from './emerald-spring.mjs';
@@ -39,6 +40,8 @@ const vertex=`
 varying vec3 vWorld;varying vec3 vNormal;varying vec3 vPigment;varying vec2 vUV;varying float vTree;
 attribute float tree;uniform float actor,regionDraw,flightLid;uniform vec4 falls[2];uniform vec2 springAction,hero;
 ${SURF_HEIGHT_GLSL}
+uniform vec4 diveWater;uniform vec2 diveFlow;
+${DIVE_BEND_GLSL}
 ${SPRING_LEG_GLSL}
 ${FALL_HEIGHT_GLSL}
 #ifdef NATIVE_ASH
@@ -63,6 +66,7 @@ void main(){
 #endif
  if(actor==0.&&regionDraw==1.)for(int i=0;i<2;i++){float h=fallHeight(vWorld.xz,falls[i]);if(h>0.){vec2 grad=vec2(fallHeight(vWorld.xz+vec2(.025,0.),falls[i]),fallHeight(vWorld.xz+vec2(0.,.025),falls[i]));vNormal.xz-=(grad-h)*(40.*vNormal.y);vWorld.y+=h;}}
  if(surfEnabled>0.&&actor==0.&&regionDraw==1.&&kind==0.&&abs(vWorld.y)<.14&&color.b>color.r&&color.g>color.r&&all(lessThan(abs(vWorld.xz-hero),vec2(4.))))vWorld.y+=surfHeight(vWorld.xz);
+ if(diveWater.w>0.&&actor==0.&&regionDraw==1.&&vWorld.y>.025&&vWorld.y<3.4&&color.g>color.b&&color.b>color.r)vWorld.xz+=diveBend(vWorld+vec3(diveWater.x,0,diveWater.y),vWorld.xz-hero,diveFlow,diveWater.z);
  gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
 }`;
 const fragment=`
@@ -77,6 +81,8 @@ uniform vec2 sunSpan,hero,regionOffset;uniform float shadowResolution,hasTexture
 uniform vec4 contacts[4],falls[2],fallFlow;uniform bool shadowPass;
 ${FALL_HEIGHT_GLSL}
 ${FALL_LIGHT_GLSL}
+uniform vec4 diveWater;
+${DIVE_FIELD_GLSL}
 uniform vec2 legendEye;uniform float legendActor,awakeningTime;uniform vec4 awakeningOrb,awakeningHead,awakeningPulse;
 out vec4 fragColor;
 #define gl_FragColor fragColor
@@ -145,7 +151,7 @@ void main(){
  if(actor==0.&&(regionDraw!=1.?vTree>.5:(kind==2.||kind==5.))){if(p.y>(regionDraw==1.?.5:1.2)&&canopyGap(p,cameraPosition))discard;if(distance(cameraPosition,p)<3.4)discard;}
  /* NATIVE_WATER_BRANCH */
  vec3 c=vPigment*texelColor.rgb,raw=c;bool person=kind==8.;
- float sun=sunlight(p,person)*windCloud(p.xz),skyLight=1.36;
+ float sun=sunlight(p,person);if(diveWater.w>0.)sun=actor!=0.?.52+.48*sun:diveShade(shadow,p,n,sunMatrix);sun*=windCloud(p.xz);float skyLight=1.36;
  vec2 town=(p.xz+.5)/20.;if(actor==0.&&regionDraw==2.)town-=regionOffset/20.;
  vec3 light=(regional>0.||actor==0.&&regionDraw==1.)?vec3(.86,.91,0):texture(bake,town).rgb;
  float fade=smoothstep(0.,.19,length(max(abs(town-.5)-.5,0.)));light=mix(light,vec3(.87,.81,.01),fade);
@@ -163,7 +169,7 @@ void main(){
   if(kind==11.)c=mix(c*(.84+.24*n.y+.13*n.x)+vec3(.045,.063,.008)*smoothstep(.5,.8,n.y),vec3(.42,.69,.79),.04+.29*smoothstep(4.,12.,15.-p.z));
  }
  if(kind==8.&&actor>255.&&actor<400.)c=mix(c,vec3(1.,.84,.58),fieldFlash*.68);
- float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);if(skyway>0.)c=skywayLight(c,vPigment,p,n,sun,kind,cameraPosition,skywayTime);else c=mix(c,vec3(.40,.66,.95),wash);for(int i=0;i<2;i++)if(falls[i].y>0.)c=fallLight(c,p,n,falls[i],fallFlow,actor!=0.,sun);if(awakeningTime>=0.)c=awakeningLight(c,p,n,cameraPosition,vec4(awakeningTime,0.,-29.,0.),awakeningOrb,awakeningHead,awakeningPulse,vec4(0.,0.,legendActor>0.?-29.:0.,0.),actor!=0.);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);if(kind==8.&&actor!=0.)c=fieldScopeSweep(c,p,scopeReveal,scopeScale);gl_FragColor=vec4(c,1.);
+ float away=distance(p.xz,hero),wash=.20*smoothstep(24.,46.,away)+.32*smoothstep(52.,120.,away);if(skyway>0.)c=skywayLight(c,vPigment,p,n,sun,kind,cameraPosition,skywayTime);else if(diveWater.w>0.)c=diveLight(c,p,n,cameraPosition,hero,diveWater,sun,actor!=0.);else c=mix(c,vec3(.40,.66,.95),wash);for(int i=0;i<2;i++)if(falls[i].y>0.)c=fallLight(c,p,n,falls[i],fallFlow,actor!=0.,sun);if(awakeningTime>=0.)c=awakeningLight(c,p,n,cameraPosition,vec4(awakeningTime,0.,-29.,0.),awakeningOrb,awakeningHead,awakeningPulse,vec4(0.,0.,legendActor>0.?-29.:0.,0.),actor!=0.);c=grade(c);c=dojoAttenuate(c,p,n);if(actor==0.&&regionDraw!=1.&&grovePose==2.)c=leafPaint(raw,c,n,sun,kind==2.||kind==5.);if(actor==0.&&regionDraw!=1.&&(grovePose==3.||grovePose==2.&&kind==5.&&raw.b>.25*raw.r))c=rockPaint(p,n,sun);if(actor==0.&&kind==0.&&(regionDraw!=1.?grovePose==1.:grovePose==4.)&&looseRock(vPigment))c=rockShade(c,p,n,sun);if(kind==8.&&actor!=0.)c=fieldScopeSweep(c,p,scopeReveal,scopeScale);gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
 }
 `;
@@ -174,14 +180,14 @@ export function fieldMaterial(c,paint,uniforms,bake,grovePose=0){
  return;}`;
  const shader=fragment.replace('/* NATIVE_WATER_FUNCTIONS */',coast?'uniform vec2 waterHome;\n'+NATIVE_WATER_GLSL:'').replace('/* NATIVE_WATER_BRANCH */',coast?seaBranch:'');
  const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexColors:true,side:T.DoubleSide,defines:{NATIVE_GROVE_POSE:grovePose.toFixed(1),NATIVE_KIND:c.material.toFixed(1),...(c.ashTag===1130?{NATIVE_ASH:1}:{})},vertexShader:vertex,fragmentShader:shader,
- uniforms:{legendEye:{value:new T.Vector2()},legendActor:{value:0},awakeningTime:{value:-1},awakeningOrb:{value:new T.Vector4()},awakeningHead:{value:new T.Vector4()},awakeningPulse:{value:new T.Vector4()},surfEnabled:{value:0},surfContact:{value:new T.Vector4()},surfRing:{value:new T.Vector4()},surfCourse:{value:new T.Vector3()},skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},springAction:{value:new T.Vector2()},fieldFlash:{value:0},flightLid:{value:0},scopeReveal:{value:new T.Vector4(0,0,0,0)},scopeScale:{value:1},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
+ uniforms:{diveWater:{value:new T.Vector4()},diveFlow:{value:new T.Vector2()},legendEye:{value:new T.Vector2()},legendActor:{value:0},awakeningTime:{value:-1},awakeningOrb:{value:new T.Vector4()},awakeningHead:{value:new T.Vector4()},awakeningPulse:{value:new T.Vector4()},surfEnabled:{value:0},surfContact:{value:new T.Vector4()},surfRing:{value:new T.Vector4()},surfCourse:{value:new T.Vector3()},skyway:{value:0},skywayTime:{value:0},dojoLamp:{value:new T.Vector4()},falls:{value:[new T.Vector4(),new T.Vector4()]},fallFlow:{value:new T.Vector4()},...uniforms,paint:{value:paint||bake},bake:{value:bake},kind:{value:c.material},hasTexture:{value:paint?1:0},actor:{value:c.actor||0},grovePose:{value:0},regionDraw:{value:c.region?1:0},regionOffset:{value:new T.Vector2()},waterHome:{value:new T.Vector2()},horizonVeil:{value:0},shadowPass:{value:false},springAction:{value:new T.Vector2()},fieldFlash:{value:0},flightLid:{value:0},scopeReveal:{value:new T.Vector4(0,0,0,0)},scopeScale:{value:1},ashCoat:{value:new T.Vector4()},ashAction:{value:new T.Vector2(25,1)}}});
  mat.userData.nativeKind=c.material;mat.userData.nativeActor=c.actor||0;return mat
 }
 export function fieldShadowMaterial(mat){
  const fragment=`varying vec3 vWorld;varying vec2 vUV;uniform sampler2D paint;uniform float hasTexture,actor,regionDraw;
 #define kind NATIVE_KIND
 uniform vec2 regionOffset;out vec4 fragColor;void main(){if(actor==0.&&regionDraw==2.&&vWorld.z<regionOffset.y-.5)discard;if(kind==2.&&hasTexture>0.&&texture(paint,vUV).a<.45)discard;fragColor=vec4(0.);}`;
- const keys=['surfEnabled','surfContact','surfRing','hero','paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction','falls','springAction','flightLid'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
+ const keys=['diveWater','diveFlow','surfEnabled','surfContact','surfRing','hero','paint','hasTexture','kind','actor','grovePose','regionDraw','regionOffset','ashCoat','ashAction','falls','springAction','flightLid'];return new T.ShaderMaterial({glslVersion:T.GLSL3,side:T.DoubleSide,vertexColors:true,defines:mat.defines,vertexShader:vertex,fragmentShader:fragment,uniforms:Object.fromEntries(keys.map(k=>[k,mat.uniforms[k]]))});
 }
 // Exact native walking phase indices (Renderer.swift): rest first,
 // blend into nearest cyclic pose until the walk reaches full weight.

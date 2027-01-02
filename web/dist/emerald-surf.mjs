@@ -1,3 +1,4 @@
+import {DiveColumn,divePose,diveStroke,diveArrive} from './emerald-dive.mjs';
 import {readCurrent,CurrentRide,bankPalette} from './emerald-current.mjs';
 // Direct translation of Region.c fieldSurfRead, SurfRide.swift and SurfWake.swift.
 // Copyright 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
@@ -49,8 +50,8 @@ export function readSurfSignal(r,map){
  return null
 }
 export function surfSupported(signal,hero,catalog){
- if(!signal||![1,2,3,4].includes(signal.phase)||signal.diveTick||signal.forced||!hero)return false;
- const g=[89,92,93,112].includes(hero.graphic),id=signal.phase===1?(g?93:3):(g?92:2),species=signal.selected||313;
+ if(!signal||![1,2,3,4,5].includes(signal.phase)||(![3,5].includes(signal.phase)&&signal.diveTick)||signal.forced||!hero||signal.diveTick<0||signal.diveTick>110)return false;
+ const g=[89,92,93,112].includes(hero.graphic),id=signal.phase===1?(g?93:3):signal.phase===5?(g?112:111):(g?92:2),species=signal.selected||313;
  // Restrict to exact source-fitted and animated mounts until generic contact
  // measurement or FlightPose palettes are translated and actually tested.
  return (fitted.has(species)||validSurfContact(species,catalog))&&['humans/'+id,'dex/'+species].every(k=>['scene.json','scene.bin'].every(n=>catalog.entries[k+'/'+n]));
@@ -96,35 +97,37 @@ export class SurfWake{
 // Surface poses literal SurfRide.sample subset, per observed cartridge frame.
 export class SurfRide{
  constructor(){this.reset()}
- reset(){this.map=null;this.frame=null;this.previous=null;this.lastRide=null;this.cached=null;this.swimming=false;this.species=0;this.calling=0;this.time=0;this.heading=0;this.power=0;this.stroke=0;this.wake=new SurfWake();this.current=new CurrentRide()}
+ reset(){this.map=null;this.frame=null;this.previous=null;this.lastRide=null;this.cached=null;this.swimming=false;this.species=0;this.calling=0;this.time=0;this.heading=0;this.power=0;this.stroke=0;this.wake=new SurfWake();this.current=new CurrentRide();this.column=null;this.crossing=false;this.arrival=0}
  get active(){return this.swimming||!!this.wake.history.length||!!this.wake.rings.length}
- draw(quiet=false){const g=this.wake.draw(quiet);g.vertices.push(...this.current.draw(quiet).vertices);return g}
+ draw(quiet=false){if(this.column)return this.column.draw(quiet);const g=this.wake.draw(quiet);g.vertices.push(...this.current.draw(quiet).vertices);return g}
  sample(s,actors,catalog,map){
   if(this.frame===s.frame&&this.map===s.id)return this.cached??actors;
   let hero=actors.find(a=>a.id===255),signal=s.surf;
-  if(this.map!==s.id){const link=this.meta?.links?.find(l=>l.id===s.id);if(this.swimming&&link&&signal?.phase===3&&this.previous){const shift=[-link.x,-link.z];this.wake.rebase(shift);this.current.rebase(shift);this.previous=this.previous.map((q,i)=>q+shift[i])}else this.reset();this.map=s.id}
+  if(this.map!==s.id){const joining=this.crossing&&((this.lastRide?.phase===3&&signal?.phase===5)||(this.lastRide?.phase===5&&signal?.phase===3)),link=this.meta?.links?.find(l=>l.id===s.id);if(this.swimming&&link&&[3,5].includes(signal?.phase)&&this.previous){const shift=[-link.x,-link.z];this.wake.rebase(shift);this.current.rebase(shift);this.column?.rebase(shift);this.previous=this.previous.map((q,i)=>q+shift[i])}else this.reset();if(joining)this.arrival=35;this.map=s.id}
   if(this.frame!==null&&(s.frame<this.frame||s.frame-this.frame>120)){this.reset();this.map=s.id}
   this.meta=map;this.frame=s.frame;this.wake.advance();
   if(!surfSupported(signal,hero,catalog)){
    if(this.swimming){const wake=this.wake;this.reset();this.wake=wake;this.map=s.id;this.meta=map;this.frame=s.frame}return this.cached=actors
   }
-  const {phase,jump:progress}=signal,partner=this.swimming&&this.species&&(phase!==1||!signal.partner||signal.partner===this.species)?this.species:signal.selected||313;
+  const {phase,jump:progress}=signal,deep=phase===5,partner=this.swimming&&this.species&&(phase!==1||!signal.partner||signal.partner===this.species)?this.species:signal.selected||313;
   this.species=partner;this.swimming=true;this.time++;
   const girl=[89,92,93,112].includes(hero.graphic),a=angle(hero.facing);if(!this.previous)this.heading=a;const course=this.current.sample(signal,hero,s.id,this.heading);this.heading=course===null?this.heading+atan2(sin(a-this.heading),cos(a-this.heading))*.35:course;
   const forward=[sin(this.heading),cos(this.heading)],target=[hero.x,hero.z],jumping=phase===2||phase===4,entered=phase===2,landing=phase===4,callingNow=phase===1;
   if(callingNow){if(signal.partner&&this.calling<26)this.calling=26;this.calling++}
   let center=this.current.center?.toArray()??[hero.px,hero.pz];if(callingNow||jumping)center=target.map((q,i)=>q+forward[i]*(callingNow?1:entered?0:-1));
   const step=this.previous?hypot(center[0]-this.previous[0],center[1]-this.previous[1]):0;if(step>1.75)this.wake=new SurfWake();
-  const speed=step<.5&&phase===3?min(1,8*step):0;this.power+=(speed-this.power)*.235;this.stroke+=.064+.158*this.power;
+  const speed=step<.5&&(phase===3||deep)?min(1,8*step):0;this.power+=(speed-this.power)*.235;this.stroke+=deep?.039+.129*this.power:.064+.158*this.power;
   const motion=sin(this.stroke),buoyancy=.042*motion+.021*sin(this.time*.11+1.17),surface=s.id===0x1200?.075:.028,seat=jumping?(entered?progress:1-progress):1,flight=jumping?sin(progress*PI):0,load=entered?ramp((progress-.84)*6):0,bounce=phase===3?this.wake.compression:0,flotation=surface+buoyancy-.087*load-bounce;
   const amount=callingNow?ramp((this.calling-25)/13):landing?1-ramp((progress-.22)*1.58):1,turn=callingNow?2.61*(1-ramp((this.calling-56)/45)):0,marill=partner===183,azumarill=partner===184,[scale,submerged,seatAdjustment]=contact(partner,catalog),pitch=marill?.096:azumarill?.143:.009,offset=marill?.207:azumarill?.376:0,bodyYaw=this.heading+turn;
   const body={id:SURF_MOUNT,graphic:partner,asset:'dex/'+partner,deck:true,surfMount:true,mapId:s.id,px:center[0]-sin(bodyYaw)*offset,pz:center[1]-cos(bodyYaw)*offset,scale:scale*amount,lift:flotation-submerged*amount+(callingNow?.43*sin(PI*ramp((this.calling-25)/32)):0),tilt:pitch+.048*cos(this.stroke)+.029*this.power,yaw:bodyYaw,phase:this.stroke,weight:this.power,flash:1-amount};
   let trainer={...hero,deck:true,surfRider:true,action:0,weight:1,yaw:this.heading,scale:hero.scale??.84};
   if(callingNow){trainer.graphic=girl?93:3;const cue=4*ramp(this.calling/27)+2*ramp((this.calling-27)/24)+5*ramp((this.calling-73)/35);trainer.phase=cue*2*PI/12;trainer.yaw+=.25*sin(PI*ramp((this.calling-12)/87));const q=.128*sin(PI*ramp((this.calling-12)/89));trainer.px=target[0]-forward[0]*q;trainer.pz=target[1]-forward[1]*q;trainer.tilt=0;trainer.lift=0;this.wake.call([trainer.px,trainer.pz],[body.px,body.pz],this.calling,amount)}
   else{trainer.graphic=girl?92:2;let arc=seat<1?5*seat:5+12*(this.stroke%(2*PI))/(2*PI);trainer.phase=arc*2*PI/18;trainer.px=jumping?target[0]-forward[0]*(1-progress):center[0];trainer.pz=jumping?target[1]-forward[1]*(1-progress):center[1];trainer.tilt=seat*.026*cos(this.stroke)+.189*flight*(1-2*progress);trainer.lift=.79*flight+(flotation+(marill?-.072:-.085)-.027*motion)*seat+seatAdjustment*seat+(landing?.045*flight:0)}
+  if(deep)divePose(trainer,body,this.time,this.stroke,this.power,girl);
+  this.crossing=signal.diveTick>0;if(this.crossing)diveStroke(signal.diveTick,deep,trainer,body);else if(this.arrival>0){this.arrival--;diveArrive(deep,35-this.arrival,trainer,body);if(!deep&&this.arrival===26)this.wake.splash(center,surface,true)}
   this.current.fit(trainer,body);
   if(callingNow&&this.calling===54||phase===3&&this.lastRide?.phase===2||landing&&this.lastRide?.phase===3)this.wake.splash(center,surface,phase===3);
-  this.wake.shore(s);this.wake.sample(center,forward,surface,amount,this.power,this.time);this.previous=center;this.lastRide={...signal};
+  this.wake.shore(s);if(deep){this.column??=new DiveColumn();this.column.sample(trainer,this.power,this.time,this.stroke,s)}else{this.column=null;this.wake.sample(center,forward,surface,amount,this.power,this.time)}this.previous=center;this.lastRide={...signal};
   this.cached=actors.map(q=>q.id===255?trainer:q);if(amount>.001)this.cached.push(body);return this.cached
  }
 }
