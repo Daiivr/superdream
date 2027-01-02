@@ -1,3 +1,4 @@
+import {ICE_GYM,readIceGym,iceGymPlayer} from './emerald-ice-gym.mjs';
 import {readAwakening} from './emerald-awakening.mjs';
 import {readAirGates,AIR_GATE_MAP} from './emerald-air-gate.mjs';
 import {readFieldScope} from './emerald-field-scope.mjs';
@@ -130,11 +131,11 @@ export function observeEmerald(r,digest){
  if(!width||!height||width>1024||height>1024||grid>10240||!RAM(r,0x02032318,grid*2))return base;
  const spring=springFloor(id)?readFieldSpring(r,id):null,springTrainers=springFloor(id)?readSpringTrainers(r,id):null;
  const airGates=id===AIR_GATE_MAP?readAirGates(r,id):null;if(id===AIR_GATE_MAP&&!airGates)return base;
- const locked=!!r.byte(0x03000f2c),mirage=readMirage(r,id,locked),mirageFloor=readMirageFloor(r,id,locked);
+ const locked=!!r.byte(0x03000f2c),mirage=readMirage(r,id,locked),mirageFloor=readMirageFloor(r,id,locked),iceGym=readIceGym(r,id,locked);if(id===ICE_GYM&&!iceGym)return base;
  const playerIndex=r.byte(0x02037594);
  if(playerIndex>=16)return base;
  const actors=[];for(let i=0;i<16;i++){const a=actor(r,save,i);if(a&&a.id!==255)actors.push(a);}
- const avatar=actor(r,save,playerIndex),passenger=!avatar?ferryPassenger(r,id,actors):null,player=avatar??passenger??mirageFloorPlayer(mirageFloor,id,playerIndex)??mirage?.anchor??(spring?{id:255,index:playerIndex,mapId:id,x:spring.x,z:spring.z,px:spring.x,pz:spring.z,facing:spring.face,graphic:spring.graphic,action:255,progress:1}:null);
+ const avatar=actor(r,save,playerIndex),passenger=!avatar?ferryPassenger(r,id,actors):null,player=avatar??passenger??mirageFloorPlayer(mirageFloor,id,playerIndex)??iceGymPlayer(iceGym,id,playerIndex)??mirage?.anchor??(spring?{id:255,index:playerIndex,mapId:id,x:spring.x,z:spring.z,px:spring.x,pz:spring.z,facing:spring.face,graphic:spring.graphic,action:255,progress:1}:null);
  if(!player||player.id!==255||player.px< -7||player.pz< -7||player.px>width+7||player.pz>height+7)return base;
  const tiles=new Uint16Array(width*height);
  for(let z=0;z<height;z++)for(let x=0;x<width;x++)tiles[z*width+x]=r.half(0x02032318+2*((z+7)*(width+15)+x+7));
@@ -148,5 +149,5 @@ export function observeEmerald(r,digest){
    if(graphic===60){const slot=r.half(object+14);if(slot>=128||!RAM(r,save,0x1a9c))continue;const tree=save+0x169c+slot*8;prop.berry=r.byte(tree);prop.stage=r.byte(tree+1)&127;prop.yieldCount=r.byte(tree+4);if(prop.stage>5||prop.berry>43)continue;prop.watered=prop.stage>=1&&prop.stage<=4&&!!(r.byte(tree+5)&(1<<(3+prop.stage)));prop.motion=berryMotion(r,r.half(save+4),prop);}
    props.push(prop);
  }
- return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,dojo,spring,springTrainers,mirage,mirageFloor,airGates,scope:readFieldScope(r,actors,locked),surf:readSurfSignal(r,id),falls:readWaterfallSpans(r,id,layout,width,height),mirageTower:id===0x1a00&&!route111Alternate&&(tiles[58*width+19]&0x3ff)===0x3e4&&Math.abs(player.x-19)<13&&Math.abs(player.z-58)<15,awakening:id===0x5b18?readAwakening(r,id):-1,obstacle:readFieldBreak(r,id),ash:readAshField(r,id),ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
+ return {...base,phase:'field',id,group:id&255,number:id>>>8,layout,width,height,tiles,player,actors,props,dojo,spring,springTrainers,mirage,mirageFloor,iceGym,airGates,scope:readFieldScope(r,actors,locked),surf:readSurfSignal(r,id),falls:readWaterfallSpans(r,id,layout,width,height),mirageTower:id===0x1a00&&!route111Alternate&&(tiles[58*width+19]&0x3ff)===0x3e4&&Math.abs(player.x-19)<13&&Math.abs(player.z-58)<15,awakening:id===0x5b18?readAwakening(r,id):-1,obstacle:readFieldBreak(r,id),ash:readAshField(r,id),ferryAboard:!!passenger,locked:!!r.byte(0x03000f2c),camera:[r.signedHalf(save),r.signedHalf(save+2)]};
 }

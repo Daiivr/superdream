@@ -12255,6 +12255,552 @@
       "sha256": "06361c5fa43008a90a769ca358c5511713464ee872cae8ca804de9c0c029b479",
       "offset": 229126190,
       "stored": 391637
+    },
+    "regions/15.0.json": {
+      "bytes": 3695,
+      "path": "regions/15.0.json",
+      "sha256": "27f6381a66a49c9dceda099f466053fa5624deb2557431395847a764d42a6a64",
+      "offset": 607113387,
+      "stored": 3695
+    },
+    "regions/15.0.bin": {
+      "bytes": 4702668,
+      "path": "regions/15.0.bin",
+      "sha256": "e5fa824798ac0f480e526cf20d287673d17fe4365033f9371005b3492f9d759f",
+      "offset": 606805716,
+      "stored": 307671
+    },
+    "regions/15.1.json": {
+      "bytes": 11396,
+      "path": "regions/15.1.json",
+      "sha256": "cba849a7435f687cbe9f506648cecf07407c6cf1ec1060a6a209d5d2a9381793",
+      "offset": 607646994,
+      "stored": 11396
+    },
+    "regions/15.1.bin": {
+      "bytes": 5061876,
+      "path": "regions/15.1.bin",
+      "sha256": "3ccc9626a97dc082b6af7ec8c5aceb8a5d39ca38664ce2d054288ff62d40c0e3",
+      "offset": 607117082,
+      "stored": 529912
+    },
+    "regions/15.2.json": {
+      "bytes": 1135,
+      "path": "regions/15.2.json",
+      "sha256": "5de799f324af072f891a90eeaab6df1af2720ad38800074e66554f017d4df673",
+      "offset": 607893651,
+      "stored": 1135
+    },
+    "regions/15.2.bin": {
+      "bytes": 2582112,
+      "path": "regions/15.2.bin",
+      "sha256": "98ddf20658d993a445735c95cffd3a8bde8cdb04118b54fd8a08057d15a58c30",
+      "offset": 607684515,
+      "stored": 209136
+    },
+    "regions/15.3.json": {
+      "bytes": 2552,
+      "path": "regions/15.3.json",
+      "sha256": "983d0a77ec752baeb36e500fad16d5867bfeec0f3490c8e76d8ee89ab4e594cb",
+      "offset": 607911363,
+      "stored": 2552
+    },
+    "regions/15.3.bin": {
+      "bytes": 128232,
+      "path": "regions/15.3.bin",
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "offset": 607901457,
+      "stored": 9906
+    },
+    "regions/15.4.json": {
+      "bytes": 1709,
+      "path": "regions/15.4.json",
+      "sha256": "3f27bcbd7fc8013aebb9d7cd75aec51005adac016f5bcff63f96889ea99b0781",
+      "offset": 607922355,
+      "stored": 1709
+    },
+    "regions/15.4.bin": {
+      "bytes": 110784,
+      "path": "regions/15.4.bin",
+      "sha256": "2daafaf421370195748f79c955a2be3579b4b754094ddf780c0491bc1c2759c5",
+      "offset": 607913915,
+      "stored": 8440
+    },
+    "regions/15.5.json": {
+      "bytes": 972,
+      "path": "regions/15.5.json",
+      "sha256": "c8f2e61bbd1486ad73087247d752dfce3d1e925a7996095fbb70f98cc44f4e6c",
+      "offset": 607928414,
+      "stored": 972
+    },
+    "regions/15.5.bin": {
+      "bytes": 35320,
+      "path": "regions/15.5.bin",
+      "sha256": "45dd19eded30fb6d4c148edc4a74d90e60aabcd1735d0d11067753084b228c59",
+      "offset": 607924064,
+      "stored": 4350
+    },
+    "regions/15.6.json": {
+      "bytes": 959,
+      "path": "regions/15.6.json",
+      "sha256": "8e6b6e2d4b63beb34eec776e4f9e9d68639e8c075dc444f12922085bf253b15e",
+      "offset": 607933884,
+      "stored": 959
+    },
+    "regions/15.6.bin": {
+      "bytes": 38724,
+      "path": "regions/15.6.bin",
+      "sha256": "e52fcb82f945f9e459a2604707ad59e454a1f1e0322a86ca0856aaaa2cef0e78",
+      "offset": 607929386,
+      "stored": 4498
+    },
+    "regions/15.7.json": {
+      "bytes": 1104,
+      "path": "regions/15.7.json",
+      "sha256": "b20ca2c328b5dc7ce3e8fafca6995481a1be4518d9b5b686bd54072a241e83c5",
+      "offset": 607939179,
+      "stored": 1104
+    },
+    "regions/15.7.bin": {
+      "bytes": 36968,
+      "path": "regions/15.7.bin",
+      "sha256": "d517afda167b7a30f769fef030274ca0ecaa8c29e0de7380664efc7fa478abc1",
+      "offset": 607934843,
+      "stored": 4336
+    },
+    "regions/15.8.json": {
+      "bytes": 985,
+      "path": "regions/15.8.json",
+      "sha256": "bb87acfeae27cf0fcfa9955a560da581e5b02af232674fe3d09e3ad9fe63610d",
+      "offset": 607944633,
+      "stored": 985
+    },
+    "regions/15.8.bin": {
+      "bytes": 35320,
+      "path": "regions/15.8.bin",
+      "sha256": "45dd19eded30fb6d4c148edc4a74d90e60aabcd1735d0d11067753084b228c59",
+      "offset": 607940283,
+      "stored": 4350
+    },
+    "regions/15.9.json": {
+      "bytes": 972,
+      "path": "regions/15.9.json",
+      "sha256": "b7f3b001622bca35b44bf4f079cff35d2067ba28127615d6630fbd20a58f1290",
+      "offset": 607950140,
+      "stored": 972
+    },
+    "regions/15.9.bin": {
+      "bytes": 38140,
+      "path": "regions/15.9.bin",
+      "sha256": "fbb32434a611da59d4b30780965ad9779098a25c2aa495b67db5fc0c6a6fd398",
+      "offset": 607945618,
+      "stored": 4522
+    },
+    "regions/15.10.json": {
+      "bytes": 1091,
+      "path": "regions/15.10.json",
+      "sha256": "5f5ef5151f15a5d755e654c837015d6db821d9bfb46da615fc517f7e993e0078",
+      "offset": 607662852,
+      "stored": 1091
+    },
+    "regions/15.10.bin": {
+      "bytes": 37552,
+      "path": "regions/15.10.bin",
+      "sha256": "8811c75d6a6e5f870ac4272083ba79bbcf5f15f8985b66a07e9d5d45e52fff8d",
+      "offset": 607658390,
+      "stored": 4462
+    },
+    "regions/15.11.json": {
+      "bytes": 971,
+      "path": "regions/15.11.json",
+      "sha256": "72e7bc2879b73730061f0518598b10a5d94e8ab36c4b6f64f00eb2fa5055c323",
+      "offset": 607668365,
+      "stored": 971
+    },
+    "regions/15.11.bin": {
+      "bytes": 35904,
+      "path": "regions/15.11.bin",
+      "sha256": "138092da61afe2ff4e56d49c03a6373683561fd6444c4f9ff00121d4507b62e7",
+      "offset": 607663943,
+      "stored": 4422
+    },
+    "regions/15.12.json": {
+      "bytes": 986,
+      "path": "regions/15.12.json",
+      "sha256": "309039dd836f93fefcf2083397d34a598f64a11b9916c3c8e8093ac382248ca0",
+      "offset": 607672518,
+      "stored": 986
+    },
+    "regions/15.12.bin": {
+      "bytes": 35096,
+      "path": "regions/15.12.bin",
+      "sha256": "2ae5cfd6fc70a51edee79a3adcc43ba2165759d65bd3207f27f69a44aae757d0",
+      "offset": 607669336,
+      "stored": 3182
+    },
+    "regions/15.13.json": {
+      "bytes": 1284,
+      "path": "regions/15.13.json",
+      "sha256": "6213ce81f5e3afbe9153f526c637110b9704a9e9af64b4a71ca8b3237a3a4d69",
+      "offset": 607678863,
+      "stored": 1284
+    },
+    "regions/15.13.bin": {
+      "bytes": 42808,
+      "path": "regions/15.13.bin",
+      "sha256": "e70d374cefd569147ee6cb3afe3285b70852c54945b0c4a8aeeecdba522259dc",
+      "offset": 607673504,
+      "stored": 5359
+    },
+    "regions/15.14.json": {
+      "bytes": 1412,
+      "path": "regions/15.14.json",
+      "sha256": "4f7b19116a062db903551039354ff431b48f06050f7efdce6942fe1f9d8962f5",
+      "offset": 607683103,
+      "stored": 1412
+    },
+    "regions/15.14.bin": {
+      "bytes": 23016,
+      "path": "regions/15.14.bin",
+      "sha256": "dd7a1a6594e9f968f2feaa04cf18653c980b29d80f479b1234c90931ae780f8a",
+      "offset": 607680147,
+      "stored": 2956
+    },
+    "regions/16.0.json": {
+      "bytes": 620,
+      "path": "regions/16.0.json",
+      "sha256": "39847b87a1ba244112b64c30d4fcfd09ae01b9f662ff4a8f650f332c2c0fbfd9",
+      "offset": 608057959,
+      "stored": 620
+    },
+    "regions/16.0.bin": {
+      "bytes": 1403400,
+      "path": "regions/16.0.bin",
+      "sha256": "d56459c5093b5dae51404aeee8e2083067c481397d7fa5c9cb350aa5edf15a6c",
+      "offset": 607951112,
+      "stored": 106847
+    },
+    "regions/16.1.json": {
+      "bytes": 626,
+      "path": "regions/16.1.json",
+      "sha256": "edf6b820cf328907474c4018024c4159d12cd1b1dd3ed3c372813d058ca00562",
+      "offset": 608217447,
+      "stored": 626
+    },
+    "regions/16.1.bin": {
+      "bytes": 3501888,
+      "path": "regions/16.1.bin",
+      "sha256": "124ee3ff24c69df7d0c746f1b0631378fc7cae22fbc59e7711b04da701fa9abb",
+      "offset": 608058579,
+      "stored": 158868
+    },
+    "regions/16.2.json": {
+      "bytes": 619,
+      "path": "regions/16.2.json",
+      "sha256": "33f604bc88776eb8ae0378b3e084431c1a75fa9c4c2056a859730db6397485d8",
+      "offset": 609248026,
+      "stored": 619
+    },
+    "regions/16.2.bin": {
+      "bytes": 2072416,
+      "path": "regions/16.2.bin",
+      "sha256": "d0d3bed35434e3d89e5c65ccf040b0c30e0fb3f366659acb49b5016daed9ef89",
+      "offset": 609104140,
+      "stored": 143886
+    },
+    "regions/16.3.json": {
+      "bytes": 626,
+      "path": "regions/16.3.json",
+      "sha256": "98ede03fad42326e0b16b571b0dbff7a3eaea0795f01a8d6fbce9c8a58beff8e",
+      "offset": 609445126,
+      "stored": 626
+    },
+    "regions/16.3.bin": {
+      "bytes": 3532776,
+      "path": "regions/16.3.bin",
+      "sha256": "f5b4e1bda96846193128616e285cfae291ca4713384090b0bdac94d522ad15e2",
+      "offset": 609248645,
+      "stored": 196481
+    },
+    "regions/16.4.json": {
+      "bytes": 657,
+      "path": "regions/16.4.json",
+      "sha256": "baf6a602a56beb8e8c1b7ee9f81fe596ec2133b5e986dd8411738be499d2524b",
+      "offset": 609732435,
+      "stored": 657
+    },
+    "regions/16.4.bin": {
+      "bytes": 4461044,
+      "path": "regions/16.4.bin",
+      "sha256": "c62f24775a35a61cb4cb134a246c8e6dc1ccfb1d35612899d4bdef2e614675c7",
+      "offset": 609445752,
+      "stored": 286683
+    },
+    "regions/16.5.json": {
+      "bytes": 2347,
+      "path": "regions/16.5.json",
+      "sha256": "5fd119988bb65b6a00ef30a0463ad4a2b2be51fd569f88294f7a917b241dfd52",
+      "offset": 609930258,
+      "stored": 2347
+    },
+    "regions/16.5.bin": {
+      "bytes": 8370512,
+      "path": "regions/16.5.bin",
+      "sha256": "507cf13905397919cce4de37963f0d7d02f5adc6f340bfa63aa63cfe3b7e484f",
+      "offset": 609733092,
+      "stored": 197166
+    },
+    "regions/16.6.json": {
+      "bytes": 11051,
+      "path": "regions/16.6.json",
+      "sha256": "fdb0d6ef808910636df512d98f6e3eb4910dd1c379bf3c5a16f8e5532f5e762a",
+      "offset": 610610870,
+      "stored": 11051
+    },
+    "regions/16.6.bin": {
+      "bytes": 10344480,
+      "path": "regions/16.6.bin",
+      "sha256": "295e93d2c361fdf30aa67a4926937de3b1b2037b062b1349b2bacff499027047",
+      "offset": 609932605,
+      "stored": 678265
+    },
+    "regions/16.7.json": {
+      "bytes": 1672,
+      "path": "regions/16.7.json",
+      "sha256": "6c784ebe1bbdbcb0129dcd2c34600b9a369d4ff2c4dcadb7d450ba12c1dd0fe7",
+      "offset": 611001073,
+      "stored": 1672
+    },
+    "regions/16.7.bin": {
+      "bytes": 6082396,
+      "path": "regions/16.7.bin",
+      "sha256": "b426b1d70d822864c01b3b243e46508f3b0bb672c039ad31a813877a34c7941c",
+      "offset": 610621921,
+      "stored": 379152
+    },
+    "regions/16.8.json": {
+      "bytes": 16115,
+      "path": "regions/16.8.json",
+      "sha256": "e31800378530f3686ef8ff1dafa479ef7e49418a6ebacdbfb91c3e3d0a12f554",
+      "offset": 612420413,
+      "stored": 16115
+    },
+    "regions/16.8.bin": {
+      "bytes": 15582964,
+      "path": "regions/16.8.bin",
+      "sha256": "a17b1727ff8afc9be63cb9582e43177a9541bf30498e0e7778f3d0f58c96fe60",
+      "offset": 611002745,
+      "stored": 1417668
+    },
+    "regions/16.9.json": {
+      "bytes": 5943,
+      "path": "regions/16.9.json",
+      "sha256": "f59988f0767809bc26c772cdb2c61beafb5e9ae89092e92f216b4467e3a51d2d",
+      "offset": 612973811,
+      "stored": 5943
+    },
+    "regions/16.9.bin": {
+      "bytes": 11859476,
+      "path": "regions/16.9.bin",
+      "sha256": "186538a4d593f339c0b2604b545d7e003d94ad01b3b69c203796accc221a2830",
+      "offset": 612436528,
+      "stored": 537283
+    },
+    "regions/16.10.json": {
+      "bytes": 2334,
+      "path": "regions/16.10.json",
+      "sha256": "44c2d56ea9b2810bdeeb6f7bc4a8cacb9dc344d6012b35e5b4331a26145b1459",
+      "offset": 608451626,
+      "stored": 2334
+    },
+    "regions/16.10.bin": {
+      "bytes": 5041588,
+      "path": "regions/16.10.bin",
+      "sha256": "b64602ed49b96b9b56142deb71e6a2383847346be7abe9214a4a707a7afaebdd",
+      "offset": 608218073,
+      "stored": 233553
+    },
+    "regions/16.11.json": {
+      "bytes": 931,
+      "path": "regions/16.11.json",
+      "sha256": "6f8d451d0860726d25997a5e877c162e1950b4e3e175d2481e8c90127890fb45",
+      "offset": 608887466,
+      "stored": 931
+    },
+    "regions/16.11.bin": {
+      "bytes": 7671032,
+      "path": "regions/16.11.bin",
+      "sha256": "fc101a0361a794099a891396dec506f5d464cd611b974607a8ee042e998accac",
+      "offset": 608453960,
+      "stored": 433506
+    },
+    "regions/16.12.json": {
+      "bytes": 1093,
+      "path": "regions/16.12.json",
+      "sha256": "4716b4ad66ced04d7a3747cf82df42acf0611afac64893ea4b4f61e9b74f8412",
+      "offset": 609078127,
+      "stored": 1093
+    },
+    "regions/16.12.bin": {
+      "bytes": 2556236,
+      "path": "regions/16.12.bin",
+      "sha256": "01482ade0e54b8e2bf85665c278458a5a14c9492af5590b4aae86171db9a5c72",
+      "offset": 608888397,
+      "stored": 189730
+    },
+    "regions/16.13.json": {
+      "bytes": 2554,
+      "path": "regions/16.13.json",
+      "sha256": "a97435816a7e43db6dd0f97d2ab00287f6eb7918bfb834e33d0df4bafa11c288",
+      "offset": 609089126,
+      "stored": 2554
+    },
+    "regions/16.13.bin": {
+      "bytes": 128232,
+      "path": "regions/16.13.bin",
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "offset": 609079220,
+      "stored": 9906
+    },
+    "regions/16.14.json": {
+      "bytes": 2554,
+      "path": "regions/16.14.json",
+      "sha256": "832c318da4e70ecb968e33247facd1b4410c85f805f765ac4a34b0253fae6e44",
+      "offset": 609101586,
+      "stored": 2554
+    },
+    "regions/16.14.bin": {
+      "bytes": 128232,
+      "path": "regions/16.14.bin",
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "offset": 609091680,
+      "stored": 9906
+    },
+    "humans/121/scene.bin": {
+      "bytes": 4441028,
+      "path": "humans/121/scene.bin",
+      "sha256": "03afd4de3e2b8397c7dcbb0dfb8238e058c9383f0cc0a24793bebfe3c1af552a",
+      "offset": 215396460,
+      "stored": 550456
+    },
+    "humans/121/scene.json": {
+      "bytes": 238,
+      "path": "humans/121/scene.json",
+      "sha256": "eacfde31470cee16f4d67618f08e2ed2acd75732fb39746afa50e712bda63322",
+      "offset": 215946916,
+      "stored": 238
+    },
+    "humans/121/t1.png": {
+      "bytes": 457697,
+      "path": "humans/121/t1.png",
+      "sha256": "28d12abdb92250bbc42b35f0f878d6b7adccf486912dc376d36d07e538249ed0",
+      "offset": 215947154,
+      "stored": 457697
+    },
+    "humans/122/scene.bin": {
+      "bytes": 4246808,
+      "path": "humans/122/scene.bin",
+      "sha256": "973c58fab55a7b29a07f572071fb37ebb002219720e10b11740a9bee7f93bd3d",
+      "offset": 216404851,
+      "stored": 517667
+    },
+    "humans/122/scene.json": {
+      "bytes": 239,
+      "path": "humans/122/scene.json",
+      "sha256": "c96c7f0971febf26f32c315439df43ea778454bbd37050f696cd085692795302",
+      "offset": 216922518,
+      "stored": 239
+    },
+    "humans/122/t1.png": {
+      "bytes": 371555,
+      "path": "humans/122/t1.png",
+      "sha256": "cf48b641569086be296efb90adee5fe92bb2fa9622a5f137ae98fabc8d80aa9b",
+      "offset": 216922757,
+      "stored": 371555
+    },
+    "humans/123/scene.bin": {
+      "bytes": 6333088,
+      "path": "humans/123/scene.bin",
+      "sha256": "faea8dac2dfec9579d019200fb8ceeaeed11e5ea543f95271f24213b846f2c44",
+      "offset": 217294312,
+      "stored": 787552
+    },
+    "humans/123/scene.json": {
+      "bytes": 239,
+      "path": "humans/123/scene.json",
+      "sha256": "5047e0ded339d822c63a75a417f94157b90aeb90e6238b880c48ea16193e1347",
+      "offset": 218081864,
+      "stored": 239
+    },
+    "humans/123/t1.png": {
+      "bytes": 496529,
+      "path": "humans/123/t1.png",
+      "sha256": "03f2003e3bf21e3ffd7a5a88a8da17d72b0e8757f97de55376b88ff077f55357",
+      "offset": 218082103,
+      "stored": 496529
+    },
+    "humans/124/scene.bin": {
+      "bytes": 4520860,
+      "path": "humans/124/scene.bin",
+      "sha256": "01e8f7b4df4b5a2f5e09bf8494d7ad233ddf43c5594559d653886de5f1e994cf",
+      "offset": 218578632,
+      "stored": 610560
+    },
+    "humans/124/scene.json": {
+      "bytes": 238,
+      "path": "humans/124/scene.json",
+      "sha256": "ae2d002d7a89a4ff725670e32403ac638834f34f5009a68c56294629c826e6c4",
+      "offset": 219189192,
+      "stored": 238
+    },
+    "humans/124/t1.png": {
+      "bytes": 510354,
+      "path": "humans/124/t1.png",
+      "sha256": "e63ea234f440dab57c64a57450eaf0669b1b8f62d917f891587465e6a2f66c09",
+      "offset": 219189430,
+      "stored": 510354
+    },
+    "humans/133/scene.bin": {
+      "bytes": 6556312,
+      "path": "humans/133/scene.bin",
+      "sha256": "283f35df0ee30502879f6a70d666b38ae4208a1219b2825540c23a16e1ef14b2",
+      "offset": 229517827,
+      "stored": 843734
+    },
+    "humans/133/scene.json": {
+      "bytes": 239,
+      "path": "humans/133/scene.json",
+      "sha256": "412ab9c7bb1c4b60db19580a7c31afd8cea6dd76cb9080e47131f0b389c2ee68",
+      "offset": 230361561,
+      "stored": 239
+    },
+    "humans/133/t1.png": {
+      "bytes": 563553,
+      "path": "humans/133/t1.png",
+      "sha256": "413354b3da8fbc60f191f1ef7df6181a743404ba8fd10501c2caa29c295bb9a5",
+      "offset": 230361800,
+      "stored": 563553
+    },
+    "humans/218/scene.bin": {
+      "bytes": 4865608,
+      "path": "humans/218/scene.bin",
+      "sha256": "7a01d682c7533fa0c4705e20801f33af64eac94f8e78499db42bb7c8ba79189b",
+      "offset": 253184441,
+      "stored": 613205
+    },
+    "humans/218/scene.json": {
+      "bytes": 239,
+      "path": "humans/218/scene.json",
+      "sha256": "0bd3732a0fc8e25bb87d2f6531824213fd8fe31385c000b1363bba02aa5fa10b",
+      "offset": 253797646,
+      "stored": 239
+    },
+    "humans/218/t1.png": {
+      "bytes": 465602,
+      "path": "humans/218/t1.png",
+      "sha256": "d3b6b01113e606f05463694c20481024846ff3a7cde79bf70df8a275948cbad8",
+      "offset": 253797885,
+      "stored": 465602
     }
   },
   "parts": [
@@ -14531,6 +15077,277 @@
       "indoor": true,
       "metadata": "regions/7.6.json",
       "mesh": "regions/7.6.bin"
+    },
+    "15": {
+      "id": 15,
+      "name": "Sootopolis Gym 1F",
+      "width": 17,
+      "height": 26,
+      "indoor": true,
+      "metadata": "regions/15.0.json",
+      "mesh": "regions/15.0.bin",
+      "requiresIceGym": true
+    },
+    "271": {
+      "id": 271,
+      "name": "Sootopolis Gym B1F",
+      "width": 17,
+      "height": 26,
+      "indoor": true,
+      "metadata": "regions/15.1.json",
+      "mesh": "regions/15.1.bin"
+    },
+    "527": {
+      "id": 527,
+      "name": "Sootopolis Pok\u00e9mon Center 1F",
+      "width": 14,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/15.2.json",
+      "mesh": "regions/15.2.bin"
+    },
+    "783": {
+      "id": 783,
+      "name": "Sootopolis Pok\u00e9mon Center 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/15.3.json",
+      "mesh": "regions/15.3.bin"
+    },
+    "1039": {
+      "id": 1039,
+      "name": "Sootopolis Mart",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/15.4.json",
+      "mesh": "regions/15.4.bin"
+    },
+    "1295": {
+      "id": 1295,
+      "name": "Sootopolis House 1",
+      "width": 8,
+      "height": 7,
+      "indoor": true,
+      "metadata": "regions/15.5.json",
+      "mesh": "regions/15.5.bin"
+    },
+    "1551": {
+      "id": 1551,
+      "name": "Sootopolis House 2",
+      "width": 8,
+      "height": 7,
+      "indoor": true,
+      "metadata": "regions/15.6.json",
+      "mesh": "regions/15.6.bin"
+    },
+    "1807": {
+      "id": 1807,
+      "name": "Sootopolis House 3",
+      "width": 8,
+      "height": 7,
+      "indoor": true,
+      "metadata": "regions/15.7.json",
+      "mesh": "regions/15.7.bin"
+    },
+    "2063": {
+      "id": 2063,
+      "name": "Sootopolis House 4",
+      "width": 8,
+      "height": 7,
+      "indoor": true,
+      "metadata": "regions/15.8.json",
+      "mesh": "regions/15.8.bin"
+    },
+    "2319": {
+      "id": 2319,
+      "name": "Sootopolis House 5",
+      "width": 8,
+      "height": 7,
+      "indoor": true,
+      "metadata": "regions/15.9.json",
+      "mesh": "regions/15.9.bin"
+    },
+    "2575": {
+      "id": 2575,
+      "name": "Sootopolis House 6",
+      "width": 8,
+      "height": 7,
+      "indoor": true,
+      "metadata": "regions/15.10.json",
+      "mesh": "regions/15.10.bin"
+    },
+    "2831": {
+      "id": 2831,
+      "name": "Sootopolis House 7",
+      "width": 8,
+      "height": 7,
+      "indoor": true,
+      "metadata": "regions/15.11.json",
+      "mesh": "regions/15.11.bin"
+    },
+    "3087": {
+      "id": 3087,
+      "name": "Lotad and Seedot House",
+      "width": 8,
+      "height": 7,
+      "indoor": true,
+      "metadata": "regions/15.12.json",
+      "mesh": "regions/15.12.bin"
+    },
+    "3343": {
+      "id": 3343,
+      "name": "Mystery Events House 1F",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/15.13.json",
+      "mesh": "regions/15.13.bin"
+    },
+    "3599": {
+      "id": 3599,
+      "name": "Mystery Events House B1F",
+      "width": 12,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/15.14.json",
+      "mesh": "regions/15.14.bin"
+    },
+    "16": {
+      "id": 16,
+      "name": "Sidney\u2019s Room",
+      "width": 13,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/16.0.json",
+      "mesh": "regions/16.0.bin"
+    },
+    "272": {
+      "id": 272,
+      "name": "Phoebe\u2019s Room",
+      "width": 13,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/16.1.json",
+      "mesh": "regions/16.1.bin"
+    },
+    "528": {
+      "id": 528,
+      "name": "Glacia\u2019s Room",
+      "width": 13,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/16.2.json",
+      "mesh": "regions/16.2.bin"
+    },
+    "784": {
+      "id": 784,
+      "name": "Drake\u2019s Room",
+      "width": 13,
+      "height": 14,
+      "indoor": true,
+      "metadata": "regions/16.3.json",
+      "mesh": "regions/16.3.bin"
+    },
+    "1040": {
+      "id": 1040,
+      "name": "Champion\u2019s Room",
+      "width": 13,
+      "height": 13,
+      "indoor": true,
+      "metadata": "regions/16.4.json",
+      "mesh": "regions/16.4.bin"
+    },
+    "1296": {
+      "id": 1296,
+      "name": "Pok\u00e9mon League Hall 1",
+      "width": 11,
+      "height": 13,
+      "indoor": true,
+      "metadata": "regions/16.5.json",
+      "mesh": "regions/16.5.bin"
+    },
+    "1552": {
+      "id": 1552,
+      "name": "Pok\u00e9mon League Hall 2",
+      "width": 11,
+      "height": 13,
+      "indoor": true,
+      "metadata": "regions/16.6.json",
+      "mesh": "regions/16.6.bin"
+    },
+    "1808": {
+      "id": 1808,
+      "name": "Pok\u00e9mon League Hall 3",
+      "width": 11,
+      "height": 13,
+      "indoor": true,
+      "metadata": "regions/16.7.json",
+      "mesh": "regions/16.7.bin"
+    },
+    "2064": {
+      "id": 2064,
+      "name": "Pok\u00e9mon League Hall 4",
+      "width": 11,
+      "height": 34,
+      "indoor": true,
+      "metadata": "regions/16.8.json",
+      "mesh": "regions/16.8.bin"
+    },
+    "2320": {
+      "id": 2320,
+      "name": "Pok\u00e9mon League Hall 5",
+      "width": 11,
+      "height": 13,
+      "indoor": true,
+      "metadata": "regions/16.9.json",
+      "mesh": "regions/16.9.bin"
+    },
+    "2576": {
+      "id": 2576,
+      "name": "Pok\u00e9mon League 1F",
+      "width": 19,
+      "height": 12,
+      "indoor": true,
+      "metadata": "regions/16.10.json",
+      "mesh": "regions/16.10.bin"
+    },
+    "2832": {
+      "id": 2832,
+      "name": "Hall of Fame",
+      "width": 15,
+      "height": 17,
+      "indoor": true,
+      "metadata": "regions/16.11.json",
+      "mesh": "regions/16.11.bin"
+    },
+    "3088": {
+      "id": 3088,
+      "name": "Ever Grande Pok\u00e9mon Center 1F",
+      "width": 14,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/16.12.json",
+      "mesh": "regions/16.12.bin"
+    },
+    "3344": {
+      "id": 3344,
+      "name": "Ever Grande Pok\u00e9mon Center 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/16.13.json",
+      "mesh": "regions/16.13.bin"
+    },
+    "3600": {
+      "id": 3600,
+      "name": "Pok\u00e9mon League 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/16.14.json",
+      "mesh": "regions/16.14.bin"
     }
   },
   "rescue": {
