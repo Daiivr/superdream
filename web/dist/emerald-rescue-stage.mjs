@@ -199,10 +199,10 @@ export class RescueStage{
   for(const model of this.models.values())model.group.visible=false;
   const actors=[],marks=pairedMarks(cam.spread),cards=[],clip=this.camera.projectionMatrix.clone().multiply(this.camera.matrixWorldInverse),project=v=>{const q=new T.Vector4(v.x,v.y,v.z,1).applyMatrix4(clip);return q.w>.05?{x:w*(.5+.5*q.x/q.w),y:h*(.5-.5*q.y/q.w)}:null};
   for(const pose of poses){const m=this.pairedFighter(pose.id,pose.mon.id);m.group.visible=true;applyPose(m.group,pose);m.idle(pose.mon.id,pose.phase*45/Math.PI/60,pose.id%2===0?1:-1,null,{inBattle:true,hero:pose.id%2===0,ally:f.battlers[0].mon.id,pose});m.flash(pose.flash);
-   const actor=pose.mon.id>=277?pose.mon.id:256;actors.push({id:actor,x:pose.x,z:pose.z,lift:pose.y,scale:pose.scale});
+   const actor=pose.mon.id>=277?pose.mon.id:256;actors.push({id:actor,slot:pose.id,species:pose.mon.id,x:pose.x,z:pose.z,lift:pose.y,scale:pose.scale});
    const mark=marks[pose.id],perch=bodyPerch(m.body,mark,pairedHome(pose.id),v=>{const z=project(v);return z?{x:z.x/w,y:z.y/h}:null},m.pairScale??1,72/w),center=project({x:pose.x,y:0,z:pose.z}),edge=project({x:pose.x+.51,y:0,z:pose.z});if(perch&&center&&edge)cards.push({id:pose.id,perch,center,radius:Math.max(17,Math.abs(edge.x-center.x))});
   }
-  const ink={vertices:[],impact:null,fronts:[]};this.inkRenderer.update(ink);this.lighting.impact(ink,null,f.frame*.065);this.lighting.draw(this.scene,this.camera,actors,ink,true);
+  const ink={vertices:[],impact:null,fronts:[]};this.inkRenderer.update(ink);this.lighting.impact(ink,null,f.frame*.065);this.lighting.draw(this.scene,this.camera,actors,ink,true,true);
   return this.renderer.getContext().isContextLost()?null:{layout,cards,w,h};
  }
  draw(s){

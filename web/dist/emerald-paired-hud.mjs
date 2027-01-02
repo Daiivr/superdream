@@ -1,7 +1,7 @@
 // Original PairedBattleHUD, PairedTile, PairedLayout and StageBoard
 // translated from UIKit. Copyright 2026 Anshu Chimala/contributors;
 // PolyForm Noncommercial 1.0.0. Native system symbols use text equivalents.
-import {pairedButton} from './emerald-paired-battle.mjs';
+import {pairedButton,pairedPlateScale} from './emerald-paired-battle.mjs';
 import {RescueBoard} from './emerald-rescue-board.mjs';
 import {health as stagePlate} from './emerald-rescue-hud.mjs';
 const ns='http://www.w3.org/2000/svg',hues=[0xd8cdc0,0xff865e,0xa6caff,0xdba0ff,0xeab974,0xefd281,0xd1ed73,0xb29eff,0xc1d7e5,0xe0e4e8,0xff9051,0x77ceff,0x83ed97,0xffdd58,0xff98bd,0x95f6ff,0xa799ff,0xcab1a1];
@@ -29,9 +29,10 @@ export function drawPairedHUD(root,clock,result,onChoice,onClassic){
  page.options.forEach((item,i)=>root.append(tile(item,item.index===page.cursor,pairedButton(layout,i,page.options.length),send)));
  }
  // Original four-plate StageBoard and target rings, updated on every frame.
- const items=cards.map(c=>{const q=c.perch,box=r=>({x:r.x*w,y:r.y*h,w:r.w*w,h:r.h*h});return{key:c.id,w:140,h:41,crown:{x:q.crown.x*w,y:q.crown.y*h},face:box(q.face),body:box(q.body),visible:true}});
- const places=st.board.settle(items,layout.field,{quiet:true,calm:false,frames:Math.max(1,f.frame-st.frame),pixelRatio:devicePixelRatio||1});st.frame=f.frame;
- if(places)cards.forEach((c,i)=>{const card=root.querySelector('[data-id="'+c.id+'"]'),pos=places[i];if(!card)return;card.style.left=pos.x+'px';card.style.top=pos.y+'px';card.style.opacity=String(pos.alpha);const name=card.querySelector('.rescue-health-row strong');if(name&&!name.dataset.fitted){const range=document.createRange();range.selectNodeContents(name);const actual=range.getBoundingClientRect().width,available=name.parentElement.clientWidth-Array.from(name.parentElement.children).slice(1).reduce((n,x)=>n+x.getBoundingClientRect().width,0)-6;if(available>0){if(actual>available)name.style.fontSize=Math.max(10.8,18*(available-4)/actual)+'px';name.style.letterSpacing='-.35px';name.style.maxWidth=available+'px';name.dataset.fitted='true'}}card.querySelector('[data-plate-tail]')?.setAttribute('d',pos.tail)});
+ const scale=pairedPlateScale(layout),area=Object.fromEntries(Object.entries(layout.field).map(([k,v])=>[k,v/scale]));
+ const items=cards.map(c=>{const q=c.perch,box=r=>({x:r.x*w/scale,y:r.y*h/scale,w:r.w*w/scale,h:r.h*h/scale});return{key:c.id,w:140,h:41,crown:{x:q.crown.x*w/scale,y:q.crown.y*h/scale},face:box(q.face),body:box(q.body),visible:true}});
+ const places=st.board.settle(items,area,{quiet:true,calm:false,frames:Math.max(1,f.frame-st.frame),pixelRatio:devicePixelRatio||1});st.frame=f.frame;
+ if(places)cards.forEach((c,i)=>{const card=root.querySelector('[data-id="'+c.id+'"]'),pos=places[i];if(!card)return;card.style.left=pos.x*scale+'px';card.style.top=pos.y*scale+'px';card.style.transform='translate(-50%,-50%) scale('+scale+')';card.style.opacity=String(pos.alpha);const name=card.querySelector('.rescue-health-row strong');if(name&&!name.dataset.fitted){const range=document.createRange();range.selectNodeContents(name);const actual=range.getBoundingClientRect().width/scale,available=name.parentElement.clientWidth-Array.from(name.parentElement.children).slice(1).reduce((n,x)=>n+x.getBoundingClientRect().width/scale,0)-6;if(available>0){if(actual>available)name.style.fontSize=Math.max(10.8,18*(available-4)/actual)+'px';name.style.letterSpacing='-.35px';name.style.maxWidth=available+'px';name.dataset.fitted='true'}}card.querySelector('[data-plate-tail]')?.setAttribute('d',pos.tail)});
  const rings=root.querySelector('.paired-rings');rings.replaceChildren();for(const c of cards){if(!(clock.focus&(1<<c.id)))continue;const el=document.createElementNS(ns,'ellipse'),tint=color(p.selectedTarget===c.id?0xffd65b:c.id%2===0?0x8cffda:0xff8d76);for(const [k,v] of Object.entries({cx:c.center.x,cy:c.center.y,rx:c.radius,ry:c.radius*.38,fill:tint,'fill-opacity':.09,stroke:tint,'stroke-width':2.4,'stroke-dasharray':'14 5','stroke-linecap':'round'}))el.setAttribute(k,v);rings.append(el)}
  return true;
 }

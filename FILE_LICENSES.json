@@ -5810,12 +5810,12 @@
     "web/dist/emerald-paired-battle.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/PairedBattle.c; PairedBattle.swift; BattleReader.c; original region catalog",
-      "sha256": "e8eeb9460af6c57611a38dde6b101db03b0d869b85394b914db24c56d3b63c2c"
+      "sha256": "5ce81c142d250669367f230bc25e1b58a88183db492364dca2fdb86825f11488"
     },
     "web/dist/emerald-paired-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/PairedBattle.c; PairedBattle.swift; BattleReader.c; original region catalog",
-      "sha256": "11b8ff0007dc6cd94552330bf59518e69f3f329b75eb4f9405060b0f2ea0d170"
+      "sha256": "739f06b7890efe60fd116facea1c64eaf898d5c606bb926f4214a3dcbb18fcf8"
     },
     "web/dist/emerald-record-hud.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5884,12 +5884,12 @@
     },
     "web/dist/emerald-rescue-shading.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "4e0d449248687e1bb077f9536dee59c0ea395b7c4c11b866fec34470d716c5a7",
+      "sha256": "8c383ccaa842169d89258774bade3dc03ba7772af11d554d58f7fbcbf227b59c",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift; Field.metal; MoveCamera.swift; BattleStage.swift; ios/Rendering/Meadow/Meadow.metal"
     },
     "web/dist/emerald-rescue-stage.mjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "18c1a6c256ffe97c69ddc798bc3f8280686ad082607d2591a23b4a6ac057312d",
+      "sha256": "5b2ec2f6e454b478db7015788a2ef14ea1e99a24806ea88b6a0613eb31dba7cb",
       "source": "ios/Packages/Emerald/Sources"
     },
     "web/dist/emerald-rescue.mjs": {
@@ -6049,7 +6049,7 @@
     },
     "web/dist/style.css": {
       "license": "MIT AND PolyForm-Noncommercial-1.0.0",
-      "sha256": "fb57d53435b6aa8aaf194dc8c92d28a2c08c63147185b9ccce54ffd440363731",
+      "sha256": "6f2e6af1c0ddf02f9d4cbd715de5d25003a013790ac4219db68e7a878c6e9ac7",
       "source": "web/dist/style.css; ios/Packages/Emerald/Sources/EncounterHUD.swift; ios/Packages/Emerald/Sources/BattleStagePlate.swift; ios/Packages/Emerald/Sources/StartHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/PartyHUD.swift; ios/Packages/Emerald/Sources/PartySummaryHUD.swift; ios/Packages/Emerald/Sources/BagHUD.swift; ios/Packages/Emerald/Sources/TrainerCardHUD.swift; ios/Packages/Emerald/Sources/SavePrompt.swift; ios/Packages/Emerald/Sources/IndexBook.swift; DexViewer.swift; ios/Packages/Emerald/Sources/DexSearch.swift; ios/Packages/Emerald/Sources/MatchCall.swift; ios/Packages/Emerald/Sources/NavPages.c; ios/Packages/Emerald/Sources/NavPages.swift; ios/Packages/Emerald/Sources/NavPages.c; ios/Packages/Emerald/Sources/NavPages.swift; ios/Packages/Emerald/Sources/MatchCall.c; ios/Packages/Emerald/Sources/MatchCall.swift; ios/Packages/Emerald/Sources/MatchCallContacts.h; ios/Packages/Emerald/Sources/BirchRating.h"
     },
     "web/scripts/decode-grove.mjs": {
@@ -6300,7 +6300,7 @@
     "web/tests/paired-battle.test.cjs": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "source": "ios/Packages/Emerald/Sources/PairedBattle.c; PairedBattle.swift; BattleReader.c; original region catalog",
-      "sha256": "13fac90c6c24e5b87697de601e41d8a947e5200a02dfc934362e344509c8f99d"
+      "sha256": "f96e8e906b8c3348d175afa96d4e05287cbc3d17eb95de17361f2402c396fd42"
     },
     "web/tests/petalburg-regions.test.cjs": {
       "license": "MIT",

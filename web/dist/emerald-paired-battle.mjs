@@ -82,6 +82,10 @@ export function pairedLayout(w,h,{portrait=false,screen=rect(0,0,w,h),safe=rect(
  const top=Math.min(62,field.h*.2),stageHeight=field.h-top-4;if(stageHeight<110)return null;const stageWidth=portrait?Math.min(field.w,stageHeight):field.w;
  return {field,stage:rect(midX(field)-stageWidth/2,field.y+top,stageWidth,stageHeight),tray,heading,original,back,wide,split};
 }
+// A browser game surface may be letterboxed smaller than an iOS view.
+// Preserve the source 140×41 brush and its 9pt air / 5pt margins by
+// converting the whole health-board coordinate system to logical points.
+export function pairedPlateScale(layout){return Math.min(1,layout.field.h/(3*(41+9+5)+41+8))}
 export function pairedButton(layout,i,count){const {tray,wide}=layout,rows=wide||count<=2?1:2,cols=Math.ceil(count/rows),w=(tray.w+5)/cols,h=(tray.h+5)/rows,centered=rows===2&&count===3&&i===2;return rect(centered?midX(tray)-(w-5)/2:tray.x+i%cols*w,tray.y+Math.floor(i/cols)*h,w-5,h-5)}
 const smooth=(x,a,b)=>{let t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},norm=v=>{const n=Math.hypot(...v);return v.map(x=>x/n)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0);
 export const pairedScale=b=>b?.length===2&&b.every(v=>v.length===3)?Math.min(1,1.63/Math.max(.1,b[1][0]-b[0][0],b[1][2]-b[0][2]),1.56/Math.max(.1,b[1][1])):1;
@@ -115,3 +119,7 @@ export class PairedCommandClock{
  select(goal){if(!this.page)return;const valid=goal==='back'?this.page.canBack:goal==='advance'?this.page.canAdvance:this.page.options.some(o=>o.index===goal);if(valid)this.request={goal,generation:this.generation,left:18}}
  input(mask){if(mask){this.request=null;this.release=true;return mask}if(this.release){this.release=false;return 0}if(!this.state?.battle.neutral)return 0;const r=this.request;if(!r||r.generation!==this.generation||r.left--<=0){this.request=null;return 0}const at=this.page.cursor,goal=r.goal,k=goal==='back'?2:goal==='advance'?1:pairedChoiceKey(this.page,goal);if(at===goal||typeof goal==='string'||!k)this.request=null;this.release=true;return k}
 }
+
+// Renderer.swift placePair: all four contact slots are physical battler IDs.
+// Do not borrow the single-battle/town three-slot contact list.
+export function pairedContacts(actors){const contacts=Array.from({length:4},()=>[0,0,0,0]);for(const a of actors){if(!Number.isInteger(a.slot)||a.slot<0||a.slot>3)continue;const radius=Math.max(.01,(a.species===288?.57:.35)*a.scale);contacts[a.slot]=[a.x,a.z,1/(radius*radius),.71/(1+4*Math.max(0,a.lift||0))]}return contacts}
