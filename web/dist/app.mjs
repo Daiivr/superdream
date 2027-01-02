@@ -105,6 +105,7 @@ function showEmerald(s){
  if(s?.phase==='rescue'){menuField=null;showRescue(s);return}
  if(s?.phase==='field'&&s.id===0x1000&&emeraldReady&&emeraldRenderer?.active&&!emeraldPreparing)prepareRescue();
  if(rescueShown){rescueShown=false;rescueChoice.clear();rescueStage?.exit();resetRescueHud(rescueHud)}
+ if(s?.diveTransition&&emeraldRenderer?.drawDiveHold(s)){screen.hidden=true;$('#emerald-canvas').hidden=false;return}
  if(s?.phase!=='field'&&emeraldRenderer?.drawSpringHold(s)){screen.hidden=true;$('#emerald-canvas').hidden=false;return}
  if(!emeraldReady||!emeraldRenderer?.supports(s)||s.locked&&!s.airGates?.some(r=>r.remaining)&&!s.scope&&!s.surf&&!s.mirage?.scripted&&!s.mirageFloor?.phase&&!s.spring&&!s.springTrainers?.challenger&&!s.cable&&!s.ferryAboard&&!s.obstacle&&!(s.awakening>=0)&&!s.dojo?.revealing&&!['dialogue','market','nav-incoming'].includes(menuState?.kind)){emeraldFallback();return}
  const signature=s.id+':'+s.player.graphic+':'+s.actors.map(a=>(a.mapId??s.id)+':'+a.id+':'+a.graphic).join(',');

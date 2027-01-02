@@ -2,6 +2,7 @@ import {readAwakening} from './emerald-awakening.mjs';
 import {readAirGates,AIR_GATE_MAP} from './emerald-air-gate.mjs';
 import {readFieldScope} from './emerald-field-scope.mjs';
 import {readSurfSignal} from './emerald-surf.mjs';
+import {readDiveTransition} from './emerald-dive.mjs';
 import {readMirage} from './emerald-mirage.mjs';
 import {readMirageFloor,mirageFloorPlayer} from './emerald-mirage-floor.mjs';
 import {springFloor,readFieldSpring,readSpringTrainers} from './emerald-spring.mjs';
@@ -108,6 +109,7 @@ export function readFieldBreak(r,id){
 export function observeEmerald(r,digest){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
  const callback=r.word(0x030022c4),destinationGroup=r.byte(0x020322e4),destinationNumber=r.byte(0x020322e5),base={frame:r.frame,callback,phase:'classic',destination:destinationGroup<34?destinationGroup|(destinationNumber<<8):-1};
+ const diveTransition=readDiveTransition(r);if(diveTransition)base.diveTransition=diveTransition;
  // Cable transit calls do not run the ordinary field callback. Validate the
  // loaded station against its authentic header before sampling the native task.
  const script=r.word(0x03000e48);

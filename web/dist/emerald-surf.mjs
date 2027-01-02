@@ -1,4 +1,4 @@
-import {DiveColumn,divePose,diveStroke,diveArrive} from './emerald-dive.mjs';
+import {DiveColumn,DIVE_MAPS,divePose,diveStroke,diveArrive} from './emerald-dive.mjs';
 import {readCurrent,CurrentRide,bankPalette} from './emerald-current.mjs';
 // Direct translation of Region.c fieldSurfRead, SurfRide.swift and SurfWake.swift.
 // Copyright 2026 Anshu Chimala and contributors; PolyForm Noncommercial 1.0.0.
@@ -97,7 +97,7 @@ export class SurfWake{
 // Surface poses literal SurfRide.sample subset, per observed cartridge frame.
 export class SurfRide{
  constructor(){this.reset()}
- reset(){this.map=null;this.frame=null;this.previous=null;this.lastRide=null;this.cached=null;this.swimming=false;this.species=0;this.calling=0;this.time=0;this.heading=0;this.power=0;this.stroke=0;this.wake=new SurfWake();this.current=new CurrentRide();this.column=null;this.crossing=false;this.arrival=0}
+ reset(){this.map=null;this.frame=null;this.previous=null;this.lastRide=null;this.cached=null;this.swimming=false;this.species=0;this.calling=0;this.time=0;this.heading=0;this.power=0;this.stroke=0;this.wake=new SurfWake();this.current=new CurrentRide();this.column=null;this.crossing=null;this.arrival=0;this.lastField=null;this.lastActors=null;this.held=null;this.holdDestination=null}
  get active(){return this.swimming||!!this.wake.history.length||!!this.wake.rings.length}
  draw(quiet=false){if(this.column)return this.column.draw(quiet);const g=this.wake.draw(quiet);g.vertices.push(...this.current.draw(quiet).vertices);return g}
  sample(s,actors,catalog,map){
@@ -124,12 +124,32 @@ export class SurfRide{
   if(callingNow){trainer.graphic=girl?93:3;const cue=4*ramp(this.calling/27)+2*ramp((this.calling-27)/24)+5*ramp((this.calling-73)/35);trainer.phase=cue*2*PI/12;trainer.yaw+=.25*sin(PI*ramp((this.calling-12)/87));const q=.128*sin(PI*ramp((this.calling-12)/89));trainer.px=target[0]-forward[0]*q;trainer.pz=target[1]-forward[1]*q;trainer.tilt=0;trainer.lift=0;this.wake.call([trainer.px,trainer.pz],[body.px,body.pz],this.calling,amount)}
   else{trainer.graphic=girl?92:2;let arc=seat<1?5*seat:5+12*(this.stroke%(2*PI))/(2*PI);trainer.phase=arc*2*PI/18;trainer.px=jumping?target[0]-forward[0]*(1-progress):center[0];trainer.pz=jumping?target[1]-forward[1]*(1-progress):center[1];trainer.tilt=seat*.026*cos(this.stroke)+.189*flight*(1-2*progress);trainer.lift=.79*flight+(flotation+(marill?-.072:-.085)-.027*motion)*seat+seatAdjustment*seat+(landing?.045*flight:0)}
   if(deep)divePose(trainer,body,this.time,this.stroke,this.power,girl);
-  this.crossing=signal.diveTick>0;if(this.crossing)diveStroke(signal.diveTick,deep,trainer,body);else if(this.arrival>0){this.arrival--;diveArrive(deep,35-this.arrival,trainer,body);if(!deep&&this.arrival===26)this.wake.splash(center,surface,true)}
+  this.crossing=signal.diveTick>0?{rider:{...trainer},mount:{...body},ascending:deep,frame:0}:null;if(this.crossing)diveStroke(signal.diveTick,deep,trainer,body);else if(this.arrival>0){this.arrival--;diveArrive(deep,35-this.arrival,trainer,body);if(!deep&&this.arrival===26)this.wake.splash(center,surface,true)}
   this.current.fit(trainer,body);
   if(callingNow&&this.calling===54||phase===3&&this.lastRide?.phase===2||landing&&this.lastRide?.phase===3)this.wake.splash(center,surface,phase===3);
   this.wake.shore(s);if(deep){this.column??=new DiveColumn();this.column.sample(trainer,this.power,this.time,this.stroke,s)}else{this.column=null;this.wake.sample(center,forward,surface,amount,this.power,this.time)}this.previous=center;this.lastRide={...signal};
-  this.cached=actors.map(q=>q.id===255?trainer:q);if(amount>.001)this.cached.push(body);return this.cached
+  this.lastField=s;this.lastActors=actors;this.held=null;this.holdDestination=null;this.cached=actors.map(q=>q.id===255?trainer:q);if(amount>.001)this.cached.push(body);return this.cached
  }
+ // SurfRide.hold: continue the already-observed pair through the native
+ // fade/loader without advancing cartridge state or creating a new actor.
+ hold(s,catalog,map){
+  if(!s?.diveTransition||!this.swimming||!this.lastField||!this.lastRide||!this.cached||this.lastField.id!==map.id)return null;
+  if(s.frame<this.frame||s.frame-this.frame>120)return null;
+  if(this.held?.frame===s.frame)return this.held;
+  const from=this.lastField.id,dest=s.destination,deep=this.lastRide.phase===5;
+  const admissible=id=>Number.isInteger(id)&&id!==from&&catalog.areas?.[id]&&(this.crossing?DIVE_MAPS.has(id)!==deep:deep&&DIVE_MAPS.has(id)&&map.links?.some(l=>l.id===id));
+  if(admissible(dest))this.holdDestination=dest;
+  if(!admissible(this.holdDestination))return null;
+  const held={...this.lastField,frame:s.frame,locked:false,diveHold:true};
+  if(!this.crossing){if(!deep)return null;const destination=this.holdDestination;this.sample(held,this.lastActors,catalog,map);this.holdDestination=destination;return this.held=held}
+  const shot=this.crossing,steps=Math.max(1,s.frame-this.frame);if(shot.frame+steps>110)return null;
+  let rider,mount;for(let i=0;i<steps;i++){
+   shot.frame++;this.time++;rider={...shot.rider};mount={...shot.mount};diveStroke(80+shot.frame,shot.ascending,rider,mount);this.wake.advance();
+   if(shot.ascending){this.column??=new DiveColumn();this.column.sample(rider,1,this.time,mount.phase,held)}else{const f=[sin(rider.yaw),cos(rider.yaw)];if(shot.frame===7||shot.frame===16)this.wake.splash([rider.px,rider.pz],.028,shot.frame===7);this.wake.sample([rider.px,rider.pz],f,.028,1-ramp(shot.frame/22),0,this.time)}
+  }
+  this.frame=s.frame;this.cached=this.cached.map(a=>a.id===255?rider:a.id===SURF_MOUNT?mount:a);return this.held=held
+ }
+
 }
 // Source SurfRide.palette, supported fitted species; CurrentRide.banked is
 // identity outside a forced current (which this subset explicitly guards).

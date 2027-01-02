@@ -4,6 +4,7 @@
 import {checkedAsset} from './emerald-assets.mjs';
 const range=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
 export function nativeGroveName(id){return id===0x900?'town':(id&255)+'.'+(id>>8)}
+export function requiresOriginalField(catalog,id){const a=catalog?.areas?.[id],key='grove/'+nativeGroveName(id)+'.raw.bin';return !!a&&(!!a.nativeWithoutGrove||!!a.underwater||Object.hasOwn(catalog.derived||{},key)||Object.hasOwn(catalog.entries||{},key))}
 export function grovePacket(bytes){
  if(!(bytes instanceof Uint8Array)||bytes.length<16)throw Error('Truncated Grove packet');
  const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),n=Number(d.getBigUint64(0,true));

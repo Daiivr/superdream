@@ -4,6 +4,26 @@ import * as T from './vendor/three/three.module.min.js';
 import {InkGeometry} from './emerald-rescue-ink.mjs';
 const {sin,cos,PI,min,max,hypot,abs,exp2}=Math,clamp=x=>min(1,max(0,x)),smooth=x=>{const q=clamp(x);return q*q*(3-2*q)},V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),W=(x=0,z=0)=>new T.Vector2(x,z),add=(a,b,s=1)=>a.clone().addScaledVector(b,s),mul=(a,s)=>a.clone().multiplyScalar(s),norm=a=>a.clone().normalize();
 export const DIVE_MAPS=new Set([0x3200,0x3300,0x3400,0x3500,0x3600,0x3700]);
+// Region.c regionReadPhase, conservative subset: only authentic loader and
+// fade callbacks, with the exact task/display gates. Unknown menus and tasks
+// are never hidden by a retained field frame.
+export function readDiveTransition(r){
+ if(!r||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb)return null;
+ const cb=r.word(0x030022c4);
+ if([0x08085fcd,0x08137201,0x08085ffd].includes(cb))return 'load';
+ if(cb===0x081371d5)return r.byte(0x03005e04)===1&&[0x08137405,0x08137421,0x081374c5,0x0813750d,0x08137575,0x081375bd,0x081375d9,0x08137679,0x081376dd].includes(r.word(0x03005e00))?'load':null;
+ if(cb!==0x08085e5d||!r.byte(0x03000f2c)||(r.half(0x04000000)&0x180)!==0x100||r.half(0x04000008)!==0x1f08)return null;
+ let fade=false,caption=false;const passive=new Set([0x080ab1b1,0x0809d88d,0x0809e639,0x0809d909,0x080d3661,0x080ab161,0x080b4119,0x080b45bd,0x080985bd,0x0801697d,0x0800eb45,0x08016ca1,0x0808a655,0x08199b85,0x08098155]);
+ for(let i=0;i<16;i++){const p=0x03005e00+40*i;if(r.byte(p+4)!==1)continue;const fn=r.word(p);if(fn===0x080afa0d)fade=true;else if(fn===0x080d487d)caption=true;else if(!passive.has(fn))return null}
+ if(!fade)return null;
+ const bg=0x0600f800,mapName=r.word(bg)===0xe21ee21d&&r.word(bg+4*64+20)===0xe23ae239;
+ // A disappearing source caption may be accepted only if its full original
+ // grid is intact. The rest of BG0 must be free of dialog/menu tiles.
+ if(mapName&&!caption&&(r.byte(0x02037590)&16)){let border=0xe21d,text=0xe107;caption=true;for(let y=0;y<5;y++)for(let x=0;x<12;x++)if(r.half(bg+64*y+2*x)!==(y&&y<4&&x&&x<11?text++:border++))caption=false}
+ caption&&=mapName;
+ for(let y=0;y<20;y++)for(let x=caption&&y<5?12:0;x<30;x+=2)if(r.word(bg+64*y+2*x)&0x03ff03ff)return null;
+ return 'fade';
+}
 export function divePivot(angle,rise,reach,rider,mount){
  const f=W(sin(rider.yaw),cos(rider.yaw)),saddle=rider.lift+.64,center=W(rider.px,rider.pz),reachRider=add(center,f,reach-.64*sin(angle)),fore=W(mount.px,mount.pz).sub(center).dot(f),below=mount.lift-saddle,m=add(center,f,reach+fore*cos(angle)+below*sin(angle));
  mount.px=m.x;mount.pz=m.y;mount.lift=saddle+rise+below*cos(angle)-fore*sin(angle);rider.lift=saddle+rise-.64*cos(angle);rider.px=reachRider.x;rider.pz=reachRider.y;rider.tilt+=angle;mount.tilt+=angle;

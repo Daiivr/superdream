@@ -11933,6 +11933,328 @@
       "sha256": "63eb2e7f079f13564313ed76b15277cb9419f6a02527281915bcdb6dde8ed87c",
       "offset": 207807498,
       "stored": 17816
+    },
+    "regions/14.0.json": {
+      "bytes": 5147,
+      "path": "regions/14.0.json",
+      "sha256": "f2cced52753143d3d42e0336e18679c9d1cc3f754e16354a986809905396268f",
+      "offset": 606156779,
+      "stored": 5147
+    },
+    "regions/14.0.bin": {
+      "bytes": 5478000,
+      "path": "regions/14.0.bin",
+      "sha256": "9b7f623c840af9b24b3e30cdfead7af4e9ed346529e72fe6059b7c98926e7177",
+      "offset": 605905481,
+      "stored": 251298
+    },
+    "regions/14.1.json": {
+      "bytes": 1827,
+      "path": "regions/14.1.json",
+      "sha256": "26402a8181653270d523481d673be11ae2b3a22bc53d44fa8e4c7b561bb5aace",
+      "offset": 606169214,
+      "stored": 1827
+    },
+    "regions/14.1.bin": {
+      "bytes": 75736,
+      "path": "regions/14.1.bin",
+      "sha256": "a3b58f1c41281b19489d5468366e2b0915fd4ec9c20e0fe5be953c5ee7268333",
+      "offset": 606161926,
+      "stored": 7288
+    },
+    "regions/14.2.json": {
+      "bytes": 1265,
+      "path": "regions/14.2.json",
+      "sha256": "68f1375c1c1f585a2742805fc6a4411efa2e0ad16baf182e612376c814e6dd19",
+      "offset": 606264894,
+      "stored": 1265
+    },
+    "regions/14.2.bin": {
+      "bytes": 82156,
+      "path": "regions/14.2.bin",
+      "sha256": "1749745551aaed3ff51df034fd6821221f4a9ffddb8d3316fa1cc158db545bd9",
+      "offset": 606258067,
+      "stored": 6827
+    },
+    "regions/14.3.json": {
+      "bytes": 1074,
+      "path": "regions/14.3.json",
+      "sha256": "9a6056e8b81d7d6ac1a1924bbdcf64ba68410d59fa26507869cdec974cc3832a",
+      "offset": 606468485,
+      "stored": 1074
+    },
+    "regions/14.3.bin": {
+      "bytes": 2495620,
+      "path": "regions/14.3.bin",
+      "sha256": "fadb53ba198005e37df629e2a8570c712723ed52ebdb96c5a6bf417ac0cf060e",
+      "offset": 606266159,
+      "stored": 202326
+    },
+    "regions/14.4.json": {
+      "bytes": 2564,
+      "path": "regions/14.4.json",
+      "sha256": "958ca5382a73df338eb46159cb62dc007f0c2185ab313187c3f1066a098afbca",
+      "offset": 606479465,
+      "stored": 2564
+    },
+    "regions/14.4.bin": {
+      "bytes": 128232,
+      "path": "regions/14.4.bin",
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "offset": 606469559,
+      "stored": 9906
+    },
+    "regions/14.5.json": {
+      "bytes": 1719,
+      "path": "regions/14.5.json",
+      "sha256": "469ab5da51e7253568fb196545b0e2121885af01b281dc654598ed81d925f61c",
+      "offset": 606490469,
+      "stored": 1719
+    },
+    "regions/14.5.bin": {
+      "bytes": 110784,
+      "path": "regions/14.5.bin",
+      "sha256": "2daafaf421370195748f79c955a2be3579b4b754094ddf780c0491bc1c2759c5",
+      "offset": 606482029,
+      "stored": 8440
+    },
+    "regions/14.6.json": {
+      "bytes": 1815,
+      "path": "regions/14.6.json",
+      "sha256": "65309a24be6b0b7099ee06def0aa319e21e8b6890e1dd6f7e158d403b02aec38",
+      "offset": 606499518,
+      "stored": 1815
+    },
+    "regions/14.6.bin": {
+      "bytes": 75736,
+      "path": "regions/14.6.bin",
+      "sha256": "8abb9026a070f61e9ec0a8dd44e88282c4017d540aa1415fa2d207c23fa551c4",
+      "offset": 606492188,
+      "stored": 7330
+    },
+    "regions/14.7.json": {
+      "bytes": 800,
+      "path": "regions/14.7.json",
+      "sha256": "123d943fb6809ae5e1a10778bf3e6b172ea1180c52ecba8475f60ae0012d2f35",
+      "offset": 606684104,
+      "stored": 800
+    },
+    "regions/14.7.bin": {
+      "bytes": 2245940,
+      "path": "regions/14.7.bin",
+      "sha256": "a4b28cc1ff33adec75711038149c95f46824e968f8418e5031fe6843af6d470a",
+      "offset": 606501333,
+      "stored": 182771
+    },
+    "regions/14.8.json": {
+      "bytes": 1249,
+      "path": "regions/14.8.json",
+      "sha256": "9e77233f20875c19c57d55f734f4bd40dd4d53d86b5bee218e0967c462cc92c1",
+      "offset": 606690817,
+      "stored": 1249
+    },
+    "regions/14.8.bin": {
+      "bytes": 45300,
+      "path": "regions/14.8.bin",
+      "sha256": "aa0d0ea7b961a8bfe58b004aca8062aff8051efd59965bb737e09d5b3fe9c94b",
+      "offset": 606684904,
+      "stored": 5913
+    },
+    "regions/14.9.json": {
+      "bytes": 1984,
+      "path": "regions/14.9.json",
+      "sha256": "e4b14861ba380cc6770ba51f86930de1cc0f16e2b4ebc9d7a264eaf29d5322d8",
+      "offset": 606803732,
+      "stored": 1984
+    },
+    "regions/14.9.bin": {
+      "bytes": 2093524,
+      "path": "regions/14.9.bin",
+      "sha256": "05870985611b91b62e78dfe466fff4851602ed607c1f10dfebcb2c390bdeb6c3",
+      "offset": 606692066,
+      "stored": 111666
+    },
+    "regions/14.10.json": {
+      "bytes": 1715,
+      "path": "regions/14.10.json",
+      "sha256": "8ca973fcbe96d23b1f1e725a652c1675c7e789229afa2f0609b51dd560b08201",
+      "offset": 606243270,
+      "stored": 1715
+    },
+    "regions/14.10.bin": {
+      "bytes": 1338756,
+      "path": "regions/14.10.bin",
+      "sha256": "07a9f4471f28e5f5b04f47e9e38d94e72df3a4e626813ab2dd9be6335929db86",
+      "offset": 606171041,
+      "stored": 72229
+    },
+    "regions/14.11.json": {
+      "bytes": 1677,
+      "path": "regions/14.11.json",
+      "sha256": "e3ad404895a49b729e11bec9c34f12e5486603173dbe6cbb3ec9ab3b8610daaa",
+      "offset": 606250593,
+      "stored": 1677
+    },
+    "regions/14.11.bin": {
+      "bytes": 93240,
+      "path": "regions/14.11.bin",
+      "sha256": "64a20005c36f8694bddf4bdf1362bb804eee3e69ee86383267e360e52fdbb1c5",
+      "offset": 606244985,
+      "stored": 5608
+    },
+    "regions/14.12.json": {
+      "bytes": 1703,
+      "path": "regions/14.12.json",
+      "sha256": "a66a13ba821156bbaf00053f5edb47ce13a5b9440d360be67107fda5ef7e60ad",
+      "offset": 606256364,
+      "stored": 1703
+    },
+    "regions/14.12.bin": {
+      "bytes": 48280,
+      "path": "regions/14.12.bin",
+      "sha256": "b46b025e0d108e4cf11fc03a2907b5f1f88fc33abd65f7548a8fce137e4e0d5b",
+      "offset": 606252270,
+      "stored": 4094
+    },
+    "regions/7.0.json": {
+      "bytes": 2031,
+      "path": "regions/7.0.json",
+      "sha256": "7b03f03effdf9a85d7bbdd287123c8d4b3f409d319755e8f4e5ea80279de449d",
+      "offset": 683838243,
+      "stored": 2031
+    },
+    "regions/7.0.bin": {
+      "bytes": 118936,
+      "path": "regions/7.0.bin",
+      "sha256": "71962432a8c288194df384a1b31e5d203987fc9c85d979f768dc0c0445d7afea",
+      "offset": 683829047,
+      "stored": 9196
+    },
+    "regions/7.1.json": {
+      "bytes": 2552,
+      "path": "regions/7.1.json",
+      "sha256": "cb70d7a6b2d669b1aa797e46a1277e0d249ee7245ac7c4dc5d4545c276e3821e",
+      "offset": 683850180,
+      "stored": 2552
+    },
+    "regions/7.1.bin": {
+      "bytes": 128232,
+      "path": "regions/7.1.bin",
+      "sha256": "966dee0bb1e95fc1d10491ef23f3f3394e25b1d9fd3e232f8ac2a3956c16bf0a",
+      "offset": 683840274,
+      "stored": 9906
+    },
+    "regions/7.2.json": {
+      "bytes": 1358,
+      "path": "regions/7.2.json",
+      "sha256": "ac6904eacb3e73b51d09ebfb8b6eb1630f340fb7ab50cbc69b49a78ff17315ad",
+      "offset": 683859013,
+      "stored": 1358
+    },
+    "regions/7.2.bin": {
+      "bytes": 71552,
+      "path": "regions/7.2.bin",
+      "sha256": "e4b503d2029af9240438e02ec0873ec20bccba1cefc6a2eb02d048eb56c37178",
+      "offset": 683852732,
+      "stored": 6281
+    },
+    "regions/7.3.json": {
+      "bytes": 1372,
+      "path": "regions/7.3.json",
+      "sha256": "fa8d0f8c2aa282cdfed1f2c14c8f713055ab7457874b70b80872c69be4d215da",
+      "offset": 683867297,
+      "stored": 1372
+    },
+    "regions/7.3.bin": {
+      "bytes": 86172,
+      "path": "regions/7.3.bin",
+      "sha256": "14427bc473ee879aab0ecaf0cf7821508ff0c80c2e9c15b82bfb09870cdb5d8e",
+      "offset": 683860371,
+      "stored": 6926
+    },
+    "regions/7.4.json": {
+      "bytes": 1359,
+      "path": "regions/7.4.json",
+      "sha256": "7568505cdfeef555b42c25f68194f17c9006d526356cd4e21c898f3c5a2182c2",
+      "offset": 683874907,
+      "stored": 1359
+    },
+    "regions/7.4.bin": {
+      "bytes": 72136,
+      "path": "regions/7.4.bin",
+      "sha256": "e9b60930df2484779a69d0b6f4e23c204c768e8fc8721ce4baf1648142b32789",
+      "offset": 683868669,
+      "stored": 6238
+    },
+    "regions/7.5.json": {
+      "bytes": 1370,
+      "path": "regions/7.5.json",
+      "sha256": "1fab6da7a98a8a3e397ddd5b2ec4c7f6f48295ed228e758a8f57679c3ee27e68",
+      "offset": 683883202,
+      "stored": 1370
+    },
+    "regions/7.5.bin": {
+      "bytes": 86756,
+      "path": "regions/7.5.bin",
+      "sha256": "2b5fa1456b6ec77dc3ed9a32ae7fa0c41192ce74a736bd4807e32af4f1f4e8f1",
+      "offset": 683876266,
+      "stored": 6936
+    },
+    "regions/7.6.json": {
+      "bytes": 1359,
+      "path": "regions/7.6.json",
+      "sha256": "25f37eca5bb127f6ee62b77c07c1d1f3ab9517aca48a50f831bfda86844dafde",
+      "offset": 683890829,
+      "stored": 1359
+    },
+    "regions/7.6.bin": {
+      "bytes": 72136,
+      "path": "regions/7.6.bin",
+      "sha256": "6f404b08ca7f258ded1d8713c5ba60acec222d93ddb2a00c7a20b182b291101c",
+      "offset": 683884572,
+      "stored": 6257
+    },
+    "humans/131/scene.bin": {
+      "bytes": 3663368,
+      "path": "humans/131/scene.bin",
+      "sha256": "0e0d040ba11381bf49f1a58a7ac1f1a703b12fedee837f63e3dbd0d5ebeb29ae",
+      "offset": 227651837,
+      "stored": 526977
+    },
+    "humans/131/scene.json": {
+      "bytes": 237,
+      "path": "humans/131/scene.json",
+      "sha256": "0545d18686ace41d1768ec0515e82c7e6420bf2f71e649f13b20c958566b6f3c",
+      "offset": 228178814,
+      "stored": 237
+    },
+    "humans/131/t1.png": {
+      "bytes": 391665,
+      "path": "humans/131/t1.png",
+      "sha256": "7195be3fbcb33383f30a367bad272bc7e9a0f09f878a5301d64a5ded78050c81",
+      "offset": 228179051,
+      "stored": 391665
+    },
+    "humans/132/scene.bin": {
+      "bytes": 4448308,
+      "path": "humans/132/scene.bin",
+      "sha256": "f12a39ffadea5cc7b26bb369a4ce09258dde8bdadbaf3167664289f91cd161d9",
+      "offset": 228570716,
+      "stored": 555235
+    },
+    "humans/132/scene.json": {
+      "bytes": 239,
+      "path": "humans/132/scene.json",
+      "sha256": "e75f8f273e3f23bcbd96ea0e90a31fe90fec59c261fd0cca71eb7acbbab69ce5",
+      "offset": 229125951,
+      "stored": 239
+    },
+    "humans/132/t1.png": {
+      "bytes": 391637,
+      "path": "humans/132/t1.png",
+      "sha256": "06361c5fa43008a90a769ca358c5511713464ee872cae8ca804de9c0c029b479",
+      "offset": 229126190,
+      "stored": 391637
     }
   },
   "parts": [
@@ -14029,6 +14351,186 @@
       "mesh": "regions/0.55.bin",
       "nativeWithoutGrove": true,
       "underwater": true
+    },
+    "14": {
+      "id": 14,
+      "name": "Mossdeep Gym",
+      "width": 26,
+      "height": 36,
+      "indoor": true,
+      "metadata": "regions/14.0.json",
+      "mesh": "regions/14.0.bin"
+    },
+    "270": {
+      "id": 270,
+      "name": "Mossdeep House 1",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/14.1.json",
+      "mesh": "regions/14.1.bin"
+    },
+    "526": {
+      "id": 526,
+      "name": "Mossdeep House 2",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/14.2.json",
+      "mesh": "regions/14.2.bin"
+    },
+    "782": {
+      "id": 782,
+      "name": "Mossdeep Pok\u00e9mon Center 1F",
+      "width": 14,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/14.3.json",
+      "mesh": "regions/14.3.bin"
+    },
+    "1038": {
+      "id": 1038,
+      "name": "Mossdeep Pok\u00e9mon Center 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/14.4.json",
+      "mesh": "regions/14.4.bin"
+    },
+    "1294": {
+      "id": 1294,
+      "name": "Mossdeep Mart",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/14.5.json",
+      "mesh": "regions/14.5.bin"
+    },
+    "1550": {
+      "id": 1550,
+      "name": "Mossdeep House 3",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/14.6.json",
+      "mesh": "regions/14.6.bin"
+    },
+    "1806": {
+      "id": 1806,
+      "name": "Steven\u2019s House",
+      "width": 11,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/14.7.json",
+      "mesh": "regions/14.7.bin"
+    },
+    "2062": {
+      "id": 2062,
+      "name": "Mossdeep House 4",
+      "width": 10,
+      "height": 8,
+      "indoor": true,
+      "metadata": "regions/14.8.json",
+      "mesh": "regions/14.8.bin"
+    },
+    "2318": {
+      "id": 2318,
+      "name": "Mossdeep Space Center 1F",
+      "width": 16,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/14.9.json",
+      "mesh": "regions/14.9.bin"
+    },
+    "2574": {
+      "id": 2574,
+      "name": "Mossdeep Space Center 2F",
+      "width": 16,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/14.10.json",
+      "mesh": "regions/14.10.bin"
+    },
+    "2830": {
+      "id": 2830,
+      "name": "Mossdeep Game Corner 1F",
+      "width": 12,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/14.11.json",
+      "mesh": "regions/14.11.bin"
+    },
+    "3086": {
+      "id": 3086,
+      "name": "Mossdeep Game Corner B1F",
+      "width": 12,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/14.12.json",
+      "mesh": "regions/14.12.bin"
+    },
+    "7": {
+      "id": 7,
+      "name": "Pacifidlog Pok\u00e9mon Center 1F",
+      "width": 14,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/7.0.json",
+      "mesh": "regions/7.0.bin"
+    },
+    "263": {
+      "id": 263,
+      "name": "Pacifidlog Pok\u00e9mon Center 2F",
+      "width": 14,
+      "height": 10,
+      "indoor": true,
+      "metadata": "regions/7.1.json",
+      "mesh": "regions/7.1.bin"
+    },
+    "519": {
+      "id": 519,
+      "name": "Pacifidlog House 1",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/7.2.json",
+      "mesh": "regions/7.2.bin"
+    },
+    "775": {
+      "id": 775,
+      "name": "Pacifidlog House 2",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/7.3.json",
+      "mesh": "regions/7.3.bin"
+    },
+    "1031": {
+      "id": 1031,
+      "name": "Pacifidlog House 3",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/7.4.json",
+      "mesh": "regions/7.4.bin"
+    },
+    "1287": {
+      "id": 1287,
+      "name": "Pacifidlog House 4",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/7.5.json",
+      "mesh": "regions/7.5.bin"
+    },
+    "1543": {
+      "id": 1543,
+      "name": "Pacifidlog House 5",
+      "width": 10,
+      "height": 9,
+      "indoor": true,
+      "metadata": "regions/7.6.json",
+      "mesh": "regions/7.6.bin"
     }
   },
   "rescue": {

@@ -2,8 +2,8 @@
    acceptance checks have been demonstrated. Edit evidence to identify the check. */
 window.ROADMAP = {
   updated: "2027-01-02",
-  version: "Preview 0.11.59 · original underwater Dive",
-  releaseNote: "Registered six original underwater regions (216 maps total), including both original diving costumes. Translated SurfRide deep buoyancy and pitching, DiveCrossing departure and arrival poses, DiveColumn bubbles, motes, fish shoals, reef avoidance and continuous route origin; original DiveLight caustics, soft shadows, bending foliage, fog and DiveLens overhead water, shafts and refraction. All six authentic map-layout visual fixtures rendered with original geometry and source GLSL in offscreen Mesa GLES3; female Route 105 fixture also checked. 71 passing local suites. Actual HM08 traversal, warp-loader hold, five coastal Grove visuals and browser GPU verification remain pending. Next: actual Maxie and Aqua Hideout progression, coastal vegetation and Mossdeep.",
+  version: "Preview 0.11.60 · original coastal Grove and eastern interiors",
+  releaseNote: "All five remaining original coastal Grove environments visually verified in 3D with native plant packet geometry, original grass/tree/soil GLSL, shadows and water atlas. Registered and rendered all 13 Mossdeep and seven Pacifidlog original interiors using authentic cartridge map layouts and unflagged static actor templates (236 maps total). Both original Twin leaders rendered. Original Dive fade/load callback gates, held crossing poses, bubbles and linked underwater warp continuation translated and regression-tested; unsupported menus remain Classic. Actual Maxie test defeated Mightyena and Camerupt; Crobat battle and full victory remain pending. 73 passing local suites. Actual story traversal, HM08 and browser GPU verification remain pending. Next: finish Maxie and Aqua Hideout, original Mossdeep story and Sootopolis interiors.",
   phases: [
     {
       id: "foundation", title: "Port foundation", subtitle: "Establish the architecture and legal boundary before building.",
