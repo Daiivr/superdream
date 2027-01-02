@@ -3,12 +3,13 @@
 // Original region metadata, chunk transforms, actor graphics and connected-map offsets;
 // do not guess unknown costumes or load unverified maps.
 import {ferryServes} from './emerald-observer.mjs';
+import {cyclingGraphic} from './emerald-cycling.mjs';
 import {validateChunk} from './emerald-mesh.mjs';
 export const TOWN=0x0900,ROUTE=0x1000;
 export const actorKey=(actor,mapId)=>actor.id===255?'player':String(actor.mapId??mapId)+':'+actor.id;
 export const fieldName=(state,catalog)=>catalog?.areas?.[state?.id]?.name||'Classic scene';
 export function supportedField(state,catalog){
- const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&[0,89].includes(state.player?.graphic))
+ const a=catalog?.areas?.[state?.id];return !!(a&&state.phase==='field'&&state.width===a.width&&state.height===a.height&&(!a.requiresDojo||state.dojo?.map===state.id)&&([0,89].includes(state.player?.graphic)||cyclingGraphic(state.player?.graphic)&&bikeAvailable(state.player.graphic,catalog)))
 }
 export function normalizeMap(meta,spec,catalog){
  if(!meta||meta.bytes!==catalog.entries[spec.mesh].bytes||!Array.isArray(meta.chunks)||meta.chunks.length>8192||!meta.chunks.length)throw Error('Invalid native map metadata');
@@ -41,7 +42,8 @@ export function fieldCamera(x,z,aspect,map,{lead=0,liveRoom=false}={}){
  let target=[x+lead+offset,.96,z-.64];if(liveRoom){const rear=1-smooth(2,Math.max(3,map.height-1),z);target=[target[0],.3,z+rear*(1+smooth(1,1.32,fieldScale))]}
  return {target,eye:[target[0],target[1]+radius*Math.sin(tilt),target[2]+radius*Math.cos(tilt)],fov:2*Math.atan(.38*scale)*180/Math.PI,scale};
 }
-const rival={100:0,101:1,105:89};
+const rival={100:0,101:1,102:63,105:89,106:90,107:91};
+const bikeAvailable=(g,c)=>[g,rival[g]].some(i=>i!==undefined&&Object.hasOwn(c.entries,"humans/"+i+"/scene.json")&&Object.hasOwn(c.entries,"humans/"+i+"/scene.bin"));
 // LabProps.swift's exact tile triples and authored furniture offsets. Item
 // props use live actors or clear hide-flag templates, never an invented pickup.
 export function fieldActors(state,map){

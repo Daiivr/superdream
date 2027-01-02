@@ -11,6 +11,7 @@ import {GroveScene,groveSoilMaterial} from './emerald-grove-renderer.mjs';
 import {TOWN,normalizeMap,planPlacements,fieldCamera,supportedField,actorAsset,fieldActors,actorKey} from './emerald-regions.mjs';
 import {Ferry,nativeCoastalStride} from './emerald-ferry.mjs';
 import {dojoUniform,dojoBackdrop} from './emerald-dojo-light.mjs';
+import {FieldCycling,cyclingGraphic,sampleCyclingFrames} from './emerald-cycling.mjs';
 import {Circuit} from './emerald-circuit.mjs';
 import {RescueInkRenderer} from './emerald-rescue-ink.mjs';
 const angle=face=>face===2?Math.PI:face===3?-Math.PI/2:face===4?Math.PI/2:0;
@@ -30,7 +31,7 @@ export class EmeraldRenderer {
   this.camera=new T.PerspectiveCamera(42,1,.1,250);
   this.frustum=new T.Frustum();this.matrix=new T.Matrix4();
   this.maps=new Map();this.mapRequests=new Map();this.placements=[];this.textures=new Map();this.materials=new Map();this.models=new Map();this.people=new Map();this.spans=new Map();this.pending=new Set();
-  this.ferry=new Ferry();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);
+  this.ferry=new Ferry();this.cycling=new FieldCycling();this.circuit=new Circuit();this.circuitInk=new RescueInkRenderer();this.scene.add(this.circuitInk.mesh);
   this.ferryWake=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,depthWrite:false}));this.ferryWake.visible=false;this.ferryWake.frustumCulled=false;this.ferryWake.renderOrder=12;this.scene.add(this.ferryWake);
   this.horizon=new HorizonScene(this);this.currentId=null;this.current=null;this.active=false;this.busy=false;this.last=0;this.epoch=0;this.clock=0;this.error=null;this.blockedActors='';
  }
@@ -126,8 +127,18 @@ export class EmeraldRenderer {
   if(d.kind==='human'&&this.source.has&&!this.source.has(d.key+'/scene.json')&&map.id===TOWN&&a.graphic!==89)return {kind:'town',key:'town/'+a.id,alias:a.id,scale:[5,6].includes(a.id)?1:.84};
   return d;
  }
- fieldCast(s,map){const actors=fieldActors(s,map);if(s.id===10){if(!this.circuit.sample(map.circuit,s))throw Error('Native Wattson circuit layout or live grid unavailable');actors.push(...this.circuit.buttons())}else this.circuit.reset();return this.ferry.sample(s,map,actors)}
+ fieldCast(s,map){const actors=fieldActors(s,map);if(s.id===10){if(!this.circuit.sample(map.circuit,s))throw Error('Native Wattson circuit layout or live grid unavailable');actors.push(...this.circuit.buttons())}else this.circuit.reset();return this.cycling.sample(s,this.ferry.sample(s,map,actors))}
+ trackCycling(s){if(!s||!this.active)return;if(s.phase!=='field'){this.cycling.suspend();return}if(this.currentId===s.id)this.fieldCast(s,this.current.meta)}
  trackFerry(s){if(this.active&&this.currentId===s.id&&s.ferryAboard)this.fieldCast(s,this.current.meta)}
+ removePerson(p){this.scene.remove(p.group);for(const mesh of p.parts)if(mesh.userData.cycleFrames)mesh.geometry.dispose()}
+ cyclingMesh(part){
+  const source=part.g,geo=new T.BufferGeometry(),positions=source.morphAttributes.position,normals=source.morphAttributes.normal;
+  if(positions?.length!==18||normals?.length!==18)throw Error('Original bike costume is missing nineteen packed poses');
+  for(const [key,attr] of Object.entries(source.attributes))geo.setAttribute(key,key==='position'||key==='normal'?attr.clone().setUsage(T.DynamicDrawUsage):attr.clone());
+  geo.setIndex(source.index.clone());geo.boundingSphere=source.boundingSphere?.clone()??null;
+  const mesh=this.setupNativeMesh(new T.Mesh(geo,part.mat.material),part.mat,part.chunk);
+  mesh.userData.cycleFrames={position:positions.map(v=>v.array),normal:normals.map(v=>v.array)};return mesh
+ }
  async ensureActors(s,map,epoch){
   const cast=this.fieldCast(s,map);
   for(const a of cast){
@@ -139,11 +150,11 @@ export class EmeraldRenderer {
     if(exact!==a.id)throw e;const fallback={kind:'town',key:'town/'+a.id,alias:a.id,scale:.84};model=await this.getModel(fallback);
    }
    if(this.dead||epoch!==this.epoch)return;
-   if(old)this.scene.remove(old.group);
-   const group=new T.Group(),parts=model.parts.map(part=>{const mesh=this.setupNativeMesh(new T.Mesh(part.g,part.mat.material),part.mat,part.chunk);group.add(mesh);return mesh});group.visible=false;this.scene.add(group);
+   if(old)this.removePerson(old);
+   const group=new T.Group(),parts=model.parts.map(part=>{const mesh=cyclingGraphic(a.graphic)?this.cyclingMesh(part):this.setupNativeMesh(new T.Mesh(part.g,part.mat.material),part.mat,part.chunk);group.add(mesh);return mesh});group.visible=false;this.scene.add(group);
    this.people.set(key,{key:d.key,group,parts,frame:null,phase:0,weight:0,sprint:0,yaw:0,px:0,pz:0,placed:false,scale:d.scale});
   }
-  for(const [id,a] of this.people)if(!cast.some(c=>actorKey(c,map.id)===id)){this.scene.remove(a.group);this.people.delete(id)}
+  for(const [id,a] of this.people)if(!cast.some(c=>actorKey(c,map.id)===id)){this.removePerson(a);this.people.delete(id)}
  }
  actorReady(s){return !!this.current&&this.fieldCast(s,this.current.meta).every(a=>{const d=this.descriptor(a,this.current.meta);return d&&this.people.get(actorKey(a,this.current.meta.id))?.key===d.key})}
  layout(s){
@@ -180,9 +191,9 @@ export class EmeraldRenderer {
  async prepare(s){
   if(!this.supports(s))throw Error('Map is not supported');
   const before=this.placements.map(l=>({...l,map:this.maps.get(l.id)}));for(const p of this.horizon.active)p.root.visible=false;const epoch=++this.epoch;this.active=false;this.error=null;this.busy=false;this.blockedActors='';
-  for(const a of this.people.values())this.scene.remove(a.group);this.people.clear();
+  for(const a of this.people.values())this.removePerson(a);this.people.clear();
   const current=await this.getMap(s.id);if(epoch!==this.epoch||this.dead)return false;
-  this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove||current.meta.nativeWithoutGrove);this.fieldCast(s,current.meta);if([0,0x1100,0x1200,0x1300,0x0300,0x0b18,0x1f00,0x0418,0x0011,0x0b00,0x1400,0x1500,0x1600,0x1700,0x1800,0x0100,0x1900,0x0200].includes(s.id)&&!this.nativeField)throw Error("Original regional Grove graphics are not installed");this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
+  this.currentId=s.id;this.current=current;if(!current.meta.indoor)await this.prepareGrove(current);this.nativeField=!!this.bake&&(current.meta.indoor||!!current.grove||current.meta.nativeWithoutGrove);this.fieldCast(s,current.meta);if([0,0x1100,0x1200,0x1300,0x0300,0x0b18,0x1f00,0x0418,0x0011,0x0b00,0x1400,0x1500,0x1600,0x1700,0x1800,0x0100,0x1900,0x0200,0x1a00,0x1b00,0x2000,0x2100].includes(s.id)&&!this.nativeField)throw Error("Original regional Grove graphics are not installed");this.placements=planPlacements(current.meta,this.catalog);if(this.nativeField)this.scene.background.setRGB(...(current.meta.indoor?[0,0,0]:[.52,.78,1]));else this.scene.background.set(current.meta.indoor?0x171525:0x99c7b2);this.shadowDirty=true;
   for(const m of this.maps.values()){m.veil=0;m.root.visible=false;if(m.grove)m.grove.scene.root.visible=false;}current.root.position.set(0,0,0);current.root.visible=true;current.stamp=++this.clock;
   // Current map models and visible terrain must arrive before enabling 3D.
   await Promise.all([this.populate(s,epoch,{currentOnly:true}),this.ensureActors(s,current.meta,epoch)]);
@@ -210,6 +221,13 @@ export class EmeraldRenderer {
   for(const [id,p] of this.people){
    const a=cast.find(a=>actorKey(a,this.currentId)===id);p.group.visible=!!a;if(!a)continue;
    if(p.frame===s.frame&&p.placed)continue;p.frame=s.frame;const dx=a.px-p.px,dz=a.pz-p.pz,r=Math.hypot(dx,dz),moving=!a.asset&&!a.deck&&p.placed&&r>.0001&&r<.8;
+   if(a.cycling){
+    p.group.position.set(a.px,.012+a.lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt;p.group.rotation.y=a.yaw;p.group.scale.setScalar(a.scale);
+    for(const mesh of p.parts)if(mesh.userData.cycleFrames){
+     for(const key of ['position','normal']){const attr=mesh.geometry.attributes[key];sampleCyclingFrames(mesh.userData.cycleFrames[key],a.phase,attr.array);attr.needsUpdate=true}
+    }else if(mesh.morphTargetInfluences)nativeWalkWeights(mesh.morphTargetInfluences,a.phase,a.weight);
+    p.px=a.px;p.pz=a.pz;p.yaw=a.yaw;p.phase=a.phase;p.weight=a.weight;p.placed=true;this.shadowDirty=true;continue
+   }
    const yaw=a.yaw??(moving?Math.atan2(dx,dz):angle(a.facing));
    const before=p.phase,priorWeight=p.weight;p.yaw=p.placed?p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw))*.48:yaw;if(moving)p.phase+=r*4.38/.84;p.weight+=((moving?1:0)-p.weight)*.36;const hurry=(a.id===255&&r>.1||a.action>=53&&a.action<=56)&&r>.035&&r<.36;p.sprint+=((hurry?1:0)-p.sprint)*.24;const vault=a.action>=12&&a.action<=15&&a.progress<1,air=4*a.progress*(1-a.progress);if(vault)p.phase=before;else p.phase+=(before-p.phase)*.24*p.sprint;let lift=vault?air*.73:.061*p.sprint*Math.abs(Math.sin(p.phase)),tilt=vault?.18*air*(1-2*a.progress):.105*p.sprint;const coastal=!a.deck&&nativeCoastalStride(a.graphic,before,p.placed?r:0,a.scale??p.scale,a.graphic===211?priorWeight:p.weight);if(coastal){p.phase=coastal.phase;p.weight=coastal.weight;lift=coastal.lift;tilt=coastal.tilt;this.shadowDirty=true}else if(a.deck){lift=0;tilt=0}if(moving||a.deck||a.asset==='props/dynamo-key'||Math.abs(p.weight)>.005||vault||!p.placed)this.shadowDirty=true;
    p.group.position.set(a.px,.012+(a.lift||0)+lift,a.pz);p.group.rotation.order='YXZ';p.group.rotation.x=a.tilt??tilt;p.group.rotation.y=a.yaw??(p.key.startsWith("props/")?0:p.key==='town/5'||p.key==='town/6'?0:p.yaw);p.group.scale.setScalar(a.scale??p.scale);
@@ -246,6 +264,7 @@ export class EmeraldRenderer {
   return count
  }
  dispose(){
+  for(const p of this.people.values())this.removePerson(p);this.people.clear();
   this.dead=true;this.epoch++;
   for(const m of this.maps.values()){m.grove?.scene.dispose();if(m.grove?.soilMaterial){m.grove.soilMaterial.userData.groveFields.forEach(t=>t.dispose());m.grove.soilMaterial.dispose()}for(const g of m.geometries.values())g.then(x=>x?.dispose()).catch(()=>{});}
   for(const model of this.models.values())model.then(m=>{for(const g of m.pool.values())g.then(g=>g.dispose()).catch(()=>{})}).catch(()=>{});
