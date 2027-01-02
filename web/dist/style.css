@@ -444,3 +444,21 @@ button,a,input{font:inherit}button,a{touch-action:manipulation}button{color:inhe
 .native-lilycove-menu .lily-ticket-scan{pointer-events:none;background:linear-gradient(115deg,transparent,rgba(255,255,255,.76),transparent);animation:lily-scan .78s ease-in-out infinite alternate}
 @keyframes lily-scan{from{transform:translateX(0)}to{transform:translateX(var(--scan-width))}}
 .native-lilycove-menu [hidden]{display:none}.native-lilycove-menu .search-stroke{pointer-events:auto}
+/* Native PairedBattleHUD: exact frame rectangles supplied by PairedLayout. */
+.paired-hud{position:absolute;inset:0;padding:0;display:block;pointer-events:none;color:#fffae7;z-index:8}
+.paired-hud .paired-wash{position:absolute;background:linear-gradient(180deg,transparent 0%,rgba(4,21,35,.86) 44%,rgba(5,21,37,.97) 100%);pointer-events:none}
+.paired-rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.paired-rings ellipse{filter:drop-shadow(0 0 4px currentColor);animation:paired-orbit .92s linear infinite}
+@keyframes paired-orbit{to{stroke-dashoffset:-19}}
+.paired-tile,.paired-icon{position:absolute;background:none;border:0;box-shadow:none;outline-offset:-3px;color:#fff4dc;pointer-events:auto;cursor:pointer;padding:0}
+.paired-tile svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.paired-tile-copy{position:absolute;inset:0;display:flex;align-items:center;padding-left:12px;padding-right:11px;gap:6px;overflow:hidden;text-align:left}
+.paired-tile[aria-pressed=true] .paired-tile-copy{padding-left:17px;color:#ffdc82}
+.paired-tile-lines{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.paired-tile strong,.paired-heading{font:900 italic 20px "Avenir Next Condensed","Arial Narrow",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paired-tile small,.paired-detail{font:700 12px ui-monospace,monospace;color:var(--accent,#94f7ce);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paired-tile-symbol{font-size:21px;color:var(--accent);width:21px;flex:none}
+.paired-heading,.paired-detail{position:absolute;display:grid;place-items:center;text-align:center;color:#ffd670;pointer-events:none}
+.paired-heading{font-size:21px}.paired-detail{font-size:13px;color:#94f7ce}.paired-icon{font-size:23px;font-weight:bold}
+.paired-card[data-selected=true]{--ink:rgba(25,49,56,.95);filter:drop-shadow(0 0 3px #8cffda66)}
+@media(prefers-reduced-motion:reduce){.paired-rings ellipse{animation:none}}

@@ -28,19 +28,21 @@ const introMain=new Set([0x0803af81,0x0803b121,0x0803b159,0x0803b181,0x0803b25d,
 const runningMain=new Set([0x0803d819,0x0803dcd9,0x0803e019]);
 const packed16=(r,p)=>r.byte(p)|(r.byte(p+1)<<8);
 function setCursor(f,menu,owner,cursor,n){if(f.menu||cursor<0||cursor>=n)return false;Object.assign(f,{menu,owner,cursor});return true}
-function script(r,f){if(introMain.has(f.mainFunction))return true;if(!runningMain.has(f.mainFunction))return false;f.script=r.word(A.script);if(!f.script)return true;if(f.script<0x08000000||f.script>0x08fffffd)return false;f.opcode=r.byte(f.script);if(f.opcode>0xf8)return false;
+function script(r,f){if(f.mainFunction===0x0803b1dd)return f.flags===0x800d;if(introMain.has(f.mainFunction))return true;if(!runningMain.has(f.mainFunction))return false;f.script=r.word(A.script);if(!f.script)return true;if(f.script<0x08000000||f.script>0x08fffffd)return false;f.opcode=r.byte(f.script);if(f.opcode>0xf8)return false;
  switch(f.opcode){case 0x12:if(!r.byte(A.communication+7))break;case 0x39:f.waitElapsed=r.half(A.pause);f.waitDuration=packed16(r,f.script+1);break;
  case 0xf3:if(r.byte(A.communication)===4||f.flags===4&&f.script===0x082dbdaf&&[2,3].includes(r.byte(A.communication)))break;
  case 0x67:if(r.byte(A.communication)===1&&!f.executing)return setCursor(f,4,-1,r.byte(A.communication+1),2);return r.byte(A.communication)===0;
- case 0x6c:case 0x5a:case 0x5b:return false;
+ case 0x6c:return false;
+ case 0x5a:case 0x5b:{if(f.flags!==0x800d||f.mainFunction!==0x0803e019||![0x082dabf4,0x082dac03].includes(f.script)||f.executing)return false;const step=r.byte(0x02024493),move=r.half(0x020244e2);if(!move||move>354)return false;return step===1?setCursor(f,4,-1,r.byte(A.communication+1),2):step===0||step===5}
  case 0xf2:return f.flags===4&&f.script===0x082dbda4&&r.byte(A.communication)<2;
  }return true
 }
 function party(r,base,count){if(count<1||count>6)return null;const slots=[];for(let i=0;i<6;i++){const p=base+100*i,flags=r.byte(p+19)&7;if(i>=count){if(flags)return null;continue}const m=readBattlePartyMon(r,p);if(!m)return null;slots.push(m)}return slots}
 // BattleStage.c battleStageMarks: original species gender and EXP tables.
 export function battleStageMarks(r,m){if(!validID(m.id)||m.level<1||m.level>100)return {gender:0,progress:0};const info=0x083203cc+28*m.id,ratio=r.byte(info+16),growth=r.byte(info+19);if(growth>5)return {gender:0,progress:0};const gender=ratio===255?0:ratio===254||(m.personality&255)<ratio?2:1;if(m.level===100)return {gender,progress:0};const row=0x0831f72c+4*(101*growth+m.level),first=r.word(row),next=r.word(row+4);return {gender,progress:next>first&&m.experience>first?Math.min(1,(m.experience-first)/(next-first)):0}}
-function battler(r,f,id){const side=id&1,position=r.byte(A.positions+id),partyIndex=r.half(A.index+2*id),party=f.parties[side].slots,p=A.mons+88*id;if(position!==id||partyIndex>=party.length)return null;
- const status2=r.word(p+80),status3=r.word(A.status3+4*id),personality=r.word(p+72),trainerID=r.word(p+84),body=r.half(p),matches=party.map((m,i)=>m.personality===personality&&m.trainerID===trainerID?i:-1).filter(i=>i>=0);if(matches.length!==1)return null;const slot=matches[0],member=party[slot];if(member.id!==body||(slot!==partyIndex&&f.opcode!==0x4d)||status2&(1<<21)||status2&(1<<24))return null;
+function ownsSlot(f,id,slot){return slot>=0&&slot<6&&!!f.parties[id&1].slots[slot]&&(!(f.flags===0x800d&&(id&1))||Math.floor(id/2)===Math.floor(slot/3))}
+function battler(r,f,id){const side=id&1,position=r.byte(A.positions+id),partyIndex=r.half(A.index+2*id),party=f.parties[side].slots,p=A.mons+88*id;if(position!==id||!ownsSlot(f,id,partyIndex))return null;
+ const status2=r.word(p+80),status3=r.word(A.status3+4*id),personality=r.word(p+72),trainerID=r.word(p+84),body=r.half(p),matches=party.map((m,i)=>m&&ownsSlot(f,id,i)&&m.personality===personality&&m.trainerID===trainerID?i:-1).filter(i=>i>=0);if(matches.length!==1)return null;const slot=matches[0],member=party[slot];if(member.id!==body||(slot!==partyIndex&&f.opcode!==0x4d)||status2&(1<<21)||status2&(1<<24))return null;
  const m={id:body,national:member.national,name:member.name,nickname:member.nickname,personality,trainerID,experience:r.word(p+68),status:r.word(p+76),level:r.byte(p+42),hp:r.half(p+40),maxHP:r.half(p+44),item:r.half(p+46),moves:[]},ability=r.byte(p+32),type1=r.byte(p+33),type2=r.byte(p+34),stages=Array.from({length:8},(_,i)=>r.byte(p+24+i));
  for(let i=0;i<4;i++){const move=moveInfo(r,r.half(p+12+2*i),r.byte(p+36+i),r.byte(p+59)>>>(2*i));if(!move)return null;m.moves.push(move)}
  if(!validMon(m)||ability>77||type1>17||type2>17||stages.some(v=>v>12)||m.national===351)return null;
@@ -49,28 +51,28 @@ function battler(r,f,id){const side=id&1,position=r.byte(A.positions+id),partyIn
 const playerFns={0x0805c005:[18],0x0805c115:[20],0x08057459:[47,25],0x08057555:[4],0x080586f9:[55],0x080587b1:[55],0x08058845:[7],0x0805887d:[8],0x080588b5:[9],0x08058925:[47],0x0805896d:[47],0x08058b41:[47],0x08058edd:[5],0x08058fc1:[5],0x0805902d:[5],0x08059131:[24],0x080591a1:[25],0x080596a9:[10],0x0805b465:[6],0x08059745:[6],0x0805991d:[12,13],0x08059959:[41],0x08059d61:[26,27],0x08059d91:[52],0x0805bdfd:[15],0x0805ce39:[48]};
 const foeFns={0x0805f161:[47],0x0805f2a9:[47],0x0805f2f1:[47],0x0805f561:[47],0x0805f1d1:[7],0x0805f209:[8],0x0805f241:[9],0x0805f995:[4],0x0805fa71:[24],0x0805fac5:[10],0x08061605:[6],0x0805fb09:[6],0x0805fb95:[41],0x0805fc11:[5],0x0805fc81:[5],0x0805fd01:[5],0x0805fdf1:[5],0x0805feb9:[26,27],0x0805fee9:[52],0x08061db1:[15],0x08062a2d:[48]};
 function shownHP(r,id){const data=r.word(A.spriteData);if(!ram(data,16)||(data&3))return -1;const bars=r.word(data+12);if(!ram(bars,80)||(bars&3))return -1;const p=bars+20*id,most=r.word(p+4)|0,from=r.word(p+8)|0;let now=r.word(p+16)|0;if(most<1||most>714||from<0||from>most)return -1;if(now===-32768)return from;if(now<=0)return 0;if(most<48)now=(now+255)>>>8;return Math.min(now,most)}
-function controller(r,f,b,id){const fn=b.controller=r.word(A.controllers+4*id),dispatch=id?0x0805f181:0x08057505,noop=id?0x0805f161:0x08057459;
+function controller(r,f,b,id){const fn=b.controller=r.word(A.controllers+4*id),foe=!!(id&1),dispatch=foe?0x0805f181:0x08057505,noop=foe?0x0805f161:0x08057459;
  if(!(f.executing&(1<<id)))return fn===dispatch||fn===noop;
- const p=A.buffer+512*id,cmd=b.command=r.byte(p);if(cmd>56||b.absent||!id&&[21,22].includes(cmd))return false;
- switch(cmd){case 16:case 17:b.stringID=r.half(p+2);if(fn===dispatch)break;if(fn!==(id?0x0805fb7d:0x080597b5)||f.printerOwner>=0)return false;f.printerOwner=id;break;
+ const p=A.buffer+512*id,cmd=b.command=r.byte(p);const trainerSpeech=foe&&f.outcome===1&&f.mainFunction===0x0803dcd9&&(f.flags===0x800d&&[8,9].includes(cmd)||f.flags===0x0d&&id===1&&f.script===0x082da948&&cmd===8);if(cmd>56||b.absent&&!trainerSpeech||!foe&&[21,22].includes(cmd))return false;
+ switch(cmd){case 16:case 17:b.stringID=r.half(p+2);if(fn===dispatch)break;if(fn!==(foe?0x0805fb7d:0x080597b5)||f.printerOwner>=0)return false;f.printerOwner=id;break;
  case 13:b.argument=r.byte(p+1);break;
  case 15:b.animation=packed16(r,p+1);b.argument=r.byte(p+3);if(b.animation<1||b.animation>354)return false;break;
  case 52:b.animation=r.byte(p+1);b.argument=r.half(p+2);if(b.animation>22)return false;break;
  case 24:b.barDamage=(r.half(p+2)<<16)>>16;b.shownHP=shownHP(r,id);break;
  }
- if(fn===dispatch)return true;if(fn===(id?0x0805fb7d:0x080597b5))return f.printerOwner===id;
- if(!id){
-  if(fn===0x08057589)return cmd===18&&setCursor(f,1,id,r.byte(A.actions),4);
-  if(fn===0x08057bfd||fn===0x08058139){if(cmd!==20)return false;const slot=r.byte(A.moves);if(slot>=4||!b.mon.moves[slot].id)return false;f.moveSlot=slot;
+ if(fn===dispatch)return true;if(fn===(foe?0x0805fb7d:0x080597b5))return f.printerOwner===id;
+ if(!foe){
+  if(fn===0x08057589)return cmd===18&&setCursor(f,1,id,r.byte(A.actions+id),4);
+  if(fn===0x08057bfd||fn===0x08058139||fn===0x08057825){if(cmd!==20)return false;const slot=r.byte(A.moves+id);if(slot>=4||!b.mon.moves[slot].id)return false;f.moveSlot=slot;
    for(let i=0;i<4;i++){const m=b.mon.moves[i];if(m.id!==r.half(p+4+2*i))return false;m.pp=r.byte(p+12+i);m.maxPP=r.byte(p+16+i);if(m.pp>m.maxPP||m.maxPP>64)return false}
    if(fn===0x08057bfd)return setCursor(f,2,id,slot,4);
-   const to=r.byte(A.selection);if(to>=4||!b.mon.moves[to].id||!setCursor(f,2,id,to,4))return false;f.reorder={from:slot,to,moves:b.mon.moves.map(m=>m.id)};return true
+   const to=r.byte(A.selection);if(fn===0x08057825)return f.count===4&&to<4&&!(r.byte(A.absent)&(1<<to))&&setCursor(f,3,id,to,f.count);if(to>=4||!b.mon.moves[to].id||!setCursor(f,2,id,to,4))return false;f.reorder={from:slot,to,moves:b.mon.moves.map(m=>m.id)};return true
   }if(fn===0x080599d5)return cmd===19&&setCursor(f,4,id,r.byte(A.selection),2)
- }return (id?foeFns:playerFns)[fn]?.includes(cmd)??false
+ }return (foe?foeFns:playerFns)[fn]?.includes(cmd)??false
 }
-function windowCaption(r,f){if(f.menu===1){f.text=label(r,A.display,64);return f.text!==null}if(f.menu===2)return true;
+function windowCaption(r,f){if(f.menu===1){f.text=label(r,A.display,64);return f.text!==null}if(f.menu===2||f.menu===3)return true;
  const base=A.printer,end=r.word(base),owned=f.printerOwner>=0,active=r.byte(base+27)===1,step=r.byte(base+28),speech=f.trainer&&f.outcome===1&&f.mainFunction===0x0803dcd9&&f.script===0x082da94c&&f.printerOwner===0&&f.battlers[0].stringID===12,limit=speech?A.flags-A.display:300;
- if(!owned&&f.mainFunction===0x0803be75&&[18,20].includes(r.byte(A.buffer)))return true;
+ if(!owned&&f.mainFunction===0x0803be75&&Array.from({length:f.count/2},(_,i)=>2*i).some(id=>[18,20].includes(r.byte(A.buffer+512*id))))return true;
  if(!owned&&r.word(A.display)===0xbfcad3ce&&r.word(A.display+4)===0x0106fcba)return true;
  if(end<A.display||end>A.display+limit||r.byte(base+4)!==0||r.byte(base+5)!==1)return !owned;
  if(!owned&&(active||end===A.display||r.byte(end-1)!==255||r.half(A.display)===0x02fc))return true;
@@ -90,15 +92,20 @@ export function captureReturn(r,f){
  if(r.word(task)!==0x080c012d||r.byte(task+4)||r.half(task+10)!==m.national||r.word(task+32)!==m.trainerID||r.word(task+36)!==m.personality||r.half(0x04000000)!==0xb940||r.word(oam)!==0xc0580030||r.half(oam+4))return false;
  return exiting&&f.mainFunction===0x0803df71||r.word(sprite+28)===0x080c01cd&&(r.byte(sprite+62)&5)===1&&r.word(sprite+32)===0x00500078
 }
-export function observeSingleBattle(r,digest){
+export function observeSingleBattle(r,digest){return observeLocalBattle(r,digest,false)}
+export function observeLocalBattle(r,digest,paired=false){
  if(!r||digest!==EMERALD_SHA1||r.gameCode!=='BPEE'||r.crc32!==0x1f1c08fb||r.word(A.callback)!==0x08038421||r.byte(0x080000bc)!==0)return null;
- const flags=r.word(A.flags);if(![4,12].includes(flags)||r.byte(A.count)!==2)return null;
- const executing=r.word(A.execution);if((executing|r.byte(A.absent))>>>2)return null;const outcome=r.byte(A.outcome);if(outcome>10)return null;
- const save=r.word(A.save),f={phase:'single-battle',frame:r.frame,neutral:!(r.half(0x030022ec)&255),flags,trainer:flags===12,origin:ram(save,6)&&!(save&3)?r.half(save+4):-1,terrain:r.byte(A.flags+4),item:r.half(0x02024208),count:2,mainFunction:r.word(A.main),executing,outcome,script:0,opcode:-1,menu:0,owner:-1,cursor:-1,moveSlot:-1,printerOwner:-1,text:'',textOffset:0,textLength:0,printing:false,waiting:false,opponent:null,parties:[],battlers:[]};
+ const flags=r.word(A.flags);const count=paired?4:2;if(!(paired?[0x0d,0x800d]:[4,12]).includes(flags)||r.byte(A.count)!==count)return null;
+ const executing=r.word(A.execution);if((executing|r.byte(A.absent))>>>count)return null;const outcome=r.byte(A.outcome);if(outcome>10)return null;
+ const save=r.word(A.save),f={phase:paired?'paired-battle':'single-battle',frame:r.frame,neutral:!(r.half(0x030022ec)&255),flags,trainer:!!(flags&8),origin:ram(save,6)&&!(save&3)?r.half(save+4):-1,terrain:r.byte(A.flags+4),item:r.half(0x02024208),count,mainFunction:r.word(A.main),executing,outcome,script:0,opcode:-1,menu:0,owner:-1,cursor:-1,moveSlot:-1,printerOwner:-1,text:'',textOffset:0,textLength:0,printing:false,waiting:false,opponent:null,parties:[],battlers:[]};
  if(!script(r,f))return null;if(f.trainer){f.opponent=trainer(r,r.half(A.trainer));if(!f.opponent)return null}
- for(let side=0;side<2;side++){const count=side?(f.opponent?.partySize??1):r.byte(A.playerCount),slots=party(r,side?A.enemy:A.player,count);if(!slots)return null;f.parties.push({count,slots,conditions:r.half(A.conditions+2*side)})}
- for(let i=0;i<2;i++){const b=battler(r,f,i);if(!b||!controller(r,f,b,i))return null;f.battlers.push(b)}
- f.attacker=r.byte(A.attacker);if(f.attacker>=2)f.attacker=-1;f.target=r.byte(A.target);if(f.target>=2)f.target=-1;f.move=r.half(A.move);f.chosenMove=r.half(A.move+2);f.resultFlags=r.byte(A.result);f.criticalMultiplier=r.byte(A.critical);f.hitMarker=r.word(A.hitMarker);f.damage=r.word(A.damage)|0;
+ if(flags===0x800d){f.opponentB=trainer(r,r.half(0x02038bcc));if(!f.opponentB||f.opponentB.id===f.opponent.id||f.opponent.partySize>3||f.opponentB.partySize>3)return null}
+ for(let side=0;side<2;side++){const count=side?(f.opponent?.partySize??1)+(f.opponentB?.partySize??0):r.byte(A.playerCount);let slots;
+ if(side&&f.opponentB){slots=Array(6).fill(null);for(let i=0;i<6;i++){const owner=i<3?f.opponent:f.opponentB,slot=i%3,p=A.enemy+100*i;if(slot>=owner.partySize){if(r.byte(p+19)&7)return null;continue}const mon=readBattlePartyMon(r,p);if(!mon)return null;const tr=A.trainerTable+40*owner.id,stride=r.byte(tr)&1?16:8,entry=r.word(tr+36)+stride*slot;if(r.half(entry+2)!==mon.level||r.half(entry+4)!==mon.id)return null;slots[i]=mon}}
+ else slots=party(r,side?A.enemy:A.player,count);
+ if(!slots)return null;f.parties.push({count,slots,conditions:r.half(A.conditions+2*side)})}
+ for(let i=0;i<count;i++){const b=battler(r,f,i);if(!b||!controller(r,f,b,i)||i>=2&&!b.absent&&!f.battlers[i-2].absent&&b.slot===f.battlers[i-2].slot)return null;f.battlers.push(b)}
+ f.attacker=r.byte(A.attacker);if(f.attacker>=count)f.attacker=-1;f.target=r.byte(A.target);if(f.target>=count)f.target=-1;f.move=r.half(A.move);f.chosenMove=r.half(A.move+2);f.resultFlags=r.byte(A.result);f.criticalMultiplier=r.byte(A.critical);f.hitMarker=r.word(A.hitMarker);f.damage=r.word(A.damage)|0;
  if(f.printerOwner>=0&&f.battlers[f.printerOwner].stringID===4&&(f.move<1||f.move>354||f.attacker<0))return null;
  f.captureReturn=captureReturn(r,f);return windowCaption(r,f)?f:null
 }

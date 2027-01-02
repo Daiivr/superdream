@@ -17,7 +17,7 @@ function shape(plate=false){
  else for(const [x,y,len,drop] of [[.02,1.2,.27,1.6],[.60,41.4,.31,-1.1],[.05,42.1,.20,-.8]])d+=` M${140*x} ${y} Q${140*(x+len*.5)} ${y-drop*.2-.9} ${140*(x+len)} ${y-drop} L${140*(x+len*.3)} ${y+1.1} Z`;
  path.setAttribute('d',d);svg.append(path);if(plate){const tail=document.createElementNS(ns,'path');tail.dataset.plateTail='true';svg.append(tail)}return svg;
 }
-function health(mon,side,frame){
+export function health(mon,side,frame){
  const card=node('div','rescue-health '+side);card.setAttribute('aria-label',mon.name+' level '+mon.level+', '+mon.hp+' of '+mon.maxHP+' HP');card.append(shape(true));
  const row=node('div','rescue-health-row');row.append(node('strong','',mon.name.toUpperCase()));if(mon.gender){const sex=node('span','rescue-sex',mon.gender===1?'♂':'♀');sex.dataset.gender=mon.gender;row.append(sex)}row.append(node('span','','Lv. '+mon.level));card.append(row);
  const score=node('div','rescue-score'),track=node('div','rescue-hp-track'),trace=node('div','rescue-hp-lag'),fill=node('div','rescue-hp-fill'),ratio=Math.min(1,Math.max(0,mon.hp/mon.maxHP)),old=healthHistory.get(side);
