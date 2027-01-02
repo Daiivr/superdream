@@ -6276,6 +6276,16 @@
       "license": "MIT",
       "source": "web/tests/volcano-regions.test.cjs",
       "sha256": "eb43c0a43af7bdcc47de568225c75a928aaa4335843557b1ec9b61ac3ce50945"
+    },
+    "web/dist/emerald-spring.mjs": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "source": "ios/Packages/Emerald/Sources/SpringJet.swift; ios/Packages/Emerald/Sources/Region.c; ios/Packages/Emerald/Sources/Field.metal; ios/Rendering/Meadow/Post.metal; ios/Rendering/Meadow/MeadowNoise.h",
+      "sha256": "6599987bde9557584c6f25a06429a9964d3945502825c56ed1893a020910035d"
+    },
+    "web/tests/spring-jet.test.cjs": {
+      "license": "MIT",
+      "source": "web/tests/spring-jet.test.cjs",
+      "sha256": "37fe1fb19997e2cf9bcb187ee71622e6e42a85e23e06a29b67fa4e6053821185"
     }
   },
   "inventory": {
