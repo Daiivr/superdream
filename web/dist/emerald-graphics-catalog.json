@@ -8192,112 +8192,156 @@
     "grove/0.1.bin": {
       "path": "grove/0.1.bin",
       "bytes": 1163755,
-      "sha256": "40495c49a0d33e786527c6c468609e8ab6cec66311c4fa440f0c15b827c2d36b"
+      "sha256": "40495c49a0d33e786527c6c468609e8ab6cec66311c4fa440f0c15b827c2d36b",
+      "stored": 1163755,
+      "offset": 132415514
     },
     "humans/110/scene.bin": {
       "path": "humans/110/scene.bin",
       "bytes": 3299876,
-      "sha256": "afc3299651991b8c6f7f6ef2d9d4f300e9afe3c164729972d42b85c610e5fafc"
+      "sha256": "afc3299651991b8c6f7f6ef2d9d4f300e9afe3c164729972d42b85c610e5fafc",
+      "stored": 501267,
+      "offset": 206601478
     },
     "humans/110/scene.json": {
       "path": "humans/110/scene.json",
       "bytes": 239,
-      "sha256": "ba3624e88b40ca237b18e3aac2a4a34ff77335c730e877816d56a02f56f6b7c5"
+      "sha256": "ba3624e88b40ca237b18e3aac2a4a34ff77335c730e877816d56a02f56f6b7c5",
+      "stored": 239,
+      "offset": 207102745
     },
     "humans/110/t1.png": {
       "path": "humans/110/t1.png",
       "bytes": 380118,
-      "sha256": "b29d9f1c47601cd73925725c3408786a66fc64ad57477cf850c1a0013e46da77"
+      "sha256": "b29d9f1c47601cd73925725c3408786a66fc64ad57477cf850c1a0013e46da77",
+      "stored": 380118,
+      "offset": 207102984
     },
     "humans/118/scene.bin": {
       "path": "humans/118/scene.bin",
       "bytes": 5964312,
-      "sha256": "649191897960d68599e0664f1348507416a4f172c11059e8968ad2eb437e0dd5"
+      "sha256": "649191897960d68599e0664f1348507416a4f172c11059e8968ad2eb437e0dd5",
+      "stored": 761926,
+      "offset": 211111492
     },
     "humans/118/scene.json": {
       "path": "humans/118/scene.json",
       "bytes": 238,
-      "sha256": "0ed9dc585526bf64762a783d342037efba9fdcf95f24744302998a615196cfcb"
+      "sha256": "0ed9dc585526bf64762a783d342037efba9fdcf95f24744302998a615196cfcb",
+      "stored": 238,
+      "offset": 211873418
     },
     "humans/118/t1.png": {
       "path": "humans/118/t1.png",
       "bytes": 545222,
-      "sha256": "c00be944965f37dbff92f8f4e11adc570b1e4fd6f7e591e97c6448747fe2c8b8"
+      "sha256": "c00be944965f37dbff92f8f4e11adc570b1e4fd6f7e591e97c6448747fe2c8b8",
+      "stored": 545222,
+      "offset": 211873656
     },
     "humans/27/scene.bin": {
       "path": "humans/27/scene.bin",
       "bytes": 4423868,
-      "sha256": "acdef9758c9bb83042679cf1bab37d86b1d107132c407dffcecbdcbb2a3d83b4"
+      "sha256": "acdef9758c9bb83042679cf1bab37d86b1d107132c407dffcecbdcbb2a3d83b4",
+      "stored": 633515,
+      "offset": 267159128
     },
     "humans/27/scene.json": {
       "path": "humans/27/scene.json",
       "bytes": 237,
-      "sha256": "0c5ee213f5dbcaad4f2c0fa2018a4551e3e735e3e8709d55669ac6429f018f8a"
+      "sha256": "0c5ee213f5dbcaad4f2c0fa2018a4551e3e735e3e8709d55669ac6429f018f8a",
+      "stored": 237,
+      "offset": 267792643
     },
     "humans/27/t1.png": {
       "path": "humans/27/t1.png",
       "bytes": 436431,
-      "sha256": "d63fe561c2f175a27f288b75a34f84877827b07ad3d29496f6cfaf62c658d685"
+      "sha256": "d63fe561c2f175a27f288b75a34f84877827b07ad3d29496f6cfaf62c658d685",
+      "stored": 436431,
+      "offset": 267792880
     },
     "humans/53/scene.bin": {
       "path": "humans/53/scene.bin",
       "bytes": 4222640,
-      "sha256": "456c1377ecfb8ece99738d77d6f736efe97d61c719dc77672facadff4dd3ac73"
+      "sha256": "456c1377ecfb8ece99738d77d6f736efe97d61c719dc77672facadff4dd3ac73",
+      "stored": 555406,
+      "offset": 294550867
     },
     "humans/53/scene.json": {
       "path": "humans/53/scene.json",
       "bytes": 237,
-      "sha256": "8bd7083f1a65103f8765cfa40d064a3a2f0a649620df9467835a6b4ffa584f01"
+      "sha256": "8bd7083f1a65103f8765cfa40d064a3a2f0a649620df9467835a6b4ffa584f01",
+      "stored": 237,
+      "offset": 295106273
     },
     "humans/53/t1.png": {
       "path": "humans/53/t1.png",
       "bytes": 465677,
-      "sha256": "ef1ca032eceebfbab0630b85edf7c399daaeaf46961fde4650cd8ca9fda9ca50"
+      "sha256": "ef1ca032eceebfbab0630b85edf7c399daaeaf46961fde4650cd8ca9fda9ca50",
+      "stored": 465677,
+      "offset": 295106510
     },
     "humans/54/scene.bin": {
       "path": "humans/54/scene.bin",
       "bytes": 4711168,
-      "sha256": "e0bf7e92f0da0e425cafcea6c39c749671099b4c2353dbf43d83517c23b54e7e"
+      "sha256": "e0bf7e92f0da0e425cafcea6c39c749671099b4c2353dbf43d83517c23b54e7e",
+      "stored": 579656,
+      "offset": 295572187
     },
     "humans/54/scene.json": {
       "path": "humans/54/scene.json",
       "bytes": 236,
-      "sha256": "bdc7b2de0485a60793477f9ca1a1b7d77ac79f6c8011e3d54a9351f08d4c5c6c"
+      "sha256": "bdc7b2de0485a60793477f9ca1a1b7d77ac79f6c8011e3d54a9351f08d4c5c6c",
+      "stored": 236,
+      "offset": 296151843
     },
     "humans/54/t1.png": {
       "path": "humans/54/t1.png",
       "bytes": 435993,
-      "sha256": "2c1940da90fa158710d342f5cf8b6aba8baa07f919578dcfe067ca8ea6b5f79a"
+      "sha256": "2c1940da90fa158710d342f5cf8b6aba8baa07f919578dcfe067ca8ea6b5f79a",
+      "stored": 435993,
+      "offset": 296152079
     },
     "humans/68/scene.bin": {
       "path": "humans/68/scene.bin",
       "bytes": 6034728,
-      "sha256": "fc1a1b5a5d03ed3f94542234bd3848b8ff19627d98854aaf0d8e2a0b4e1faf08"
+      "sha256": "fc1a1b5a5d03ed3f94542234bd3848b8ff19627d98854aaf0d8e2a0b4e1faf08",
+      "stored": 719993,
+      "offset": 306682925
     },
     "humans/68/scene.json": {
       "path": "humans/68/scene.json",
       "bytes": 236,
-      "sha256": "2a2a1d24e97e91202b35f2c27be33e33385e876865f68c7211b17ba57b50684f"
+      "sha256": "2a2a1d24e97e91202b35f2c27be33e33385e876865f68c7211b17ba57b50684f",
+      "stored": 236,
+      "offset": 307402918
     },
     "humans/68/t1.png": {
       "path": "humans/68/t1.png",
       "bytes": 468827,
-      "sha256": "555f9be724c7ee2fd72a0b752751d0a3b4b3945950aaedbdce40a5215b41102b"
+      "sha256": "555f9be724c7ee2fd72a0b752751d0a3b4b3945950aaedbdce40a5215b41102b",
+      "stored": 468827,
+      "offset": 307403154
     },
     "regions/0.1.bin": {
       "path": "regions/0.1.bin",
       "bytes": 26299480,
-      "sha256": "69743e755d76c448851e8b767060d716f5b5806244db28e580efe83212b9ced2"
+      "sha256": "69743e755d76c448851e8b767060d716f5b5806244db28e580efe83212b9ced2",
+      "stored": 2073080,
+      "offset": 369999062
     },
     "regions/0.23.bin": {
       "path": "regions/0.23.bin",
       "bytes": 5332880,
-      "sha256": "cc33a4a132ee71b2c64247d29ff832ea853d2612f9a23c28c7aa3415986acadc"
+      "sha256": "cc33a4a132ee71b2c64247d29ff832ea853d2612f9a23c28c7aa3415986acadc",
+      "stored": 1000618,
+      "offset": 401807160
     },
     "regions/0.24.bin": {
       "path": "regions/0.24.bin",
       "bytes": 11225348,
-      "sha256": "874437d517efc136a49ead6da9df788f872a3946b13260f2adb900d36694231b"
+      "sha256": "874437d517efc136a49ead6da9df788f872a3946b13260f2adb900d36694231b",
+      "stored": 1593740,
+      "offset": 402852737
     }
   },
   "parts": [

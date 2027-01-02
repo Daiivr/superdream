@@ -5604,7 +5604,7 @@
     },
     "web/dist/emerald-graphics-catalog.json": {
       "license": "MIT",
-      "sha256": "9dad86a4eb224b2243141789b6da90a9bc6bc04d427f74f323fa9ed4015b8285",
+      "sha256": "ea7aaab5a12055dd1bb0c33ce1fefa1899753e4c9a4e532e529d37e6980e7a8f",
       "source": "Upstream public graphics-2 catalog metadata only; no artwork"
     },
     "web/dist/emerald-grove-look.mjs": {
@@ -5994,7 +5994,7 @@
     },
     "web/tests/graphics-http.test.cjs": {
       "license": "MIT",
-      "sha256": "8f2a11ad7da37f466e9ca5fa8f28176b63c3ab6ab580dd9d78525f4761f70fbc",
+      "sha256": "b548284265f9f3286be55bdec44ff09d886e1e830dbbaf34c1a7d8d8640c4612",
       "source": "web/tests/graphics-http.test.cjs"
     },
     "web/tests/grove.test.cjs": {
